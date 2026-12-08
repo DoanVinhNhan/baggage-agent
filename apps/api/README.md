@@ -48,6 +48,33 @@ Biến môi trường đọc từ `.env` hoặc môi trường hệ thống, dan
 - `AGENT_SECRET_FILE`, `AGENT_CREDENTIAL_FILE` chỉ là đường dẫn tới file khóa đặt ngoài repo; settings không đọc nội dung file.
 - `.env` đã nằm trong `.gitignore`; không commit file này.
 
+## Identity token provider
+
+Khi `AGENT_SECRET_FILE` trỏ tới file `.identity-secret`, API bật `IdentityTokenProvider` (`src/flight_baggage_agent/infrastructure/auth/`) và đăng ký readiness check `identity`. Để trống thì provider tắt và `/health` không phụ thuộc Identity.
+
+Hành vi theo Hướng dẫn tích hợp Auth cho Các nhóm Agent (2026-12-01):
+
+| Hành vi | Chi tiết |
+| --- | --- |
+| Xin token | `POST {IDENTITY_URL}/oauth/token`, HTTP Basic(`AGENT_ID`, client secret), form `grant_type`, `resource`, `scope` |
+| Cache | Chỉ giữ trong RAM; dùng lại cho mọi request, không gọi Identity trước mỗi request |
+| Làm mới | Trước khi hết hạn 30 giây (token 300 giây thì làm mới từ giây 270) |
+| Refresh lỗi khi token cũ còn hạn | Dùng tiếp token cũ, thử lại sau 5 giây |
+| Lỗi mạng, timeout, 429, 5xx | Retry tối đa 3 lần, backoff 0,5 và 1 giây |
+| `401 invalid_client` | Không retry; kiểm tra `AGENT_ID` và file secret |
+| `400 invalid_scope` / `invalid_target` | Không retry; kiểm tra `IDENTITY_RESOURCE`, `IDENTITY_SCOPE` |
+| Broker trả 401 | `call_with_token` bỏ token, xin token mới và gửi lại đúng một lần |
+| Redirect | Không theo redirect để tránh lộ header `Authorization` |
+
+- Identity đứng sau Cloudflare: request dùng User-Agent mặc định của thư viện Python nhận 403 không có body JSON. Provider luôn gửi `HTTP_USER_AGENT`; nếu gặp lỗi "blocked by the WAF", kiểm tra biến này.
+- Token, client secret và header `Authorization` không xuất hiện trong log, thông báo lỗi hoặc `repr`.
+
+Kiểm tra máy hiện tại xin được JWT (chỉ in claim, không in token):
+
+```powershell
+.\.venv\Scripts\python.exe scripts/dev/check_identity.py
+```
+
 ## Kết nối Registry Companion
 
 1. Chạy API như trên và kiểm tra `/health` trả 200.
@@ -60,4 +87,10 @@ Chi tiết Agent Card xem `ops/registry/agent-card.md`.
 
 ```powershell
 .\.venv\Scripts\python.exe -m pytest
+```
+
+Test gọi Identity staging thật bị bỏ qua mặc định; chạy khi đã cấu hình `AGENT_SECRET_FILE`:
+
+```powershell
+$env:RUN_STAGING_TESTS = "1"; .\.venv\Scripts\python.exe -m pytest tests/integration/auth
 ```

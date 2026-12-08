@@ -35,7 +35,13 @@ class Settings(BaseSettings):
 
     registry_url: HttpUrl = HttpUrl("https://103-180-134-53.sslip.io")
     identity_url: HttpUrl = HttpUrl("https://identity.truongson.dev")
+    identity_resource: str = "urn:mi4304:staging:broker"
+    identity_scope: str = "broker:send broker:receive broker:ack"
     broker_url: HttpUrl | None = None
+
+    # Identity is behind Cloudflare, which rejects default library User-Agents.
+    http_user_agent: str = "flight-baggage-agent/0.1"
+    http_timeout_seconds: float = Field(default=10.0, gt=0, le=60)
 
     agent_secret_file: Path | None = None
     agent_credential_file: Path | None = None
