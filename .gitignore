@@ -1,0 +1,27 @@
+.DS_Store
+.env
+.env.*
+!.env.example
+.venv/
+venv/
+node_modules/
+__pycache__/
+*.pyc
+*.log
+coverage/
+dist/
+build/
+
+# Secrets and credentials
+secrets/
+*.credential
+*.identity-secret
+*.jwt
+agent-*.json
+
+# Local runtime state
+.cache/
+.pytest_cache/
+.mypy_cache/
+tmp/
+

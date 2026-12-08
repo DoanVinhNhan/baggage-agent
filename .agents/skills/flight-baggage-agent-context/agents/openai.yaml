@@ -1,0 +1,4 @@
+interface:
+  display_name: "Flight Baggage Agent Context"
+  short_description: "Project context for the flight baggage agent"
+  default_prompt: "Read the repository context and complete the requested project task."
