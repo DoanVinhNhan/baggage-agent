@@ -1,0 +1,19 @@
+{
+  "message_id": "a1a2a3a4-b5b6-4c7c-8d8d-e9e9f0f0a1a1",
+  "timestamp": "2026-12-09T09:31:01Z",
+  "from": "team_2_baggage",
+  "to": "team_0_example_client",
+  "type": "response",
+  "conversation_id": "conv-11223344",
+  "reply_to": "11223344-5566-4778-899a-abbccddeeff0",
+  "trace_id": "trace-4f5a6b",
+  "payload": {
+    "contract_version": "0.1.0",
+    "status": "error",
+    "error": {
+      "code": "unsupported_contract_version",
+      "message": "contract_version 1.0.0 is not supported; use 0.1.0",
+      "retryable": false
+    }
+  }
+}

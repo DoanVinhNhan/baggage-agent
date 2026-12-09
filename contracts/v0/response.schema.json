@@ -1,0 +1,557 @@
+{
+  "$defs": {
+    "CheckResult": {
+      "properties": {
+        "baggage_type": {
+          "anyOf": [
+            {
+              "enum": [
+                "cabin",
+                "checked"
+              ],
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Baggage Type"
+        },
+        "conditions": {
+          "items": {
+            "$ref": "#/$defs/Finding"
+          },
+          "title": "Conditions",
+          "type": "array"
+        },
+        "confidence": {
+          "anyOf": [
+            {
+              "maximum": 1,
+              "minimum": 0,
+              "type": "number"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Confidence"
+        },
+        "decision": {
+          "$ref": "#/$defs/Decision"
+        },
+        "items": {
+          "items": {
+            "$ref": "#/$defs/ItemResult"
+          },
+          "title": "Items",
+          "type": "array"
+        },
+        "manual_review_required": {
+          "default": false,
+          "title": "Manual Review Required",
+          "type": "boolean"
+        },
+        "missing_information": {
+          "items": {
+            "$ref": "#/$defs/MissingInformation"
+          },
+          "title": "Missing Information",
+          "type": "array"
+        },
+        "mock": {
+          "default": false,
+          "description": "true khi kết quả đến từ handler mô phỏng",
+          "title": "Mock",
+          "type": "boolean"
+        },
+        "next_question": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/NextQuestion"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null
+        },
+        "recommended_actions": {
+          "items": {
+            "type": "string"
+          },
+          "title": "Recommended Actions",
+          "type": "array"
+        },
+        "sources": {
+          "items": {
+            "$ref": "#/$defs/Source"
+          },
+          "title": "Sources",
+          "type": "array"
+        },
+        "trip_scope": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "description": "Phạm vi hành trình đang xét",
+          "title": "Trip Scope"
+        },
+        "violations": {
+          "items": {
+            "$ref": "#/$defs/Finding"
+          },
+          "title": "Violations",
+          "type": "array"
+        },
+        "warnings": {
+          "items": {
+            "type": "string"
+          },
+          "title": "Warnings",
+          "type": "array"
+        }
+      },
+      "required": [
+        "decision"
+      ],
+      "title": "CheckResult",
+      "type": "object"
+    },
+    "Decision": {
+      "properties": {
+        "status": {
+          "enum": [
+            "allowed",
+            "not_allowed",
+            "allowed_with_conditions",
+            "airline_approval_required",
+            "insufficient_information",
+            "manual_review_required"
+          ],
+          "title": "Status",
+          "type": "string"
+        },
+        "summary": {
+          "title": "Summary",
+          "type": "string"
+        }
+      },
+      "required": [
+        "status",
+        "summary"
+      ],
+      "title": "Decision",
+      "type": "object"
+    },
+    "ErrorInfo": {
+      "properties": {
+        "code": {
+          "enum": [
+            "invalid_payload",
+            "unsupported_contract_version",
+            "unsupported_operation",
+            "internal_error"
+          ],
+          "title": "Code",
+          "type": "string"
+        },
+        "details": {
+          "items": {
+            "additionalProperties": true,
+            "type": "object"
+          },
+          "title": "Details",
+          "type": "array"
+        },
+        "message": {
+          "title": "Message",
+          "type": "string"
+        },
+        "retryable": {
+          "default": false,
+          "title": "Retryable",
+          "type": "boolean"
+        }
+      },
+      "required": [
+        "code",
+        "message"
+      ],
+      "title": "ErrorInfo",
+      "type": "object"
+    },
+    "Finding": {
+      "description": "A condition to satisfy or a violation found.",
+      "properties": {
+        "code": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Code"
+        },
+        "item_id": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Item Id"
+        },
+        "source_ids": {
+          "items": {
+            "type": "string"
+          },
+          "title": "Source Ids",
+          "type": "array"
+        },
+        "text": {
+          "title": "Text",
+          "type": "string"
+        }
+      },
+      "required": [
+        "text"
+      ],
+      "title": "Finding",
+      "type": "object"
+    },
+    "ItemResult": {
+      "properties": {
+        "conditions": {
+          "items": {
+            "$ref": "#/$defs/Finding"
+          },
+          "title": "Conditions",
+          "type": "array"
+        },
+        "decision": {
+          "enum": [
+            "allowed",
+            "not_allowed",
+            "allowed_with_conditions",
+            "airline_approval_required",
+            "insufficient_information",
+            "manual_review_required"
+          ],
+          "title": "Decision",
+          "type": "string"
+        },
+        "item_id": {
+          "title": "Item Id",
+          "type": "string"
+        },
+        "missing_information": {
+          "items": {
+            "$ref": "#/$defs/MissingInformation"
+          },
+          "title": "Missing Information",
+          "type": "array"
+        },
+        "normalized_name": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Normalized Name"
+        },
+        "raw_name": {
+          "title": "Raw Name",
+          "type": "string"
+        },
+        "source_ids": {
+          "items": {
+            "type": "string"
+          },
+          "title": "Source Ids",
+          "type": "array"
+        },
+        "violations": {
+          "items": {
+            "$ref": "#/$defs/Finding"
+          },
+          "title": "Violations",
+          "type": "array"
+        }
+      },
+      "required": [
+        "item_id",
+        "raw_name",
+        "decision"
+      ],
+      "title": "ItemResult",
+      "type": "object"
+    },
+    "MissingInformation": {
+      "properties": {
+        "field": {
+          "description": "Đường dẫn thuộc tính, ví dụ items[0].attributes.capacity_wh",
+          "title": "Field",
+          "type": "string"
+        },
+        "item_id": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Item Id"
+        },
+        "reason": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Reason"
+        }
+      },
+      "required": [
+        "field"
+      ],
+      "title": "MissingInformation",
+      "type": "object"
+    },
+    "NextQuestion": {
+      "properties": {
+        "expected_type": {
+          "enum": [
+            "number",
+            "text",
+            "boolean",
+            "choice"
+          ],
+          "title": "Expected Type",
+          "type": "string"
+        },
+        "field": {
+          "title": "Field",
+          "type": "string"
+        },
+        "item_id": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Item Id"
+        },
+        "options": {
+          "items": {
+            "type": "string"
+          },
+          "title": "Options",
+          "type": "array"
+        },
+        "question_id": {
+          "title": "Question Id",
+          "type": "string"
+        },
+        "text": {
+          "title": "Text",
+          "type": "string"
+        },
+        "unit": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Unit"
+        }
+      },
+      "required": [
+        "question_id",
+        "text",
+        "field",
+        "expected_type"
+      ],
+      "title": "NextQuestion",
+      "type": "object"
+    },
+    "Source": {
+      "properties": {
+        "effective_date": {
+          "anyOf": [
+            {
+              "format": "date",
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Effective Date"
+        },
+        "locator": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "description": "Trang, điều, mục trong tài liệu",
+          "title": "Locator"
+        },
+        "publisher": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Publisher"
+        },
+        "source_id": {
+          "title": "Source Id",
+          "type": "string"
+        },
+        "title": {
+          "title": "Title",
+          "type": "string"
+        },
+        "url": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Url"
+        },
+        "version": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Version"
+        }
+      },
+      "required": [
+        "source_id",
+        "title"
+      ],
+      "title": "Source",
+      "type": "object"
+    }
+  },
+  "$id": "urn:team_2_baggage:contract:0.1.0:response",
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "properties": {
+    "contract_version": {
+      "pattern": "^\\d+\\.\\d+\\.\\d+$",
+      "title": "Contract Version",
+      "type": "string"
+    },
+    "error": {
+      "anyOf": [
+        {
+          "$ref": "#/$defs/ErrorInfo"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null
+    },
+    "operation": {
+      "anyOf": [
+        {
+          "enum": [
+            "check_cabin_item",
+            "check_checked_item",
+            "check_cabin_baggage",
+            "check_checked_baggage",
+            "detect_items",
+            "get_policy_sources"
+          ],
+          "type": "string"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null,
+      "title": "Operation"
+    },
+    "result": {
+      "anyOf": [
+        {
+          "$ref": "#/$defs/CheckResult"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null
+    },
+    "status": {
+      "enum": [
+        "ok",
+        "error"
+      ],
+      "title": "Status",
+      "type": "string"
+    }
+  },
+  "required": [
+    "contract_version",
+    "status"
+  ],
+  "title": "ResponsePayload",
+  "type": "object"
+}

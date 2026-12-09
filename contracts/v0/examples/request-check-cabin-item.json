@@ -1,0 +1,34 @@
+{
+  "message_id": "7d1f0c2a-5b8e-4f43-9c61-2a0e7b9d4c11",
+  "timestamp": "2026-12-09T08:00:00Z",
+  "from": "team_0_example_client",
+  "to": "team_2_baggage",
+  "type": "request",
+  "conversation_id": "conv-7d1f0c2a",
+  "trace_id": "trace-3f9a1c",
+  "payload": {
+    "contract_version": "0.1.0",
+    "operation": "check_cabin_item",
+    "input": {
+      "raw_text": "Tôi mang pin dự phòng 20000mAh lên máy bay được không?",
+      "items": [
+        {
+          "item_id": "item-1",
+          "raw_name": "pin dự phòng 20000mAh",
+          "quantity": 1,
+          "attributes": {
+            "capacity_mah": { "value": 20000, "unit": "mAh", "raw": "20000mAh" }
+          }
+        }
+      ],
+      "trip": {
+        "flight_date": "2026-12-20",
+        "origin": "HAN",
+        "destination": "SGN",
+        "marketing_carrier": "VN",
+        "operating_carrier": "VN"
+      },
+      "locale": "vi"
+    }
+  }
+}

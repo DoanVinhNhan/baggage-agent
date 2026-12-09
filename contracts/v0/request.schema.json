@@ -1,0 +1,444 @@
+{
+  "$defs": {
+    "Answer": {
+      "description": "Answer to a previous next_question, sent in a follow-up request\nwith the same conversation_id.",
+      "properties": {
+        "question_id": {
+          "minLength": 1,
+          "title": "Question Id",
+          "type": "string"
+        },
+        "value": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/Measurement"
+            },
+            {
+              "type": "string"
+            },
+            {
+              "type": "boolean"
+            },
+            {
+              "type": "number"
+            },
+            {
+              "type": "integer"
+            }
+          ],
+          "title": "Value"
+        }
+      },
+      "required": [
+        "question_id",
+        "value"
+      ],
+      "title": "Answer",
+      "type": "object"
+    },
+    "BaggagePiece": {
+      "properties": {
+        "baggage_type": {
+          "anyOf": [
+            {
+              "enum": [
+                "cabin",
+                "checked"
+              ],
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Baggage Type"
+        },
+        "dimensions": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/Dimensions"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null
+        },
+        "item_ids": {
+          "items": {
+            "type": "string"
+          },
+          "title": "Item Ids",
+          "type": "array"
+        },
+        "piece_id": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Piece Id"
+        },
+        "weight": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/Measurement"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null
+        }
+      },
+      "title": "BaggagePiece",
+      "type": "object"
+    },
+    "Dimensions": {
+      "properties": {
+        "height": {
+          "exclusiveMinimum": 0,
+          "title": "Height",
+          "type": "number"
+        },
+        "length": {
+          "exclusiveMinimum": 0,
+          "title": "Length",
+          "type": "number"
+        },
+        "raw": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Raw"
+        },
+        "unit": {
+          "default": "cm",
+          "title": "Unit",
+          "type": "string"
+        },
+        "width": {
+          "exclusiveMinimum": 0,
+          "title": "Width",
+          "type": "number"
+        }
+      },
+      "required": [
+        "length",
+        "width",
+        "height"
+      ],
+      "title": "Dimensions",
+      "type": "object"
+    },
+    "ItemInput": {
+      "properties": {
+        "attributes": {
+          "additionalProperties": {
+            "anyOf": [
+              {
+                "$ref": "#/$defs/Measurement"
+              },
+              {
+                "type": "string"
+              },
+              {
+                "type": "boolean"
+              },
+              {
+                "type": "number"
+              },
+              {
+                "type": "integer"
+              }
+            ]
+          },
+          "description": "Thuộc tính quyết định (dung tích, Wh, nồng độ...). Danh mục khóa: TBD (Nhân)",
+          "title": "Attributes",
+          "type": "object"
+        },
+        "item_id": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "description": "Định danh ổn định trong một conversation; Agent tự tạo nếu thiếu",
+          "title": "Item Id"
+        },
+        "quantity": {
+          "anyOf": [
+            {
+              "minimum": 1,
+              "type": "integer"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Quantity"
+        },
+        "raw_name": {
+          "description": "Tên vật phẩm đúng như người dùng nhập",
+          "minLength": 1,
+          "title": "Raw Name",
+          "type": "string"
+        }
+      },
+      "required": [
+        "raw_name"
+      ],
+      "title": "ItemInput",
+      "type": "object"
+    },
+    "Measurement": {
+      "description": "Normalized value + unit, keeping the raw text for audit.",
+      "properties": {
+        "raw": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "description": "Giá trị gốc người dùng nhập",
+          "title": "Raw"
+        },
+        "unit": {
+          "description": "Ví dụ: kg, cm, ml, Wh, mAh, V, %",
+          "minLength": 1,
+          "title": "Unit",
+          "type": "string"
+        },
+        "value": {
+          "title": "Value",
+          "type": "number"
+        }
+      },
+      "required": [
+        "value",
+        "unit"
+      ],
+      "title": "Measurement",
+      "type": "object"
+    },
+    "RequestInput": {
+      "properties": {
+        "baggage": {
+          "items": {
+            "$ref": "#/$defs/BaggagePiece"
+          },
+          "title": "Baggage",
+          "type": "array"
+        },
+        "items": {
+          "items": {
+            "$ref": "#/$defs/ItemInput"
+          },
+          "title": "Items",
+          "type": "array"
+        },
+        "locale": {
+          "default": "vi",
+          "title": "Locale",
+          "type": "string"
+        },
+        "raw_text": {
+          "description": "Văn bản gốc của người dùng; luôn giữ để kiểm toán",
+          "maxLength": 4000,
+          "minLength": 1,
+          "title": "Raw Text",
+          "type": "string"
+        },
+        "trip": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/TripInput"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null
+        }
+      },
+      "required": [
+        "raw_text"
+      ],
+      "title": "RequestInput",
+      "type": "object"
+    },
+    "TripInput": {
+      "properties": {
+        "cabin_class": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Cabin Class"
+        },
+        "destination": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "description": "Mã IATA sân bay đến",
+          "title": "Destination"
+        },
+        "fare_family": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Fare Family"
+        },
+        "flight_date": {
+          "anyOf": [
+            {
+              "format": "date",
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Flight Date"
+        },
+        "flight_number": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Flight Number"
+        },
+        "marketing_carrier": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "description": "Hãng bán vé (mã IATA)",
+          "title": "Marketing Carrier"
+        },
+        "operating_carrier": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "description": "Hãng khai thác (mã IATA)",
+          "title": "Operating Carrier"
+        },
+        "origin": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "description": "Mã IATA sân bay đi",
+          "title": "Origin"
+        },
+        "transit": {
+          "description": "Mã IATA điểm quá cảnh",
+          "items": {
+            "type": "string"
+          },
+          "title": "Transit",
+          "type": "array"
+        }
+      },
+      "title": "TripInput",
+      "type": "object"
+    }
+  },
+  "$id": "urn:team_2_baggage:contract:0.1.0:request",
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "properties": {
+    "answers": {
+      "items": {
+        "$ref": "#/$defs/Answer"
+      },
+      "title": "Answers",
+      "type": "array"
+    },
+    "contract_version": {
+      "pattern": "^\\d+\\.\\d+\\.\\d+$",
+      "title": "Contract Version",
+      "type": "string"
+    },
+    "input": {
+      "$ref": "#/$defs/RequestInput"
+    },
+    "operation": {
+      "enum": [
+        "check_cabin_item",
+        "check_checked_item",
+        "check_cabin_baggage",
+        "check_checked_baggage",
+        "detect_items",
+        "get_policy_sources"
+      ],
+      "title": "Operation",
+      "type": "string"
+    }
+  },
+  "required": [
+    "contract_version",
+    "operation",
+    "input"
+  ],
+  "title": "RequestPayload",
+  "type": "object"
+}

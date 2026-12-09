@@ -24,9 +24,11 @@ Danh sách cần được chốt trước khi đăng ký Agent Card. Sau khi cá
 
 ## Loại message nghiệp vụ
 
+Broker chỉ chấp nhận `type` là `request`, `response` hoặc `final`; không có type `error`.
+
 - `request`: yêu cầu xử lý mới.
-- `response`: kết quả tương ứng với request.
-- `error`: không thể xử lý hoặc cần người gửi sửa dữ liệu.
+- `response`: kết quả tương ứng với request, kể cả lỗi nghiệp vụ. Lỗi dùng `payload.status: "error"` kèm `payload.error.code` (xem `contracts/v0/README.md`).
+- `final`: chưa dùng trong contract v0.
 - ACK là thao tác hạ tầng của Broker, không phải message nghiệp vụ.
 
 ## Correlation và trace
@@ -52,7 +54,7 @@ detect_items
 get_policy_sources
 ```
 
-Contract chi tiết chưa được chốt. Trước khi triển khai liên module, Mạnh cần công bố contract v1 trong `contracts/`, có version, ví dụ hợp lệ, ví dụ lỗi và quy tắc tương thích.
+Contract v0 (bản nháp `0.1.0`) đã công bố tại `contracts/v0/`, gồm schema, ví dụ hợp lệ, ví dụ lỗi và quy tắc tương thích. Contract v1 được chốt sau khi nhóm review các điểm TBD trong `contracts/v0/README.md`.
 
 ## Dữ liệu đầu vào
 

@@ -111,13 +111,15 @@ Tra cứu Agent ONLINE theo capability hoặc domain tại Registry. Không dùn
 - Route: `POST /messages/{message_id}/ack`.
 - Scope: `broker:ack`.
 - `agent_id` trong body phải trùng `sub` và đúng người nhận.
+- Body: `{"agent_id": "<id>", "status": "success"}` hoặc `"failed"`. `success` dừng việc gửi lại; `failed` yêu cầu Broker gửi lại sau khoảng 5 giây.
+- Chưa ACK thì Broker gửi lại sau khoảng 5 giây; Broker giao ít nhất một lần nên vẫn phải lọc trùng.
 - Chỉ ACK sau khi xử lý thành công hoặc sau khi đã ghi nhận trạng thái lỗi theo contract.
 
 ## Response giữa các Agent
 
 Nếu request cần trả lời bất đồng bộ, Agent gửi một message mới về người gửi:
 
-- `type=response` hoặc `type=error`.
+- `type=response`; lỗi nghiệp vụ cũng dùng `type=response` với `payload.status: "error"` vì Broker không chấp nhận type `error` (chỉ `request`, `response`, `final`).
 - Có `reply_to` trỏ tới `message_id` của request.
 - Giữ `conversation_id` và `trace_id`.
 - Không dùng ACK làm response nghiệp vụ; ACK chỉ xác nhận xử lý message.

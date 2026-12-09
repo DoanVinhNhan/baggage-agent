@@ -1,0 +1,58 @@
+{
+  "message_id": "b2c4e6f8-1a3b-4c5d-8e9f-0a1b2c3d4e5f",
+  "timestamp": "2026-12-09T08:00:02Z",
+  "from": "team_2_baggage",
+  "to": "team_0_example_client",
+  "type": "response",
+  "conversation_id": "conv-7d1f0c2a",
+  "reply_to": "7d1f0c2a-5b8e-4f43-9c61-2a0e7b9d4c11",
+  "trace_id": "trace-3f9a1c",
+  "payload": {
+    "contract_version": "0.1.0",
+    "operation": "check_cabin_item",
+    "status": "ok",
+    "result": {
+      "decision": {
+        "status": "insufficient_information",
+        "summary": "VÍ DỤ MINH HỌA: cần thêm điện áp hoặc Wh của pin để kết luận."
+      },
+      "baggage_type": "cabin",
+      "trip_scope": "Nội địa HAN-SGN, hãng khai thác VN",
+      "items": [
+        {
+          "item_id": "item-1",
+          "raw_name": "pin dự phòng 20000mAh",
+          "normalized_name": "power_bank",
+          "decision": "insufficient_information",
+          "missing_information": [
+            {
+              "field": "items[0].attributes.capacity_wh",
+              "reason": "Cần Wh, hoặc V cùng mAh để tính Wh",
+              "item_id": "item-1"
+            }
+          ]
+        }
+      ],
+      "missing_information": [
+        {
+          "field": "items[0].attributes.capacity_wh",
+          "reason": "Cần Wh, hoặc V cùng mAh để tính Wh",
+          "item_id": "item-1"
+        }
+      ],
+      "next_question": {
+        "question_id": "q-item-1-voltage",
+        "text": "Trên pin có ghi điện áp (V) hoặc Wh không? Nếu có, bạn cho biết giá trị.",
+        "field": "items[0].attributes.voltage_v",
+        "expected_type": "number",
+        "unit": "V",
+        "item_id": "item-1"
+      },
+      "recommended_actions": ["Xem nhãn in trên thân pin để tìm giá trị V hoặc Wh."],
+      "sources": [],
+      "confidence": 0.4,
+      "manual_review_required": false,
+      "warnings": []
+    }
+  }
+}
