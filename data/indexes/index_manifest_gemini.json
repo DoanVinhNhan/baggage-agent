@@ -1,0 +1,16 @@
+{
+  "index_version": "0.1.0",
+  "model_name": "gemini-embedding-001",
+  "dimension": 768,
+  "dtype": "float16",
+  "num_chunks": 149,
+  "skipped_non_public_sources": [
+    "infra-agent-registry-guide",
+    "infra-agent-team-auth-guide",
+    "infra-auth-contract-guide",
+    "infra-broker-guide-legacy"
+  ],
+  "chunks_sha256": "b904d2a58c96c7f46a316cbc9f404c536478484fa5f100c5270e97569082c902",
+  "compute_device": "google_ai_studio_free_tier",
+  "requests_used": 6
+}

@@ -82,7 +82,11 @@ def main(argv: list[str] | None = None) -> int:
         encoding="utf-8",
     )
 
-    mode = "Hybrid (BM25 + Colab GPU Vector)" if vector_idx.is_available else "BM25 + Ontology (Local)"
+    if vector_idx.is_available:
+        model_label = vector_idx.model_name or "Dense Vector"
+        mode = f"Hybrid (BM25 + {model_label})"
+    else:
+        mode = "BM25 + Ontology (Local)"
     print(f"=== Kết quả Đánh giá [{mode}] ===")
     print(f"  metadata_completeness_rate : {metrics.metadata_completeness_rate:.1%}")
     print(f"  valid_locator_rate         : {metrics.valid_locator_rate:.1%}")
