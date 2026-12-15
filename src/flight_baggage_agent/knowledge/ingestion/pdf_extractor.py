@@ -222,13 +222,59 @@ class DocumentExtractor:
     def _extract_html(self, doc_meta: SourceDocumentMetadata, path: Path) -> list[ExtractedPage]:
         html = path.read_text(encoding="utf-8", errors="replace")
         soup = BeautifulSoup(html, "html.parser")
-        for tag in soup(["script", "style", "noscript", "svg"]):
+        for tag in soup(
+            [
+                "script",
+                "style",
+                "noscript",
+                "svg",
+                "nav",
+                "header",
+                "footer",
+                "aside",
+                "form",
+                "button",
+                "select",
+                "input",
+                "iframe",
+            ]
+        ):
             tag.decompose()
+
+        noise_re = re.compile(
+            r"(header|footer|navbar|nav-menu|breadcrumb|cookie|modal|sidebar|social-share|skip-to)",
+            re.IGNORECASE,
+        )
+        for el in list(soup.find_all(True)):
+            # Guard against already decomposed ancestors
+            if el.attrs is None:
+                continue
+            attrs_text = " ".join(
+                [str(el.get("id") or ""), " ".join(el.get("class") or [])]
+            )
+            if attrs_text.strip() and noise_re.search(attrs_text):
+                el.decompose()
+
         converter = html2text.HTML2Text()
-        converter.ignore_links = False
+        converter.ignore_links = True
         converter.ignore_images = True
         converter.body_width = 0
-        markdown = _clean_page_text(converter.handle(str(soup)))
+
+        root_node = None
+        for selector in ("main", '[role="main"]', "article"):
+            candidate = soup.select_one(selector)
+            if candidate is not None:
+                cand_md = _clean_page_text(converter.handle(str(candidate)))
+                if len(cand_md) >= 300:
+                    root_node = cand_md
+                    break
+
+        if root_node is not None:
+            markdown = root_node
+        else:
+            body = soup.body or soup
+            markdown = _clean_page_text(converter.handle(str(body)))
+
         headings = detect_headings(markdown)
         return [
             ExtractedPage(

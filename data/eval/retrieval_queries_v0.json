@@ -1,11 +1,11 @@
 {
-  "eval_version": "0.1.0",
-  "description": "Bộ query-ground-truth đánh giá retrieval trên 5 PDF hiện có và ontology tiếng Việt có dấu / không dấu.",
+  "eval_version": "0.2.0",
+  "description": "Bộ query-ground-truth mở rộng trên cả 5 PDF nội bộ + 6 nguồn nghiệp vụ thật (IATA Lithium Battery PDF + 5 trang chính thức Vietnam Airlines) để so sánh BM25 vs Hybrid Colab GPU (BAAI/bge-m3).",
   "retrieval_queries": [
     {
       "query_id": "q-plan-01",
       "query_text": "pin dự phòng 20000 mAh và nước hoa 100ml xách tay",
-      "expected_source_ids": ["proj-baggage-agent-plan"],
+      "expected_source_ids": ["proj-baggage-agent-plan", "vna-restricted-baggage", "vna-carry-on-baggage"],
       "baggage_type": "cabin",
       "carrier": "VN",
       "item_group": "power_bank_and_liquids"
@@ -30,6 +30,7 @@
       "query_text": "quy định Vietnam Airlines Vietjet Air nhập cảnh hải quan",
       "expected_source_ids": ["proj-baggage-agent-plan"],
       "baggage_type": "both",
+      "doc_categories": ["project_specification"],
       "item_group": "sources_scope"
     },
     {
@@ -37,6 +38,7 @@
       "query_text": "hang khong thuoc vat tu y te bat lua nhien lieu thuc pham",
       "expected_source_ids": ["proj-baggage-agent-plan"],
       "baggage_type": "both",
+      "doc_categories": ["project_specification"],
       "item_group": "ontology_no_accent"
     },
     {
@@ -59,6 +61,84 @@
       "expected_source_ids": ["infra-agent-team-auth-guide", "infra-auth-contract-guide"],
       "forbidden_source_ids": ["infra-broker-guide-legacy"],
       "item_group": "broker_protocol"
+    },
+    {
+      "query_id": "q-vna-cabin-01",
+      "query_text": "hành lý xách tay miễn cước kích thước trọng lượng tối đa hạng phổ thông thương gia Vietnam Airlines",
+      "expected_source_ids": ["vna-carry-on-baggage"],
+      "forbidden_source_ids": ["vna-checked-baggage"],
+      "baggage_type": "cabin",
+      "carrier": "VN",
+      "item_group": "vna_cabin_allowance"
+    },
+    {
+      "query_id": "q-vna-checked-01",
+      "query_text": "kích thước tổng ba chiều 158cm số kiện hành lý ký gửi miễn cước Vietnam Airlines",
+      "expected_source_ids": ["vna-checked-baggage"],
+      "forbidden_source_ids": ["vna-carry-on-baggage"],
+      "baggage_type": "checked",
+      "carrier": "VN",
+      "item_group": "vna_checked_allowance"
+    },
+    {
+      "query_id": "q-vna-restricted-01",
+      "query_text": "vật phẩm bị cấm mang trong hành lý xách tay nhưng được ký gửi dao kéo chất lỏng",
+      "expected_source_ids": ["vna-restricted-baggage"],
+      "baggage_type": "checked",
+      "carrier": "VN",
+      "item_group": "vna_restricted_items"
+    },
+    {
+      "query_id": "q-vna-restricted-02",
+      "query_text": "pin lithium sạc dự phòng vật phẩm hạn chế vận chuyển hàng nguy hiểm",
+      "expected_source_ids": ["vna-restricted-baggage", "iata-lithium-battery-guidance"],
+      "baggage_type": "cabin",
+      "carrier": "VN",
+      "item_group": "vna_lithium_policy"
+    },
+    {
+      "query_id": "q-vna-special-01",
+      "query_text": "hành lý đặc biệt dụng cụ thể thao xe lăn thiết bị y tế xe đẩy trẻ em",
+      "expected_source_ids": ["vna-special-baggage"],
+      "baggage_type": "both",
+      "carrier": "VN",
+      "item_group": "vna_special_baggage"
+    },
+    {
+      "query_id": "q-vna-coc-01",
+      "query_text": "điều lệ vận chuyển hành khách và hành lý Vietnam Airlines",
+      "expected_source_ids": ["vna-conditions-of-carriage"],
+      "baggage_type": "both",
+      "carrier": "VN",
+      "item_group": "vna_conditions_of_carriage"
+    },
+    {
+      "query_id": "q-iata-xling-01",
+      "query_text": "pin lithium ion 100Wh đến 160Wh trong thiết bị điện tử cầm tay có cần hãng chấp thuận không",
+      "expected_source_ids": ["iata-lithium-battery-guidance"],
+      "baggage_type": "cabin",
+      "item_group": "iata_cross_lingual_wh"
+    },
+    {
+      "query_id": "q-iata-xling-02",
+      "query_text": "vali thông minh gắn pin lithium không thể tháo rời smart luggage quy định vận chuyển",
+      "expected_source_ids": ["iata-lithium-battery-guidance"],
+      "baggage_type": "checked",
+      "item_group": "iata_cross_lingual_smart_luggage"
+    },
+    {
+      "query_id": "q-iata-xling-03",
+      "query_text": "bảo vệ chống đoản mạch đầu cực pin rời và đóng gói pin lithium dự phòng",
+      "expected_source_ids": ["iata-lithium-battery-guidance"],
+      "baggage_type": "cabin",
+      "item_group": "iata_cross_lingual_packaging"
+    },
+    {
+      "query_id": "q-iata-xling-04",
+      "query_text": "xe lăn chạy pin lithium và thiết bị hỗ trợ di chuyển hành khách trên máy bay",
+      "expected_source_ids": ["iata-lithium-battery-guidance", "vna-special-baggage"],
+      "baggage_type": "checked",
+      "item_group": "iata_cross_lingual_wheelchair"
     }
   ],
   "ontology_cases": [

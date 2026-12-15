@@ -188,7 +188,7 @@ def run_colab_offload(
             )
             exec_script = Path(tmp_dir) / "remote_entry.py"
             exec_script.write_text(unpack_and_run_py, encoding="utf-8")
-            _run(["colab", "exec", "-s", session_name, "-f", str(exec_script)])
+            _run(["colab", "exec", "-s", session_name, "--timeout", "300", "-f", str(exec_script)])
 
             # Download lightweight artifacts back to local repo.
             downloads = [

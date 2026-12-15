@@ -30,9 +30,14 @@ REPO_ROOT = Path(__file__).resolve().parents[3]
 
 
 def _load_real_retriever() -> KnowledgeRetriever:
+    emb_path = REPO_ROOT / "data" / "indexes" / "embeddings_v0.npz"
+    manifest_path = REPO_ROOT / "data" / "indexes" / "index_manifest.json"
     return KnowledgeRetriever.from_paths(
         catalog_path=REPO_ROOT / "data" / "raw" / "catalog.json",
         chunks_path=REPO_ROOT / "data" / "processed" / "chunks.jsonl",
+        bm25_path=REPO_ROOT / "data" / "indexes" / "bm25_v0.json",
+        embeddings_path=emb_path if emb_path.is_file() else None,
+        index_manifest_path=manifest_path if manifest_path.is_file() else None,
         ontology_path=REPO_ROOT / "data" / "processed" / "ontology" / "ontology_v0.json",
     )
 
@@ -59,6 +64,7 @@ def test_real_corpus_retrieval_and_superseded_filtering() -> None:
     ret_cases = [RetrievalEvalCase.model_validate(x) for x in eval_data["retrieval_queries"]]
     ont_cases = [OntologyEvalCase.model_validate(x) for x in eval_data["ontology_cases"]]
 
+    q_vec_path = REPO_ROOT / "data" / "eval" / "query_embeddings_v0.npz"
     metrics = evaluate_knowledge_stack(
         repo_root=REPO_ROOT,
         catalog=retriever.catalog,
@@ -68,6 +74,7 @@ def test_real_corpus_retrieval_and_superseded_filtering() -> None:
         ontology_matcher=ontology,
         ontology_cases=ont_cases,
         top_k=5,
+        query_vectors_path=q_vec_path if q_vec_path.is_file() else None,
         verify_files_on_disk=True,
     )
     assert metrics.metadata_completeness_rate == 1.0

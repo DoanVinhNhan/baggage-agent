@@ -16,6 +16,7 @@ import base64
 import hashlib
 import json
 import os
+import shutil
 import subprocess
 import tempfile
 import time
@@ -36,8 +37,8 @@ OCR_PROMPT_VERSION = "v1"
 
 # Active free vision models verified live on OpenCode Zen (non-deprecated).
 DEFAULT_FREE_VISION_MODELS: tuple[str, ...] = (
-    "nemotron-3.5-super-vl-free",
     "deepseek-v4.1-flash-free",
+    "nemotron-3.5-super-vl-free",
     "muse-ember-1.1-free",
     "mimo-v2.6-flash-free",
     "hy4-flash-free",
@@ -256,8 +257,9 @@ class OpenCodeVisionOCR:
             tmp_path = Path(tmp.name)
 
         def _run_subprocess() -> str:
+            exe = shutil.which("opencode") or "opencode"
             cmd = [
-                "opencode",
+                exe,
                 "run",
                 "--standalone",
                 "-m",
@@ -268,10 +270,11 @@ class OpenCodeVisionOCR:
             ]
             proc = subprocess.run(
                 cmd,
+                stdin=subprocess.DEVNULL,
                 capture_output=True,
                 text=True,
                 encoding="utf-8",
-                timeout=120,
+                timeout=45,
                 check=False,
             )
             if proc.returncode != 0:

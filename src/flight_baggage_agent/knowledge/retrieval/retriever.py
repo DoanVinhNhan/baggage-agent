@@ -208,19 +208,36 @@ class KnowledgeRetriever:
         }
 
         scored: list[tuple[str, float, int]] = []
+        tier_weight = {1: 1.05, 2: 1.0, 3: 0.96, 4: 0.92, 5: 0.72}
         for cid in candidate_ids:
             chunk = self.chunks_by_id[cid]
             if vec_ranks:
-                rrf = (1.0 / (60 + bm25_ranks[cid]) if cid in bm25_ranks else 0.0) + (
-                    1.0 / (60 + vec_ranks[cid]) if cid in vec_ranks else 0.0
-                )
+                bm25_rrf = (1.0 / (60 + bm25_ranks[cid])) if cid in bm25_ranks else 0.0
+                vec_rrf = (1.0 / (60 + vec_ranks[cid])) if cid in vec_ranks else 0.0
+                base_score = 0.4 * bm25_rrf + 0.6 * vec_rrf
             else:
-                rrf = bm25_scores.get(cid, 0.0)
-            scored.append((cid, rrf, int(chunk.authority_tier.value)))
+                base_score = bm25_scores.get(cid, 0.0)
+            tier = int(chunk.authority_tier.value)
+            weighted_score = base_score * tier_weight.get(tier, 0.85)
+            scored.append((cid, weighted_score, tier))
 
         # Higher score first; lower authority_tier (1 = mandatory law) breaks ties.
         scored.sort(key=lambda item: (-item[1], item[2], item[0]))
-        top_items = scored[: query.top_k]
+
+        # Source diversification: keep at most 2 chunks per source_id on the first pass
+        # so one verbose document cannot crowd out authoritative sources in top_k.
+        selected: list[tuple[str, float, int]] = []
+        deferred: list[tuple[str, float, int]] = []
+        per_source_counts: dict[str, int] = {}
+        for item in scored:
+            sid = self.chunks_by_id[item[0]].source_id
+            if per_source_counts.get(sid, 0) < 2:
+                selected.append(item)
+                per_source_counts[sid] = per_source_counts.get(sid, 0) + 1
+            else:
+                deferred.append(item)
+
+        top_items = (selected + deferred)[: query.top_k]
 
         hits: list[RetrievedHit] = []
         tiers_seen: set[int] = set()

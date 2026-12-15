@@ -9,11 +9,20 @@
       "doc_category": "project_specification",
       "authority_tier": 5,
       "scope": {
-        "countries": ["VN"],
+        "countries": [
+          "VN"
+        ],
         "airports": [],
-        "carriers": ["VN", "VJ"],
+        "carriers": [
+          "VN",
+          "VJ"
+        ],
         "baggage_scope": "both",
-        "route_types": ["domestic", "international", "transit"]
+        "route_types": [
+          "domestic",
+          "international",
+          "transit"
+        ]
       },
       "collected_date": "2026-12-08",
       "effective_from": "2026-11-10",
@@ -146,6 +155,231 @@
       "usage_rights": "internal_non_secret",
       "verification_status": "verified",
       "notes": "Tài liệu tham khảo mô hình Broker Pull ban đầu; cấu hình URL HTTP cũ đã bị thay thế bởi bộ tài liệu Auth ngày 2026-12-01."
+    },
+    {
+      "source_id": "iata-lithium-battery-guidance",
+      "title": "IATA Lithium Battery Guidance Document (Public Guidance)",
+      "publisher": "International Air Transport Association (IATA)",
+      "doc_category": "international_regulation",
+      "authority_tier": 1,
+      "scope": {
+        "countries": [
+          "INTL"
+        ],
+        "airports": [],
+        "carriers": [],
+        "baggage_scope": "both",
+        "route_types": [
+          "domestic",
+          "international",
+          "transit"
+        ]
+      },
+      "collected_date": "2026-12-15",
+      "effective_from": "2026-01-01",
+      "effective_to": null,
+      "effective_status": "active",
+      "superseded_by": null,
+      "version": "2026",
+      "language": "en",
+      "original_source_id": null,
+      "file_path": "data/raw/international/iata-lithium-battery-guidance.pdf",
+      "official_url": "https://www.iata.org/contentassets/05e6d8742b0047259bf3a700bc9d42b9/lithium-battery-guidance-document.pdf",
+      "sha256": "498cc96c406b0d19be1900069e9d21cd6ef145984b80b40ab5b782926dff1249",
+      "page_count": 36,
+      "usage_rights": "public_guidance_only",
+      "verification_status": "preliminary",
+      "notes": null
+    },
+    {
+      "source_id": "vna-carry-on-baggage",
+      "title": "Quy định Hành lý xách tay của Vietnam Airlines",
+      "publisher": "Vietnam Airlines",
+      "doc_category": "airline_policy",
+      "authority_tier": 2,
+      "scope": {
+        "countries": [
+          "VN",
+          "INTL"
+        ],
+        "airports": [],
+        "carriers": [
+          "VN"
+        ],
+        "baggage_scope": "cabin",
+        "route_types": [
+          "domestic",
+          "international",
+          "transit"
+        ]
+      },
+      "collected_date": "2026-12-15",
+      "effective_from": "2026-01-01",
+      "effective_to": null,
+      "effective_status": "active",
+      "superseded_by": null,
+      "version": "2026",
+      "language": "vi",
+      "original_source_id": null,
+      "file_path": "data/raw/airlines/vna/vna-carry-on-baggage.html",
+      "official_url": "https://www.vietnamairlines.com/vn/vi/travel-information/baggage/baggage-allowance-hand-baggage",
+      "sha256": "6707220143285e000ac09947d8f5b2eafd71eb86be40924c1377dbad68649b60",
+      "page_count": 1,
+      "usage_rights": "public",
+      "verification_status": "preliminary",
+      "notes": null
+    },
+    {
+      "source_id": "vna-checked-baggage",
+      "title": "Quy định Hành lý ký gửi của Vietnam Airlines",
+      "publisher": "Vietnam Airlines",
+      "doc_category": "airline_policy",
+      "authority_tier": 2,
+      "scope": {
+        "countries": [
+          "VN",
+          "INTL"
+        ],
+        "airports": [],
+        "carriers": [
+          "VN"
+        ],
+        "baggage_scope": "checked",
+        "route_types": [
+          "domestic",
+          "international",
+          "transit"
+        ]
+      },
+      "collected_date": "2026-12-15",
+      "effective_from": "2026-01-01",
+      "effective_to": null,
+      "effective_status": "active",
+      "superseded_by": null,
+      "version": "2026",
+      "language": "vi",
+      "original_source_id": null,
+      "file_path": "data/raw/airlines/vna/vna-checked-baggage.html",
+      "official_url": "https://www.vietnamairlines.com/vn/vi/travel-information/baggage/baggage-allowance-checked-baggage",
+      "sha256": "cdd9be0b332cbd6921de3d788c27c04f28d800b72383d6a376a5ee881bdaecfa",
+      "page_count": 1,
+      "usage_rights": "public",
+      "verification_status": "preliminary",
+      "notes": null
+    },
+    {
+      "source_id": "vna-restricted-baggage",
+      "title": "Quy định Hành lý hạn chế vận chuyển và Hàng nguy hiểm của Vietnam Airlines",
+      "publisher": "Vietnam Airlines",
+      "doc_category": "airline_policy",
+      "authority_tier": 2,
+      "scope": {
+        "countries": [
+          "VN",
+          "INTL"
+        ],
+        "airports": [],
+        "carriers": [
+          "VN"
+        ],
+        "baggage_scope": "both",
+        "route_types": [
+          "domestic",
+          "international",
+          "transit"
+        ]
+      },
+      "collected_date": "2026-12-15",
+      "effective_from": "2026-01-01",
+      "effective_to": null,
+      "effective_status": "active",
+      "superseded_by": null,
+      "version": "2026",
+      "language": "vi",
+      "original_source_id": null,
+      "file_path": "data/raw/airlines/vna/vna-restricted-baggage.html",
+      "official_url": "https://www.vietnamairlines.com/vn/vi/travel-information/baggage/restricted-baggage",
+      "sha256": "6d1dc9504798809bf0a335a44a8a7a9a71aa19228623d63bc936f3ba4926d7b9",
+      "page_count": 1,
+      "usage_rights": "public",
+      "verification_status": "preliminary",
+      "notes": null
+    },
+    {
+      "source_id": "vna-special-baggage",
+      "title": "Quy định Hành lý đặc biệt (thể thao, thiết bị y tế, xe đẩy) của Vietnam Airlines",
+      "publisher": "Vietnam Airlines",
+      "doc_category": "airline_policy",
+      "authority_tier": 2,
+      "scope": {
+        "countries": [
+          "VN",
+          "INTL"
+        ],
+        "airports": [],
+        "carriers": [
+          "VN"
+        ],
+        "baggage_scope": "both",
+        "route_types": [
+          "domestic",
+          "international",
+          "transit"
+        ]
+      },
+      "collected_date": "2026-12-15",
+      "effective_from": "2026-01-01",
+      "effective_to": null,
+      "effective_status": "active",
+      "superseded_by": null,
+      "version": "2026",
+      "language": "vi",
+      "original_source_id": null,
+      "file_path": "data/raw/airlines/vna/vna-special-baggage.html",
+      "official_url": "https://www.vietnamairlines.com/vn/vi/travel-information/baggage/special-baggage",
+      "sha256": "d5f868bf571ba78d8071fb796f88cc15fee898cb0269e3a8a79c81ca5de49704",
+      "page_count": 1,
+      "usage_rights": "public",
+      "verification_status": "preliminary",
+      "notes": null
+    },
+    {
+      "source_id": "vna-conditions-of-carriage",
+      "title": "Điều lệ vận chuyển hành khách và hành lý của Vietnam Airlines",
+      "publisher": "Vietnam Airlines",
+      "doc_category": "airline_policy",
+      "authority_tier": 2,
+      "scope": {
+        "countries": [
+          "VN",
+          "INTL"
+        ],
+        "airports": [],
+        "carriers": [
+          "VN"
+        ],
+        "baggage_scope": "both",
+        "route_types": [
+          "domestic",
+          "international",
+          "transit"
+        ]
+      },
+      "collected_date": "2026-12-15",
+      "effective_from": "2026-01-01",
+      "effective_to": null,
+      "effective_status": "active",
+      "superseded_by": null,
+      "version": "2026",
+      "language": "vi",
+      "original_source_id": null,
+      "file_path": "data/raw/airlines/vna/vna-conditions-of-carriage.html",
+      "official_url": "https://www.vietnamairlines.com/vn/vi/legal/conditions-of-carriage",
+      "sha256": "c9ff620ce99146b3df276db38449c43e1817a47e9d9e86b34c879624fa821d94",
+      "page_count": 1,
+      "usage_rights": "public",
+      "verification_status": "preliminary",
+      "notes": null
     }
   ]
 }

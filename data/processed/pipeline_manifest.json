@@ -1,15 +1,15 @@
 {
   "pipeline_version": "0.1.0",
-  "document_count": 5,
-  "page_count": 33,
-  "chunk_count": 75,
+  "document_count": 11,
+  "page_count": 74,
+  "chunk_count": 177,
   "ocr_page_count": 0,
-  "chunks_sha256": "453a9926c72730621f84e02cce7bcee9032fc859b0fe5a895208d6d7903cdb37",
+  "chunks_sha256": "48b84661da95b47be82e5d4f06d33de45653bfb1de77215ec8427a8a50f82dd8",
   "valid_locator_rate": 1.0,
   "validation_errors": 0,
   "validation_warnings": 2,
   "ocr_mode": "never",
-  "generated_at_utc": "2026-12-15T08:45:15+00:00",
+  "generated_at_utc": "2026-12-15T09:14:59+00:00",
   "documents": [
     {
       "source_id": "proj-baggage-agent-plan",
@@ -39,6 +39,42 @@
       "source_id": "infra-broker-guide-legacy",
       "pages": 4,
       "chunks": 5,
+      "ocr_pages": 0
+    },
+    {
+      "source_id": "iata-lithium-battery-guidance",
+      "pages": 36,
+      "chunks": 44,
+      "ocr_pages": 0
+    },
+    {
+      "source_id": "vna-carry-on-baggage",
+      "pages": 1,
+      "chunks": 10,
+      "ocr_pages": 0
+    },
+    {
+      "source_id": "vna-checked-baggage",
+      "pages": 1,
+      "chunks": 18,
+      "ocr_pages": 0
+    },
+    {
+      "source_id": "vna-restricted-baggage",
+      "pages": 1,
+      "chunks": 13,
+      "ocr_pages": 0
+    },
+    {
+      "source_id": "vna-special-baggage",
+      "pages": 1,
+      "chunks": 9,
+      "ocr_pages": 0
+    },
+    {
+      "source_id": "vna-conditions-of-carriage",
+      "pages": 1,
+      "chunks": 8,
       "ocr_pages": 0
     }
   ]

@@ -11,6 +11,7 @@ from pydantic import BaseModel, ConfigDict, Field
 
 from flight_baggage_agent.knowledge.metadata.schema import (
     BaggageScope,
+    DocCategory,
     DocumentChunk,
     EffectiveStatus,
     SourceCatalog,
@@ -32,6 +33,7 @@ class RetrievalEvalCase(BaseModel):
     baggage_type: BaggageScope | None = None
     carrier: str | None = None
     flight_date: date | None = None
+    doc_categories: list[DocCategory] | None = None
     forbidden_source_ids: list[str] = Field(default_factory=list)
     item_group: str = "general"
 
@@ -118,6 +120,7 @@ def evaluate_knowledge_stack(
                 baggage_type=case.baggage_type,
                 carrier=case.carrier,
                 flight_date=case.flight_date,
+                doc_categories=case.doc_categories,
                 top_k=top_k,
                 query_vector=q_vecs.get(case.query_id),
             )
