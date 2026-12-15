@@ -1,0 +1,257 @@
+"""Hybrid knowledge retriever with strict cabin/checked, temporal, and carrier filtering."""
+
+from __future__ import annotations
+
+import json
+from datetime import date
+from pathlib import Path
+from typing import Any
+
+from pydantic import BaseModel, ConfigDict, Field
+
+from flight_baggage_agent.knowledge.metadata.schema import (
+    BaggageScope,
+    DocCategory,
+    DocumentChunk,
+    SourceCatalog,
+    SourceDocumentMetadata,
+)
+from flight_baggage_agent.knowledge.ontology.matcher import OntologyMatcher
+from flight_baggage_agent.knowledge.retrieval.bm25_index import BM25Index
+from flight_baggage_agent.knowledge.retrieval.vector_index import VectorIndex
+
+
+class RetrievalQuery(BaseModel):
+    model_config = ConfigDict(frozen=True)
+
+    query_text: str = Field(min_length=1)
+    baggage_type: BaggageScope | None = None
+    carrier: str | None = Field(default=None, description="Mã IATA hãng khai thác, ví dụ 'VN' hoặc 'VJ'")
+    country: str | None = Field(default=None, description="Mã quốc gia ISO alpha-2, ví dụ 'VN'")
+    flight_date: date | None = None
+    doc_categories: list[DocCategory] | None = None
+    include_inactive: bool = False
+    top_k: int = Field(default=5, ge=1, le=50)
+    query_vector: list[float] | None = None
+
+
+class RetrievedHit(BaseModel):
+    model_config = ConfigDict(frozen=True)
+
+    chunk: DocumentChunk
+    document: SourceDocumentMetadata
+    score: float
+    bm25_score: float = 0.0
+    vector_score: float = 0.0
+    contract_source: dict[str, Any]
+
+
+class RetrievalResponse(BaseModel):
+    model_config = ConfigDict(frozen=True)
+
+    query_text: str
+    expanded_terms: list[str] = Field(default_factory=list)
+    hits: list[RetrievedHit] = Field(default_factory=list)
+    filtered_outdated_sources: list[str] = Field(default_factory=list)
+    has_multi_tier_sources: bool = False
+    conflict_warning: str | None = None
+
+
+def _baggage_compatible(chunk_scope: BaggageScope, requested: BaggageScope | None) -> bool:
+    """Enforce zero cross-contamination between cabin and checked baggage."""
+    if requested is None or requested == BaggageScope.BOTH:
+        return True
+    if requested == BaggageScope.CABIN:
+        return chunk_scope in {BaggageScope.CABIN, BaggageScope.BOTH}
+    if requested == BaggageScope.CHECKED:
+        return chunk_scope in {BaggageScope.CHECKED, BaggageScope.BOTH}
+    return chunk_scope == requested
+
+
+def _carrier_compatible(doc: SourceDocumentMetadata, requested_carrier: str | None) -> bool:
+    if not requested_carrier:
+        return True
+    # Generic regulations (empty carriers list) apply across carriers; airline-specific must match.
+    if not doc.scope.carriers:
+        return True
+    return requested_carrier.upper() in [c.upper() for c in doc.scope.carriers]
+
+
+def _country_compatible(doc: SourceDocumentMetadata, requested_country: str | None) -> bool:
+    if not requested_country:
+        return True
+    if not doc.scope.countries or "INTL" in doc.scope.countries:
+        return True
+    return requested_country.upper() in [c.upper() for c in doc.scope.countries]
+
+
+class KnowledgeRetriever:
+    """Combines hard metadata filtering with Ontology-expanded BM25 & RRF Dense Vector search."""
+
+    def __init__(
+        self,
+        *,
+        catalog: SourceCatalog,
+        chunks: list[DocumentChunk],
+        bm25_index: BM25Index | None = None,
+        vector_index: VectorIndex | None = None,
+        ontology_matcher: OntologyMatcher | None = None,
+    ) -> None:
+        self.catalog = catalog
+        self.docs_by_id = catalog.by_id()
+        self.chunks = chunks
+        self.chunks_by_id = {c.chunk_id: c for c in chunks}
+        self.bm25 = bm25_index or BM25Index.build(chunks)
+        self.vector = vector_index or VectorIndex.empty()
+        self.ontology = ontology_matcher
+
+    @classmethod
+    def from_paths(
+        cls,
+        *,
+        catalog_path: Path,
+        chunks_path: Path,
+        bm25_path: Path | None = None,
+        embeddings_path: Path | None = None,
+        index_manifest_path: Path | None = None,
+        ontology_path: Path | None = None,
+    ) -> KnowledgeRetriever:
+        catalog = SourceCatalog.model_validate_json(catalog_path.read_text(encoding="utf-8"))
+        chunks = [
+            DocumentChunk.model_validate(json.loads(line))
+            for line in chunks_path.read_text(encoding="utf-8").splitlines()
+            if line.strip()
+        ]
+        bm25 = BM25Index.load(bm25_path) if (bm25_path and bm25_path.is_file()) else BM25Index.build(chunks)
+        vector = (
+            VectorIndex.load(embeddings_path, index_manifest_path)
+            if embeddings_path is not None
+            else VectorIndex.empty()
+        )
+        ontology = (
+            OntologyMatcher.from_json(ontology_path)
+            if (ontology_path and ontology_path.is_file())
+            else None
+        )
+        return cls(
+            catalog=catalog,
+            chunks=chunks,
+            bm25_index=bm25,
+            vector_index=vector,
+            ontology_matcher=ontology,
+        )
+
+    def retrieve(self, query: RetrievalQuery) -> RetrievalResponse:
+        allowed_chunk_ids: set[str] = set()
+        outdated_excluded: set[str] = set()
+
+        for chunk in self.chunks:
+            doc = self.docs_by_id.get(chunk.source_id)
+            if doc is None:
+                continue
+
+            if query.doc_categories is not None and doc.doc_category not in query.doc_categories:
+                continue
+
+            if not query.include_inactive and not doc.is_effective_on(query.flight_date):
+                outdated_excluded.add(doc.source_id)
+                continue
+
+            if not _baggage_compatible(chunk.baggage_scope, query.baggage_type):
+                continue
+
+            if not _carrier_compatible(doc, query.carrier):
+                continue
+
+            if not _country_compatible(doc, query.country):
+                continue
+
+            allowed_chunk_ids.add(chunk.chunk_id)
+
+        expanded_terms = (
+            self.ontology.expand_query_terms(query.query_text) if self.ontology else []
+        )
+        bm25_scores = self.bm25.score_candidates(
+            query.query_text,
+            allowed_chunk_ids=allowed_chunk_ids,
+            extra_terms=expanded_terms,
+        )
+
+        vec_scores: dict[str, float] = {}
+        if query.query_vector is not None and self.vector.is_available:
+            vec_scores = self.vector.score_candidates(
+                query.query_vector,
+                allowed_chunk_ids=allowed_chunk_ids,
+            )
+
+        # Reciprocal Rank Fusion (RRF, k=60) when dense vector scores exist; else BM25.
+        candidate_ids = set(bm25_scores) | set(vec_scores)
+        if not candidate_ids:
+            return RetrievalResponse(
+                query_text=query.query_text,
+                expanded_terms=expanded_terms,
+                hits=[],
+                filtered_outdated_sources=sorted(outdated_excluded),
+            )
+
+        bm25_ranks = {
+            cid: rank + 1
+            for rank, (cid, _) in enumerate(
+                sorted(bm25_scores.items(), key=lambda kv: kv[1], reverse=True)
+            )
+        }
+        vec_ranks = {
+            cid: rank + 1
+            for rank, (cid, _) in enumerate(
+                sorted(vec_scores.items(), key=lambda kv: kv[1], reverse=True)
+            )
+        }
+
+        scored: list[tuple[str, float, int]] = []
+        for cid in candidate_ids:
+            chunk = self.chunks_by_id[cid]
+            if vec_ranks:
+                rrf = (1.0 / (60 + bm25_ranks[cid]) if cid in bm25_ranks else 0.0) + (
+                    1.0 / (60 + vec_ranks[cid]) if cid in vec_ranks else 0.0
+                )
+            else:
+                rrf = bm25_scores.get(cid, 0.0)
+            scored.append((cid, rrf, int(chunk.authority_tier.value)))
+
+        # Higher score first; lower authority_tier (1 = mandatory law) breaks ties.
+        scored.sort(key=lambda item: (-item[1], item[2], item[0]))
+        top_items = scored[: query.top_k]
+
+        hits: list[RetrievedHit] = []
+        tiers_seen: set[int] = set()
+        for cid, total_score, tier in top_items:
+            chunk = self.chunks_by_id[cid]
+            doc = self.docs_by_id[chunk.source_id]
+            tiers_seen.add(tier)
+            hits.append(
+                RetrievedHit(
+                    chunk=chunk,
+                    document=doc,
+                    score=round(total_score, 6),
+                    bm25_score=round(bm25_scores.get(cid, 0.0), 6),
+                    vector_score=round(vec_scores.get(cid, 0.0), 6),
+                    contract_source=chunk.to_contract_source(doc),
+                )
+            )
+
+        has_multi_tier = len(tiers_seen) > 1
+        conflict_warning: str | None = None
+        if 1 in tiers_seen and 2 in tiers_seen:
+            conflict_warning = (
+                "Kết quả chứa cả quy định bắt buộc (Cấp 1) và chính sách hãng khai thác (Cấp 2); "
+                "cần áp dụng ngưỡng nghiêm ngặt hơn hoặc kiểm tra xung đột."
+            )
+
+        return RetrievalResponse(
+            query_text=query.query_text,
+            expanded_terms=expanded_terms,
+            hits=hits,
+            filtered_outdated_sources=sorted(outdated_excluded),
+            has_multi_tier_sources=has_multi_tier,
+            conflict_warning=conflict_warning,
+        )

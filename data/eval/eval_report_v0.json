@@ -1,0 +1,65 @@
+{
+  "metadata_completeness_rate": 1.0,
+  "valid_locator_rate": 1.0,
+  "source_recall_at_k": 1.0,
+  "mrr": 0.9167,
+  "ontology_mapping_accuracy": 1.0,
+  "cross_baggage_leak_rate": 0.0,
+  "outdated_doc_filter_rate": 1.0,
+  "top_k": 5,
+  "total_retrieval_queries": 8,
+  "total_ontology_cases": 13,
+  "per_baggage_scope": {
+    "cabin": {
+      "recall_at_k": 1.0,
+      "count": 2.0
+    },
+    "checked": {
+      "recall_at_k": 1.0,
+      "count": 1.0
+    },
+    "both": {
+      "recall_at_k": 1.0,
+      "count": 2.0
+    },
+    "any": {
+      "recall_at_k": 1.0,
+      "count": 3.0
+    }
+  },
+  "per_item_group": {
+    "power_bank_and_liquids": {
+      "recall_at_k": 1.0,
+      "count": 1.0
+    },
+    "full_checked_baggage": {
+      "recall_at_k": 1.0,
+      "count": 1.0
+    },
+    "progressive_disclosure": {
+      "recall_at_k": 1.0,
+      "count": 1.0
+    },
+    "sources_scope": {
+      "recall_at_k": 1.0,
+      "count": 1.0
+    },
+    "ontology_no_accent": {
+      "recall_at_k": 1.0,
+      "count": 1.0
+    },
+    "auth_integration": {
+      "recall_at_k": 1.0,
+      "count": 1.0
+    },
+    "registry_integration": {
+      "recall_at_k": 1.0,
+      "count": 1.0
+    },
+    "broker_protocol": {
+      "recall_at_k": 1.0,
+      "count": 1.0
+    }
+  },
+  "failed_queries": []
+}

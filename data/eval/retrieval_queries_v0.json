@@ -1,0 +1,131 @@
+{
+  "eval_version": "0.1.0",
+  "description": "Bộ query-ground-truth đánh giá retrieval trên 5 PDF hiện có và ontology tiếng Việt có dấu / không dấu.",
+  "retrieval_queries": [
+    {
+      "query_id": "q-plan-01",
+      "query_text": "pin dự phòng 20000 mAh và nước hoa 100ml xách tay",
+      "expected_source_ids": ["proj-baggage-agent-plan"],
+      "baggage_type": "cabin",
+      "carrier": "VN",
+      "item_group": "power_bank_and_liquids"
+    },
+    {
+      "query_id": "q-plan-02",
+      "query_text": "kiểm tra toàn bộ hành lý ký gửi số kiện khối lượng kích thước",
+      "expected_source_ids": ["proj-baggage-agent-plan"],
+      "baggage_type": "checked",
+      "carrier": "VJ",
+      "item_group": "full_checked_baggage"
+    },
+    {
+      "query_id": "q-plan-03",
+      "query_text": "mô hình hỏi tăng dần Wh V mAh đồ uống có cồn dao kéo",
+      "expected_source_ids": ["proj-baggage-agent-plan"],
+      "baggage_type": "cabin",
+      "item_group": "progressive_disclosure"
+    },
+    {
+      "query_id": "q-plan-04",
+      "query_text": "quy định Vietnam Airlines Vietjet Air nhập cảnh hải quan",
+      "expected_source_ids": ["proj-baggage-agent-plan"],
+      "baggage_type": "both",
+      "item_group": "sources_scope"
+    },
+    {
+      "query_id": "q-plan-05",
+      "query_text": "hang khong thuoc vat tu y te bat lua nhien lieu thuc pham",
+      "expected_source_ids": ["proj-baggage-agent-plan"],
+      "baggage_type": "both",
+      "item_group": "ontology_no_accent"
+    },
+    {
+      "query_id": "q-infra-01",
+      "query_text": "xin JWT token từ Identity oauth client_credentials scope broker:send",
+      "expected_source_ids": ["infra-agent-team-auth-guide", "infra-auth-contract-guide"],
+      "forbidden_source_ids": ["infra-broker-guide-legacy"],
+      "item_group": "auth_integration"
+    },
+    {
+      "query_id": "q-infra-02",
+      "query_text": "đăng ký Agent Card ownership credential Registry Companion heartbeat",
+      "expected_source_ids": ["infra-agent-registry-guide"],
+      "forbidden_source_ids": ["infra-broker-guide-legacy"],
+      "item_group": "registry_integration"
+    },
+    {
+      "query_id": "q-infra-03",
+      "query_text": "Broker pull GET receive POST send ack X-Trace-Id",
+      "expected_source_ids": ["infra-agent-team-auth-guide", "infra-auth-contract-guide"],
+      "forbidden_source_ids": ["infra-broker-guide-legacy"],
+      "item_group": "broker_protocol"
+    }
+  ],
+  "ontology_cases": [
+    {
+      "case_id": "ont-01",
+      "raw_text": "Tôi có pin dự phòng 20.000 mAh và chai nước hoa 100 ml",
+      "expected_categories": ["power_bank_spare_battery", "perfume_cosmetics"]
+    },
+    {
+      "case_id": "ont-02",
+      "raw_text": "sac du phong 10000mah co xach tay duoc khong",
+      "expected_categories": ["power_bank_spare_battery"]
+    },
+    {
+      "case_id": "ont-03",
+      "raw_text": "mang 2 lit nuoc mam trong hanh ly ky gui",
+      "expected_categories": ["liquids_gels_creams"]
+    },
+    {
+      "case_id": "ont-04",
+      "raw_text": "dao roc giay va keo cat mong",
+      "expected_categories": ["sharp_objects"]
+    },
+    {
+      "case_id": "ont-05",
+      "raw_text": "ruou vang 14 do va bia",
+      "expected_categories": ["alcoholic_beverages"]
+    },
+    {
+      "case_id": "ont-06",
+      "raw_text": "hop quet zippo va xang zippo",
+      "expected_categories": ["lighters_fuel"]
+    },
+    {
+      "case_id": "ont-07",
+      "raw_text": "sau rieng va hai san tuoi song",
+      "expected_categories": ["food_biological"]
+    },
+    {
+      "case_id": "ont-08",
+      "raw_text": "xe lan dien va may tro tho cpap",
+      "expected_categories": ["mobility_personal_medical_devices"]
+    },
+    {
+      "case_id": "ont-09",
+      "raw_text": "gay golf va may khoan cam tay",
+      "expected_categories": ["sports_work_equipment"]
+    },
+    {
+      "case_id": "ont-10",
+      "raw_text": "thuoc ke don va kim tiem tieu duong",
+      "expected_categories": ["medicines_medical_supplies"]
+    },
+    {
+      "case_id": "ont-11",
+      "raw_text": "binh xit khu mui va keo xit toc",
+      "expected_categories": ["aerosols_pressurized"]
+    },
+    {
+      "case_id": "ont-12",
+      "raw_text": "may tinh xach tay va flycam",
+      "expected_categories": ["battery_powered_electronics"]
+    },
+    {
+      "case_id": "ont-13",
+      "raw_text": "do vat khong xac dinh abcxyz",
+      "expected_categories": []
+    }
+  ]
+}
