@@ -1,0 +1,45 @@
+{
+  "pipeline_version": "0.1.0",
+  "document_count": 5,
+  "page_count": 33,
+  "chunk_count": 75,
+  "ocr_page_count": 0,
+  "chunks_sha256": "453a9926c72730621f84e02cce7bcee9032fc859b0fe5a895208d6d7903cdb37",
+  "valid_locator_rate": 1.0,
+  "validation_errors": 0,
+  "validation_warnings": 2,
+  "ocr_mode": "never",
+  "generated_at_utc": "2026-12-15T08:45:15+00:00",
+  "documents": [
+    {
+      "source_id": "proj-baggage-agent-plan",
+      "pages": 14,
+      "chunks": 47,
+      "ocr_pages": 0
+    },
+    {
+      "source_id": "infra-agent-team-auth-guide",
+      "pages": 5,
+      "chunks": 10,
+      "ocr_pages": 0
+    },
+    {
+      "source_id": "infra-auth-contract-guide",
+      "pages": 5,
+      "chunks": 8,
+      "ocr_pages": 0
+    },
+    {
+      "source_id": "infra-agent-registry-guide",
+      "pages": 5,
+      "chunks": 5,
+      "ocr_pages": 0
+    },
+    {
+      "source_id": "infra-broker-guide-legacy",
+      "pages": 4,
+      "chunks": 5,
+      "ocr_pages": 0
+    }
+  ]
+}
