@@ -18,20 +18,29 @@ Mỗi `DocumentChunk` chuyển trực tiếp sang cấu trúc `Source` của `Co
 - `locator`: Chuỗi chuẩn hóa từ `ChunkLocator.format_locator()`, ví dụ:
   `"Trang 7, Mục 3.3 Gợi ý danh mục khi người dùng nhập, Bảng 1"`.
 
-## 2. Giao diện gọi từ Module khác (`KnowledgeRetriever` & `OntologyMatcher`)
+## 2. Giao diện gọi từ Module khác (`KnowledgeRetriever` & `QueryEncoder`)
+
+Chi tiết quyết định kiến trúc `$0` xem tại [adr-001-hybrid-retrieval-and-embedding-strategy.md](adr-001-hybrid-retrieval-and-embedding-strategy.md).
 
 ```python
 from pathlib import Path
 from flight_baggage_agent.knowledge.metadata.schema import BaggageScope
-from flight_baggage_agent.knowledge.retrieval import KnowledgeRetriever, RetrievalQuery
+from flight_baggage_agent.knowledge.retrieval import (
+    GeminiQueryEncoder,
+    KnowledgeRetriever,
+    RetrievalQuery,
+)
 
+# Nếu có GEMINI_API_KEY trong env và dùng index Gemini: tự chạy Hybrid + LRU cache;
+# nếu thiếu key / gặp 429 / lệch model: tự rơi êm về BM25 + Ontology (< 5ms).
 retriever = KnowledgeRetriever.from_paths(
     catalog_path=Path("data/raw/catalog.json"),
     chunks_path=Path("data/processed/chunks.jsonl"),
     bm25_path=Path("data/indexes/bm25_v0.json"),
-    embeddings_path=Path("data/indexes/embeddings_v0.npz"),
-    index_manifest_path=Path("data/indexes/index_manifest.json"),
+    embeddings_path=Path("data/indexes/embeddings_gemini_v0.npz"),
+    index_manifest_path=Path("data/indexes/index_manifest_gemini.json"),
     ontology_path=Path("data/processed/ontology/ontology_v0.json"),
+    query_encoder=GeminiQueryEncoder(),
 )
 resp = retriever.retrieve(
     RetrievalQuery(
@@ -41,6 +50,7 @@ resp = retriever.retrieve(
         top_k=5,
     )
 )
+# resp.retrieval_mode: "hybrid" | "bm25_only" | "bm25_fallback"
 ```
 
 Bộ lọc cứng luôn đảm bảo:
@@ -78,15 +88,15 @@ python scripts/data/test_opencode_ocr.py --pdf human-doc/baggage-agent-plan.pdf 
 
 **Quy tắc `PrivacyGuard`**: Chỉ tài liệu `usage_rights` là `public` hoặc `public_guidance_only` mới được phép gửi tới các model `*-free` của OpenCode (`nemotron-3.5-super-vl-free`, `deepseek-v4.1-flash-free`, `muse-ember-1.1-free`...). Tài liệu `internal_non_secret` hay `restricted` bị chặn cứng, chỉ chạy local hoặc trên VM Google Colab Pro riêng biệt.
 
-### 3.3. Đẩy tác vụ nặng lên Google Colab Pro GPU (`colab_offload.py`)
-
-Máy cục bộ không cần cài `torch` hay `sentence-transformers`. Toàn bộ việc nạp `BAAI/bge-m3` FP16 và tính vector đều đẩy sang VM GPU của Google Colab Pro:
+### 3.3. Build Vector Embedding `$0` (Gemini Chính + Colab Pro `bge-m3` Dự phòng)
 
 ```powershell
-# Kiểm tra gói đóng gói whitelist (không đụng VM, không tốn Compute Units)
-python scripts/data/colab_offload.py --task all --gpu T4 --dry-run
+# Phương án chính ($0, Free Tier Gemini Embedding 768d - cần GEMINI_API_KEY trong .env):
+python scripts/data/build_gemini_embeddings.py --dry-run
+python scripts/data/build_gemini_embeddings.py
 
-# Chạy trọn gói trên GPU Colab Pro (tự động fallback L4 -> T4, tự tải .npz về và gọi colab stop trong finally)
+# Phương án dự phòng (GPU Google Colab Pro BAAI/bge-m3, kiểm tra whitelist không gửi secret):
+python scripts/data/colab_offload.py --task all --gpu T4 --dry-run
 python scripts/data/colab_offload.py --task all --gpu L4
 
 # Kiểm tra không còn VM nào bị treo sau khi chạy

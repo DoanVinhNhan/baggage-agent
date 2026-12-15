@@ -34,6 +34,17 @@ class VectorIndex:
     def is_available(self) -> bool:
         return len(self.chunk_ids) > 0 and self._matrix.size > 0
 
+    @property
+    def dimension(self) -> int:
+        if not self.is_available:
+            return 0
+        return int(self._matrix.shape[1])
+
+    @property
+    def model_name(self) -> str | None:
+        name = self.manifest.get("model_name")
+        return str(name) if name else None
+
     @classmethod
     def empty(cls) -> VectorIndex:
         return cls(chunk_ids=[], vectors=np.zeros((0, 0), dtype=np.float32), manifest={})

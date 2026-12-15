@@ -5,7 +5,7 @@ from __future__ import annotations
 import json
 from datetime import date
 from pathlib import Path
-from typing import Any
+from typing import Any, Literal
 
 from pydantic import BaseModel, ConfigDict, Field
 
@@ -18,6 +18,7 @@ from flight_baggage_agent.knowledge.metadata.schema import (
 )
 from flight_baggage_agent.knowledge.ontology.matcher import OntologyMatcher
 from flight_baggage_agent.knowledge.retrieval.bm25_index import BM25Index
+from flight_baggage_agent.knowledge.retrieval.query_encoder import QueryEncoder
 from flight_baggage_agent.knowledge.retrieval.vector_index import VectorIndex
 
 
@@ -55,6 +56,8 @@ class RetrievalResponse(BaseModel):
     filtered_outdated_sources: list[str] = Field(default_factory=list)
     has_multi_tier_sources: bool = False
     conflict_warning: str | None = None
+    retrieval_mode: Literal["hybrid", "bm25_only", "bm25_fallback"] = "bm25_only"
+    fallback_reason: str | None = None
 
 
 def _baggage_compatible(chunk_scope: BaggageScope, requested: BaggageScope | None) -> bool:
@@ -96,6 +99,7 @@ class KnowledgeRetriever:
         bm25_index: BM25Index | None = None,
         vector_index: VectorIndex | None = None,
         ontology_matcher: OntologyMatcher | None = None,
+        query_encoder: QueryEncoder | None = None,
     ) -> None:
         self.catalog = catalog
         self.docs_by_id = catalog.by_id()
@@ -104,6 +108,7 @@ class KnowledgeRetriever:
         self.bm25 = bm25_index or BM25Index.build(chunks)
         self.vector = vector_index or VectorIndex.empty()
         self.ontology = ontology_matcher
+        self.query_encoder = query_encoder
 
     @classmethod
     def from_paths(
@@ -115,6 +120,7 @@ class KnowledgeRetriever:
         embeddings_path: Path | None = None,
         index_manifest_path: Path | None = None,
         ontology_path: Path | None = None,
+        query_encoder: QueryEncoder | None = None,
     ) -> KnowledgeRetriever:
         catalog = SourceCatalog.model_validate_json(catalog_path.read_text(encoding="utf-8"))
         chunks = [
@@ -139,6 +145,7 @@ class KnowledgeRetriever:
             bm25_index=bm25,
             vector_index=vector,
             ontology_matcher=ontology,
+            query_encoder=query_encoder,
         )
 
     def retrieve(self, query: RetrievalQuery) -> RetrievalResponse:
@@ -178,11 +185,41 @@ class KnowledgeRetriever:
         )
 
         vec_scores: dict[str, float] = {}
-        if query.query_vector is not None and self.vector.is_available:
+        retrieval_mode: Literal["hybrid", "bm25_only", "bm25_fallback"] = "bm25_only"
+        fallback_reason: str | None = None
+
+        active_query_vector: list[float] | None = query.query_vector
+        if active_query_vector is not None:
+            if not self.vector.is_available:
+                retrieval_mode = "bm25_fallback"
+                fallback_reason = "vector_index_unavailable"
+                active_query_vector = None
+            elif len(active_query_vector) != self.vector.dimension:
+                retrieval_mode = "bm25_fallback"
+                fallback_reason = "query_vector_dimension_mismatch"
+                active_query_vector = None
+        elif self.query_encoder is not None and self.vector.is_available:
+            index_model = self.vector.model_name
+            if (
+                (index_model is not None and index_model != self.query_encoder.model_name)
+                or self.vector.dimension != self.query_encoder.dimension
+            ):
+                retrieval_mode = "bm25_fallback"
+                fallback_reason = "vector_model_mismatch"
+            else:
+                encoded = self.query_encoder.encode_query(query.query_text)
+                if encoded is not None and len(encoded) == self.vector.dimension:
+                    active_query_vector = encoded
+                else:
+                    retrieval_mode = "bm25_fallback"
+                    fallback_reason = "query_encoder_unavailable"
+
+        if active_query_vector is not None and self.vector.is_available:
             vec_scores = self.vector.score_candidates(
-                query.query_vector,
+                active_query_vector,
                 allowed_chunk_ids=allowed_chunk_ids,
             )
+            retrieval_mode = "hybrid"
 
         # Reciprocal Rank Fusion (RRF, k=60) when dense vector scores exist; else BM25.
         candidate_ids = set(bm25_scores) | set(vec_scores)
@@ -192,6 +229,8 @@ class KnowledgeRetriever:
                 expanded_terms=expanded_terms,
                 hits=[],
                 filtered_outdated_sources=sorted(outdated_excluded),
+                retrieval_mode=retrieval_mode,
+                fallback_reason=fallback_reason,
             )
 
         bm25_ranks = {
@@ -271,4 +310,6 @@ class KnowledgeRetriever:
             filtered_outdated_sources=sorted(outdated_excluded),
             has_multi_tier_sources=has_multi_tier,
             conflict_warning=conflict_warning,
+            retrieval_mode=retrieval_mode,
+            fallback_reason=fallback_reason,
         )
