@@ -19,6 +19,36 @@ _CABIN_HINTS = ("xách tay", "cabin", "carry-on", "carry on", "khoang hành khá
 _CHECKED_HINTS = ("ký gửi", "checked", "khoang hàng", "hold baggage")
 
 
+_LEGAL_LVL1_RE = re.compile(r"^(?:Chương|Phần|Phụ\s+lục)\s+[\dIVXLCDM]+\b", re.IGNORECASE)
+_LEGAL_LVL2_RE = re.compile(r"^Mục\s+[\dIVXLCDM]+\b", re.IGNORECASE)
+_LEGAL_LVL3_RE = re.compile(r"^Điều\s+\d+\b", re.IGNORECASE)
+
+
+def _legal_heading_level(heading: str) -> int | None:
+    stripped = heading.strip()
+    if _LEGAL_LVL1_RE.match(stripped):
+        return 1
+    if _LEGAL_LVL2_RE.match(stripped):
+        return 2
+    if _LEGAL_LVL3_RE.match(stripped):
+        return 3
+    return None
+
+
+def _update_section_hierarchy(active_path: list[str], heading: str) -> list[str]:
+    level = _legal_heading_level(heading)
+    if level == 1:
+        return [heading]
+    if level == 2:
+        parents = [p for p in active_path if _legal_heading_level(p) == 1]
+        return [*parents[:1], heading]
+    if level == 3:
+        lvl1 = [p for p in active_path if _legal_heading_level(p) == 1][:1]
+        lvl2 = [p for p in active_path if _legal_heading_level(p) == 2][:1]
+        return [*lvl1, *lvl2, heading]
+    return [heading]
+
+
 def infer_baggage_scope(
     doc: SourceDocumentMetadata,
     section_title: str | None,
@@ -177,18 +207,20 @@ class HeadingTableChunker:
             for block in blocks:
                 first_line = re.sub(r"\s+", " ", block.splitlines()[0]).strip().lstrip("# ")
                 is_heading_block = (
-                    first_line in page_headings and len(block.splitlines()) <= 2 and len(first_line) <= 110
+                    first_line in page_headings and len(block.splitlines()) <= 2 and len(first_line) <= 140
                 )
                 is_table_block = block.lstrip().startswith("|")
 
                 if is_heading_block:
-                    if buffer and buffer_len >= self.min_chunk_chars:
+                    legal_level = _legal_heading_level(first_line)
+                    flush_threshold = 40 if legal_level is not None else self.min_chunk_chars
+                    if buffer and buffer_len >= flush_threshold:
                         _flush(active_section, active_path, buffer_table_idx)
                         buffer = []
                         buffer_len = 0
                         buffer_table_idx = None
                     active_section = first_line
-                    active_path = [first_line]
+                    active_path = _update_section_hierarchy(active_path, first_line)
                     buffer.append(block)
                     buffer_len += len(block)
                     continue

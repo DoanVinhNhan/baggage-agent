@@ -4,8 +4,8 @@ Tài liệu này mô tả kiến trúc kho dữ liệu, quy ước metadata/loca
 
 ## 1. Cấu trúc kho dữ liệu & Quy ước `source_id` / `locator`
 
-- `data/raw/catalog.json`: Manifest quản lý toàn bộ tài liệu gốc bất biến (`SourceCatalog`). File gốc không bao giờ bị sửa trực tiếp; mọi bản ghi đều mang mã băm `sha256` và trạng thái hiệu lực (`active`, `expired`, `superseded`, `draft`).
-- `data/raw/source_targets.json`: Danh sách 9 nguồn nghiệp vụ chính thức 4 lớp (Cục HKVN, IATA Public Guidance, Vietnam Airlines, Vietjet Air, Hải quan VN) sẵn sàng nhập kho qua `scripts/data/acquire_source.py`.
+- `data/raw/catalog.json`: Manifest quản lý toàn bộ tài liệu gốc bất biến (`SourceCatalog`). File gốc không bao giờ bị sửa trực tiếp; mọi bản ghi đều mang mã băm `sha256`, số hiệu văn bản (`document_number`), quan hệ sửa đổi/bãi bỏ (`amends`, `repeals`, `superseded_by`), lịch sử rà soát (`last_verified_at`, `review_interval_days`) và 7 trạng thái pháp lý (`active`, `issued_not_effective`, `partially_repealed`, `suspended`, `expired`, `superseded`, `draft`).
+- `data/raw/source_targets.json`: Danh sách mục tiêu thu thập nguồn chính thức 4 lớp (Luật/Thông tư Bộ Xây dựng, Bộ Công an, Cục HKVN, IATA Public Guidance, Vietnam Airlines, Vietjet Air, Hải quan VN) sẵn sàng nhập kho qua `scripts/data/acquire_source.py`.
 - `data/processed/chunks.jsonl`: Chứng cứ đã bóc tách (tạo từ `pipeline_version = "0.1.0"`).
 - `data/processed/ontology/ontology_v0.json`: 12 nhóm vật phẩm chuẩn hóa theo `baggage-agent-plan.pdf` (Trang 7–8) kèm alias tiếng Việt có dấu, không dấu và tiếng Anh.
 - `data/indexes/`: Chỉ mục tái tạo được gồm `bm25_v0.json` và (khi chạy Colab GPU) `embeddings_v0.npz` + `index_manifest.json`.
@@ -55,8 +55,12 @@ resp = retriever.retrieve(
 
 Bộ lọc cứng luôn đảm bảo:
 1. Không bao giờ trả quy định `checked`-only cho truy vấn `cabin` và ngược lại.
-2. Loại bỏ mặc định văn bản `expired`/`superseded` (ví dụ `infra-broker-guide-legacy`) và ghi lại vào `resp.filtered_outdated_sources`.
+2. **Temporal Retrieval đúng thời điểm (`flight_date`)**:
+   - Truy vấn hiện tại (`flight_date=None`): luôn chặn `draft`, `suspended`, `issued_not_effective` chưa tới ngày, `expired` và `superseded`.
+   - Truy vấn chuyến bay quá khứ: tự động đối chiếu được văn bản `expired`/`superseded` nếu `flight_date` nằm trong `[effective_from, effective_to]`.
+   - Truy vấn chuyến bay tương lai: tự động kích hoạt văn bản `issued_not_effective` nếu `flight_date >= effective_from`.
 3. Gắn `resp.conflict_warning` khi kết quả đồng thời xuất hiện quy định bắt buộc (Cấp 1) và chính sách hãng (Cấp 2).
+4. **Runtime Freshness Notice**: Gắn `resp.freshness_warning` kèm danh sách `stale_sources`, `unverified_sources`, `partially_repealed_sources` để lớp Agent không kết luận cứng khi nguồn chưa xác minh hoặc quá hạn rà soát.
 
 ## 3. Hướng dẫn Vận hành (Thu thập nguồn, OpenCode Free OCR & Colab Pro)
 
@@ -88,12 +92,15 @@ python scripts/data/test_opencode_ocr.py --pdf human-doc/baggage-agent-plan.pdf 
 
 **Quy tắc `PrivacyGuard`**: Chỉ tài liệu `usage_rights` là `public` hoặc `public_guidance_only` mới được phép gửi tới các model `*-free` của OpenCode (`nemotron-3.5-super-vl-free`, `deepseek-v4.1-flash-free`, `muse-ember-1.1-free`...). Tài liệu `internal_non_secret` hay `restricted` bị chặn cứng, chỉ chạy local hoặc trên VM Google Colab Pro riêng biệt.
 
-### 3.3. Build Vector Embedding `$0` (Gemini Chính + Colab Pro `bge-m3` Dự phòng)
+### 3.3. Build Vector Embedding `$0` & Incremental Re-embedding (Gemini Chính + Colab Pro `bge-m3` Dự phòng)
 
 ```powershell
-# Phương án chính ($0, Free Tier Gemini Embedding 768d - cần GEMINI_API_KEY trong .env):
+# Phương án chính ($0, Gemini Embedding 768d - mặc định tái sử dụng vector cũ theo sha256(chunk.text)):
 python scripts/data/build_gemini_embeddings.py --dry-run
 python scripts/data/build_gemini_embeddings.py
+
+# Nếu cần ép embed lại toàn bộ từ đầu:
+python scripts/data/build_gemini_embeddings.py --force-rebuild
 
 # Phương án dự phòng (GPU Google Colab Pro BAAI/bge-m3, kiểm tra whitelist không gửi secret):
 python scripts/data/colab_offload.py --task all --gpu T4 --dry-run
@@ -101,4 +108,22 @@ python scripts/data/colab_offload.py --task all --gpu L4
 
 # Kiểm tra không còn VM nào bị treo sau khi chạy
 colab sessions
+```
+
+### 3.4. Chống lỗi thời tri thức & Vòng đời Văn bản (`check_freshness.py` / `supersede`)
+
+```powershell
+# 1. Kiểm tra SLA rà soát nội bộ (offline) + dò thay đổi URL công khai + radar quét 2 trang CAAV:
+python scripts/data/check_freshness.py --check-urls --scan-caav --output-json data/eval/freshness_report.json
+
+# 2. Khi phát hiện văn bản mới thay thế văn bản cũ (giữ nguyên file cũ để đối chiếu lịch sử):
+python scripts/data/acquire_source.py supersede --old-id <old_id> --new-id <new_id> --file <path/to/new.pdf>
+
+# 3. Xác nhận hoàn tất kiểm chứng hiệu lực sau khi rà soát thủ công:
+python scripts/data/acquire_source.py mark-verified --source-id <source_id> --status verified
+
+# 4. Chạy lại ingestion -> incremental embedding -> kiểm định:
+python scripts/data/run_ingestion.py --ocr-mode auto
+python scripts/data/build_gemini_embeddings.py
+python scripts/data/verify_catalog.py
 ```

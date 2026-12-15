@@ -7,7 +7,7 @@ and maps directly to the ``Source`` structure of ``Contract v0`` without couplin
 
 from __future__ import annotations
 
-from datetime import date
+from datetime import date, timedelta
 from enum import Enum
 from typing import Any
 
@@ -76,6 +76,9 @@ class EffectiveStatus(str, Enum):
     EXPIRED = "expired"
     SUPERSEDED = "superseded"
     DRAFT = "draft"
+    ISSUED_NOT_EFFECTIVE = "issued_not_effective"
+    PARTIALLY_REPEALED = "partially_repealed"
+    SUSPENDED = "suspended"
 
 
 class ExtractionMethod(str, Enum):
@@ -133,6 +136,28 @@ class SourceDocumentMetadata(_StrictModel):
         default=None,
         description="source_id của văn bản thay thế nếu tài liệu này bị thay thế một phần/toàn bộ",
     )
+    document_number: str | None = Field(
+        default=None,
+        description="Số hiệu văn bản chuẩn (ví dụ: '48/2026/TT-BXD', '14/2026/TT-BCA')",
+    )
+    last_verified_at: date | None = Field(
+        default=None,
+        description="Ngày gần nhất đã kiểm chứng hiệu lực từ nguồn gốc",
+    )
+    review_interval_days: int = Field(
+        default=90,
+        ge=1,
+        le=730,
+        description="Chu kỳ tối đa (ngày) phải rà soát lại độ mới của nguồn",
+    )
+    amends: list[str] = Field(
+        default_factory=list,
+        description="Danh sách source_id hoặc số hiệu văn bản mà tài liệu này sửa đổi một phần",
+    )
+    repeals: list[str] = Field(
+        default_factory=list,
+        description="Danh sách source_id hoặc số hiệu văn bản mà tài liệu này bãi bỏ/thay thế",
+    )
     version: str = Field(min_length=1)
     language: str = Field(default="vi", min_length=2, max_length=10)
     original_source_id: str | None = Field(
@@ -164,15 +189,37 @@ class SourceDocumentMetadata(_StrictModel):
             raise ValueError("file_path must be a relative POSIX path (use forward slashes)")
         return self
 
+    def is_stale(self, reference_date: date | None = None) -> bool:
+        """Return True when an active/pending source exceeded its review_interval_days."""
+        if self.effective_status in {
+            EffectiveStatus.EXPIRED,
+            EffectiveStatus.SUPERSEDED,
+            EffectiveStatus.DRAFT,
+            EffectiveStatus.SUSPENDED,
+        }:
+            return False
+        ref = reference_date or date.today()
+        anchor = self.last_verified_at or self.collected_date
+        return (ref - anchor).days > self.review_interval_days
+
     def is_effective_on(self, target_date: date | None = None) -> bool:
-        """Return True when the document is active and within effective dates."""
+        """Return True when the document legally applies on target_date (default: today)."""
+        if self.effective_status in {EffectiveStatus.DRAFT, EffectiveStatus.SUSPENDED}:
+            return False
+
         if self.effective_status in {EffectiveStatus.EXPIRED, EffectiveStatus.SUPERSEDED}:
+            # Current-time queries never return expired/superseded documents;
+            # historical temporal queries match only when target_date falls inside [effective_from, effective_to].
+            if target_date is None or self.effective_to is None:
+                return False
+            if self.effective_from is not None and target_date < self.effective_from:
+                return False
+            return target_date <= self.effective_to
+
+        ref_date = target_date or date.today()
+        if self.effective_from is not None and ref_date < self.effective_from:
             return False
-        if target_date is None:
-            return True
-        if self.effective_from is not None and target_date < self.effective_from:
-            return False
-        if self.effective_to is not None and target_date > self.effective_to:
+        if self.effective_to is not None and ref_date > self.effective_to:
             return False
         return True
 

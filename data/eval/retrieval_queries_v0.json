@@ -142,6 +142,22 @@
       "expected_source_ids": ["iata-lithium-battery-guidance", "vna-special-baggage"],
       "baggage_type": "checked",
       "item_group": "iata_cross_lingual_wheelchair"
+    },
+    {
+      "query_id": "q-tt48-01",
+      "query_text": "bố trí khung đo cân hành lý xách tay tại quầy thủ tục và cửa ra tàu bay Thông tư 48/2026/TT-BXD",
+      "expected_source_ids": ["vn-bxd-tt-48-2026-transport"],
+      "baggage_type": "cabin",
+      "country": "VN",
+      "item_group": "vn_regulation_carry_on_gauge"
+    },
+    {
+      "query_id": "q-tt48-02",
+      "query_text": "Thông tư 48/2026/TT-BXD hiệu lực thi hành từ ngày 01/07/2026 và bãi bỏ Thông tư 81/2014/TT-BGTVT 14/2015/TT-BGTVT",
+      "expected_source_ids": ["vn-bxd-tt-48-2026-transport"],
+      "baggage_type": "both",
+      "country": "VN",
+      "item_group": "vn_regulation_repeal_effective_date"
     }
   ],
   "ontology_cases": [

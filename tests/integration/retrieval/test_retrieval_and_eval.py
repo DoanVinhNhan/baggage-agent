@@ -30,8 +30,14 @@ REPO_ROOT = Path(__file__).resolve().parents[3]
 
 
 def _load_real_retriever() -> KnowledgeRetriever:
-    emb_path = REPO_ROOT / "data" / "indexes" / "embeddings_v0.npz"
-    manifest_path = REPO_ROOT / "data" / "indexes" / "index_manifest.json"
+    gemini_emb = REPO_ROOT / "data" / "indexes" / "embeddings_gemini_v0.npz"
+    gemini_manifest = REPO_ROOT / "data" / "indexes" / "index_manifest_gemini.json"
+    backup_emb = REPO_ROOT / "data" / "indexes" / "embeddings_v0.npz"
+    backup_manifest = REPO_ROOT / "data" / "indexes" / "index_manifest.json"
+    if gemini_emb.is_file() and gemini_manifest.is_file():
+        emb_path, manifest_path = gemini_emb, gemini_manifest
+    else:
+        emb_path, manifest_path = backup_emb, backup_manifest
     return KnowledgeRetriever.from_paths(
         catalog_path=REPO_ROOT / "data" / "raw" / "catalog.json",
         chunks_path=REPO_ROOT / "data" / "processed" / "chunks.jsonl",
@@ -64,7 +70,13 @@ def test_real_corpus_retrieval_and_superseded_filtering() -> None:
     ret_cases = [RetrievalEvalCase.model_validate(x) for x in eval_data["retrieval_queries"]]
     ont_cases = [OntologyEvalCase.model_validate(x) for x in eval_data["ontology_cases"]]
 
-    q_vec_path = REPO_ROOT / "data" / "eval" / "query_embeddings_v0.npz"
+    q_gemini_vec = REPO_ROOT / "data" / "eval" / "query_embeddings_gemini_v0.npz"
+    q_backup_vec = REPO_ROOT / "data" / "eval" / "query_embeddings_v0.npz"
+    q_vec_path = (
+        q_gemini_vec
+        if (retriever.vector.model_name == "gemini-embedding-001" and q_gemini_vec.is_file())
+        else q_backup_vec
+    )
     metrics = evaluate_knowledge_stack(
         repo_root=REPO_ROOT,
         catalog=retriever.catalog,

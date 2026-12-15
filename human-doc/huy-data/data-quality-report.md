@@ -1,38 +1,53 @@
-# Báo cáo Kiểm định Chất lượng Dữ liệu & Retrieval (v0.3 — Đã Build & Kiểm chứng Sống Gemini Free Tier)
+# Báo cáo Kiểm định Chất lượng Dữ liệu & Retrieval (v0.4 — Chống Lỗi Thời Pháp Lý & Nạp Thông tư 48/2026/TT-BXD)
 
-- Ngày cập nhật: `2026-12-15`
+- Ngày cập nhật: `2026-12-16`
 - Nhánh: `feature/data-foundation`
 - Pipeline version: `0.1.0`
-- Chế độ đánh giá hiện tại: **Hybrid `$0` (`BM25 + gemini-embedding-001` Free Tier 768d) & Dự phòng (`BAAI/bge-m3` Colab Pro GPU)**
+- Chế độ đánh giá hiện tại: **Hybrid `$0` (`BM25 + gemini-embedding-001` Free Tier 768d, Incremental Re-embedding) & Dự phòng (`BAAI/bge-m3` Colab Pro GPU)**
 
 ---
 
-## 1. Tổng hợp Inventory & Ingestion trên 11 Tài liệu Thật
+## 1. Tổng hợp Inventory & Ingestion trên 12 Tài liệu Thật
 
-Sau khi chạy `acquire_source.py fetch`, kho `data/raw/` đã có thêm **6 tài liệu nghiệp vụ thật** (IATA Lithium Battery Guidance PDF + 5 trang chính thức của Vietnam Airlines), nâng tổng corpus lên **11 tài liệu / 74 trang / 177 chunks**:
+Đã nâng cấp `source_targets.json` lên khung pháp lý 2026 mới nhất và tải tự động thêm **Thông tư 48/2026/TT-BXD** (*Quy định về vận tải hàng không*, hiệu lực `01/07/2026`, bãi bỏ TT 81/2014 & TT 14/2015), nâng tổng corpus lên **12 tài liệu / 100 trang / 255 chunks**:
 
 | `source_id` | Loại tài liệu | Trạng thái | Số trang | Số chunks | Nguồn / Phương thức |
 | --- | --- | --- | ---: | ---: | --- |
-| `iata-lithium-battery-guidance` | `international_regulation` (Tier 1) | `active` | 40 | 44 | `iata.org` PDF (`pdfplumber_layout`) |
+| `vn-bxd-tt-48-2026-transport` | `national_law_security` (Tier 1, `48/2026/TT-BXD`) | `active` | 26 | 78 | `caa.gov.vn` PDF (`pdfplumber_layout`, `Chương/Điều`) |
+| `iata-lithium-battery-guidance` | `international_regulation` (Tier 1) | `active` | 36 | 44 | `iata.org` PDF (`pdfplumber_layout`) |
 | `vna-carry-on-baggage` | `airline_policy` (`VN`, `cabin`, Tier 2) | `active` | 1 | 10 | `vietnamairlines.com` (`html_clean`) |
-| `vna-checked-baggage` | `airline_policy` (`VN`, `checked`, Tier 2) | `active` | 1 | 18 | `vietnamairlines.com` (`html_clean`) |
-| `vna-restricted-baggage` | `airline_policy` (`VN`, `both`, Tier 2) | `active` | 1 | 13 | `vietnamairlines.com` (`html_clean`) |
+| `vna-checked-baggage` | `airline_policy` (`VN`, `checked`, Tier 2) | `active` | 1 | 17 | `vietnamairlines.com` (`html_clean`) |
+| `vna-restricted-baggage` | `airline_policy` (`VN`, `both`, Tier 2) | `active` | 1 | 12 | `vietnamairlines.com` (`html_clean`) |
 | `vna-special-baggage` | `airline_policy` (`VN`, `both`, Tier 2) | `active` | 1 | 9 | `vietnamairlines.com` (`html_clean`) |
 | `vna-conditions-of-carriage` | `airline_policy` (`VN`, `both`, Tier 2) | `active` | 1 | 8 | `vietnamairlines.com` (`html_clean`) |
 | `proj-baggage-agent-plan` | `project_specification` (Tier 5) | `active` | 14 | 47 | `human-doc/` PDF (`pdfplumber_layout`) |
 | `infra-agent-team-auth-guide` | `technical_integration` (Tier 5) | `active` | 5 | 10 | `human-doc/` PDF (`pdfplumber_layout`) |
 | `infra-auth-contract-guide` | `technical_integration` (Tier 5) | `active` | 5 | 8 | `human-doc/` PDF (`pdfplumber_layout`) |
-| `infra-agent-registry-guide` | `technical_integration` (Tier 5) | `active` | 5 | 5 | `human-doc/` PDF (`pdfplumber_layout`) |
+| `infra-agent-registry-guide` | `technical_integration` (Tier 5) | `active` | 5 | 7 | `human-doc/` PDF (`pdfplumber_layout`) |
 | `infra-broker-guide-legacy` | `technical_integration` (Tier 5) | `superseded` | 4 | 5 | `human-doc/` PDF (`pdfplumber_layout`) |
-| **Tổng cộng** | **11 tài liệu** | **10 active, 1 superseded** | **74** | **177** | **100% valid locator** |
+| **Tổng cộng** | **12 tài liệu** | **11 active, 1 superseded** | **100** | **255** | **100% valid locator** |
 
-- `chunks_sha256` (`data/processed/chunks.jsonl`): `b904d2a58c96c7f46a316cbc9f404c536478484fa5f100c5270e97569082c902` (chạy lại tất định 100%).
-- Vector index chính (`$0` Free Tier): `data/indexes/embeddings_gemini_v0.npz` (`214 KB`, `149 × 768`, `float16`, `gemini-embedding-001`, tự động bỏ qua 28 chunk nội bộ qua `PrivacyGuard`).
-- Vector index dự phòng (Colab Pro GPU): `data/indexes/embeddings_v0.npz` (`337 KB`, `177 × 1024`, `float16`, `BAAI/bge-m3` trên **`Tesla T4`** trong `43.46s`).
+- `chunks_sha256` (`data/processed/chunks.jsonl`): `ea855aa4df06e32c9ff0a3f27edb2ae92a1013d99a8f6897e5fb74dbf92d57ea` (chạy lại tất định 100%).
+- Vector index chính (`$0` Gemini Free Tier, Incremental): `data/indexes/embeddings_gemini_v0.npz` (`225 × 768`, `float16`, `gemini-embedding-001` — **tái sử dụng `114` vector cũ**, chỉ gọi API cho **`111` chunk mới** với `5` batch requests = `0.5%` RPD; tự động bỏ qua `30` chunk nội bộ qua `PrivacyGuard`).
+- Radar chống lỗi thời (`check_freshness.py --check-urls --scan-caav`): kiểm tra `7/7` URL công khai (`HTTP 200`, **`UNCHANGED = 7`**) và quét 2 trang CAAV tìm ra **7 ứng viên mới** lưu tại `data/eval/freshness_report.json`.
 
 ---
 
-## 2. So sánh Hiệu quả Thực nghiệm (3 Chiều): BM25-only vs. Hybrid Gemini Free Tier vs. Hybrid Colab `bge-m3`
+## 2. Kết quả Đánh giá Retrieval
+
+### v0.4 (20 câu hỏi — sau khi nạp Thông tư 48/2026/TT-BXD & Incremental Gemini)
+
+| Chỉ số | Hybrid `gemini-embedding-001` (Chính, 768d) |
+| --- | ---: |
+| `metadata_completeness_rate` | **100.0%** |
+| `valid_locator_rate` | **100.0%** |
+| `source_recall@5` | **100.0% (20/20)** |
+| `MRR` | **0.9000** |
+| `ontology_mapping_accuracy` | **100.0% (13/13)** |
+| `cross_baggage_leak_rate` | **0.0%** |
+| `outdated_doc_filter_rate` | **100.0%** |
+
+### Baseline 3 Chiều (v0.3 — 18 câu hỏi trước khi nạp Thông tư 48/2026)
 
 Đánh giá trên **18 câu hỏi retrieval** (bao gồm 4 câu hỏi tiếng Việt truy vấn xuyên ngôn ngữ vào tài liệu tiếng Anh của IATA) và **13 case ontology**:
 
@@ -57,16 +72,14 @@ Sau khi chạy `acquire_source.py fetch`, kho `data/raw/` đã có thêm **6 tà
 
 ---
 
-## 3. Các Nguồn Còn Lại Huy Sẽ Tải & Đăng ký Thủ công
-
-Các mục tiêu còn lại trong `data/raw/source_targets.json` (do web SPA/tải tay PDF hoặc văn bản scan dấu đỏ) chỉ cần tải về rồi chạy 1 lệnh `acquire_source.py register`:
+## 3. Các Nguồn Còn Lại Huy Sẽ Tải & Đăng ký Thủ công (Đã Cập nhật Theo Chuẩn 2026)
 
 1. **Vietjet Air** (lưu `Ctrl+P -> Save as PDF` từ trình duyệt):
    - `vj-baggage-and-dg-policy` (`https://www.vietjetair.com/vi/pages/hanh-ly-1608025392466`)
    - `vj-conditions-of-carriage` (`https://www.vietjetair.com/vi/pages/dieu-le-van-chuyen-635b5a86d5d5904bb6bf0c3f`)
-2. **Pháp luật & An ninh Hàng không Việt Nam**:
-   - `vn-caav-qd-1541` (*Quyết định 1541/QĐ-CHK*, tải PDF từ `caa.gov.vn` -> nếu là PDF scan dấu đỏ, chạy `run_ingestion.py --ocr-mode auto` để OpenCode OCR tự bóc bảng!).
-   - `vn-caav-ct-1027-lithium` (*Chỉ thị 1027/CT-CHK* về pin Lithium, từ `caa.gov.vn`).
-   - `vn-mot-tt-13-2019-avsec` (*Thông tư 13/2019/TT-BGTVT* hợp nhất, từ `vbpl.vn`).
+2. **Pháp luật & An ninh Hàng không Việt Nam (Cập nhật mới nhất 2026)**:
+   - `vn-caav-qd-1541` (*Quyết định 1541/QĐ-CHK*, tải PDF từ `caa.gov.vn` -> nếu là PDF scan dấu đỏ, chạy `run_ingestion.py --ocr-mode auto` để OpenCode OCR tự bóc bảng).
+   - `vn-caav-ct-3557-lithium` (*Chỉ thị 3557/CT-CHK* ngày 24/06/2026, hiệu lực 01/07/2026 về sạc dự phòng / pin Lithium — thay cho `1027/CT-CHK` trong kế hoạch cũ).
+   - `vn-bca-tt-14-2026-avsec` (*Thông tư 14/2026/TT-BCA* ngày 03/02/2026 của Bộ Công an — thay thế hoàn toàn `13/2019/TT-BGTVT` đã hết hiệu lực).
 3. **Hải quan Việt Nam**:
-   - `vn-customs-nd-134-duty-free` (*Nghị định 134/2016/NĐ-CP* Điều 6 miễn thuế, từ `vanban.chinhphu.vn/default.aspx?pageid=27160&docid=186252` — URL `134.signed.pdf` năm cũ trả 404 nên lưu trực tiếp trang văn bản hoặc tải file từ cổng VBPL).
+   - `vn-customs-nd-134-duty-free` (*Nghị định 134/2016/NĐ-CP* Điều 6 miễn thuế hành lý xuất nhập cảnh, từ `vanban.chinhphu.vn/default.aspx?pageid=27160&docid=186252`).

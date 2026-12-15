@@ -137,6 +137,34 @@ class MetadataValidator:
                     )
                 )
 
+            if doc.effective_status == EffectiveStatus.PARTIALLY_REPEALED:
+                issues.append(
+                    ValidationIssue(
+                        severity=ValidationSeverity.WARNING,
+                        code="document_partially_repealed",
+                        message=(
+                            f"Tài liệu '{doc.source_id}' đã hết hiệu lực một phần; "
+                            "cần đối chiếu văn bản sửa đổi/bãi bỏ liên quan."
+                        ),
+                        source_id=doc.source_id,
+                    )
+                )
+
+            if doc.is_stale(self.reference_date):
+                anchor = doc.last_verified_at or doc.collected_date
+                issues.append(
+                    ValidationIssue(
+                        severity=ValidationSeverity.WARNING,
+                        code="source_stale",
+                        message=(
+                            f"Tài liệu '{doc.source_id}' đã quá hạn rà soát "
+                            f"(kiểm chứng gần nhất: {anchor.isoformat()}, "
+                            f"chu kỳ: {doc.review_interval_days} ngày)."
+                        ),
+                        source_id=doc.source_id,
+                    )
+                )
+
             if verify_files_on_disk:
                 raw_path = self.repo_root / doc.file_path
                 if not raw_path.is_file():
@@ -163,7 +191,13 @@ class MetadataValidator:
                             )
                         )
 
-        # Cross-document reference checks (superseded_by and original_source_id)
+        seen_doc_numbers = {
+            doc.document_number.strip().upper(): doc
+            for doc in catalog.documents
+            if doc.document_number and doc.document_number.strip()
+        }
+
+        # Cross-document reference checks (superseded_by, original_source_id, and repeals)
         for doc in catalog.documents:
             if doc.superseded_by and doc.superseded_by not in seen_ids:
                 issues.append(
@@ -189,6 +223,26 @@ class MetadataValidator:
                         source_id=doc.source_id,
                     )
                 )
+            if doc.effective_status in {
+                EffectiveStatus.ACTIVE,
+                EffectiveStatus.ISSUED_NOT_EFFECTIVE,
+                EffectiveStatus.PARTIALLY_REPEALED,
+            }:
+                for repeal_ref in doc.repeals:
+                    key = repeal_ref.strip()
+                    target_doc = seen_ids.get(key) or seen_doc_numbers.get(key.upper())
+                    if target_doc is not None and target_doc.effective_status == EffectiveStatus.ACTIVE:
+                        issues.append(
+                            ValidationIssue(
+                                severity=ValidationSeverity.ERROR,
+                                code="repealed_target_still_active",
+                                message=(
+                                    f"Tài liệu '{doc.source_id}' ghi repeals '{repeal_ref}', "
+                                    f"nhưng '{target_doc.source_id}' vẫn đang có effective_status='active'."
+                                ),
+                                source_id=target_doc.source_id,
+                            )
+                        )
 
         return issues
 

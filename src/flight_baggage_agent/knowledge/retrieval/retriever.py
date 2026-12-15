@@ -13,8 +13,10 @@ from flight_baggage_agent.knowledge.metadata.schema import (
     BaggageScope,
     DocCategory,
     DocumentChunk,
+    EffectiveStatus,
     SourceCatalog,
     SourceDocumentMetadata,
+    VerificationStatus,
 )
 from flight_baggage_agent.knowledge.ontology.matcher import OntologyMatcher
 from flight_baggage_agent.knowledge.retrieval.bm25_index import BM25Index
@@ -58,6 +60,10 @@ class RetrievalResponse(BaseModel):
     conflict_warning: str | None = None
     retrieval_mode: Literal["hybrid", "bm25_only", "bm25_fallback"] = "bm25_only"
     fallback_reason: str | None = None
+    stale_sources: list[str] = Field(default_factory=list)
+    unverified_sources: list[str] = Field(default_factory=list)
+    partially_repealed_sources: list[str] = Field(default_factory=list)
+    freshness_warning: str | None = None
 
 
 def _baggage_compatible(chunk_scope: BaggageScope, requested: BaggageScope | None) -> bool:
@@ -280,10 +286,23 @@ class KnowledgeRetriever:
 
         hits: list[RetrievedHit] = []
         tiers_seen: set[int] = set()
+        stale_sources_set: set[str] = set()
+        unverified_sources_set: set[str] = set()
+        partially_repealed_set: set[str] = set()
+        ref_date = query.flight_date or date.today()
         for cid, total_score, tier in top_items:
             chunk = self.chunks_by_id[cid]
             doc = self.docs_by_id[chunk.source_id]
             tiers_seen.add(tier)
+            if doc.is_stale(ref_date):
+                stale_sources_set.add(doc.source_id)
+            if doc.verification_status in {
+                VerificationStatus.UNVERIFIED,
+                VerificationStatus.PRELIMINARY,
+            }:
+                unverified_sources_set.add(doc.source_id)
+            if doc.effective_status == EffectiveStatus.PARTIALLY_REPEALED:
+                partially_repealed_set.add(doc.source_id)
             hits.append(
                 RetrievedHit(
                     chunk=chunk,
@@ -294,6 +313,30 @@ class KnowledgeRetriever:
                     contract_source=chunk.to_contract_source(doc),
                 )
             )
+
+        stale_sources = sorted(stale_sources_set)
+        unverified_sources = sorted(unverified_sources_set)
+        partially_repealed_sources = sorted(partially_repealed_set)
+        freshness_parts: list[str] = []
+        if stale_sources:
+            freshness_parts.append(
+                f"quá hạn rà soát ({', '.join(stale_sources)})"
+            )
+        if unverified_sources:
+            freshness_parts.append(
+                f"chưa kiểm định pháp lý chính thức ({', '.join(unverified_sources)})"
+            )
+        if partially_repealed_sources:
+            freshness_parts.append(
+                f"hết hiệu lực một phần ({', '.join(partially_repealed_sources)})"
+            )
+        freshness_warning = (
+            "Cần đối chiếu văn bản gốc trước khi kết luận cứng đối với nguồn: "
+            + "; ".join(freshness_parts)
+            + "."
+            if freshness_parts
+            else None
+        )
 
         has_multi_tier = len(tiers_seen) > 1
         conflict_warning: str | None = None
@@ -312,4 +355,8 @@ class KnowledgeRetriever:
             conflict_warning=conflict_warning,
             retrieval_mode=retrieval_mode,
             fallback_reason=fallback_reason,
+            stale_sources=stale_sources,
+            unverified_sources=unverified_sources,
+            partially_repealed_sources=partially_repealed_sources,
+            freshness_warning=freshness_warning,
         )
