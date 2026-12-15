@@ -478,6 +478,256 @@
       "usage_rights": "public",
       "verification_status": "preliminary",
       "notes": null
+    },
+    {
+      "source_id": "vn-caav-ct-3557-lithium",
+      "title": "Chỉ thị 3557/CT-CHK về bảo đảm an toàn vận chuyển sạc dự phòng (Power Banks) trong hành lý hành khách",
+      "publisher": "Cục Hàng không Việt Nam (CAAV)",
+      "doc_category": "national_law_security",
+      "authority_tier": 1,
+      "scope": {
+        "countries": [
+          "VN"
+        ],
+        "airports": [],
+        "carriers": [],
+        "baggage_scope": "both",
+        "route_types": [
+          "domestic",
+          "international",
+          "transit"
+        ]
+      },
+      "collected_date": "2026-12-16",
+      "effective_from": "2026-07-01",
+      "effective_to": null,
+      "effective_status": "active",
+      "superseded_by": null,
+      "document_number": "3557/CT-CHK",
+      "last_verified_at": "2026-12-16",
+      "review_interval_days": 45,
+      "amends": [],
+      "repeals": [],
+      "version": "3557/CT-CHK",
+      "language": "vi",
+      "original_source_id": null,
+      "file_path": "data/raw/vn-law/vn-caav-ct-3557-lithium.pdf",
+      "official_url": "https://caa.gov.vn/",
+      "sha256": "f2593c3d9abda67c498246eb28ac7eb65cb0fe7d18dabfe58a0cdd7dd9e0cafa",
+      "page_count": 1,
+      "usage_rights": "public",
+      "verification_status": "preliminary",
+      "notes": null
+    },
+    {
+      "source_id": "vn-caav-qd-1541",
+      "title": "Quyết định 1541/QĐ-CHK ban hành Danh mục vật phẩm nguy hiểm cấm, hạn chế mang vào khu vực hạn chế, mang lên tàu bay",
+      "publisher": "Cục Hàng không Việt Nam (CAAV)",
+      "doc_category": "national_law_security",
+      "authority_tier": 1,
+      "scope": {
+        "countries": [
+          "VN"
+        ],
+        "airports": [],
+        "carriers": [],
+        "baggage_scope": "both",
+        "route_types": [
+          "domestic",
+          "international",
+          "transit"
+        ]
+      },
+      "collected_date": "2026-12-16",
+      "effective_from": "2021-09-14",
+      "effective_to": null,
+      "effective_status": "active",
+      "superseded_by": null,
+      "document_number": "1541/QĐ-CHK",
+      "last_verified_at": "2026-12-16",
+      "review_interval_days": 90,
+      "amends": [],
+      "repeals": [],
+      "version": "1541/QĐ-CHK",
+      "language": "vi",
+      "original_source_id": null,
+      "file_path": "data/raw/vn-law/vn-caav-qd-1541.html",
+      "official_url": "https://caa.gov.vn/",
+      "sha256": "f43f232559f94cb8980c4dae52f168f8f0a47fd40a009f31f0d11a8cb4cd585e",
+      "page_count": 1,
+      "usage_rights": "public",
+      "verification_status": "preliminary",
+      "notes": "Bản HTML gốc (165 KB, 5 bảng) từ 1541_QD-CHK_488295.doc của Cục HKVN, giữ nguyên nội dung không sửa đổi."
+    },
+    {
+      "source_id": "vn-customs-nd-134-duty-free",
+      "title": "Nghị định 134/2016/NĐ-CP (Điều 6 Định mức hành lý miễn thuế của người xuất nhập cảnh)",
+      "publisher": "Chính phủ Việt Nam / Hải quan Việt Nam",
+      "doc_category": "airport_customs",
+      "authority_tier": 1,
+      "scope": {
+        "countries": [
+          "VN"
+        ],
+        "airports": [],
+        "carriers": [],
+        "baggage_scope": "both",
+        "route_types": [
+          "domestic",
+          "international",
+          "transit"
+        ]
+      },
+      "collected_date": "2026-12-16",
+      "effective_from": "2016-09-01",
+      "effective_to": null,
+      "effective_status": "active",
+      "superseded_by": null,
+      "document_number": "134/2016/NĐ-CP",
+      "last_verified_at": "2026-12-16",
+      "review_interval_days": 180,
+      "amends": [],
+      "repeals": [],
+      "version": "134/2016/NĐ-CP",
+      "language": "vi",
+      "original_source_id": null,
+      "file_path": "data/raw/vn-customs/vn-customs-nd-134-duty-free.html",
+      "official_url": "https://vanban.chinhphu.vn/default.aspx?pageid=27160&docid=186252",
+      "sha256": "70aa95cd7a84a56914622bf46fd75eac8b60408bee67dae68b16df475d28aeba",
+      "page_count": 1,
+      "usage_rights": "public",
+      "verification_status": "preliminary",
+      "notes": "Bản trích lục đã rà soát đủ 40 Điều từ 134_2016_ND-CP_323602.doc: giữ phần đầu + Điều 1, 6 (hành lý miễn thuế), 7 (tài sản di chuyển), 8 (quà biếu), 29, 31 (hồ sơ thủ tục), 38 (hiệu lực)."
+    },
+    {
+      "source_id": "vn-bca-tt-14-2026-avsec",
+      "title": "Thông tư 14/2026/TT-BCA quy định chi tiết Chương trình an ninh hàng không và kiểm soát chất lượng an ninh hàng không Việt Nam",
+      "publisher": "Bộ Công an",
+      "doc_category": "national_law_security",
+      "authority_tier": 1,
+      "scope": {
+        "countries": [
+          "VN"
+        ],
+        "airports": [],
+        "carriers": [],
+        "baggage_scope": "both",
+        "route_types": [
+          "domestic",
+          "international",
+          "transit"
+        ]
+      },
+      "collected_date": "2026-12-16",
+      "effective_from": "2026-02-03",
+      "effective_to": null,
+      "effective_status": "active",
+      "superseded_by": null,
+      "document_number": "14/2026/TT-BCA",
+      "last_verified_at": "2026-12-16",
+      "review_interval_days": 90,
+      "amends": [],
+      "repeals": [
+        "13/2019/TT-BGTVT",
+        "41/2020/TT-BGTVT",
+        "42/2023/TT-BGTVT"
+      ],
+      "version": "14/2026/TT-BCA",
+      "language": "vi",
+      "original_source_id": null,
+      "file_path": "data/raw/vn-law/vn-bca-tt-14-2026-avsec.pdf",
+      "official_url": "https://bocongan.gov.vn/",
+      "sha256": "81799fb7d0abe211a96f297941a1e296419ded6606631f431da749ed6e9e8b30",
+      "page_count": 66,
+      "usage_rights": "public",
+      "verification_status": "preliminary",
+      "notes": "Bản trích lục 66 trang đã rà soát toàn bộ 215 trang / 95 Điều / 24 Phụ lục của Thông tư 14/2026/TT-BCA: giữ trang 1-50 (Chương I-II), 86-87 (Điều 95 & hiệu lực), 152-163 (Phụ lục IX-XII), 200-201 (Phụ lục XIX chất lỏng STEB)."
+    },
+    {
+      "source_id": "vj-conditions-of-carriage",
+      "title": "Điều lệ vận chuyển hành khách và hành lý của Vietjet Air",
+      "publisher": "Vietjet Air",
+      "doc_category": "airline_policy",
+      "authority_tier": 2,
+      "scope": {
+        "countries": [
+          "VN",
+          "INTL"
+        ],
+        "airports": [],
+        "carriers": [
+          "VJ"
+        ],
+        "baggage_scope": "both",
+        "route_types": [
+          "domestic",
+          "international",
+          "transit"
+        ]
+      },
+      "collected_date": "2026-12-16",
+      "effective_from": "2026-01-01",
+      "effective_to": null,
+      "effective_status": "active",
+      "superseded_by": null,
+      "document_number": null,
+      "last_verified_at": "2026-12-16",
+      "review_interval_days": 60,
+      "amends": [],
+      "repeals": [],
+      "version": "2026",
+      "language": "en",
+      "original_source_id": null,
+      "file_path": "data/raw/airlines/vj/vj-conditions-of-carriage.pdf",
+      "official_url": "https://www.vietjetair.com/vi/pages/dieu-le-van-chuyen-635b5a86d5d5904bb6bf0c3f",
+      "sha256": "1483b5a7b57f938cd3fc3bb5d9ec43635a430f5725f6d768b7e254bcb0913ebc",
+      "page_count": 30,
+      "usage_rights": "public",
+      "verification_status": "preliminary",
+      "notes": "Bản PDF tiếng Anh 30 trang chính thức Điều lệ vận chuyển Vietjet Air (Article 9. Baggage tại tr. 15-20)."
+    },
+    {
+      "source_id": "vj-baggage-and-dg-policy",
+      "title": "Quy định dịch vụ hành lý và hàng hóa nguy hiểm của Vietjet Air",
+      "publisher": "Vietjet Air",
+      "doc_category": "airline_policy",
+      "authority_tier": 2,
+      "scope": {
+        "countries": [
+          "VN",
+          "INTL"
+        ],
+        "airports": [],
+        "carriers": [
+          "VJ"
+        ],
+        "baggage_scope": "both",
+        "route_types": [
+          "domestic",
+          "international",
+          "transit"
+        ]
+      },
+      "collected_date": "2026-12-16",
+      "effective_from": "2026-01-01",
+      "effective_to": null,
+      "effective_status": "active",
+      "superseded_by": null,
+      "document_number": null,
+      "last_verified_at": "2026-12-16",
+      "review_interval_days": 45,
+      "amends": [],
+      "repeals": [],
+      "version": "2026",
+      "language": "en",
+      "original_source_id": null,
+      "file_path": "data/raw/airlines/vj/vj-baggage-and-dg-policy.pdf",
+      "official_url": "https://www.vietjetair.com/vi/pages/hanh-ly-1608025392466",
+      "sha256": "2e238599a29b0798f27388d0fee5775b10ae1c13167edddc47f302decfb6c91e",
+      "page_count": 10,
+      "usage_rights": "public",
+      "verification_status": "preliminary",
+      "notes": "Save-as-PDF từ trang tiếng Anh vietjetair.com/en/pages/baggage-service-1608369253127 (10 trang ảnh, OCR qua OpenCode Free VLM)."
     }
   ]
 }

@@ -33,7 +33,7 @@ from flight_baggage_agent.knowledge.metadata.schema import (
 OCRMode = Literal["auto", "never", "always"]
 
 _HEADING_RE = re.compile(
-    r"^(\d+(?:\.\d+){0,3})\s+([^\d\W].{2,100})$",
+    r"^(?:(\d+(?:\.\d+){0,3})|([IVXLCDM]{1,6})\.)\s+([^\d\W].{2,120})$",
     re.IGNORECASE,
 )
 _LEGAL_HEADING_RE = re.compile(
@@ -169,17 +169,20 @@ def detect_headings(text: str) -> list[str]:
         if not line or len(line) > 140:
             continue
         if line.startswith("#"):
-            headings.append(line.lstrip("# ").strip())
+            headings.append(line.lstrip("# ").strip("*_ ").strip())
             continue
-        if "..." in line or ". . ." in line:
+        plain = re.sub(r"[*_`]+", "", line).strip()
+        if not plain:
             continue
-        if _LEGAL_HEADING_RE.match(line):
-            headings.append(line)
+        if "..." in plain or ". . ." in plain:
             continue
-        if line.endswith("."):
+        if _LEGAL_HEADING_RE.match(plain):
+            headings.append(plain)
             continue
-        if _HEADING_RE.match(line):
-            headings.append(line)
+        if plain.endswith("."):
+            continue
+        if _HEADING_RE.match(plain):
+            headings.append(plain)
     return headings
 
 

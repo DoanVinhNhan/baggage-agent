@@ -35,7 +35,7 @@ def main(argv: list[str] | None = None) -> int:
             if args.opencode_model
             else resolve_live_free_vision_models(cache_dir=cache_dir)
         )
-        ocr_client = OpenCodeVisionOCR(cache_dir=cache_dir, models=models)
+        ocr_client = OpenCodeVisionOCR(cache_dir=cache_dir, models=models, max_concurrency=2)
 
     pipeline = IngestionPipeline(
         REPO_ROOT,

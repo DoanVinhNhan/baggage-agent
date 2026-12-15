@@ -3,16 +3,16 @@
   "model_name": "gemini-embedding-001",
   "dimension": 768,
   "dtype": "float16",
-  "num_chunks": 225,
-  "reused_chunks": 114,
-  "newly_embedded_chunks": 111,
+  "num_chunks": 531,
+  "reused_chunks": 211,
+  "newly_embedded_chunks": 320,
   "skipped_non_public_sources": [
     "infra-agent-registry-guide",
     "infra-agent-team-auth-guide",
     "infra-auth-contract-guide",
     "infra-broker-guide-legacy"
   ],
-  "chunks_sha256": "0c0f999f9d9e3df51f88d7d93ea8b467636a03d542661a1d686af6370a82cb21",
+  "chunks_sha256": "dd53ab61cd67df809c4b9fb6dfe02bdb784649c1de7ce595fdbe7113d5b8a161",
   "compute_device": "google_ai_studio_free_tier",
-  "requests_used": 5
+  "requests_used": 13
 }

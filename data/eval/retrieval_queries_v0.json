@@ -158,6 +158,56 @@
       "baggage_type": "both",
       "country": "VN",
       "item_group": "vn_regulation_repeal_effective_date"
+    },
+    {
+      "query_id": "q-qd1541-01",
+      "query_text": "dao kéo lưỡi dài trên 6 cm rìu kìm búa dụng cụ lao động bị cấm mang vào khoang hành khách Quyết định 1541/QĐ-CHK",
+      "expected_source_ids": ["vn-caav-qd-1541"],
+      "baggage_type": "cabin",
+      "country": "VN",
+      "item_group": "vn_caav_qd1541_sharp_prohibited"
+    },
+    {
+      "query_id": "q-ct3557-01",
+      "query_text": "quy định an toàn vận chuyển sạc dự phòng power banks 100Wh đến 160Wh trên tàu bay Chỉ thị 3557/CT-CHK",
+      "expected_source_ids": ["vn-caav-ct-3557-lithium"],
+      "baggage_type": "cabin",
+      "country": "VN",
+      "item_group": "vn_caav_ct3557_power_bank"
+    },
+    {
+      "query_id": "q-tt14-01",
+      "query_text": "túi nhựa trong suốt đựng tối đa 10 lọ 100ml chất lỏng 1000ml và túi nhựa an ninh STEB trên chuyến bay quốc tế Thông tư 14/2026/TT-BCA",
+      "expected_source_ids": ["vn-bca-tt-14-2026-avsec"],
+      "baggage_type": "cabin",
+      "country": "VN",
+      "item_group": "vn_bca_tt14_liquid_steb"
+    },
+    {
+      "query_id": "q-nd134-01",
+      "query_text": "định mức hành lý miễn thuế người nhập cảnh rượu từ 20 độ 1,5 lít thuốc lá 200 điếu và tổng trị giá không quá 10.000.000 đồng Nghị định 134/2016/NĐ-CP",
+      "expected_source_ids": ["vn-customs-nd-134-duty-free"],
+      "baggage_type": "both",
+      "country": "VN",
+      "item_group": "vn_customs_nd134_duty_free"
+    },
+    {
+      "query_id": "q-vj-baggage-01",
+      "query_text": "hành lý ký gửi quá khổ tối đa 32kg kích thước 200cm x 119cm x 81cm của Vietjet Air",
+      "expected_source_ids": ["vj-baggage-and-dg-policy"],
+      "baggage_type": "checked",
+      "carrier": "VJ",
+      "country": "VN",
+      "item_group": "vj_oversized_checked"
+    },
+    {
+      "query_id": "q-vj-coc-01",
+      "query_text": "điều lệ vận chuyển hành lý Vietjet Air Article 9 Baggage và Notice of Complaint hành lý ký gửi bị hư hại",
+      "expected_source_ids": ["vj-conditions-of-carriage"],
+      "baggage_type": "checked",
+      "carrier": "VJ",
+      "country": "VN",
+      "item_group": "vj_conditions_of_carriage_checked"
     }
   ],
   "ontology_cases": [

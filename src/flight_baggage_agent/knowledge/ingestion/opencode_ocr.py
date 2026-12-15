@@ -116,7 +116,10 @@ def resolve_live_free_vision_models(
             try:
                 cached = json.loads(cache_file.read_text(encoding="utf-8"))
                 if isinstance(cached, list) and cached:
-                    return [str(x) for x in cached]
+                    raw_cached = [str(x) for x in cached]
+                    priority = [m for m in DEFAULT_FREE_VISION_MODELS if m in raw_cached]
+                    remaining = [m for m in raw_cached if m not in priority]
+                    return priority + remaining
             except Exception:
                 pass
 
@@ -268,20 +271,37 @@ class OpenCodeVisionOCR:
                 str(tmp_path),
                 prompt,
             ]
-            proc = subprocess.run(
+            proc = subprocess.Popen(
                 cmd,
                 stdin=subprocess.DEVNULL,
-                capture_output=True,
+                stdout=subprocess.PIPE,
+                stderr=subprocess.PIPE,
                 text=True,
                 encoding="utf-8",
-                timeout=45,
-                check=False,
+                errors="replace",
             )
+            try:
+                stdout_txt, stderr_txt = proc.communicate(timeout=45)
+            except subprocess.TimeoutExpired as exc:
+                if os.name == "nt":
+                    subprocess.run(
+                        ["taskkill", "/F", "/T", "/PID", str(proc.pid)],
+                        stdin=subprocess.DEVNULL,
+                        capture_output=True,
+                        check=False,
+                    )
+                else:
+                    proc.kill()
+                try:
+                    proc.communicate(timeout=3)
+                except Exception:
+                    pass
+                raise RuntimeError(f"opencode CLI timed out after 45s for {full_model}") from exc
             if proc.returncode != 0:
                 raise RuntimeError(
-                    f"opencode CLI exited with {proc.returncode}: {proc.stderr.strip()}"
+                    f"opencode CLI exited with {proc.returncode}: {(stderr_txt or '').strip()}"
                 )
-            out = proc.stdout.strip()
+            out = (stdout_txt or "").strip()
             if not out:
                 raise RuntimeError(f"opencode CLI returned empty output for {full_model}")
             return out

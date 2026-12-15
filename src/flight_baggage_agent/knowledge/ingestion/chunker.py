@@ -86,7 +86,7 @@ def _split_blocks_preserving_tables(
     for line in text.splitlines():
         stripped = line.strip()
         is_table_line = stripped.startswith("|") and "|" in stripped[1:]
-        norm_heading = re.sub(r"\s+", " ", stripped).lstrip("# ").strip()
+        norm_heading = re.sub(r"[*_`]+", "", re.sub(r"\s+", " ", stripped).lstrip("# ")).strip()
         is_heading_line = norm_heading in headings and not is_table_line
 
         if is_table_line:
@@ -205,7 +205,7 @@ class HeadingTableChunker:
                 chunk_index += 1
 
             for block in blocks:
-                first_line = re.sub(r"\s+", " ", block.splitlines()[0]).strip().lstrip("# ")
+                first_line = re.sub(r"[*_`]+", "", re.sub(r"\s+", " ", block.splitlines()[0]).strip().lstrip("# ")).strip()
                 is_heading_block = (
                     first_line in page_headings and len(block.splitlines()) <= 2 and len(first_line) <= 140
                 )

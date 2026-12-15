@@ -1,15 +1,15 @@
 {
   "pipeline_version": "0.1.0",
-  "document_count": 12,
-  "page_count": 100,
-  "chunk_count": 255,
-  "ocr_page_count": 0,
-  "chunks_sha256": "ea855aa4df06e32c9ff0a3f27edb2ae92a1013d99a8f6897e5fb74dbf92d57ea",
+  "document_count": 18,
+  "page_count": 209,
+  "chunk_count": 559,
+  "ocr_page_count": 11,
+  "chunks_sha256": "be1b8825944acf9a861fafffeec28d51df7f8efec2374ed0f2768ec7a0946a20",
   "valid_locator_rate": 1.0,
   "validation_errors": 0,
   "validation_warnings": 2,
   "ocr_mode": "auto",
-  "generated_at_utc": "2026-12-15T17:54:45+00:00",
+  "generated_at_utc": "2026-12-15T18:58:16+00:00",
   "documents": [
     {
       "source_id": "proj-baggage-agent-plan",
@@ -20,7 +20,7 @@
     {
       "source_id": "infra-agent-team-auth-guide",
       "pages": 5,
-      "chunks": 10,
+      "chunks": 8,
       "ocr_pages": 0
     },
     {
@@ -44,7 +44,7 @@
     {
       "source_id": "iata-lithium-battery-guidance",
       "pages": 36,
-      "chunks": 44,
+      "chunks": 52,
       "ocr_pages": 0
     },
     {
@@ -82,6 +82,42 @@
       "pages": 26,
       "chunks": 78,
       "ocr_pages": 0
+    },
+    {
+      "source_id": "vn-caav-ct-3557-lithium",
+      "pages": 1,
+      "chunks": 1,
+      "ocr_pages": 0
+    },
+    {
+      "source_id": "vn-caav-qd-1541",
+      "pages": 1,
+      "chunks": 11,
+      "ocr_pages": 0
+    },
+    {
+      "source_id": "vn-customs-nd-134-duty-free",
+      "pages": 1,
+      "chunks": 19,
+      "ocr_pages": 0
+    },
+    {
+      "source_id": "vn-bca-tt-14-2026-avsec",
+      "pages": 66,
+      "chunks": 156,
+      "ocr_pages": 2
+    },
+    {
+      "source_id": "vj-conditions-of-carriage",
+      "pages": 30,
+      "chunks": 81,
+      "ocr_pages": 0
+    },
+    {
+      "source_id": "vj-baggage-and-dg-policy",
+      "pages": 10,
+      "chunks": 30,
+      "ocr_pages": 9
     }
   ]
 }

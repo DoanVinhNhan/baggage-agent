@@ -1,6 +1,6 @@
 {
-  "checked_at": "2026-12-15T18:00:12.361197+00:00",
-  "total_documents": 12,
+  "checked_at": "2026-12-15T19:05:03.543010+00:00",
+  "total_documents": 18,
   "sla_attention_count": 0,
   "sla_items": [
     {
@@ -122,132 +122,71 @@
       "days_since_verified": 0,
       "review_interval_days": 90,
       "status": "UNVERIFIED"
+    },
+    {
+      "source_id": "vn-caav-ct-3557-lithium",
+      "document_number": "3557/CT-CHK",
+      "effective_status": "active",
+      "verification_status": "preliminary",
+      "last_verified_at": "2026-12-16",
+      "days_since_verified": 0,
+      "review_interval_days": 45,
+      "status": "UNVERIFIED"
+    },
+    {
+      "source_id": "vn-caav-qd-1541",
+      "document_number": "1541/QĐ-CHK",
+      "effective_status": "active",
+      "verification_status": "preliminary",
+      "last_verified_at": "2026-12-16",
+      "days_since_verified": 0,
+      "review_interval_days": 90,
+      "status": "UNVERIFIED"
+    },
+    {
+      "source_id": "vn-customs-nd-134-duty-free",
+      "document_number": "134/2016/NĐ-CP",
+      "effective_status": "active",
+      "verification_status": "preliminary",
+      "last_verified_at": "2026-12-16",
+      "days_since_verified": 0,
+      "review_interval_days": 180,
+      "status": "UNVERIFIED"
+    },
+    {
+      "source_id": "vn-bca-tt-14-2026-avsec",
+      "document_number": "14/2026/TT-BCA",
+      "effective_status": "active",
+      "verification_status": "preliminary",
+      "last_verified_at": "2026-12-16",
+      "days_since_verified": 0,
+      "review_interval_days": 90,
+      "status": "UNVERIFIED"
+    },
+    {
+      "source_id": "vj-conditions-of-carriage",
+      "document_number": null,
+      "effective_status": "active",
+      "verification_status": "preliminary",
+      "last_verified_at": "2026-12-16",
+      "days_since_verified": 0,
+      "review_interval_days": 60,
+      "status": "UNVERIFIED"
+    },
+    {
+      "source_id": "vj-baggage-and-dg-policy",
+      "document_number": null,
+      "effective_status": "active",
+      "verification_status": "preliminary",
+      "last_verified_at": "2026-12-16",
+      "days_since_verified": 0,
+      "review_interval_days": 45,
+      "status": "UNVERIFIED"
     }
   ],
-  "url_drift_checks": [
-    {
-      "source_id": "iata-lithium-battery-guidance",
-      "url": "https://www.iata.org/contentassets/05e6d8742b0047259bf3a700bc9d42b9/lithium-battery-guidance-document.pdf",
-      "http_status": 200,
-      "etag": "\"1dc96c208df0000\"",
-      "last_modified": "Thu, 05 Feb 2026 17:08:23 GMT",
-      "local_hash": "498cc96c406b",
-      "remote_hash": "498cc96c406b",
-      "drift_status": "UNCHANGED"
-    },
-    {
-      "source_id": "vna-carry-on-baggage",
-      "url": "https://www.vietnamairlines.com/vn/vi/travel-information/baggage/baggage-allowance-hand-baggage",
-      "http_status": 200,
-      "etag": null,
-      "last_modified": "Tue, 15 Dec 2026 17:57:21 GMT",
-      "local_hash": "feb8f5c5799b",
-      "remote_hash": "feb8f5c5799b",
-      "drift_status": "UNCHANGED"
-    },
-    {
-      "source_id": "vna-checked-baggage",
-      "url": "https://www.vietnamairlines.com/vn/vi/travel-information/baggage/baggage-allowance-checked-baggage",
-      "http_status": 200,
-      "etag": null,
-      "last_modified": "Tue, 15 Dec 2026 17:57:22 GMT",
-      "local_hash": "85be1e7a1c0f",
-      "remote_hash": "85be1e7a1c0f",
-      "drift_status": "UNCHANGED"
-    },
-    {
-      "source_id": "vna-restricted-baggage",
-      "url": "https://www.vietnamairlines.com/vn/vi/travel-information/baggage/restricted-baggage",
-      "http_status": 200,
-      "etag": null,
-      "last_modified": "Tue, 15 Dec 2026 17:57:24 GMT",
-      "local_hash": "d4855109f1a6",
-      "remote_hash": "d4855109f1a6",
-      "drift_status": "UNCHANGED"
-    },
-    {
-      "source_id": "vna-special-baggage",
-      "url": "https://www.vietnamairlines.com/vn/vi/travel-information/baggage/special-baggage",
-      "http_status": 200,
-      "etag": null,
-      "last_modified": "Tue, 15 Dec 2026 17:57:25 GMT",
-      "local_hash": "58dca1f7522f",
-      "remote_hash": "58dca1f7522f",
-      "drift_status": "UNCHANGED"
-    },
-    {
-      "source_id": "vna-conditions-of-carriage",
-      "url": "https://www.vietnamairlines.com/vn/vi/legal/conditions-of-carriage",
-      "http_status": 200,
-      "etag": null,
-      "last_modified": "Tue, 15 Dec 2026 17:57:26 GMT",
-      "local_hash": "280afe9a680d",
-      "remote_hash": "280afe9a680d",
-      "drift_status": "UNCHANGED"
-    },
-    {
-      "source_id": "vn-bxd-tt-48-2026-transport",
-      "url": "https://imgcaa.minhvujsc.com/2026/07/07/10/41/BXD482026TTBXD30062026.pdf",
-      "http_status": 200,
-      "etag": "\"c4de246bc2ddd1:0\"",
-      "last_modified": "Tue, 07 Jul 2026 03:40:56 GMT",
-      "local_hash": "65726f3ff023",
-      "remote_hash": "65726f3ff023",
-      "drift_status": "UNCHANGED"
-    }
-  ],
+  "url_drift_checks": [],
   "caav_radar": {
-    "candidates": [
-      {
-        "document_number": null,
-        "title": "An ninh - An toàn",
-        "url": "https://caa.gov.vn/an-ninh-an-toan.htm",
-        "status": "NEW_CANDIDATE_FOUND",
-        "radar_source": "https://caa.gov.vn/pho-bien-phap-luat/tong-hop-danh-muc-cac-van-ban-quy-pham-phap-luat-ve-hang-khong-dan-dung-viet-nam-20261021085825889.htm"
-      },
-      {
-        "document_number": "130/2025/QH15",
-        "title": "Luật Hàng không dân dụng Việt Nam năm 2025, số 130/2025/QH15 ngày 10/12/2025; có hiệu lực từ ngày 01/7/2026.",
-        "url": "https://imgcaa.minhvujsc.com/2025/12/29/08/08/Luat-so-1302025QH15-Luat-HKDDVN.pdf",
-        "status": "NEW_CANDIDATE_FOUND",
-        "radar_source": "https://caa.gov.vn/pho-bien-phap-luat/tong-hop-danh-muc-cac-van-ban-quy-pham-phap-luat-ve-hang-khong-dan-dung-viet-nam-20261021085825889.htm"
-      },
-      {
-        "document_number": "208/2026/NĐ-CP",
-        "title": "không, số 208/2026/NĐ-CP",
-        "url": "https://imgcaa.minhvujsc.com/2026/06/17/07/57/208ND.pdf",
-        "status": "NEW_CANDIDATE_FOUND",
-        "radar_source": "https://caa.gov.vn/pho-bien-phap-luat/tong-hop-danh-muc-cac-van-ban-quy-pham-phap-luat-ve-hang-khong-dan-dung-viet-nam-20261021085825889.htm"
-      },
-      {
-        "document_number": "51/2026/TT-BXD",
-        "title": "Thông tư ban hành Bộ Quy chế An toàn hàng không dân dụng lĩnh vực tàu bay và khai thác tàu bay, số 51/2026/TT-BXD ngày 30/6/2026;",
-        "url": "https://caa.gov.vn/van-ban/51-2026-tt-bxd-32916.htm",
-        "status": "NEW_CANDIDATE_FOUND",
-        "radar_source": "https://caa.gov.vn/pho-bien-phap-luat/tong-hop-danh-muc-cac-van-ban-quy-pham-phap-luat-ve-hang-khong-dan-dung-viet-nam-20261021085825889.htm"
-      },
-      {
-        "document_number": null,
-        "title": "Quyết định kiện toàn nhân sự Tiểu ban An ninh và Y tế của Ủy ban Quốc gia APEC 2027.",
-        "url": "https://caa.gov.vn/van-ban/223-qd-ubqgapc2027-33113.htm",
-        "status": "NEW_CANDIDATE_FOUND",
-        "radar_source": "https://caa.gov.vn/van-ban.htm"
-      },
-      {
-        "document_number": null,
-        "title": "Tài liệu hướng dẫn an ninh - an toàn",
-        "url": "https://caa.gov.vn/tai-lieu-huong-dan-an-ninh-an-toan.htm",
-        "status": "NEW_CANDIDATE_FOUND",
-        "radar_source": "https://caa.gov.vn/van-ban.htm"
-      },
-      {
-        "document_number": null,
-        "title": "Hướng dẫn vận tải hàng hóa và hành khách",
-        "url": "https://caa.gov.vn/hanh-khach-can-biet.htm",
-        "status": "NEW_CANDIDATE_FOUND",
-        "radar_source": "https://caa.gov.vn/van-ban.htm"
-      }
-    ],
+    "candidates": [],
     "errors": []
   }
 }
