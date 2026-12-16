@@ -1,26 +1,26 @@
 {
   "metadata_completeness_rate": 1.0,
   "valid_locator_rate": 1.0,
-  "source_recall_at_k": 1.0,
-  "mrr": 0.8935,
+  "source_recall_at_k": 0.9615,
+  "mrr": 0.7365,
   "ontology_mapping_accuracy": 1.0,
   "cross_baggage_leak_rate": 0.0,
   "outdated_doc_filter_rate": 1.0,
   "top_k": 5,
-  "total_retrieval_queries": 18,
+  "total_retrieval_queries": 26,
   "total_ontology_cases": 13,
   "per_baggage_scope": {
     "cabin": {
       "recall_at_k": 1.0,
-      "count": 6.0
+      "count": 10.0
     },
     "checked": {
-      "recall_at_k": 1.0,
-      "count": 5.0
+      "recall_at_k": 0.8571,
+      "count": 7.0
     },
     "both": {
       "recall_at_k": 1.0,
-      "count": 4.0
+      "count": 6.0
     },
     "any": {
       "recall_at_k": 1.0,
@@ -89,7 +89,7 @@
       "count": 1.0
     },
     "iata_cross_lingual_smart_luggage": {
-      "recall_at_k": 1.0,
+      "recall_at_k": 0.0,
       "count": 1.0
     },
     "iata_cross_lingual_packaging": {
@@ -99,7 +99,54 @@
     "iata_cross_lingual_wheelchair": {
       "recall_at_k": 1.0,
       "count": 1.0
+    },
+    "vn_regulation_carry_on_gauge": {
+      "recall_at_k": 1.0,
+      "count": 1.0
+    },
+    "vn_regulation_repeal_effective_date": {
+      "recall_at_k": 1.0,
+      "count": 1.0
+    },
+    "vn_caav_qd1541_sharp_prohibited": {
+      "recall_at_k": 1.0,
+      "count": 1.0
+    },
+    "vn_caav_ct3557_power_bank": {
+      "recall_at_k": 1.0,
+      "count": 1.0
+    },
+    "vn_bca_tt14_liquid_steb": {
+      "recall_at_k": 1.0,
+      "count": 1.0
+    },
+    "vn_customs_nd134_duty_free": {
+      "recall_at_k": 1.0,
+      "count": 1.0
+    },
+    "vj_oversized_checked": {
+      "recall_at_k": 1.0,
+      "count": 1.0
+    },
+    "vj_conditions_of_carriage_checked": {
+      "recall_at_k": 1.0,
+      "count": 1.0
     }
   },
-  "failed_queries": []
+  "failed_queries": [
+    {
+      "query_id": "q-iata-xling-02",
+      "query_text": "vali thông minh gắn pin lithium không thể tháo rời smart luggage quy định vận chuyển",
+      "expected": [
+        "iata-lithium-battery-guidance"
+      ],
+      "got": [
+        "vn-caav-qd-1541",
+        "vn-caav-qd-1541",
+        "vna-restricted-baggage",
+        "vna-restricted-baggage",
+        "vn-caav-ct-3557-lithium"
+      ]
+    }
+  ]
 }

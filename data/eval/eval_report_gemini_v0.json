@@ -2,7 +2,7 @@
   "metadata_completeness_rate": 1.0,
   "valid_locator_rate": 1.0,
   "source_recall_at_k": 0.9615,
-  "mrr": 0.7994,
+  "mrr": 0.7558,
   "ontology_mapping_accuracy": 1.0,
   "cross_baggage_leak_rate": 0.0,
   "outdated_doc_filter_rate": 1.0,
@@ -141,10 +141,10 @@
         "iata-lithium-battery-guidance"
       ],
       "got": [
-        "vna-restricted-baggage",
+        "vn-caav-qd-1541",
         "vna-restricted-baggage",
         "vn-caav-qd-1541",
-        "vn-caav-ct-3557-lithium",
+        "vna-restricted-baggage",
         "vna-special-baggage"
       ]
     }

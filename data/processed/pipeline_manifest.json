@@ -2,14 +2,14 @@
   "pipeline_version": "0.1.0",
   "document_count": 18,
   "page_count": 209,
-  "chunk_count": 559,
+  "chunk_count": 687,
   "ocr_page_count": 11,
-  "chunks_sha256": "be1b8825944acf9a861fafffeec28d51df7f8efec2374ed0f2768ec7a0946a20",
+  "chunks_sha256": "1cfe3dc41c135da6d8aec3128f5257e83f5931a476db4dbe5e56687458983a43",
   "valid_locator_rate": 1.0,
   "validation_errors": 0,
   "validation_warnings": 2,
   "ocr_mode": "auto",
-  "generated_at_utc": "2026-12-15T18:58:16+00:00",
+  "generated_at_utc": "2026-12-16T03:54:58+00:00",
   "documents": [
     {
       "source_id": "proj-baggage-agent-plan",
@@ -20,31 +20,31 @@
     {
       "source_id": "infra-agent-team-auth-guide",
       "pages": 5,
-      "chunks": 8,
+      "chunks": 10,
       "ocr_pages": 0
     },
     {
       "source_id": "infra-auth-contract-guide",
       "pages": 5,
-      "chunks": 8,
+      "chunks": 11,
       "ocr_pages": 0
     },
     {
       "source_id": "infra-agent-registry-guide",
       "pages": 5,
-      "chunks": 7,
+      "chunks": 11,
       "ocr_pages": 0
     },
     {
       "source_id": "infra-broker-guide-legacy",
       "pages": 4,
-      "chunks": 5,
+      "chunks": 7,
       "ocr_pages": 0
     },
     {
       "source_id": "iata-lithium-battery-guidance",
       "pages": 36,
-      "chunks": 52,
+      "chunks": 87,
       "ocr_pages": 0
     },
     {
@@ -80,19 +80,19 @@
     {
       "source_id": "vn-bxd-tt-48-2026-transport",
       "pages": 26,
-      "chunks": 78,
+      "chunks": 87,
       "ocr_pages": 0
     },
     {
       "source_id": "vn-caav-ct-3557-lithium",
       "pages": 1,
-      "chunks": 1,
+      "chunks": 2,
       "ocr_pages": 0
     },
     {
       "source_id": "vn-caav-qd-1541",
       "pages": 1,
-      "chunks": 11,
+      "chunks": 31,
       "ocr_pages": 0
     },
     {
@@ -104,13 +104,13 @@
     {
       "source_id": "vn-bca-tt-14-2026-avsec",
       "pages": 66,
-      "chunks": 156,
+      "chunks": 198,
       "ocr_pages": 2
     },
     {
       "source_id": "vj-conditions-of-carriage",
       "pages": 30,
-      "chunks": 81,
+      "chunks": 91,
       "ocr_pages": 0
     },
     {

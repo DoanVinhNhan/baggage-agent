@@ -73,6 +73,61 @@ def infer_baggage_scope(
     return doc.scope.baggage_scope
 
 
+_TABLE_SEP_RE = re.compile(r"^[\s|:-]+$")
+
+
+def _split_oversized_block(block: str, max_chars: int) -> list[str]:
+    """Split oversized table/list/paragraph blocks along line boundaries while preserving table headers."""
+    if len(block) <= max_chars:
+        return [block]
+
+    lines = block.splitlines()
+    header_lines: list[str] = []
+    body_lines = lines
+    if (
+        len(lines) >= 2
+        and "|" in lines[0]
+        and "|" in lines[1]
+        and "---" in lines[1]
+        and _TABLE_SEP_RE.match(lines[1].strip())
+    ):
+        header_lines = lines[:2]
+        body_lines = lines[2:]
+
+    header_len = sum(len(h) + 1 for h in header_lines)
+    effective_limit = max(300, max_chars - header_len)
+
+    parts: list[str] = []
+    cur: list[str] = []
+    cur_len = 0
+
+    for line in body_lines:
+        if len(line) > effective_limit:
+            if cur:
+                parts.append("\n".join([*header_lines, *cur]).strip())
+                cur = []
+                cur_len = 0
+            for start in range(0, len(line), effective_limit):
+                seg = line[start : start + effective_limit].strip()
+                if seg:
+                    parts.append("\n".join([*header_lines, seg]).strip())
+            continue
+
+        added = len(line) + (1 if cur else 0)
+        if cur and (cur_len + added > effective_limit):
+            parts.append("\n".join([*header_lines, *cur]).strip())
+            cur = [line]
+            cur_len = len(line)
+        else:
+            cur.append(line)
+            cur_len += added
+
+    if cur:
+        parts.append("\n".join([*header_lines, *cur]).strip())
+
+    return [p for p in parts if p]
+
+
 def _split_blocks_preserving_tables(
     text: str,
     known_headings: set[str] | None = None,
@@ -152,7 +207,13 @@ class HeadingTableChunker:
 
         for page in pages:
             page_headings = set(page.detected_headings or detect_headings(page.text))
-            blocks = _split_blocks_preserving_tables(page.text, known_headings=page_headings)
+            raw_blocks = _split_blocks_preserving_tables(page.text, known_headings=page_headings)
+            max_block_chars = int(self.target_chars * 1.4)
+            blocks = [
+                sub
+                for blk in raw_blocks
+                for sub in _split_oversized_block(blk, max_block_chars)
+            ]
             if not blocks:
                 continue
 

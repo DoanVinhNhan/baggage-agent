@@ -28,6 +28,31 @@ def _sha256_file(path: Path) -> str:
     return h.hexdigest()
 
 
+def _encode_with_oom_backoff(model, torch_mod, texts: list[str], batch_size: int):
+    """Encode texts cleanly, halving batch_size and clearing CUDA cache on OOM."""
+    if hasattr(model, "max_seq_length"):
+        model.max_seq_length = min(int(model.max_seq_length), 2048)
+
+    cur_bs = max(1, int(batch_size))
+    while True:
+        try:
+            return model.encode(
+                texts,
+                batch_size=cur_bs,
+                normalize_embeddings=True,
+                show_progress_bar=False,
+            )
+        except Exception as exc:
+            msg = str(exc).lower()
+            if "out of memory" in msg and cur_bs > 1:
+                cur_bs = max(1, cur_bs // 2)
+                if torch_mod.cuda.is_available():
+                    torch_mod.cuda.empty_cache()
+                print(f"[colab_gpu_job] CUDA OOM detected; retrying with batch_size={cur_bs}...")
+                continue
+            raise
+
+
 def run_job(
     *,
     workspace: Path,
@@ -79,12 +104,7 @@ def run_job(
         t0 = time.perf_counter()
         model_kwargs = {"torch_dtype": torch.float16} if device == "cuda" else {}
         model = SentenceTransformer(model_name, device=device, model_kwargs=model_kwargs)
-        vectors = model.encode(
-            texts,
-            batch_size=batch_size,
-            normalize_embeddings=True,
-            show_progress_bar=False,
-        )
+        vectors = _encode_with_oom_backoff(model, torch, texts, batch_size)
         vectors_fp16 = np.asarray(vectors, dtype=np.float16)
 
         npz_path = indexes_dir / "embeddings_v0.npz"
@@ -101,11 +121,11 @@ def run_job(
             q_items = eval_payload.get("retrieval_queries", [])
             if q_items:
                 q_ids = [q["query_id"] for q in q_items]
-                q_vecs = model.encode(
+                q_vecs = _encode_with_oom_backoff(
+                    model,
+                    torch,
                     [q["query_text"] for q in q_items],
-                    batch_size=batch_size,
-                    normalize_embeddings=True,
-                    show_progress_bar=False,
+                    batch_size,
                 )
                 np.savez_compressed(
                     eval_dir / "query_embeddings_v0.npz",
@@ -144,7 +164,7 @@ def main(argv: list[str] | None = None) -> int:
     parser.add_argument("--workspace", default="/content/baggage_agent_job")
     parser.add_argument("--task", choices=["ingest", "embed", "eval", "all"], default="all")
     parser.add_argument("--model", default="BAAI/bge-m3")
-    parser.add_argument("--batch-size", type=int, default=64)
+    parser.add_argument("--batch-size", type=int, default=16)
     args = parser.parse_args(argv)
     run_job(
         workspace=Path(args.workspace),
