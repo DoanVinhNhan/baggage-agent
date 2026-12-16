@@ -122,8 +122,9 @@ python scripts/data/acquire_source.py supersede --old-id <old_id> --new-id <new_
 # 3. Xác nhận hoàn tất kiểm chứng hiệu lực sau khi rà soát thủ công:
 python scripts/data/acquire_source.py mark-verified --source-id <source_id> --status verified
 
-# 4. Chạy lại ingestion -> incremental embedding -> kiểm định:
+# 4. Chạy lại ingestion -> incremental embedding -> kiểm định & benchmark 3 chỉ mục:
 python scripts/data/run_ingestion.py --ocr-mode auto
 python scripts/data/build_gemini_embeddings.py
 python scripts/data/verify_catalog.py
+python scripts/data/run_benchmark_suite.py
 ```

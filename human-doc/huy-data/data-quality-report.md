@@ -51,6 +51,15 @@
 | `cross_baggage_leak_rate` | 0.0% | **0.0%** | **0.0%** |
 | `outdated_doc_filter_rate` | 100.0% | **100.0%** | **100.0%** |
 | Phạm vi chunk được embed | 687/687 (BM25 lexical) | 648/687 (`PrivacyGuard` chặn nội bộ) | **687/687 (gồm cả 39 chunk nội bộ)** |
+| Kích thước chỉ mục | `1.178,0 KB` | **`937,1 KB`** | `1.276,3 KB` |
+| Thời gian nạp (`cold_load_ms`) | `58,08 ms` | `65,04 ms` | **`53,92 ms`** |
+| Tốc độ truy vấn trung bình (`avg_query_ms`) | **`13,90 ms`** | `14,76 ms` | `15,38 ms` |
+
+- Toàn bộ kết quả đánh giá từng chỉ mục & bảng đối chiếu từng câu hỏi (26 queries) được lưu bền vững bằng `python scripts/data/run_benchmark_suite.py` tại:
+  - `data/eval/eval_report_bm25_v0.json`
+  - `data/eval/eval_report_gemini_v0.json`
+  - `data/eval/eval_report_bge_m3_v0.json` (và `eval_report_v0.json`)
+  - `data/eval/eval_comparison_v0.json` (tổng hợp metric + latency + dung lượng + `per_query_comparison`)
 
 *(Cả 6 câu hỏi mới cho `1541/QĐ-CHK`, `3557/CT-CHK`, `14/2026/TT-BCA`, `134/2016/NĐ-CP`, `Vietjet Baggage` và `Vietjet Conditions of Carriage` đều đạt `100%` `recall@5` trên cả 3 chế độ. Cả Gemini lẫn BGE-M3 vượt BM25 ở các câu truy vấn xuyên ngôn ngữ Việt→Anh vào IATA, chỉ bỏ sót 1 query `q-iata-xling-02` vì 2 luật VN mới `1541/QĐ-CHK` & `3557/CT-CHK` được xếp đúng tầng ưu tiên vào top-5 cùng Vietnam Airlines.)*
 
