@@ -1,0 +1,123 @@
+{
+  "pipeline_version": "0.1.0",
+  "document_count": 18,
+  "page_count": 209,
+  "chunk_count": 687,
+  "ocr_page_count": 11,
+  "chunks_sha256": "1cfe3dc41c135da6d8aec3128f5257e83f5931a476db4dbe5e56687458983a43",
+  "valid_locator_rate": 1.0,
+  "validation_errors": 0,
+  "validation_warnings": 2,
+  "ocr_mode": "auto",
+  "generated_at_utc": "2026-12-16T03:54:58+00:00",
+  "documents": [
+    {
+      "source_id": "proj-baggage-agent-plan",
+      "pages": 14,
+      "chunks": 47,
+      "ocr_pages": 0
+    },
+    {
+      "source_id": "infra-agent-team-auth-guide",
+      "pages": 5,
+      "chunks": 10,
+      "ocr_pages": 0
+    },
+    {
+      "source_id": "infra-auth-contract-guide",
+      "pages": 5,
+      "chunks": 11,
+      "ocr_pages": 0
+    },
+    {
+      "source_id": "infra-agent-registry-guide",
+      "pages": 5,
+      "chunks": 11,
+      "ocr_pages": 0
+    },
+    {
+      "source_id": "infra-broker-guide-legacy",
+      "pages": 4,
+      "chunks": 7,
+      "ocr_pages": 0
+    },
+    {
+      "source_id": "iata-lithium-battery-guidance",
+      "pages": 36,
+      "chunks": 87,
+      "ocr_pages": 0
+    },
+    {
+      "source_id": "vna-carry-on-baggage",
+      "pages": 1,
+      "chunks": 10,
+      "ocr_pages": 0
+    },
+    {
+      "source_id": "vna-checked-baggage",
+      "pages": 1,
+      "chunks": 17,
+      "ocr_pages": 0
+    },
+    {
+      "source_id": "vna-restricted-baggage",
+      "pages": 1,
+      "chunks": 12,
+      "ocr_pages": 0
+    },
+    {
+      "source_id": "vna-special-baggage",
+      "pages": 1,
+      "chunks": 9,
+      "ocr_pages": 0
+    },
+    {
+      "source_id": "vna-conditions-of-carriage",
+      "pages": 1,
+      "chunks": 8,
+      "ocr_pages": 0
+    },
+    {
+      "source_id": "vn-bxd-tt-48-2026-transport",
+      "pages": 26,
+      "chunks": 87,
+      "ocr_pages": 0
+    },
+    {
+      "source_id": "vn-caav-ct-3557-lithium",
+      "pages": 1,
+      "chunks": 2,
+      "ocr_pages": 0
+    },
+    {
+      "source_id": "vn-caav-qd-1541",
+      "pages": 1,
+      "chunks": 31,
+      "ocr_pages": 0
+    },
+    {
+      "source_id": "vn-customs-nd-134-duty-free",
+      "pages": 1,
+      "chunks": 19,
+      "ocr_pages": 0
+    },
+    {
+      "source_id": "vn-bca-tt-14-2026-avsec",
+      "pages": 66,
+      "chunks": 198,
+      "ocr_pages": 2
+    },
+    {
+      "source_id": "vj-conditions-of-carriage",
+      "pages": 30,
+      "chunks": 91,
+      "ocr_pages": 0
+    },
+    {
+      "source_id": "vj-baggage-and-dg-policy",
+      "pages": 10,
+      "chunks": 30,
+      "ocr_pages": 9
+    }
+  ]
+}

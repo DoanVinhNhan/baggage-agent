@@ -1,0 +1,516 @@
+{
+  "ontology_version": "0.1.0",
+  "source_basis": "human-doc/baggage-agent-plan.pdf (Mục 3.3, Trang 7-8)",
+  "categories": [
+    {
+      "category_id": "power_bank_spare_battery",
+      "display_name_vi": "Pin dự phòng và pin rời",
+      "display_name_en": "Power banks and spare batteries",
+      "decision_attributes": [
+        "battery_chemistry",
+        "voltage_v",
+        "capacity_wh",
+        "capacity_mah",
+        "quantity",
+        "battery_condition",
+        "terminal_protection"
+      ],
+      "canonical_terms": [
+        "pin dự phòng",
+        "pin lithium rời",
+        "power bank",
+        "spare lithium battery"
+      ],
+      "aliases_vi": [
+        "pin dự phòng",
+        "sạc dự phòng",
+        "cục sạc dự phòng",
+        "cục pin dự phòng",
+        "pin sạc dự phòng",
+        "pin rời",
+        "pin lithium rời",
+        "pin li-ion rời",
+        "pin aa",
+        "pin aaa",
+        "pin máy ảnh rời",
+        "pin flycam rời"
+      ],
+      "aliases_en": [
+        "power bank",
+        "powerbank",
+        "portable charger",
+        "spare battery",
+        "spare lithium battery",
+        "external battery"
+      ],
+      "subtypes": ["power_bank", "spare_lithium_ion", "spare_lithium_metal", "dry_cell_battery"]
+    },
+    {
+      "category_id": "battery_powered_electronics",
+      "display_name_vi": "Thiết bị điện tử có pin",
+      "display_name_en": "Battery-powered portable electronic devices",
+      "decision_attributes": [
+        "device_type",
+        "battery_removable",
+        "capacity_wh",
+        "device_condition",
+        "powered_off"
+      ],
+      "canonical_terms": [
+        "thiết bị điện tử cầm tay",
+        "laptop",
+        "điện thoại",
+        "vali thông minh",
+        "portable electronic device"
+      ],
+      "aliases_vi": [
+        "máy tính xách tay",
+        "điện thoại",
+        "máy tính bảng",
+        "máy ảnh",
+        "flycam",
+        "máy quay phim",
+        "loa bluetooth",
+        "tai nghe không dây",
+        "thuốc lá điện tử",
+        "vape",
+        "vali thông minh",
+        "quạt cầm tay",
+        "máy sấy tóc dùng pin"
+      ],
+      "aliases_en": [
+        "laptop",
+        "smartphone",
+        "tablet",
+        "camera",
+        "drone",
+        "e-cigarette",
+        "smart luggage",
+        "portable electronic device"
+      ],
+      "subtypes": ["laptop", "phone", "camera", "drone", "e_cigarette", "smart_luggage"]
+    },
+    {
+      "category_id": "liquids_gels_creams",
+      "display_name_vi": "Chất lỏng, gel và kem",
+      "display_name_en": "Liquids, gels, and creams",
+      "decision_attributes": [
+        "container_volume_ml",
+        "total_quantity",
+        "ingredients",
+        "packaging"
+      ],
+      "canonical_terms": [
+        "chất lỏng",
+        "gel",
+        "kem",
+        "liquids aerosols and gels"
+      ],
+      "aliases_vi": [
+        "chất lỏng",
+        "nước suối",
+        "nước uống",
+        "sữa tắm",
+        "dầu gội",
+        "dầu xả",
+        "sữa rửa mặt",
+        "kem chống nắng",
+        "kem dưỡng da",
+        "gel rửa tay",
+        "mật ong",
+        "nước mắm",
+        "dầu ăn",
+        "trà sữa",
+        "sữa em bé"
+      ],
+      "aliases_en": [
+        "liquid",
+        "gel",
+        "cream",
+        "lotion",
+        "shampoo",
+        "sunscreen",
+        "honey",
+        "fish sauce"
+      ],
+      "subtypes": ["beverage_non_alcoholic", "toiletry_liquid_gel", "baby_milk", "condiment_liquid"]
+    },
+    {
+      "category_id": "perfume_cosmetics",
+      "display_name_vi": "Nước hoa và mỹ phẩm",
+      "display_name_en": "Perfumes and cosmetics",
+      "decision_attributes": [
+        "container_volume_ml",
+        "product_form",
+        "flammable_ingredients",
+        "quantity"
+      ],
+      "canonical_terms": [
+        "nước hoa",
+        "mỹ phẩm",
+        "perfume",
+        "cosmetics"
+      ],
+      "aliases_vi": [
+        "nước hoa",
+        "dầu thơm",
+        "chai nước hoa",
+        "lọ nước hoa",
+        "mỹ phẩm",
+        "nước tẩy trang",
+        "sơn móng tay",
+        "nước rửa móng tay",
+        "toner",
+        "serum",
+        "son kem"
+      ],
+      "aliases_en": [
+        "perfume",
+        "cologne",
+        "fragrance",
+        "cosmetics",
+        "nail polish",
+        "makeup"
+      ],
+      "subtypes": ["perfume", "skincare", "nail_polish"]
+    },
+    {
+      "category_id": "aerosols_pressurized",
+      "display_name_vi": "Bình xịt và bình áp suất",
+      "display_name_en": "Aerosols and pressurized containers",
+      "decision_attributes": [
+        "container_volume_ml",
+        "gas_type",
+        "flammable",
+        "valve_protection",
+        "usage_purpose"
+      ],
+      "canonical_terms": [
+        "bình xịt",
+        "bình áp suất",
+        "bình khí nén",
+        "aerosol"
+      ],
+      "aliases_vi": [
+        "bình xịt",
+        "chai xịt",
+        "xịt khoáng",
+        "keo xịt tóc",
+        "xịt khử mùi",
+        "lăn xịt khử mùi",
+        "xịt chống nắng",
+        "bình xịt côn trùng",
+        "xịt hơi cay",
+        "bình gas mini",
+        "bình khí nén",
+        "bình xịt sơn"
+      ],
+      "aliases_en": [
+        "aerosol",
+        "spray",
+        "hairspray",
+        "deodorant spray",
+        "pepper spray",
+        "pressurized cylinder",
+        "gas cartridge"
+      ],
+      "subtypes": ["toiletry_aerosol", "defense_spray", "gas_cylinder"]
+    },
+    {
+      "category_id": "alcoholic_beverages",
+      "display_name_vi": "Đồ uống có cồn",
+      "display_name_en": "Alcoholic beverages",
+      "decision_attributes": [
+        "volume_ml",
+        "abv_percent",
+        "quantity",
+        "sealed_retail_packaging"
+      ],
+      "canonical_terms": [
+        "đồ uống có cồn",
+        "rượu",
+        "bia",
+        "alcoholic beverage"
+      ],
+      "aliases_vi": [
+        "rượu",
+        "rượu vang",
+        "rượu mạnh",
+        "rượu nếp",
+        "rượu gạo",
+        "chai rượu",
+        "bia",
+        "lon bia",
+        "thùng bia",
+        "đồ uống có cồn",
+        "nước có cồn"
+      ],
+      "aliases_en": [
+        "alcohol",
+        "alcoholic beverage",
+        "wine",
+        "beer",
+        "whisky",
+        "vodka",
+        "liquor",
+        "spirits"
+      ],
+      "subtypes": ["beer", "wine", "spirits_24_to_70_abv", "high_proof_over_70"]
+    },
+    {
+      "category_id": "sharp_objects",
+      "display_name_vi": "Dao, kéo và vật sắc nhọn",
+      "display_name_en": "Knives, scissors, and sharp objects",
+      "decision_attributes": [
+        "item_subtype",
+        "blade_length_cm",
+        "usage_purpose",
+        "sheathed"
+      ],
+      "canonical_terms": [
+        "vật sắc nhọn",
+        "dao",
+        "kéo",
+        "sharp object"
+      ],
+      "aliases_vi": [
+        "dao",
+        "con dao",
+        "dao gọt hoa quả",
+        "dao rọc giấy",
+        "dao xếp",
+        "dao lam",
+        "dao cạo râu",
+        "kéo",
+        "cây kéo",
+        "kéo cắt móng",
+        "kéo tỉa lông mày",
+        "bấm móng tay",
+        "dũa móng tay",
+        "nhíp",
+        "kim đan",
+        "tua vít"
+      ],
+      "aliases_en": [
+        "knife",
+        "scissors",
+        "box cutter",
+        "razor",
+        "nail clipper",
+        "sharp object"
+      ],
+      "subtypes": ["kitchen_knife", "utility_knife", "scissors", "personal_grooming_sharp"]
+    },
+    {
+      "category_id": "medicines_medical_supplies",
+      "display_name_vi": "Thuốc và vật tư y tế",
+      "display_name_en": "Medicines and medical supplies",
+      "decision_attributes": [
+        "medicine_name",
+        "dosage_form",
+        "quantity",
+        "usage_purpose",
+        "prescription",
+        "storage_requirement",
+        "destination_country"
+      ],
+      "canonical_terms": [
+        "thuốc",
+        "vật tư y tế",
+        "medicine",
+        "medical supplies"
+      ],
+      "aliases_vi": [
+        "thuốc",
+        "thuốc tây",
+        "thuốc kê đơn",
+        "thuốc nhỏ mắt",
+        "thuốc xịt mũi",
+        "thuốc hen suyễn",
+        "siro ho",
+        "kim tiêm tiểu đường",
+        "ống tiêm",
+        "nhiệt kế thủy ngân",
+        "nhiệt kế điện tử",
+        "đá khô bảo quản thuốc"
+      ],
+      "aliases_en": [
+        "medicine",
+        "medication",
+        "prescription drug",
+        "syringe",
+        "insulin",
+        "inhaler",
+        "thermometer"
+      ],
+      "subtypes": ["solid_medicine", "liquid_medicine", "needle_syringe", "thermometer"]
+    },
+    {
+      "category_id": "lighters_fuel",
+      "display_name_vi": "Bật lửa và nhiên liệu",
+      "display_name_en": "Lighters, matches, and fuel",
+      "decision_attributes": [
+        "lighter_type",
+        "fuel_type",
+        "quantity",
+        "fuel_contained"
+      ],
+      "canonical_terms": [
+        "bật lửa",
+        "diêm",
+        "nhiên liệu",
+        "lighter"
+      ],
+      "aliases_vi": [
+        "bật lửa",
+        "hộp quẹt",
+        "quẹt gas",
+        "bật lửa zippo",
+        "bật lửa khò",
+        "bật lửa điện",
+        "diêm",
+        "bao diêm",
+        "xăng zippo",
+        "bình xăng bật lửa",
+        "cồn khô"
+      ],
+      "aliases_en": [
+        "lighter",
+        "zippo",
+        "torch lighter",
+        "blue flame lighter",
+        "matches",
+        "lighter fluid"
+      ],
+      "subtypes": ["disposable_gas_lighter", "torch_lighter", "electric_lighter", "matches", "fuel_refill"]
+    },
+    {
+      "category_id": "food_biological",
+      "display_name_vi": "Thực phẩm và sản phẩm sinh học",
+      "display_name_en": "Food and biological products",
+      "decision_attributes": [
+        "ingredients",
+        "weight_kg",
+        "packaging",
+        "origin_country",
+        "destination_country"
+      ],
+      "canonical_terms": [
+        "thực phẩm",
+        "đặc sản",
+        "trái cây",
+        "hải sản",
+        "food"
+      ],
+      "aliases_vi": [
+        "thực phẩm",
+        "đồ ăn",
+        "trái cây",
+        "sầu riêng",
+        "mít",
+        "hải sản",
+        "tôm cua cá",
+        "thịt",
+        "chả lụa",
+        "nem chua",
+        "mắm tôm",
+        "yến sào",
+        "đá khô"
+      ],
+      "aliases_en": [
+        "food",
+        "durian",
+        "seafood",
+        "meat",
+        "fruit",
+        "dry ice",
+        "bird nest"
+      ],
+      "subtypes": ["strong_odor_food", "fresh_seafood_meat", "dry_food", "dry_ice_coolant"]
+    },
+    {
+      "category_id": "sports_work_equipment",
+      "display_name_vi": "Dụng cụ thể thao và nghề nghiệp",
+      "display_name_en": "Sports and occupational tools",
+      "decision_attributes": [
+        "tool_type",
+        "dimensions_cm",
+        "weight_kg",
+        "hazardous_parts",
+        "packaging"
+      ],
+      "canonical_terms": [
+        "dụng cụ thể thao",
+        "dụng cụ nghề nghiệp",
+        "sports equipment",
+        "tools"
+      ],
+      "aliases_vi": [
+        "vợt cầu lông",
+        "vợt tennis",
+        "gậy golf",
+        "gậy bóng chày",
+        "gậy chụp ảnh",
+        "tripod",
+        "chân máy ảnh",
+        "gậy leo núi",
+        "búa",
+        "cờ lê",
+        "mỏ lết",
+        "kìm",
+        "máy khoan cầm tay",
+        "cưa cầm tay"
+      ],
+      "aliases_en": [
+        "golf club",
+        "tennis racket",
+        "badminton racket",
+        "tripod",
+        "hammer",
+        "wrench",
+        "power drill"
+      ],
+      "subtypes": ["racket_sports", "golf_club", "tripod_monopod", "hand_tool", "power_tool"]
+    },
+    {
+      "category_id": "mobility_personal_medical_devices",
+      "display_name_vi": "Thiết bị hỗ trợ và y tế cá nhân",
+      "display_name_en": "Mobility aids and personal medical devices",
+      "decision_attributes": [
+        "device_type",
+        "power_source",
+        "capacity_wh",
+        "compressed_gas",
+        "in_flight_use",
+        "medical_clearance"
+      ],
+      "canonical_terms": [
+        "thiết bị hỗ trợ di chuyển",
+        "thiết bị y tế cá nhân",
+        "xe lăn",
+        "mobility aid"
+      ],
+      "aliases_vi": [
+        "xe lăn",
+        "xe lăn điện",
+        "nạng",
+        "xe đẩy trẻ em",
+        "máy tạo oxy cá nhân",
+        "bình oxy y tế",
+        "máy trợ thở",
+        "máy đo huyết áp",
+        "máy hút sữa"
+      ],
+      "aliases_en": [
+        "wheelchair",
+        "electric wheelchair",
+        "mobility scooter",
+        "stroller",
+        "poc",
+        "oxygen concentrator",
+        "cpap"
+      ],
+      "subtypes": ["manual_wheelchair", "powered_wheelchair", "poc_cpap", "stroller"]
+    }
+  ]
+}

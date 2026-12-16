@@ -1,0 +1,280 @@
+{
+  "eval_version": "0.2.0",
+  "description": "Bộ query-ground-truth mở rộng trên cả 5 PDF nội bộ + 6 nguồn nghiệp vụ thật (IATA Lithium Battery PDF + 5 trang chính thức Vietnam Airlines) để so sánh BM25 vs Hybrid Colab GPU (BAAI/bge-m3).",
+  "retrieval_queries": [
+    {
+      "query_id": "q-plan-01",
+      "query_text": "pin dự phòng 20000 mAh và nước hoa 100ml xách tay",
+      "expected_source_ids": ["proj-baggage-agent-plan", "vna-restricted-baggage", "vna-carry-on-baggage"],
+      "baggage_type": "cabin",
+      "carrier": "VN",
+      "item_group": "power_bank_and_liquids"
+    },
+    {
+      "query_id": "q-plan-02",
+      "query_text": "kiểm tra toàn bộ hành lý ký gửi số kiện khối lượng kích thước",
+      "expected_source_ids": ["proj-baggage-agent-plan"],
+      "baggage_type": "checked",
+      "carrier": "VJ",
+      "item_group": "full_checked_baggage"
+    },
+    {
+      "query_id": "q-plan-03",
+      "query_text": "mô hình hỏi tăng dần Wh V mAh đồ uống có cồn dao kéo",
+      "expected_source_ids": ["proj-baggage-agent-plan"],
+      "baggage_type": "cabin",
+      "item_group": "progressive_disclosure"
+    },
+    {
+      "query_id": "q-plan-04",
+      "query_text": "quy định Vietnam Airlines Vietjet Air nhập cảnh hải quan",
+      "expected_source_ids": ["proj-baggage-agent-plan"],
+      "baggage_type": "both",
+      "doc_categories": ["project_specification"],
+      "item_group": "sources_scope"
+    },
+    {
+      "query_id": "q-plan-05",
+      "query_text": "hang khong thuoc vat tu y te bat lua nhien lieu thuc pham",
+      "expected_source_ids": ["proj-baggage-agent-plan"],
+      "baggage_type": "both",
+      "doc_categories": ["project_specification"],
+      "item_group": "ontology_no_accent"
+    },
+    {
+      "query_id": "q-infra-01",
+      "query_text": "xin JWT token từ Identity oauth client_credentials scope broker:send",
+      "expected_source_ids": ["infra-agent-team-auth-guide", "infra-auth-contract-guide"],
+      "doc_categories": ["technical_integration"],
+      "forbidden_source_ids": ["infra-broker-guide-legacy"],
+      "item_group": "auth_integration"
+    },
+    {
+      "query_id": "q-infra-02",
+      "query_text": "đăng ký Agent Card ownership credential Registry Companion heartbeat",
+      "expected_source_ids": ["infra-agent-registry-guide"],
+      "doc_categories": ["technical_integration"],
+      "forbidden_source_ids": ["infra-broker-guide-legacy"],
+      "item_group": "registry_integration"
+    },
+    {
+      "query_id": "q-infra-03",
+      "query_text": "Broker pull GET receive POST send ack X-Trace-Id",
+      "expected_source_ids": ["infra-agent-team-auth-guide", "infra-auth-contract-guide"],
+      "doc_categories": ["technical_integration"],
+      "forbidden_source_ids": ["infra-broker-guide-legacy"],
+      "item_group": "broker_protocol"
+    },
+    {
+      "query_id": "q-vna-cabin-01",
+      "query_text": "hành lý xách tay miễn cước kích thước trọng lượng tối đa hạng phổ thông thương gia Vietnam Airlines",
+      "expected_source_ids": ["vna-carry-on-baggage"],
+      "forbidden_source_ids": ["vna-checked-baggage"],
+      "baggage_type": "cabin",
+      "carrier": "VN",
+      "item_group": "vna_cabin_allowance"
+    },
+    {
+      "query_id": "q-vna-checked-01",
+      "query_text": "kích thước tổng ba chiều 158cm số kiện hành lý ký gửi miễn cước Vietnam Airlines",
+      "expected_source_ids": ["vna-checked-baggage"],
+      "forbidden_source_ids": ["vna-carry-on-baggage"],
+      "baggage_type": "checked",
+      "carrier": "VN",
+      "item_group": "vna_checked_allowance"
+    },
+    {
+      "query_id": "q-vna-restricted-01",
+      "query_text": "vật phẩm bị cấm mang trong hành lý xách tay nhưng được ký gửi dao kéo chất lỏng",
+      "expected_source_ids": ["vna-restricted-baggage"],
+      "baggage_type": "checked",
+      "carrier": "VN",
+      "item_group": "vna_restricted_items"
+    },
+    {
+      "query_id": "q-vna-restricted-02",
+      "query_text": "pin lithium sạc dự phòng vật phẩm hạn chế vận chuyển hàng nguy hiểm",
+      "expected_source_ids": ["vna-restricted-baggage", "iata-lithium-battery-guidance"],
+      "baggage_type": "cabin",
+      "carrier": "VN",
+      "item_group": "vna_lithium_policy"
+    },
+    {
+      "query_id": "q-vna-special-01",
+      "query_text": "hành lý đặc biệt dụng cụ thể thao xe lăn thiết bị y tế xe đẩy trẻ em",
+      "expected_source_ids": ["vna-special-baggage"],
+      "baggage_type": "both",
+      "carrier": "VN",
+      "item_group": "vna_special_baggage"
+    },
+    {
+      "query_id": "q-vna-coc-01",
+      "query_text": "điều lệ vận chuyển hành khách và hành lý Vietnam Airlines",
+      "expected_source_ids": ["vna-conditions-of-carriage"],
+      "baggage_type": "both",
+      "carrier": "VN",
+      "item_group": "vna_conditions_of_carriage"
+    },
+    {
+      "query_id": "q-iata-xling-01",
+      "query_text": "pin lithium ion 100Wh đến 160Wh trong thiết bị điện tử cầm tay có cần hãng chấp thuận không",
+      "expected_source_ids": ["iata-lithium-battery-guidance"],
+      "baggage_type": "cabin",
+      "item_group": "iata_cross_lingual_wh"
+    },
+    {
+      "query_id": "q-iata-xling-02",
+      "query_text": "vali thông minh gắn pin lithium không thể tháo rời smart luggage quy định vận chuyển",
+      "expected_source_ids": ["iata-lithium-battery-guidance"],
+      "baggage_type": "checked",
+      "item_group": "iata_cross_lingual_smart_luggage"
+    },
+    {
+      "query_id": "q-iata-xling-03",
+      "query_text": "bảo vệ chống đoản mạch đầu cực pin rời và đóng gói pin lithium dự phòng",
+      "expected_source_ids": ["iata-lithium-battery-guidance"],
+      "baggage_type": "cabin",
+      "item_group": "iata_cross_lingual_packaging"
+    },
+    {
+      "query_id": "q-iata-xling-04",
+      "query_text": "xe lăn chạy pin lithium và thiết bị hỗ trợ di chuyển hành khách trên máy bay",
+      "expected_source_ids": ["iata-lithium-battery-guidance", "vna-special-baggage"],
+      "baggage_type": "checked",
+      "item_group": "iata_cross_lingual_wheelchair"
+    },
+    {
+      "query_id": "q-tt48-01",
+      "query_text": "bố trí khung đo cân hành lý xách tay tại quầy thủ tục và cửa ra tàu bay Thông tư 48/2026/TT-BXD",
+      "expected_source_ids": ["vn-bxd-tt-48-2026-transport"],
+      "baggage_type": "cabin",
+      "country": "VN",
+      "item_group": "vn_regulation_carry_on_gauge"
+    },
+    {
+      "query_id": "q-tt48-02",
+      "query_text": "Thông tư 48/2026/TT-BXD hiệu lực thi hành từ ngày 01/07/2026 và bãi bỏ Thông tư 81/2014/TT-BGTVT 14/2015/TT-BGTVT",
+      "expected_source_ids": ["vn-bxd-tt-48-2026-transport"],
+      "baggage_type": "both",
+      "country": "VN",
+      "item_group": "vn_regulation_repeal_effective_date"
+    },
+    {
+      "query_id": "q-qd1541-01",
+      "query_text": "dao kéo lưỡi dài trên 6 cm rìu kìm búa dụng cụ lao động bị cấm mang vào khoang hành khách Quyết định 1541/QĐ-CHK",
+      "expected_source_ids": ["vn-caav-qd-1541"],
+      "baggage_type": "cabin",
+      "country": "VN",
+      "item_group": "vn_caav_qd1541_sharp_prohibited"
+    },
+    {
+      "query_id": "q-ct3557-01",
+      "query_text": "quy định an toàn vận chuyển sạc dự phòng power banks 100Wh đến 160Wh trên tàu bay Chỉ thị 3557/CT-CHK",
+      "expected_source_ids": ["vn-caav-ct-3557-lithium"],
+      "baggage_type": "cabin",
+      "country": "VN",
+      "item_group": "vn_caav_ct3557_power_bank"
+    },
+    {
+      "query_id": "q-tt14-01",
+      "query_text": "túi nhựa trong suốt đựng tối đa 10 lọ 100ml chất lỏng 1000ml và túi nhựa an ninh STEB trên chuyến bay quốc tế Thông tư 14/2026/TT-BCA",
+      "expected_source_ids": ["vn-bca-tt-14-2026-avsec"],
+      "baggage_type": "cabin",
+      "country": "VN",
+      "item_group": "vn_bca_tt14_liquid_steb"
+    },
+    {
+      "query_id": "q-nd134-01",
+      "query_text": "định mức hành lý miễn thuế người nhập cảnh rượu từ 20 độ 1,5 lít thuốc lá 200 điếu và tổng trị giá không quá 10.000.000 đồng Nghị định 134/2016/NĐ-CP",
+      "expected_source_ids": ["vn-customs-nd-134-duty-free"],
+      "baggage_type": "both",
+      "country": "VN",
+      "item_group": "vn_customs_nd134_duty_free"
+    },
+    {
+      "query_id": "q-vj-baggage-01",
+      "query_text": "hành lý ký gửi quá khổ tối đa 32kg kích thước 200cm x 119cm x 81cm của Vietjet Air",
+      "expected_source_ids": ["vj-baggage-and-dg-policy"],
+      "baggage_type": "checked",
+      "carrier": "VJ",
+      "country": "VN",
+      "item_group": "vj_oversized_checked"
+    },
+    {
+      "query_id": "q-vj-coc-01",
+      "query_text": "điều lệ vận chuyển hành lý Vietjet Air Article 9 Baggage và Notice of Complaint hành lý ký gửi bị hư hại",
+      "expected_source_ids": ["vj-conditions-of-carriage"],
+      "baggage_type": "checked",
+      "carrier": "VJ",
+      "country": "VN",
+      "item_group": "vj_conditions_of_carriage_checked"
+    }
+  ],
+  "ontology_cases": [
+    {
+      "case_id": "ont-01",
+      "raw_text": "Tôi có pin dự phòng 20.000 mAh và chai nước hoa 100 ml",
+      "expected_categories": ["power_bank_spare_battery", "perfume_cosmetics"]
+    },
+    {
+      "case_id": "ont-02",
+      "raw_text": "sac du phong 10000mah co xach tay duoc khong",
+      "expected_categories": ["power_bank_spare_battery"]
+    },
+    {
+      "case_id": "ont-03",
+      "raw_text": "mang 2 lit nuoc mam trong hanh ly ky gui",
+      "expected_categories": ["liquids_gels_creams"]
+    },
+    {
+      "case_id": "ont-04",
+      "raw_text": "dao roc giay va keo cat mong",
+      "expected_categories": ["sharp_objects"]
+    },
+    {
+      "case_id": "ont-05",
+      "raw_text": "ruou vang 14 do va bia",
+      "expected_categories": ["alcoholic_beverages"]
+    },
+    {
+      "case_id": "ont-06",
+      "raw_text": "hop quet zippo va xang zippo",
+      "expected_categories": ["lighters_fuel"]
+    },
+    {
+      "case_id": "ont-07",
+      "raw_text": "sau rieng va hai san tuoi song",
+      "expected_categories": ["food_biological"]
+    },
+    {
+      "case_id": "ont-08",
+      "raw_text": "xe lan dien va may tro tho cpap",
+      "expected_categories": ["mobility_personal_medical_devices"]
+    },
+    {
+      "case_id": "ont-09",
+      "raw_text": "gay golf va may khoan cam tay",
+      "expected_categories": ["sports_work_equipment"]
+    },
+    {
+      "case_id": "ont-10",
+      "raw_text": "thuoc ke don va kim tiem tieu duong",
+      "expected_categories": ["medicines_medical_supplies"]
+    },
+    {
+      "case_id": "ont-11",
+      "raw_text": "binh xit khu mui va keo xit toc",
+      "expected_categories": ["aerosols_pressurized"]
+    },
+    {
+      "case_id": "ont-12",
+      "raw_text": "may tinh xach tay va flycam",
+      "expected_categories": ["battery_powered_electronics"]
+    },
+    {
+      "case_id": "ont-13",
+      "raw_text": "do vat khong xac dinh abcxyz",
+      "expected_categories": []
+    }
+  ]
+}
