@@ -1,0 +1,42 @@
+{
+  "original_input": {
+    "conversation_id": "retrieval-example",
+    "raw_text": "Tôi muốn ký gửi 5 lít nước mắm đã đóng kín, hãng có chấp nhận không?"
+  },
+  "intent": "check_checked_item",
+  "items": [
+    {
+      "item_id": "sauce",
+      "raw_name": "nước mắm",
+      "normalized_name": "nước mắm",
+      "classifications": [
+        {
+          "category_id": "liquids_gels_creams",
+          "subtype_id": "condiment_liquid",
+          "source": "fixture",
+          "method": "manual",
+          "confidence": 1.0
+        },
+        {
+          "category_id": "food_biological",
+          "source": "fixture",
+          "method": "manual",
+          "confidence": 1.0
+        }
+      ],
+      "liquid": {"total_volume_ml": {"state": "provided", "value": 5000}},
+      "packaging": {"sealed": {"state": "provided", "value": true}}
+    }
+  ],
+  "trip": {
+    "segments": [
+      {
+        "segment_id": "domestic",
+        "departure_date": "2026-12-20",
+        "origin": {"airport": "HAN", "country": "VN"},
+        "destination": {"airport": "SGN", "country": "VN"},
+        "operating_carrier": "VJ"
+      }
+    ]
+  }
+}

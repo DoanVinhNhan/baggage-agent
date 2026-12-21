@@ -7,4 +7,5 @@ Xem [mô hình dữ liệu nội bộ](domain-models.md) để chạy unit test,
 - Phạm vi và đầu ra: `assignment.md`.
 - Cách bắt đầu và quy ước bàn giao: `guide.md`.
 - Tài liệu nên đọc và vùng làm việc thường xuyên: `access-scope.md`.
+- Xem [hướng dẫn truy xuất](retrieval-planning.md) để kiểm tra các truy vấn, đoạn tài liệu và thông tin còn thiếu theo từng vật và từng chặng.
 
