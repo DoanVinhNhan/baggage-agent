@@ -1,63 +1,64 @@
-# Chuẩn hóa câu nhập về hành lý
+# Đọc câu hành lý bằng LLM
 
-[InputNormalizer](../../src/flight_baggage_agent/domain/services/input_normalizer.py) nhận một lượt `AgentInput` và trả về `NormalizedInput` theo [mô hình nghiệp vụ](domain-models.md). Ứng dụng có thể khởi tạo bộ chuẩn hóa một lần cho mỗi phiên bản danh mục. Từng lượt xử lý chỉ dùng dữ liệu trong bộ nhớ.
+[InputNormalizer](../../src/flight_baggage_agent/application/orchestrators/input_normalizer.py) gửi một lượt nhập cho mô hình ngôn ngữ. Mỗi lượt dùng một yêu cầu tạo dữ liệu có cấu trúc. Câu gốc được giữ nguyên, kể cả dấu câu, cách viết đơn vị và các cụm phủ định.
 
-## Chạy thử
+## Ba skill nghiệp vụ
 
-Trong môi trường Python đã cài dự án, chạy ví dụ sau từ thư mục gốc.
+Ứng dụng nạp cả ba file khi khởi tạo bộ xử lý. Mỗi file là hướng dẫn bằng tiếng Việt trong chỉ dẫn hệ thống của cùng một model. Khi sửa file, khởi tạo lại bộ xử lý để nhận nội dung mới.
+
+| Skill | Việc cần kiểm tra |
+| --- | --- |
+| [Phân loại hành lý](../../src/flight_baggage_agent/application/skills/classify-baggage-items/SKILL.md) | Xác định ý định, vật, kiện và nhãn theo danh mục đi kèm. |
+| [Chuẩn hóa đơn vị](../../src/flight_baggage_agent/application/skills/normalize-baggage-units/SKILL.md) | Xác định chủ thể của số đo, đổi đơn vị và giữ cụm trích nguyên văn. |
+| [Kiểm tra dữ kiện](../../src/flight_baggage_agent/application/skills/verify-baggage-input/SKILL.md) | Phân biệt dữ kiện, giả định, phủ định và thông tin cần làm rõ. |
+
+Ví dụ, với “Vali xách tay 7 kg đựng laptop nặng 2 kg, pin dự phòng đã bỏ ra rồi”, kết quả mong đợi gồm một kiện 7 kg và một laptop 2 kg. Pin đã bỏ ra nên không có trong danh sách kiểm tra.
+
+## Phạm vi dữ liệu
+
+Ứng dụng cung cấp mã nhóm, tên nhóm và nhóm con từ [danh mục hiện có](../../data/processed/ontology/ontology_v0.json). LLM đọc trực tiếp câu người dùng và tự chọn nhãn. Không có bước chạy regex trước model, gọi hàm bên ngoài hay chuyển sang bộ phân tích khác khi model lỗi.
+
+Lệnh gọi gửi câu gốc, ngôn ngữ và gợi ý ý định nếu có. Mã hội thoại cùng hồ sơ hành khách và hành trình do ứng dụng truyền riêng được giữ cục bộ. Câu gốc có thể chứa dữ liệu cá nhân. Chỉ sử dụng câu thử nghiệm phù hợp với dịch vụ đã cấu hình.
+
+Ứng dụng gắn lại dữ liệu gốc và kiểm tra [NormalizedInput](domain-models.md), trích dẫn nguyên văn, mã danh mục và liên kết giữa vật và kiện. Các kiểm tra này không bảo đảm model đã hiểu đúng ngữ nghĩa hay đổi đúng mọi số đo. Khi thiếu khóa, lỗi kết nối hoặc đầu ra sai cấu trúc, lớp gọi nhận `ModelError`. Không dùng kết quả lỗi để truy xuất hay suy ra kết luận vận chuyển.
+
+## Chạy thử tại thư mục gốc
+
+Đặt `GEMINI_API_KEY` trong môi trường chạy. Có thể đổi model qua `GEMINI_INPUT_MODEL`. Mặc định dùng `gemini-3.6-flash` cho bước đọc câu. Cấu hình embedding của bước tìm nguồn độc lập với lựa chọn này.
+
+Lệnh sau in nguyên `NormalizedInput` dưới dạng JSON, gồm cả câu gốc. Thêm `--raw` trước câu hỏi để xem văn bản do model sinh ra trước khi kiểm tra. Mỗi lần chạy gửi đúng một yêu cầu. Nên dùng câu thử nghiệm vì đầu ra có thể chứa thông tin người dùng.
+
+```bash
+uv run python scripts/dev/inspect_input.py 'Vali xách tay 7 kg đựng laptop nặng 2 kg, pin dự phòng đã bỏ ra rồi.'
+```
+
+Để tích hợp vào Python, khởi tạo bộ xử lý một lần và gọi cho từng câu.
 
 ```python
 from pathlib import Path
 from flight_baggage_agent.domain.models.input import AgentInput
-from flight_baggage_agent.domain.services import InputNormalizer
-from flight_baggage_agent.knowledge.ontology import OntologyMatcher
+from flight_baggage_agent.interfaces.cli.input_normalizer import build_normalizer
 
-catalog = OntologyMatcher.from_json(Path("data/processed/ontology/ontology_v0.json"))
-normalizer = InputNormalizer(catalog)
+normalize = build_normalizer(Path("data/processed/ontology/ontology_v0.json"))
 turn = AgentInput(
-    conversation_id="example",
-    raw_text="Vali xách tay có pin dự phòng 20.000 mAh, nước hoa 75 ml và kéo lưỡi 8 cm",
+    conversation_id="demo",
+    raw_text="Vali xách tay 7 kg đựng laptop nặng 2 kg, pin dự phòng đã bỏ ra rồi.",
 )
-result = normalizer.normalize(turn)
-print(result.intent)
-for item in result.items:
-    print(item.item_id, item.raw_name, [c.category_id for c in item.classifications])
-for gap in normalizer.missing_information(result):
-    print(gap.item_id, gap.baggage_id, gap.attribute_name)
+result = normalize.normalize(turn)
+print(result.intent, [item.raw_name for item in result.items])
 ```
-
-Ý định của lượt này là `check_cabin_baggage`. Kiện `bag-1` chứa ba vật. Khối lượng và kích thước của kiện vẫn chưa biết.
-
-| Vật | Dữ kiện đọc được | Dữ kiện còn thiếu có thể liên quan |
-| --- | --- | --- |
-| `item-1` · Pin dự phòng | Điện lượng 20.000 mAh | Năng lượng Wh, điện áp V |
-| `item-2` · Nước hoa | Dung tích chai 75 ml | Số chai |
-| `item-3` · Kéo | Lưỡi dài 8 cm | Lưỡi đã được bọc hay chưa |
-
-## Cách dùng kết quả
-
-`original_input` giữ nguyên văn bản và bối cảnh người dùng đã cung cấp. Các số đo giữ cả giá trị đã đổi đơn vị lẫn cụm gốc ở `raw_value`. Tên, số lượng và thông số được gắn theo từng lần xuất hiện, kể cả khi hai vật cùng loại. ID vật và kiện được đánh theo thứ tự trong một lượt. Lớp quản lý hội thoại cần đối chiếu lại ID khi người dùng sửa danh sách ở lượt sau.
-
-`intent` phân biệt một vật với cả hành lý và phân biệt xách tay với ký gửi. Ứng dụng có thể truyền `intent_hint` nếu đã biết phạm vi từ giao diện. Khi câu hỏi mâu thuẫn với gợi ý hoặc nhắc cả hai loại hành lý, ý định chung để trống. Vị trí của từng vật vẫn được giữ nếu câu nêu rõ.
-
-`classifications` có thể chứa nhiều nhóm. Chẳng hạn, nước mắm liên quan đến chất lỏng và thực phẩm. Mỗi nhãn có nguồn, phương pháp nhận diện và điểm tin cậy theo quy ước. Điểm này chưa được hiệu chỉnh thành xác suất. Tên lạ giữ nguyên ở `raw_name` với danh sách nhóm rỗng. Tên nghi viết sai có thể nhận nhãn tạm và cờ `needs_confirmation`.
-
-`unresolved_mentions` giữ cụm chưa xác định hoặc số đo mâu thuẫn. Với “kéo 8 cm”, hệ thống giữ “8 cm” để làm rõ chiều dài lưỡi hay chiều dài toàn bộ. Với “pin dự phòng 20.000 mAh”, năng lượng Wh vẫn chưa biết.
-
-`missing_information(result)` liệt kê các dữ kiện chưa biết có thể liên quan dựa trên danh mục và các thuộc tính đã có trong mô hình. Mỗi dữ kiện trỏ về vật hoặc kiện tương ứng nếu có. Việc chọn câu hỏi cho hành khách phụ thuộc vào quy định cần đối chiếu. Tránh hỏi toàn bộ danh sách.
-
-## Phạm vi và giới hạn
-
-Bộ chuẩn hóa đọc tên chuẩn, bí danh, nhóm con và thuộc tính từ `matcher.spec` qua một giao diện trong lớp domain. Cách này giữ riêng từng lần xuất hiện của cùng một loại vật. Các tên bổ sung chỉ gắn với ID có trong danh mục được truyền vào. Lớp domain không đọc tệp, gọi mô hình ngôn ngữ, tìm tài liệu hay kết luận hành khách được mang vật nào.
-
-Văn bản được tách bằng từ khóa, dấu phân cách và các mẫu tiếng Việt. Câu lược bỏ tên vật, thiếu dấu phân cách hoặc có nhiều cách hiểu có thể cần xác nhận. Phần nhận diện hành trình chỉ hỗ trợ một số địa danh, Vietnam Airlines, Vietjet Air, số hiệu VN/VJ và ngày theo dạng ngày/tháng/năm. Hành trình và thông tin hành khách đã được ứng dụng cung cấp được ưu tiên nguyên trạng. Việc nhắc tên một hãng chưa đủ để xác định hãng khai thác.
 
 ## Kiểm thử
 
+Bộ kiểm thử ngoại tuyến dùng phản hồi giả lập để kiểm tra dữ liệu gửi đi, số lần gọi, xử lý lỗi và đầu ra. Chạy từ thư mục gốc với nhóm phụ thuộc `dev`.
+
 ```bash
-uv run --extra dev python -m pytest -q tests/unit/domain/test_input_normalizer.py
+uv run --extra dev python -m pytest -q tests/unit/application/test_input_skills.py
 ```
 
-[Bộ 32 câu](../../data/eval/domain/input-normalization-v1.json) giữ nguyên mã và câu hỏi từ bộ đánh giá truy xuất. Mỗi ca so sánh ý định, danh sách vật, nhóm và nhóm con, cùng các trường được nêu trong `expect`. Hai câu `cabin-item-002` và `cabin-item-006` có nhãn xách tay trong bộ truy xuất nhưng lời hỏi chưa nói rõ loại hành lý. Khi chỉ đưa câu chữ vào, kết quả mong đợi là ý định chưa xác định. Nhãn có sẵn chỉ được sử dụng khi ứng dụng chủ động truyền gợi ý.
+Lệnh dưới gửi từng câu trong [bộ 32 câu](../../data/eval/domain/input-normalization-v1.json) tới Gemini. Đáp án chỉ dùng sau khi nhận kết quả. Mỗi lần chạy có thể phát sinh phí. Bỏ bộ lọc `-k test_free_text_regression` để chạy thêm các ca phủ định, giả định, nhầm đơn vị và nhiều kiện.
 
-[Các test bổ sung](../../tests/unit/domain/test_input_normalizer.py) kiểm tra câu không dấu, số đo trùng và mâu thuẫn, nhiều kiện, từ chưa phân loại, danh mục thay thế và dữ kiện còn thiếu. Khi mở rộng danh mục, cập nhật bảng `classifications` trong bộ mẫu và thêm tình huống phân biệt cách hiểu cũ với cách hiểu mới.
+```bash
+RUN_BAGGAGE_LLM_EVAL=1 uv run --extra dev python -m pytest -q \
+  tests/integration/input/test_llm_normalization.py -k test_free_text_regression
+```

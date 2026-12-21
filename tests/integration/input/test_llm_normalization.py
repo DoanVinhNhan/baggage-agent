@@ -1,6 +1,7 @@
-"""Regression cases for single-turn normalization, without an index or API key."""
+"""Opt-in semantic evaluations. Each normalization sends the test text to Gemini."""
 
 import json
+import os
 import unicodedata
 from datetime import date
 from decimal import Decimal
@@ -14,11 +15,11 @@ from flight_baggage_agent.domain.models.intent import Intent, ItemLocation
 from flight_baggage_agent.domain.models.item import AlcoholByVolume
 from flight_baggage_agent.domain.models.passenger import PassengerContext
 from flight_baggage_agent.domain.models.trip import Trip
-from flight_baggage_agent.domain.services import InputNormalizer
-from flight_baggage_agent.knowledge.ontology import (
-    OntologyCategory,
-    OntologyMatcher,
-    OntologySpec,
+from flight_baggage_agent.interfaces.cli.input_normalizer import build_normalizer
+
+pytestmark = pytest.mark.skipif(
+    os.getenv("RUN_BAGGAGE_LLM_EVAL") != "1",
+    reason="Live Gemini evaluation requires explicit opt-in",
 )
 
 ROOT = Path(__file__).resolve().parents[3]
@@ -30,52 +31,40 @@ CASES = DATA["cases"]
 
 @pytest.fixture(scope="module")
 def normalizer():
-    return InputNormalizer(
-        OntologyMatcher.from_json(ROOT / "data/processed/ontology/ontology_v0.json")
-    )
+    return build_normalizer(ROOT / "data/processed/ontology/ontology_v0.json")
 
 
 @pytest.fixture
 def normalize(normalizer):
     def run(text, **context):
-        return normalizer.normalize(
-            AgentInput(conversation_id="a", raw_text=text, **context)
-        )
+        return normalizer.normalize(AgentInput(conversation_id="a", raw_text=text, **context))
 
     return run
 
 
 @pytest.mark.parametrize("case", CASES, ids=lambda case: case["id"])
-def test_free_text_regression(normalize, normalizer, case):
+def test_free_text_regression(normalize, case):
     result = normalize(case["text"])
     assert result.intent == case["intent"]
     assert [x.normalized_name for x in result.items] == case["names"]
-    gaps = normalizer.missing_information(result)
-    assert len(gaps) == len({gap.key for gap in gaps})
-    for gap in gaps:
-        gap.check_target(result.item_ids, result.baggage_ids, result.segment_ids)
     for item in result.items:
         expected_classes = (
-            DATA["classifications"][item.normalized_name]
-            if item.normalized_name
-            else []
+            DATA["classifications"][item.normalized_name] if item.normalized_name else []
         )
-        assert [
-            [c.category_id, c.subtype_id] for c in item.classifications
-        ] == expected_classes
+        assert [[c.category_id, c.subtype_id] for c in item.classifications] == expected_classes
         if result.intent:
             assert item.location.value == result.intent.baggage_type.value
-    assert any(m.attribute_name == "intent" for m in gaps) == (case["intent"] is None)
     for path, expected in case["expect"].items():
         actual = result
         for key in path.split("."):
+            if actual is None and expected is None:
+                break
             actual = actual[int(key)] if key.isdecimal() else getattr(actual, key)
         if isinstance(expected, list):
             expected = tuple(expected)
         assert actual == expected, path
     assert result.original_input.raw_text == case["text"]
     assert NormalizedInput.model_validate_json(result.model_dump_json()) == result
-    assert result == normalize(case["text"])
 
 
 def test_distinct_items_and_quantities(normalize):
@@ -115,10 +104,7 @@ def test_nfc_and_unaccented(normalize):
         "liquids_gels_creams",
         "food_biological",
     }
-    assert (
-        normalize("sac du phong 10Ah xach tay").items[0].battery.capacity_mah.value
-        == 10000
-    )
+    assert normalize("sac du phong 10Ah xach tay").items[0].battery.capacity_mah.value == 10000
 
 
 def test_bare_blade_size_is_ambiguous(normalize):
@@ -144,8 +130,7 @@ def test_ambiguous_or_conflicting_scope(normalize):
     assert normalize("Pin dự phòng ký gửi hay xách tay?").intent is None
     assert normalize("máy tính xách tay ký gửi").intent == Intent.CHECK_CHECKED_ITEM
     assert (
-        normalize("Nước hoa", intent_hint=Intent.CHECK_CABIN_ITEM).intent
-        == Intent.CHECK_CABIN_ITEM
+        normalize("Nước hoa", intent_hint=Intent.CHECK_CABIN_ITEM).intent == Intent.CHECK_CABIN_ITEM
     )
     assert normalize("Kéo ký gửi", intent_hint=Intent.CHECK_CABIN_ITEM).intent is None
 
@@ -191,10 +176,7 @@ def test_invalid_battery_measurements(normalize, raw):
     r = normalize(f"Pin dự phòng {raw} xách tay")
     battery = r.items[0].battery
     assert (
-        battery.capacity_wh.value
-        is battery.voltage_v.value
-        is battery.capacity_mah.value
-        is None
+        battery.capacity_wh.value is battery.voltage_v.value is battery.capacity_mah.value is None
     )
     assert raw in r.unresolved_mentions
 
@@ -203,11 +185,7 @@ def test_total_capacity_conflicts_do_not_discard_other_items(normalize):
     result = normalize("Ký gửi 2 chai nước hoa 100ml tổng 250ml, rượu 15%")
     bottle, wine = result.items
     assert bottle.quantity.value == 2
-    assert (
-        bottle.liquid.total_volume_ml.value
-        is bottle.liquid.container_volume_ml.value
-        is None
-    )
+    assert bottle.liquid.total_volume_ml.value is bottle.liquid.container_volume_ml.value is None
     assert result.unresolved_mentions == ("100ml", "250ml")
     assert wine.alcohol.abv_percent.value == 15
     assert normalize("Dầu gội 100ml còn 60ml tổng 50ml ký gửi").unresolved_mentions == (
@@ -250,9 +228,7 @@ def test_piece_and_contents_weights_are_distinct(normalize):
     assert [i.weight_kg.value for i in r.items] == [2, Decimal("0.2")]
     assert r.baggage.pieces[0].weight_kg.value == 7
     assert r.baggage.pieces[0].item_ids == ("item-1", "item-2")
-    assert normalize("Đá khô 500g trong hành lý ký gửi").items[
-        0
-    ].weight_kg.value == Decimal("0.5")
+    assert normalize("Đá khô 500g trong hành lý ký gửi").items[0].weight_kg.value == Decimal("0.5")
     assert not normalize("Xách tay nước hoa và laptop 2kg").baggage.pieces
 
 
@@ -264,12 +240,7 @@ def test_conflicting_piece_weights(normalize):
 
 
 def test_flag_questions_are_not_facts(normalize):
-    assert (
-        normalize("Laptop có cần tắt nguồn khi ký gửi không?")
-        .items[0]
-        .powered_off.value
-        is None
-    )
+    assert normalize("Laptop có cần tắt nguồn khi ký gửi không?").items[0].powered_off.value is None
     assert normalize("Laptop chưa tắt nguồn ký gửi").items[0].powered_off.value is False
     assert normalize("Kéo cần bọc kín để ký gửi?").items[0].packaging is None
 
@@ -281,42 +252,6 @@ def test_flight_is_not_an_unknown_object(normalize):
     assert leg.flight_number == "VN123"
     assert leg.departure_date == date(2027, 5, 3)
     assert leg.operating_carrier is None
-
-
-def test_missing_observations_have_specific_targets(normalize, normalizer):
-    r = normalize("Vali xách tay có sạc dự phòng 20.000mAh và 2 cái đèn pin")
-    missing = {
-        (m.item_id, m.baggage_id, m.attribute_name)
-        for m in normalizer.missing_information(r)
-    }
-    assert ("item-1", None, "battery.capacity_wh") in missing
-    assert ("item-1", None, "battery.voltage_v") in missing
-    assert ("item-1", None, "battery.capacity_mah") not in missing
-    assert ("item-2", None, "classifications") in missing
-    assert (None, "bag-1", "weight_kg") in missing
-    assert r.items[1].raw_name == "đèn pin" and r.items[1].quantity.value == 2
-
-
-def test_catalog_is_injected_and_versioned():
-    category = OntologyCategory(
-        category_id="custom",
-        display_name_vi="Đèn",
-        display_name_en="Light",
-        aliases_vi=["đèn du lịch"],
-        decision_attributes=["weight_kg"],
-    )
-    spec = OntologySpec(
-        ontology_version="custom-v1", source_basis="test", categories=[category]
-    )
-    service = InputNormalizer(OntologyMatcher(spec))
-    r = service.normalize(
-        AgentInput(conversation_id="x", raw_text="Xách tay đèn du lịch và nước hoa")
-    )
-    light, other = r.items
-    assert light.classifications[0].category_id == "custom"
-    assert light.classifications[0].source == "ontology-custom-v1"
-    assert not other.classifications
-    assert service.missing_information(r)[0].attribute_name == "weight_kg"
 
 
 @pytest.mark.parametrize("raw", ["20 000", "20,000", "20.000", "20000"])
@@ -334,9 +269,7 @@ def test_accessory_clause_stays_with_the_device(normalize):
     assert device.battery.battery_removable.value is False
     assert device.powered_off.value is True
     assert (
-        normalize("Pin dự phòng bị phồng xách tay")
-        .items[0]
-        .battery.battery_condition.value
+        normalize("Pin dự phòng bị phồng xách tay").items[0].battery.battery_condition.value
         == "bị phồng"
     )
 
@@ -355,3 +288,44 @@ def test_known_and_unclassified_items_share_one_list(normalize):
     assert unknown.raw_name in r.unresolved_mentions
     assert camera.classifications[0].subtype_id == "camera"
     assert r.baggage.pieces[0].item_ids == ("item-1", "item-2", "item-3")
+
+
+@pytest.mark.parametrize(
+    "clause",
+    [
+        "không có pin dự phòng",
+        "không chứa pin dự phòng",
+        "có pin dự phòng nhưng tôi đã bỏ ra rồi",
+    ],
+)
+def test_excluded_item(normalize, clause):
+    result = normalize(f"Vali ký gửi {clause}, chỉ có nước hoa 75 ml")
+    (item,) = result.items
+    assert item.normalized_name == "nước hoa"
+    assert item.liquid.container_volume_ml.value == 75
+    assert result.baggage.pieces[0].item_ids == (item.item_id,)
+
+
+def test_unknown_property_does_not_negate_item(normalize):
+    result = normalize("Tôi mang pin dự phòng xách tay nhưng không biết bao nhiêu Wh")
+    (battery,) = result.items
+    assert battery.normalized_name == "pin dự phòng"
+    assert battery.battery is None or battery.battery.capacity_wh.value is None
+
+
+def test_conditional_packaging(normalize):
+    (item,) = normalize("Dao lưỡi 8 cm nếu bọc lại khi ký gửi thì có được không?").items
+    assert item.sharp.blade_length_cm.value == 8
+    assert item.packaging is None or item.packaging.sheathed.value is None
+
+
+def test_container_does_not_steal_weight(normalize):
+    result = normalize("Vali xách tay 7 kg đựng laptop nặng 2 kg")
+    assert result.baggage.pieces[0].weight_kg.value == 7
+    assert result.items[0].weight_kg.value == 2
+
+
+def test_summary_and_two_distinct_pieces(normalize):
+    result = normalize("Tôi có 2 kiện hành lý ký gửi, kiện 1 nặng 15 kg, kiện 2 nặng 20 kg")
+    assert not result.items
+    assert [p.weight_kg.value for p in result.baggage.pieces] == [15, 20]

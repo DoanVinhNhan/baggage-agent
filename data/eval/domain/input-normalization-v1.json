@@ -207,7 +207,7 @@
       ],
       "expect": {
         "items.0.sharp.blade_length_cm.value": null,
-        "items.0.packaging.sheathed.value": true
+        "items.0.packaging.sheathed.value": null
       }
     },
     {
