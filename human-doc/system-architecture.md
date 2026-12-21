@@ -6,13 +6,10 @@
 Ứng dụng / API / Broker worker
             |
             v
-Tiếp nhận và chuẩn hóa đầu vào
+LLM đọc câu gốc theo ba skill về hành lý
             |
             v
-Phân giải hành trình, loại hành lý, ý định
-            |
-            v
-Nhận dạng vật phẩm và xác định dữ liệu còn thiếu
+Kiểm tra cấu trúc, mã nhóm và liên kết vật với kiện
             |
             +------> Hỏi tăng dần
             |
@@ -39,9 +36,9 @@ Nhận văn bản, ảnh, thông tin chuyến bay; quản lý hội thoại; hi�
 
 Nhận dạng ý định, quản lý trạng thái phiên, gọi các công cụ nghiệp vụ và quyết định khi nào cần hỏi thêm.
 
-### Item normalizer
+### Đọc câu nhập bằng LLM
 
-Giữ nguyên tên gốc, chuẩn hóa cách viết và đơn vị, tách nhiều vật trong một câu, đối sánh ontology và yêu cầu người dùng xác nhận khi mơ hồ.
+Trong một lượt gọi, LLM đọc câu gốc cùng ba [skill nghiệp vụ](nhan-domain/input-normalization.md) để xác định mục đích, hành trình, vật phẩm, số đo và dữ kiện cần làm rõ. Ứng dụng kiểm tra cấu trúc trước khi bàn giao cho bước truy xuất.
 
 ### Trip resolver
 

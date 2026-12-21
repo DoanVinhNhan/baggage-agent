@@ -1,8 +1,9 @@
 """A distinct item or a homogeneous group with the same attributes."""
 
-from typing import Self
+from decimal import Decimal
+from typing import Annotated, Literal, Self
 
-from pydantic import model_validator
+from pydantic import Field, model_validator
 
 from .attribute import (
     Charge,
@@ -11,9 +12,11 @@ from .attribute import (
     Flag,
     Length,
     LiquidAmount,
+    Measurement,
     Quantity,
     Voltage,
     Volume,
+    Weight,
 )
 from .base import DomainModel, RawText, Text, unique_ids
 from .category import ItemClassification
@@ -44,7 +47,9 @@ class LiquidProperties(DomainModel):
             raise ValueError("actual content exceeds container capacity")
         total = self.total_volume_ml.value
         if actual is not None and total is not None and total < actual:
-            raise ValueError("total content cannot be less than one container's content")
+            raise ValueError(
+                "total content cannot be less than one container's content"
+            )
         return self
 
 
@@ -69,12 +74,24 @@ class PackagingProperties(DomainModel):
     accidental_activation_prevented: Flag = Flag()
 
 
+class AlcoholByVolume(Measurement):
+    value: Annotated[Decimal, Field(ge=0, le=100)] | None = None
+    unit: Literal["%"] = "%"
+
+
+class AlcoholProperties(DomainModel):
+    abv_percent: AlcoholByVolume = AlcoholByVolume()
+
+
 class Item(DomainModel):
     item_id: Text
     raw_name: RawText
     normalized_name: Text | None = None
     classifications: tuple[ItemClassification, ...] = ()
     quantity: Quantity = Quantity()
+    weight_kg: Weight = Weight()
+    powered_off: Flag = Flag()
+    alcohol: AlcoholProperties | None = None
     location: ItemLocation | None = None
     battery: BatteryProperties | None = None
     liquid: LiquidProperties | None = None
