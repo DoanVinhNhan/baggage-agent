@@ -42,6 +42,11 @@ class EvidenceNeed(Target):
     need_id: Text
     purpose: Text
     queries: tuple[SearchQuery, ...] = Field(min_length=1)
+    broader_query: SearchQuery | None = None
+
+    @property
+    def all_queries(self) -> tuple[SearchQuery, ...]:
+        return self.queries + (self.broader_query,) if self.broader_query else self.queries
 
 
 class RetrievalPlan(DomainModel):
@@ -52,10 +57,15 @@ class RetrievalPlan(DomainModel):
     def check_links(self) -> Self:
         context = self.normalized_input
         unique_ids(tuple(n.need_id for n in self.needs), "need_id")
-        unique_ids(tuple(q.query_id for n in self.needs for q in n.queries), "query_id")
+        unique_ids(tuple(q.query_id for n in self.needs for q in n.all_queries), "query_id")
         for need in self.needs:
             need.check_target(context.item_ids, context.baggage_ids, context.segment_ids)
-            for query in need.queries:
+            for query in need.all_queries:
                 if context.intent and query.baggage_type != context.intent.baggage_type:
                     raise ValueError("search scope conflicts with intent")
+            if need.broader_query:
+                excluded = {"query_id", "query_text"}
+                filters = need.queries[0].model_dump(exclude=excluded)
+                if need.broader_query.model_dump(exclude=excluded) != filters:
+                    raise ValueError("broader query cannot change search filters")
         return self

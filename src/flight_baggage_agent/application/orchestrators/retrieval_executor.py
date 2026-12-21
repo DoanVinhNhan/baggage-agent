@@ -57,18 +57,25 @@ class RetrievalResult(DomainModel):
         return tuple(by_id[eid].model_copy(update=target) for eid in ids)
 
 
-def execute_plan(plan: RetrievalPlan, retriever: Retriever) -> RetrievalResult:
+def execute_plan(
+    plan: RetrievalPlan, retriever: Retriever, *, broaden_empty: bool = False
+) -> RetrievalResult:
     # Never share responses across different filters, limits or conversations.
-    cache: dict[str, SearchResponse] = {}
+    cache: dict[tuple[str, str], SearchResponse] = {}
     pool: dict[str, Evidence] = {}
     by_chunk: dict[str, Evidence] = {}
     traces = []
     for need in plan.needs:
-        for query in need.queries:
-            key = query.model_dump_json(exclude={"query_id"})
+        found = False
+        for query in need.all_queries:
+            if query == need.broader_query and (found or not broaden_empty):
+                continue
+            text_key = " ".join(query.query_text.casefold().split())
+            key = query.model_dump_json(exclude={"query_id", "query_text"}), text_key
             if key not in cache:
                 cache[key] = retriever.search(query)
             response = cache[key]
+            found = found or bool(response.hits)
             ids = []
             for hit in response.hits:
                 if hit.baggage_scope not in ("both", query.baggage_type):

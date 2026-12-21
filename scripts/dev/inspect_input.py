@@ -4,6 +4,10 @@ import argparse
 import json
 from pathlib import Path
 
+from flight_baggage_agent.application.orchestrators.retrieval_planner import (
+    PlanningError,
+    RetrievalPlanner,
+)
 from flight_baggage_agent.application.ports.language_model import ModelError
 from flight_baggage_agent.domain.models.input import AgentInput
 from flight_baggage_agent.infrastructure.llm.gemini import (
@@ -51,9 +55,14 @@ def main() -> None:
         action="store_true",
         help="In câu trả lời gốc, hoặc toàn bộ nội dung sẽ gửi nếu kèm --dry-run.",
     )
+    parser.add_argument(
+        "--with-queries",
+        action="store_true",
+        help="Thêm skill viết truy vấn và in kế hoạch đã kiểm tra.",
+    )
     args = parser.parse_args()
-    if args.check and (args.text is not None or args.raw or args.dry_run):
-        parser.error("Dùng --check riêng, không kèm câu hỏi, --raw hoặc --dry-run.")
+    if args.check and (args.text is not None or args.raw or args.dry_run or args.with_queries):
+        parser.error("Dùng --check riêng.")
     if not args.check and not (args.text or "").strip():
         parser.error("Cần nhập một câu hỏi.")
     try:
@@ -65,14 +74,16 @@ def main() -> None:
         turn = AgentInput(conversation_id="cli", raw_text=args.text)
         if args.dry_run:
             preview = build_normalizer(ONTOLOGY, model=OfflinePreview(raw=args.raw))
-            print(preview.generate(turn))
+            print(preview.generate(turn, with_queries=args.with_queries))
             return
         service = build_normalizer(ONTOLOGY)
         if args.raw:
-            print(service.generate(turn))
+            print(service.generate(turn, with_queries=args.with_queries))
+        elif args.with_queries:
+            print(RetrievalPlanner().plan_turn(turn, service).model_dump_json(indent=2))
         else:
             print(service.normalize(turn).model_dump_json(indent=2))
-    except (ModelError, OSError) as exc:
+    except (ModelError, OSError, PlanningError) as exc:
         parser.exit(1, f"{exc}\n")
 
 

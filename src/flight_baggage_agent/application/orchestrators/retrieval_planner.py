@@ -2,8 +2,17 @@
 
 from dataclasses import dataclass
 
+from flight_baggage_agent.application.orchestrators.input_normalizer import (
+    InputNormalizer,
+)
+from flight_baggage_agent.application.ports.language_model import InvalidExtraction
+from flight_baggage_agent.application.queries.generated_queries import (
+    QueryDraft,
+    searchable,
+    validate_drafts,
+)
 from flight_baggage_agent.application.queries.retrieval_terms import Topic, item_terms
-from flight_baggage_agent.domain.models.input import NormalizedInput
+from flight_baggage_agent.domain.models.input import AgentInput, NormalizedInput
 from flight_baggage_agent.domain.models.intent import BaggageType, ItemLocation
 from flight_baggage_agent.domain.models.item import Item
 from flight_baggage_agent.domain.models.retrieval import (
@@ -73,35 +82,95 @@ class _LegSearches:
             route = "nội địa" if origin == arrival else "quốc tế"
         vi, en = _SCOPE[self.kind]
         text = " ".join(filter(None, (subject, topic.vi, vi, route, topic.en, en)))
+        self.append(
+            topic.purpose,
+            (text,),
+            item_id=item_id,
+            baggage_id=baggage_id,
+            categories=categories,
+            destination=destination,
+        )
+
+    def append(
+        self,
+        purpose: str,
+        texts: tuple[str, ...],
+        *,
+        item_id: str | None = None,
+        baggage_id: str | None = None,
+        categories: tuple[DocumentCategory, ...] | None = None,
+        destination: str | None = None,
+        broader: str | None = None,
+    ) -> None:
+        leg = self.leg
+        origin = leg.origin.country if leg and leg.origin else None
         index = len(self.needs) + 1
         if categories is None:
             categories = _GENERAL + _POLICY if self.operator else _GENERAL
-        query = SearchQuery(
-            query_id=f"query-{index}",
-            query_text=text,
-            baggage_type=self.kind,
-            carrier=self.operator if "airline_policy" in categories else None,
-            country=destination or origin,
-            flight_date=leg.departure_date if leg else None,
-            doc_categories=categories,
-            top_k=self.top_k,
-        )
+
+        def query(text: str, suffix: str) -> SearchQuery:
+            return SearchQuery(
+                query_id=f"query-{index}{suffix}",
+                query_text=text,
+                baggage_type=self.kind,
+                carrier=self.operator if "airline_policy" in categories else None,
+                country=destination or origin,
+                flight_date=leg.departure_date if leg else None,
+                doc_categories=categories,
+                top_k=self.top_k,
+            )
+
         self.needs.append(
             EvidenceNeed(
                 need_id=f"need-{index}",
-                purpose=topic.purpose,
+                purpose=purpose,
                 item_id=item_id,
                 baggage_id=baggage_id,
                 segment_id=leg.segment_id if leg else None,
-                queries=(query,),
+                queries=tuple(
+                    query(text, f"-{i}" if len(texts) > 1 else "")
+                    for i, text in enumerate(texts, 1)
+                ),
+                broader_query=query(broader, "-broader") if broader else None,
             )
         )
 
+    def generated(self, draft: QueryDraft, *, transfer: bool, destination: str | None) -> None:
+        purpose = draft.purpose
+        if (purpose == "transit" and not transfer) or (purpose == "import" and not destination):
+            return
+        categories = None
+        if purpose in {"airline_policy", "allowance", "piece_limits", "infant"}:
+            categories = _POLICY
+        elif purpose in {"import", "transit"}:
+            categories = _LOCAL
+        self.append(
+            purpose,
+            (draft.vi, draft.en),
+            item_id=draft.item_id,
+            baggage_id=draft.baggage_id,
+            categories=categories,
+            destination=destination if purpose == "import" else None,
+            broader=draft.broader,
+        )
+
+    def unscoped_policies(self, drafts: tuple[QueryDraft, ...]) -> None:
+        # Without an operator, the general search excludes airline documents.
+        # Reuse one model-written pair under the isolated policy filter if omitted.
+        covered = {d.item_id for d in drafts if d.purpose == "airline_policy"}
+        for draft in drafts:
+            if (
+                not draft.item_id
+                or draft.item_id in covered
+                or draft.purpose in {"transit", "import"}
+            ):
+                continue
+            covered.add(draft.item_id)
+            self.append(
+                "airline_policy", (draft.vi, draft.en), item_id=draft.item_id, categories=_POLICY
+            )
+
     def item(self, item: Item, *, with_infant: bool, import_country: str | None) -> None:
-        if item.location is not None:
-            checked = item.location == ItemLocation.CHECKED
-            if checked != (self.kind == BaggageType.CHECKED):
-                raise PlanningError(f"Vị trí của {item.item_id} khác loại hành lý cần kiểm tra.")
         subject, topics = item_terms(item, with_infant=with_infant)
         if subject:
             carriage = Topic("carriage", "điều kiện vận chuyển", "restrictions")
@@ -168,7 +237,15 @@ class RetrievalPlanner:
 
     top_k: int = 5
 
-    def plan(self, context: NormalizedInput) -> RetrievalPlan:
+    def plan_turn(self, request: AgentInput, normalizer: InputNormalizer) -> RetrievalPlan:
+        """Primary path for text. Never retry or substitute template queries on errors."""
+        context, drafts = normalizer.normalize_with_queries(request)
+        return self.plan(context, drafts=drafts)
+
+    def plan(
+        self, context: NormalizedInput, *, drafts: tuple[QueryDraft, ...] | None = None
+    ) -> RetrievalPlan:
+        """Drafts from the model, or the offline baseline for existing normalized fixtures."""
         intent = context.intent
         if intent is None:
             raise PlanningError("Chưa xác định hành lý xách tay hay ký gửi.")
@@ -177,9 +254,24 @@ class RetrievalPlanner:
         with_infant = bool(passenger and passenger.accompanied_infant.value)
         legs = trip.segments or (None,)
         needs: list[EvidenceNeed] = []
+        for item in context.items:
+            if item.location is not None and (item.location == ItemLocation.CHECKED) != (
+                intent.baggage_type == BaggageType.CHECKED
+            ):
+                raise PlanningError(f"Vị trí của {item.item_id} khác loại hành lý cần kiểm tra.")
+        if drafts is not None:
+            if not intent.whole_baggage and not any(searchable(i) for i in context.items):
+                raise PlanningError("Chưa xác định được vật cần tra cứu.")
+            drafts = validate_drafts(context, drafts, has_import=bool(_import_country(trip)))
         for position, leg in enumerate(legs):
             searches = _LegSearches(needs, intent.baggage_type, self.top_k, trip, leg)
             destination = _import_country(trip) if position == len(legs) - 1 else None
+            if drafts is not None:
+                for draft in drafts:
+                    searches.generated(draft, transfer=position > 0, destination=destination)
+                if not searches.operator:
+                    searches.unscoped_policies(drafts)
+                continue
             for item in context.items:
                 searches.item(item, with_infant=with_infant, import_country=destination)
             if position and leg:
@@ -199,4 +291,6 @@ class RetrievalPlanner:
                 searches.baggage(context, with_infant=with_infant)
         if not intent.whole_baggage and not any(n.item_id for n in needs):
             raise PlanningError("Chưa xác định được vật cần tra cứu.")
+        if not needs:
+            raise InvalidExtraction("Mô hình không tạo truy vấn có thể thực thi.")
         return RetrievalPlan(normalized_input=context, needs=tuple(needs))

@@ -2,6 +2,8 @@
 
 [InputNormalizer](../../src/flight_baggage_agent/application/orchestrators/input_normalizer.py) gửi một lượt nhập cho mô hình ngôn ngữ. Mỗi lượt dùng một yêu cầu tạo dữ liệu có cấu trúc. Câu gốc được giữ nguyên, kể cả dấu câu, cách viết đơn vị và các cụm phủ định.
 
+Muốn LLM viết luôn câu tìm kiếm trong cùng lượt, xem [hướng dẫn lập kế hoạch truy xuất](retrieval-planning.md). Chế độ này dùng thêm skill thứ tư. Với hành trình và hành khách đã có sẵn, ứng dụng có thể gửi thêm các cờ về nối chuyến, qua biên giới và trẻ sơ sinh đi kèm. Hồ sơ đầy đủ vẫn ở máy.
+
 ## Ba skill nghiệp vụ
 
 Ứng dụng nạp cả ba file khi khởi tạo bộ xử lý. Mỗi file là hướng dẫn bằng tiếng Việt trong chỉ dẫn hệ thống của cùng một model. Khi sửa file, khởi tạo lại bộ xử lý để nhận nội dung mới.

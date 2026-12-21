@@ -1,0 +1,58 @@
+{
+  "text": "Tôi ký gửi 2 chai nước mắm, đã bỏ kéo ra rồi. Có cần bọc kín không?",
+  "output": {
+    "intent": "check_checked_item",
+    "items": [
+      {
+        "item_id": "item-1",
+        "raw_name": "nước mắm",
+        "normalized_name": "nước mắm",
+        "classifications": [
+          {
+            "category_id": "liquids_gels_creams",
+            "subtype_id": "condiment_liquid",
+            "confidence": 1
+          },
+          {
+            "category_id": "food_biological",
+            "subtype_id": "strong_odor_food",
+            "confidence": 1
+          }
+        ],
+        "quantity": {
+          "value": 2,
+          "raw_value": "2 chai"
+        },
+        "location": "checked"
+      }
+    ],
+    "unresolved_mentions": [],
+    "search_needs": [
+      {
+        "item_id": "item-1",
+        "purpose": "carriage",
+        "vi": "Điều kiện vận chuyển nước mắm trong hành lý ký gửi",
+        "en": "Conditions for carrying fish sauce in checked baggage"
+      },
+      {
+        "item_id": "item-1",
+        "purpose": "packaging",
+        "vi": "Yêu cầu đóng gói kín chống rò rỉ chai nước mắm trong hành lý ký gửi",
+        "en": "Leakproof packaging requirements for bottled fish sauce in checked baggage",
+        "broader": "Quy định đóng gói chất lỏng trong hành lý ký gửi"
+      },
+      {
+        "item_id": "item-1",
+        "purpose": "odour",
+        "vi": "Hạn chế đối với thực phẩm có mùi như nước mắm trong hành lý ký gửi",
+        "en": "Restrictions on strong-smelling food such as fish sauce in checked baggage"
+      },
+      {
+        "item_id": "item-1",
+        "purpose": "volume",
+        "vi": "Giới hạn dung tích nước mắm trong hành lý ký gửi",
+        "en": "Volume limits for fish sauce in checked baggage"
+      }
+    ]
+  }
+}

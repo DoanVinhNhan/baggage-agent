@@ -2,6 +2,7 @@
 
 import json
 from pathlib import Path
+from unittest.mock import Mock
 
 import httpx
 import numpy as np
@@ -10,7 +11,8 @@ import pytest
 from flight_baggage_agent.application.orchestrators.retrieval_executor import execute_plan
 from flight_baggage_agent.application.orchestrators.retrieval_planner import RetrievalPlanner
 from flight_baggage_agent.application.queries.retrieval_terms import CATEGORY_TERMS, TOPICS
-from flight_baggage_agent.domain.models.input import NormalizedInput
+from flight_baggage_agent.domain.models.input import AgentInput, NormalizedInput
+from flight_baggage_agent.interfaces.cli.input_normalizer import build_normalizer
 from flight_baggage_agent.knowledge.metadata.schema import DocumentChunk, SourceCatalog
 from flight_baggage_agent.knowledge.retrieval.adapter import KnowledgeRetrievalAdapter
 from flight_baggage_agent.knowledge.retrieval.query_encoder import GeminiQueryEncoder
@@ -90,24 +92,24 @@ def battery_plan(intent, carrier="VJ"):
                 "raw_name": "unconfirmed text",
                 "normalized_name": "pin dự phòng",
                 "classifications": [
-                    dict(
-                        category_id="power_bank_spare_battery",
-                        subtype_id="power_bank",
-                        method="fixture",
-                        confidence=1,
-                        source="fixture",
-                    )
+                    {
+                        "category_id": "power_bank_spare_battery",
+                        "subtype_id": "power_bank",
+                        "method": "fixture",
+                        "confidence": 1,
+                        "source": "fixture",
+                    }
                 ],
             }
         ],
         trip={
             "segments": [
-                dict(
-                    segment_id="first",
-                    origin={"country": "VN"},
-                    operating_carrier=carrier,
-                    departure_date="2026-12-20",
-                )
+                {
+                    "segment_id": "first",
+                    "origin": {"country": "VN"},
+                    "operating_carrier": carrier,
+                    "departure_date": "2026-12-20",
+                }
             ]
         },
     )
@@ -168,3 +170,52 @@ def test_gemini_encoder_receives_only_planned_text_and_fallback_is_visible(http_
     reason = None if http_status == 200 else "query_encoder_unavailable"
     assert all(t.fallback_reason == reason for t in result.traces)
     assert {e.chunk_id for e in result.evidence} == {"syn-cabin-pb-01", "syn-vj-cabin-01"}
+
+
+def test_replay_query_skill_against_real_bm25_without_assuming_airline():
+    case = json.loads((FIXTURES / "retrieval/fish_sauce_queries.json").read_text(encoding="utf-8"))
+    model = Mock()
+    model.generate.return_value = json.dumps(case["output"], ensure_ascii=False)
+    plan = RetrievalPlanner().plan_turn(
+        AgentInput(conversation_id="replay", raw_text=case["text"]),
+        build_normalizer(ONTOLOGY, model=model),
+    )
+    model.generate.assert_called_once()
+    assert [i.normalized_name for i in plan.normalized_input.items] == ["nước mắm"]
+    assert all("kéo" not in q.query_text for n in plan.needs for q in n.queries)
+    retriever = KnowledgeRetriever.from_paths(
+        catalog_path=ROOT / "data/raw/catalog.json",
+        chunks_path=ROOT / "data/processed/chunks.jsonl",
+        bm25_path=ROOT / "data/indexes/bm25_v0.json",
+        ontology_path=ONTOLOGY,
+    )
+    result = execute_plan(plan, KnowledgeRetrievalAdapter(retriever))
+    (policy,) = result.unscoped_policy_need_ids
+    assert all(q.carrier is None for n in plan.needs for q in n.all_queries)
+    assert any(
+        hit.source_id == "vj-conditions-of-carriage"
+        and "16" in hit.locator
+        and "fish sauce" in hit.excerpt.casefold()
+        for hit in result.evidence_for(policy)
+    )
+
+
+def test_query_skill_sends_only_distinct_separate_phrases_to_encoder():
+    case = json.loads((FIXTURES / "retrieval/fish_sauce_queries.json").read_text(encoding="utf-8"))
+    model = Mock()
+    model.generate.return_value = json.dumps(case["output"], ensure_ascii=False)
+    plan = RetrievalPlanner().plan_turn(
+        AgentInput(conversation_id="offline", raw_text=case["text"]),
+        build_normalizer(ONTOLOGY, model=model),
+    )
+    sent = []
+
+    def post(url, headers, payload, timeout):
+        sent.append(payload["content"]["parts"][0]["text"])
+        return httpx.Response(200, json={"embedding": {"values": [1, 0]}})
+
+    encoder = GeminiQueryEncoder(api_key="offline-test", dimension=2, http_post=post)
+    execute_plan(plan, synthetic_adapter(encoder))
+    expected = [row[lang] for row in case["output"]["search_needs"] for lang in ("vi", "en")]
+    assert sent == expected
+    assert case["text"] not in sent

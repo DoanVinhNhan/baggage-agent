@@ -6,7 +6,7 @@
 Ứng dụng / API / Broker worker
             |
             v
-LLM đọc câu gốc theo ba skill về hành lý
+LLM đọc câu và soạn truy vấn trong một lượt
             |
             v
 Kiểm tra cấu trúc, mã nhóm và liên kết vật với kiện
@@ -38,7 +38,7 @@ Nhận dạng ý định, quản lý trạng thái phiên, gọi các công cụ
 
 ### Đọc câu nhập bằng LLM
 
-Trong một lượt gọi, LLM đọc câu gốc cùng ba [skill nghiệp vụ](nhan-domain/input-normalization.md) để xác định mục đích, hành trình, vật phẩm, số đo và dữ kiện cần làm rõ. Ứng dụng kiểm tra cấu trúc trước khi bàn giao cho bước truy xuất.
+Trong một lượt gọi, LLM đọc câu gốc cùng ba [skill nghiệp vụ](nhan-domain/input-normalization.md) để xác định mục đích, hành trình, vật phẩm, số đo và dữ kiện cần làm rõ. Khi cần tìm tài liệu, [skill soạn truy vấn](nhan-domain/retrieval-planning.md) bổ sung các câu tìm tiếng Việt và tiếng Anh ngay trong lượt này. Ứng dụng kiểm tra đối tượng, lọc nguồn theo chặng và thực thi truy vấn. Nếu thiếu loại hành lý, ứng dụng cần hỏi lại trước khi tìm.
 
 ### Trip resolver
 
@@ -98,4 +98,3 @@ Chi tiết directory tree và dependency direction nằm tại `source-structure
 - Cách xử lý ảnh và OCR trong phiên bản đầu.
 - Cơ chế quản lý hội thoại và idempotency.
 - Cách đóng gói và chạy local/staging.
-

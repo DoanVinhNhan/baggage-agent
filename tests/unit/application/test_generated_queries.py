@@ -1,0 +1,413 @@
+"""Replay LLM responses. Never send an actual prompt, even when a key is set."""
+
+import json
+import runpy
+import sys
+from pathlib import Path
+from unittest.mock import Mock
+
+import httpx
+import pytest
+from pydantic import ValidationError
+
+from flight_baggage_agent.application.orchestrators.retrieval_executor import execute_plan
+from flight_baggage_agent.application.orchestrators.retrieval_planner import (
+    PlanningError,
+    RetrievalPlanner,
+)
+from flight_baggage_agent.application.ports.language_model import InvalidExtraction, ModelError
+from flight_baggage_agent.application.ports.retriever import SearchResponse
+from flight_baggage_agent.domain.models.evidence import Evidence
+from flight_baggage_agent.domain.models.input import AgentInput
+from flight_baggage_agent.domain.models.retrieval import RetrievalPlan
+from flight_baggage_agent.interfaces.cli.input_normalizer import build_normalizer
+
+ROOT = Path(__file__).resolve().parents[3]
+CATALOG = ROOT / "data/processed/ontology/ontology_v0.json"
+TEXT = "Sữa rửa mặt 75 ml xách tay được không? Tôi đã bỏ kéo ra."
+VI = "Dung tích mỗi chai sữa rửa mặt mang theo trong khoang khách"
+EN = "Carry-on container limits for facial cleansers"
+BROADER = "Limits for liquids, aerosols and gels in cabin baggage"
+EMPTY = SearchResponse(hits=(), retrieval_mode="bm25_only")
+
+
+@pytest.fixture(autouse=True)
+def offline(monkeypatch):
+    monkeypatch.delenv("GEMINI_API_KEY", raising=False)
+    monkeypatch.setattr(httpx.Client, "send", Mock(side_effect=AssertionError("Offline only")))
+
+
+@pytest.fixture
+def reply():
+    return {
+        "intent": "check_cabin_item",
+        "items": [
+            {
+                "item_id": "item-1",
+                "raw_name": "Sữa rửa mặt",
+                "normalized_name": "sữa rửa mặt",
+                "classifications": [
+                    {
+                        "category_id": "liquids_gels_creams",
+                        "subtype_id": "toiletry_liquid_gel",
+                        "confidence": 0.9,
+                    },
+                    {
+                        "category_id": "perfume_cosmetics",
+                        "subtype_id": "skincare",
+                        "confidence": 0.95,
+                    },
+                ],
+                "liquid": {"container_volume_ml": {"value": 75, "raw_value": "75 ml"}},
+            }
+        ],
+        "unresolved_mentions": [],
+        "search_needs": [
+            {"purpose": "volume", "item_id": "item-1", "vi": VI, "en": EN, "broader": BROADER}
+        ],
+    }
+
+
+def plan_from(reply, **fields):
+    llm = Mock()
+    llm.generate.return_value = json.dumps(reply, ensure_ascii=False)
+    reader = build_normalizer(CATALOG, model=llm)
+    turn = AgentInput(conversation_id="private-id", raw_text=TEXT, **fields)
+    try:
+        plan = RetrievalPlanner(top_k=3).plan_turn(turn, reader)
+    finally:
+        llm.generate.assert_called_once()
+    return plan, llm.generate.call_args.kwargs
+
+
+def test_model_writes_both_languages_in_one_turn(reply, monkeypatch):
+    monkeypatch.setattr(
+        "flight_baggage_agent.application.orchestrators.retrieval_planner.item_terms",
+        Mock(side_effect=AssertionError("No template fallback")),
+    )
+    plan, payload = plan_from(reply)
+    assert json.loads(payload["message"]) == {"raw_text": TEXT, "locale": "vi-VN"}
+    assert "private-id" not in payload["message"]
+    assert "search_needs" in payload["schema"]["required"]
+    assert set(payload["schema"]["$defs"]["QueryDraft"]["properties"]) == {
+        "item_id",
+        "baggage_id",
+        "purpose",
+        "vi",
+        "en",
+        "broader",
+    }
+    skill = ROOT / "src/flight_baggage_agent/application/skills/plan-baggage-queries/SKILL.md"
+    assert skill.read_text(encoding="utf-8") in payload["instructions"]
+    assert plan.normalized_input.items[0].liquid.container_volume_ml.value == 75
+    need, policy = plan.needs
+    assert policy.purpose == "airline_policy" and policy.item_id == need.item_id
+    assert all(
+        q.carrier is None and q.doc_categories == ("airline_policy",) for q in policy.queries
+    )
+    assert [q.query_text for q in policy.queries] == [VI, EN]
+    assert need.purpose == "volume" and need.item_id == "item-1"
+    assert [q.query_text for q in need.queries] == [VI, EN]
+    assert need.broader_query.query_text == BROADER
+    assert all(q.baggage_type == "cabin" and q.top_k == 3 for q in need.all_queries)
+    assert RetrievalPlan.model_validate_json(plan.model_dump_json()) == plan
+
+
+@pytest.mark.parametrize(
+    "change",
+    [
+        {"purpose": "freeform"},
+        {"item_id": "removed"},
+        {"baggage_id": "bag-1"},
+        {"vi": "    "},
+        {"vi": "a" * 321},
+        {"vi": TEXT},
+        {"en": VI.upper()},
+        {"en": None},
+        {"purpose": "transit"},
+        {"purpose": "import"},
+        {"purpose": "piece_limits"},
+        {"country": "US"},
+        {"top_k": 50},
+        {"carrier": "VJ"},
+        {"segment_id": "override"},
+        {"baggage_type": "checked"},
+        {"doc_categories": ["airline_policy"]},
+        {"vi": "PNR XYZ123"},
+        {"broader": "Test user@example.com"},
+    ],
+)
+def test_untrusted_drafts_are_rejected(reply, change):
+    reply["search_needs"][0].update(change)
+    with pytest.raises(InvalidExtraction):
+        plan_from(reply)
+
+
+@pytest.mark.parametrize("case", ["missing", "empty", "extra", "forged", "incomplete", "limit"])
+def test_invalid_output_never_uses_template_or_second_call(reply, case):
+    if case == "missing":
+        del reply["search_needs"]
+    elif case == "empty":
+        reply["search_needs"] = []
+    elif case == "extra":
+        reply["original_input"] = {"raw_text": TEXT}
+    elif case == "forged":
+        reply["items"][0]["classifications"][0]["category_id"] = "fake"
+    elif case == "incomplete":
+        reply["items"].append(dict(reply["items"][0], item_id="item-2"))
+    else:
+        reply["search_needs"] *= 49
+    with pytest.raises(InvalidExtraction):
+        plan_from(reply)
+
+
+@pytest.mark.parametrize("case", ["scope", "unconfirmed", "opposite"])
+def test_clarification_blocks_search(reply, case):
+    if case == "scope":
+        reply.update(intent=None, search_needs=[])
+    elif case == "unconfirmed":
+        for label in reply["items"][0]["classifications"]:
+            label["needs_confirmation"] = True
+        reply.update(unresolved_mentions=["Sữa rửa mặt"], search_needs=[])
+    else:
+        reply["items"][0]["location"] = "checked"
+    with pytest.raises(PlanningError):
+        plan_from(reply)
+
+
+def test_scope_and_target_are_derived_locally_for_each_leg(reply):
+    row = reply["search_needs"][0]
+    reply["search_needs"] += [dict(row, purpose=x) for x in ("transit", "import", "airline_policy")]
+    plan, payload = plan_from(
+        reply,
+        trip={
+            "segments": [
+                {
+                    "segment_id": "first",
+                    "origin": {"country": "VN"},
+                    "destination": {"country": "SG"},
+                    "operating_carrier": "VJ",
+                    "departure_date": "2026-12-20",
+                },
+                {
+                    "segment_id": "next",
+                    "origin": {"country": "SG"},
+                    "destination": {"country": "JP"},
+                    "marketing_carrier": "VJ",
+                    "operating_carrier": "VN",
+                    "departure_date": "2026-12-21",
+                },
+            ]
+        },
+    )
+    assert json.loads(payload["message"]) == {
+        "raw_text": TEXT,
+        "locale": "vi-VN",
+        "has_transfer": True,
+        "cross_border": True,
+    }
+    assert len(plan.needs) == 6
+    for need in plan.needs:
+        first = need.segment_id == "first"
+        local = need.purpose in {"transit", "import"}
+        if local:
+            assert not first
+        for q in need.all_queries:
+            assert q.country == ("JP" if need.purpose == "import" else "VN" if first else "SG")
+            assert q.carrier == (None if local else "VJ" if first else "VN")
+            assert q.flight_date.day == (20 if first else 21)
+            if need.purpose == "airline_policy":
+                assert q.doc_categories == ("airline_policy",)
+            if local:
+                assert "airline_policy" not in q.doc_categories
+
+
+def test_whole_bag_keeps_allowance_and_each_piece_separate(reply):
+    reply.update(
+        intent="check_cabin_baggage",
+        baggage={"pieces": [{"baggage_id": "bag-1", "item_ids": ["item-1"]}]},
+    )
+    reply["search_needs"].append(
+        {"purpose": "allowance", "vi": "Hạn mức hành lý", "en": "Cabin allowance"}
+    )
+    with pytest.raises(InvalidExtraction):
+        plan_from(reply)
+    reply["search_needs"].append(
+        {
+            "purpose": "piece_limits",
+            "baggage_id": "bag-1",
+            "vi": "Kích thước kiện chính",
+            "en": "Main cabin bag dimensions",
+        }
+    )
+    plan, _ = plan_from(reply)
+    assert [(n.item_id, n.baggage_id) for n in plan.needs] == [
+        ("item-1", None),
+        (None, None),
+        (None, "bag-1"),
+        ("item-1", None),
+    ]
+    assert all(q.doc_categories == ("airline_policy",) for n in plan.needs[1:] for q in n.queries)
+
+
+def test_deduplicate_without_losing_item_links(reply):
+    row = reply["search_needs"][0]
+    reply["items"].append(dict(reply["items"][0], item_id="item-2"))
+    reply["search_needs"] += [dict(row), dict(row, item_id="item-2", vi=VI.upper(), broader=EN)]
+    plan, _ = plan_from(reply)
+    assert len(plan.needs) == 4
+    assert plan.needs[1].broader_query is None
+    backend = Mock()
+    backend.search.return_value = EMPTY
+    result = execute_plan(plan, backend)
+    assert backend.search.call_count == 4
+    assert len(result.traces) == 8
+    assert len(result.unscoped_policy_need_ids) == 2
+    assert result.empty_need_ids == tuple(n.need_id for n in plan.needs)
+
+
+@pytest.mark.parametrize(
+    ("broaden", "hit_at", "count"),
+    [(False, 0, 2), (True, 1, 2), (True, 2, 2), (True, 3, 3), (True, 0, 3)],
+)
+def test_broaden_only_for_empty_pairs_with_opt_in(reply, broaden, hit_at, count):
+    plan, _ = plan_from(
+        reply, trip={"segments": [{"segment_id": "leg", "operating_carrier": "VN"}]}
+    )
+    hit = Evidence(
+        evidence_id="a",
+        chunk_id="a",
+        source_id="s",
+        title="Test",
+        publisher="Test",
+        version="1",
+        locator="p. 1",
+        authority_tier=2,
+        effective_status="active",
+        verification_status="synthetic_test_fixture",
+        excerpt="Example",
+        baggage_scope="cabin",
+    )
+    backend = Mock()
+    backend.search.side_effect = [
+        SearchResponse(hits=(hit,), retrieval_mode="bm25_only") if i == hit_at else EMPTY
+        for i in range(1, 4)
+    ]
+    result = execute_plan(plan, backend, broaden_empty=broaden)
+    assert [call.args[0].query_text for call in backend.search.call_args_list] == [VI, EN, BROADER][
+        :count
+    ]
+    assert len(result.traces) == count
+    assert bool(result.empty_need_ids) == (not hit_at)
+    if hit_at:
+        assert result.evidence_for(plan.needs[0].need_id)[0].chunk_id == "a"
+
+
+def test_broader_query_cannot_override_filters(reply):
+    plan, _ = plan_from(reply)
+    raw = plan.model_dump()
+    raw["needs"][0]["broader_query"]["country"] = "JP"
+    with pytest.raises(ValidationError, match="filters"):
+        RetrievalPlan.model_validate(raw)
+
+
+def test_model_error_does_not_retry():
+    llm = Mock()
+    llm.generate.side_effect = ModelError("503")
+    with pytest.raises(ModelError, match="503"):
+        RetrievalPlanner().plan_turn(
+            AgentInput(conversation_id="x", raw_text=TEXT), build_normalizer(CATALOG, model=llm)
+        )
+    llm.generate.assert_called_once()
+
+
+def mock_gemini(monkeypatch, reply):
+    monkeypatch.setenv("GEMINI_API_KEY", "offline-only")
+    text = json.dumps(reply, ensure_ascii=False)
+    post = Mock(
+        return_value=httpx.Response(
+            200,
+            json={"candidates": [{"finishReason": "STOP", "content": {"parts": [{"text": text}]}}]},
+        )
+    )
+    monkeypatch.setattr(httpx, "post", post)
+    return post
+
+
+def run_cli(monkeypatch, name, *args):
+    path = ROOT / "scripts/dev" / name
+    monkeypatch.setattr(sys, "argv", [str(path), *args])
+    runpy.run_path(str(path), run_name="__main__")
+
+
+@pytest.mark.parametrize("mode", ["raw", "checked", "report", "cases"])
+def test_one_post_in_each_cli_mode(monkeypatch, capsys, tmp_path, reply, mode):
+    post = mock_gemini(monkeypatch, reply)
+    if mode == "report":
+        run_cli(monkeypatch, "inspect_retrieval.py", "--text", TEXT)
+    elif mode == "cases":
+        path = tmp_path / "cases.json"
+        path.write_text(
+            json.dumps(
+                {"cases": [{"id": "case-1", "text": TEXT, "names": ["untrusted-expected-label"]}]}
+            )
+        )
+        run_cli(monkeypatch, "inspect_retrieval.py", "--cases", str(path))
+    else:
+        flags = ["--raw"] if mode == "raw" else []
+        run_cli(monkeypatch, "inspect_input.py", "--with-queries", *flags, TEXT)
+    out = capsys.readouterr().out
+    post.assert_called_once()
+    assert post.call_args.args[0].endswith(":generateContent")
+    body = post.call_args.kwargs["json"]
+    assert "untrusted-expected-label" not in str(body)
+    assert "search_needs" in body["generationConfig"]["responseJsonSchema"]["required"]
+    if mode == "raw":
+        assert json.loads(out) == reply
+    elif mode == "checked":
+        assert RetrievalPlan.model_validate_json(out).needs[0].queries[0].query_text == VI
+    else:
+        assert VI in out and EN in out and BROADER in out
+
+
+def test_cli_dry_run_and_standalone_normalization_are_separate(monkeypatch, capsys):
+    for flags in [[], ["--with-queries"]]:
+        run_cli(monkeypatch, "inspect_input.py", "--dry-run", "--raw", *flags, TEXT)
+        body = json.loads(capsys.readouterr().out)
+        assert ("plan-baggage-queries" in body["systemInstruction"]["parts"][0]["text"]) == bool(
+            flags
+        )
+        assert (
+            "search_needs" in body["generationConfig"]["responseJsonSchema"]["properties"]
+        ) == bool(flags)
+
+
+def test_cli_clarification_never_searches(monkeypatch, capsys, reply):
+    reply.update(intent=None, search_needs=[], unresolved_mentions=["đưa lên máy bay"])
+    del reply["items"][0]["liquid"]
+    post = mock_gemini(monkeypatch, reply)
+    run_cli(
+        monkeypatch,
+        "inspect_retrieval.py",
+        "--text",
+        "Sữa rửa mặt có được phép đưa lên máy bay không?",
+    )
+    post.assert_called_once()
+    assert "xách tay hay ký gửi" in capsys.readouterr().out
+
+
+def test_replay_raw_with_text_does_not_require_key_or_post(monkeypatch, capsys, tmp_path, reply):
+    path = tmp_path / "response.json"
+    path.write_text(json.dumps(reply), encoding="utf-8")
+    run_cli(monkeypatch, "inspect_retrieval.py", "--replay", str(path), "--text", TEXT)
+    out = capsys.readouterr().out
+    assert f"VI · {VI}" in out and f"EN · {EN}" in out
+
+
+def test_replay_fixture_and_invalid_arguments(monkeypatch, capsys):
+    saved = ROOT / "tests/fixtures/retrieval/fish_sauce_queries.json"
+    run_cli(monkeypatch, "inspect_retrieval.py", "--replay", str(saved))
+    assert "fish sauce" in capsys.readouterr().out
+    with pytest.raises(SystemExit) as error:
+        run_cli(monkeypatch, "inspect_retrieval.py", "--replay", str(saved), "--cases", str(saved))
+    assert error.value.code == 2
