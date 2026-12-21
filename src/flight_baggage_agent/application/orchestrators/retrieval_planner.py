@@ -1,19 +1,25 @@
-"""Plan focused evidence searches without I/O or policy decisions."""
+"""Coordinate two model calls, then bind validated search text to local filters."""
 
 from dataclasses import dataclass
 
 from flight_baggage_agent.application.orchestrators.input_normalizer import (
     InputNormalizer,
 )
+from flight_baggage_agent.application.orchestrators.query_generator import (
+    PlanningError,
+    QueryGenerator,
+    check_scope,
+    import_country,
+    require_ready,
+)
 from flight_baggage_agent.application.ports.language_model import InvalidExtraction
 from flight_baggage_agent.application.queries.generated_queries import (
     QueryDraft,
-    searchable,
     validate_drafts,
 )
 from flight_baggage_agent.application.queries.retrieval_terms import Topic, item_terms
 from flight_baggage_agent.domain.models.input import AgentInput, NormalizedInput
-from flight_baggage_agent.domain.models.intent import BaggageType, ItemLocation
+from flight_baggage_agent.domain.models.intent import BaggageType
 from flight_baggage_agent.domain.models.item import Item
 from flight_baggage_agent.domain.models.retrieval import (
     DocumentCategory,
@@ -22,11 +28,6 @@ from flight_baggage_agent.domain.models.retrieval import (
     SearchQuery,
 )
 from flight_baggage_agent.domain.models.trip import FlightSegment, Trip
-
-
-class PlanningError(ValueError):
-    """The caller must clarify the scope or subject before searching."""
-
 
 _GENERAL = ("national_law_security", "international_regulation")
 _POLICY = ("airline_policy",)
@@ -218,54 +219,40 @@ class _LegSearches:
             self.add(infant, fare, categories=_POLICY)
 
 
-def _import_country(trip: Trip) -> str | None:
-    if not trip.segments:
-        return None
-    first, last = trip.segments[0].origin, trip.segments[-1].destination
-    if not last or not last.country:
-        return None
-    if first and first.country:
-        return last.country if first.country != last.country else None
-    # An explicit destination alone is enough to look for potential customs
-    # restrictions. The rule stage still has to establish border crossing.
-    return None if trip.route_type == "domestic" else last.country
-
-
 @dataclass(frozen=True)
 class RetrievalPlanner:
     """One independent search group per item, issue and flight segment."""
 
     top_k: int = 5
 
-    def plan_turn(self, request: AgentInput, normalizer: InputNormalizer) -> RetrievalPlan:
-        """Primary path for text. Never retry or substitute template queries on errors."""
-        context, drafts = normalizer.normalize_with_queries(request)
-        return self.plan(context, drafts=drafts)
+    def plan_turn(
+        self, request: AgentInput, normalizer: InputNormalizer, writer: QueryGenerator
+    ) -> RetrievalPlan:
+        """The writer sees a validated snapshot only after successful normalization."""
+        return self.plan_normalized(normalizer.normalize(request), writer)
+
+    def plan_normalized(self, context: NormalizedInput, writer: QueryGenerator) -> RetrievalPlan:
+        return self.plan(context, drafts=writer.propose(context))
 
     def plan(
         self, context: NormalizedInput, *, drafts: tuple[QueryDraft, ...] | None = None
     ) -> RetrievalPlan:
         """Drafts from the model, or the offline baseline for existing normalized fixtures."""
+        if drafts is None:
+            check_scope(context)
+        else:
+            require_ready(context)
         intent = context.intent
-        if intent is None:
-            raise PlanningError("Chưa xác định hành lý xách tay hay ký gửi.")
         trip = context.effective_trip or Trip()
         passenger = context.passenger or context.original_input.passenger
         with_infant = bool(passenger and passenger.accompanied_infant.value)
         legs = trip.segments or (None,)
         needs: list[EvidenceNeed] = []
-        for item in context.items:
-            if item.location is not None and (item.location == ItemLocation.CHECKED) != (
-                intent.baggage_type == BaggageType.CHECKED
-            ):
-                raise PlanningError(f"Vị trí của {item.item_id} khác loại hành lý cần kiểm tra.")
         if drafts is not None:
-            if not intent.whole_baggage and not any(searchable(i) for i in context.items):
-                raise PlanningError("Chưa xác định được vật cần tra cứu.")
-            drafts = validate_drafts(context, drafts, has_import=bool(_import_country(trip)))
+            drafts = validate_drafts(context, drafts, has_import=bool(import_country(trip)))
         for position, leg in enumerate(legs):
             searches = _LegSearches(needs, intent.baggage_type, self.top_k, trip, leg)
-            destination = _import_country(trip) if position == len(legs) - 1 else None
+            destination = import_country(trip) if position == len(legs) - 1 else None
             if drafts is not None:
                 for draft in drafts:
                     searches.generated(draft, transfer=position > 0, destination=destination)

@@ -9,9 +9,15 @@ INPUT_SKILLS = (
 )
 
 
-def input_instructions(*, with_queries: bool = False) -> str:
+def input_instructions() -> str:
     root = files(__package__)
-    skills = INPUT_SKILLS + ("plan-baggage-queries",) if with_queries else INPUT_SKILLS
     return "\n\n".join(
-        root.joinpath(name, "SKILL.md").read_text(encoding="utf-8") for name in skills
+        root.joinpath(name, "SKILL.md").read_text(encoding="utf-8") for name in INPUT_SKILLS
+    )
+
+
+def query_instructions() -> str:
+    """Only the query writer receives this skill."""
+    return (
+        files(__package__).joinpath("plan-baggage-queries", "SKILL.md").read_text(encoding="utf-8")
     )

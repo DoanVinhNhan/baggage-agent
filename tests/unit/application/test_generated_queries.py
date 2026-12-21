@@ -20,7 +20,10 @@ from flight_baggage_agent.application.ports.retriever import SearchResponse
 from flight_baggage_agent.domain.models.evidence import Evidence
 from flight_baggage_agent.domain.models.input import AgentInput
 from flight_baggage_agent.domain.models.retrieval import RetrievalPlan
-from flight_baggage_agent.interfaces.cli.input_normalizer import build_normalizer
+from flight_baggage_agent.interfaces.cli.input_normalizer import (
+    build_normalizer,
+    build_query_generator,
+)
 
 ROOT = Path(__file__).resolve().parents[3]
 CATALOG = ROOT / "data/processed/ontology/ontology_v0.json"
@@ -33,7 +36,8 @@ EMPTY = SearchResponse(hits=(), retrieval_mode="bm25_only")
 
 @pytest.fixture(autouse=True)
 def offline(monkeypatch):
-    monkeypatch.delenv("GEMINI_API_KEY", raising=False)
+    for name in ("GEMINI_API_KEY", "GEMINI_INPUT_MODEL", "GEMINI_QUERY_MODEL"):
+        monkeypatch.delenv(name, raising=False)
     monkeypatch.setattr(httpx.Client, "send", Mock(side_effect=AssertionError("Offline only")))
 
 
@@ -68,27 +72,59 @@ def reply():
     }
 
 
+def split(reply):
+    first = dict(reply)
+    second = {"search_needs": first.pop("search_needs")} if "search_needs" in first else {}
+    return first, second
+
+
 def plan_from(reply, **fields):
-    llm = Mock()
-    llm.generate.return_value = json.dumps(reply, ensure_ascii=False)
+    first, second = split(reply)
+    llm, query = Mock(), Mock()
+    llm.generate.return_value = json.dumps(first, ensure_ascii=False)
+    query.generate.return_value = json.dumps(second, ensure_ascii=False)
     reader = build_normalizer(CATALOG, model=llm)
     turn = AgentInput(conversation_id="private-id", raw_text=TEXT, **fields)
     try:
-        plan = RetrievalPlanner(top_k=3).plan_turn(turn, reader)
+        plan = RetrievalPlanner(top_k=3).plan_turn(turn, reader, build_query_generator(model=query))
+    except PlanningError:
+        query.generate.assert_not_called()
+        raise
     finally:
         llm.generate.assert_called_once()
-    return plan, llm.generate.call_args.kwargs
+        assert query.generate.call_count <= 1
+    inp = llm.generate.call_args.kwargs
+    assert json.loads(inp["message"]) == {"raw_text": TEXT, "locale": "vi-VN"}
+    assert "search_needs" not in str(inp["schema"])
+    assert "plan-baggage-queries" not in inp["instructions"]
+    query.generate.assert_called_once()
+    return plan, query.generate.call_args.kwargs
 
 
-def test_model_writes_both_languages_in_one_turn(reply, monkeypatch):
+def test_separate_models_write_and_validate_queries(reply, monkeypatch):
     monkeypatch.setattr(
         "flight_baggage_agent.application.orchestrators.retrieval_planner.item_terms",
         Mock(side_effect=AssertionError("No template fallback")),
     )
     plan, payload = plan_from(reply)
-    assert json.loads(payload["message"]) == {"raw_text": TEXT, "locale": "vi-VN"}
-    assert "private-id" not in payload["message"]
-    assert "search_needs" in payload["schema"]["required"]
+    message = json.loads(payload["message"])
+    assert message["intent"] == "check_cabin_item" and message["baggage_type"] == "cabin"
+    (item,) = message["items"]
+    assert item["item_id"] == "item-1" and item["normalized_name"] == "sữa rửa mặt"
+    assert len(item["classifications"]) == 2
+    assert str(item["liquid"]["container_volume_ml"]) == "75"
+    for forbidden in (
+        "private-id",
+        "raw_text",
+        "raw_name",
+        "raw_value",
+        "kéo",
+        "confidence",
+        "locale",
+    ):
+        assert forbidden not in payload["message"]
+    assert list(payload["schema"]["properties"]) == ["search_needs"]
+    assert payload["schema"]["required"] == ["search_needs"]
     assert set(payload["schema"]["$defs"]["QueryDraft"]["properties"]) == {
         "item_id",
         "baggage_id",
@@ -98,7 +134,7 @@ def test_model_writes_both_languages_in_one_turn(reply, monkeypatch):
         "broader",
     }
     skill = ROOT / "src/flight_baggage_agent/application/skills/plan-baggage-queries/SKILL.md"
-    assert skill.read_text(encoding="utf-8") in payload["instructions"]
+    assert skill.read_text(encoding="utf-8") == payload["instructions"]
     assert plan.normalized_input.items[0].liquid.container_volume_ml.value == 75
     need, policy = plan.needs
     assert policy.purpose == "airline_policy" and policy.item_id == need.item_id
@@ -144,7 +180,7 @@ def test_untrusted_drafts_are_rejected(reply, change):
 
 
 @pytest.mark.parametrize("case", ["missing", "empty", "extra", "forged", "incomplete", "limit"])
-def test_invalid_output_never_uses_template_or_second_call(reply, case):
+def test_invalid_output_never_uses_template_or_retry(reply, case):
     if case == "missing":
         del reply["search_needs"]
     elif case == "empty":
@@ -200,12 +236,10 @@ def test_scope_and_target_are_derived_locally_for_each_leg(reply):
             ]
         },
     )
-    assert json.loads(payload["message"]) == {
-        "raw_text": TEXT,
-        "locale": "vi-VN",
-        "has_transfer": True,
-        "cross_border": True,
-    }
+    facts = json.loads(payload["message"])
+    assert facts["has_transfer"] and facts["check_import"]
+    for field in ("segments", "VJ", "2026-12-20", "SG", "JP", "VN", "raw_text"):
+        assert field not in payload["message"]
     assert len(plan.needs) == 6
     for need in plan.needs:
         first = need.segment_id == "first"
@@ -314,22 +348,28 @@ def test_broader_query_cannot_override_filters(reply):
 def test_model_error_does_not_retry():
     llm = Mock()
     llm.generate.side_effect = ModelError("503")
+    writer = Mock()
     with pytest.raises(ModelError, match="503"):
         RetrievalPlanner().plan_turn(
-            AgentInput(conversation_id="x", raw_text=TEXT), build_normalizer(CATALOG, model=llm)
+            AgentInput(conversation_id="x", raw_text=TEXT),
+            build_normalizer(CATALOG, model=llm),
+            build_query_generator(model=writer),
         )
     llm.generate.assert_called_once()
+    writer.generate.assert_not_called()
+
+
+def response(output):
+    text = json.dumps(output, ensure_ascii=False)
+    return httpx.Response(
+        200,
+        json={"candidates": [{"finishReason": "STOP", "content": {"parts": [{"text": text}]}}]},
+    )
 
 
 def mock_gemini(monkeypatch, reply):
     monkeypatch.setenv("GEMINI_API_KEY", "offline-only")
-    text = json.dumps(reply, ensure_ascii=False)
-    post = Mock(
-        return_value=httpx.Response(
-            200,
-            json={"candidates": [{"finishReason": "STOP", "content": {"parts": [{"text": text}]}}]},
-        )
-    )
+    post = Mock(side_effect=[response(output) for output in split(reply)])
     monkeypatch.setattr(httpx, "post", post)
     return post
 
@@ -341,7 +381,7 @@ def run_cli(monkeypatch, name, *args):
 
 
 @pytest.mark.parametrize("mode", ["raw", "checked", "report", "cases"])
-def test_one_post_in_each_cli_mode(monkeypatch, capsys, tmp_path, reply, mode):
+def test_distinct_models_and_skills_in_each_cli_mode(monkeypatch, capsys, tmp_path, reply, mode):
     post = mock_gemini(monkeypatch, reply)
     if mode == "report":
         run_cli(monkeypatch, "inspect_retrieval.py", "--text", TEXT)
@@ -357,13 +397,21 @@ def test_one_post_in_each_cli_mode(monkeypatch, capsys, tmp_path, reply, mode):
         flags = ["--raw"] if mode == "raw" else []
         run_cli(monkeypatch, "inspect_input.py", "--with-queries", *flags, TEXT)
     out = capsys.readouterr().out
-    post.assert_called_once()
-    assert post.call_args.args[0].endswith(":generateContent")
-    body = post.call_args.kwargs["json"]
-    assert "untrusted-expected-label" not in str(body)
-    assert "search_needs" in body["generationConfig"]["responseJsonSchema"]["required"]
+    assert post.call_count == 2
+    reader, writer = post.call_args_list
+    assert reader.args[0].endswith("/gemini-4-hydrogen:generateContent")
+    assert writer.args[0].endswith("/gemini-3.5-flash-lite:generateContent")
+    first, second = (call.kwargs["json"] for call in post.call_args_list)
+    assert "untrusted-expected-label" not in str([first, second])
+    assert "search_needs" not in str(first)
+    for skill in ("classify-baggage-items", "normalize-baggage-units", "verify-baggage-input"):
+        assert skill in str(first) and skill not in str(second)
+    assert "plan-baggage-queries" in str(second) and "plan-baggage-queries" not in str(first)
+    assert "raw_text" not in str(second) and "kéo" not in str(second["contents"])
+    assert second["generationConfig"]["responseJsonSchema"]["required"] == ["search_needs"]
     if mode == "raw":
-        assert json.loads(out) == reply
+        a, b = split(reply)
+        assert json.loads(out) == {"normalization": a, "queries": b}
     elif mode == "checked":
         assert RetrievalPlan.model_validate_json(out).needs[0].queries[0].query_text == VI
     else:
@@ -374,12 +422,14 @@ def test_cli_dry_run_and_standalone_normalization_are_separate(monkeypatch, caps
     for flags in [[], ["--with-queries"]]:
         run_cli(monkeypatch, "inspect_input.py", "--dry-run", "--raw", *flags, TEXT)
         body = json.loads(capsys.readouterr().out)
-        assert ("plan-baggage-queries" in body["systemInstruction"]["parts"][0]["text"]) == bool(
-            flags
-        )
-        assert (
-            "search_needs" in body["generationConfig"]["responseJsonSchema"]["properties"]
-        ) == bool(flags)
+        if flags:
+            assert body["queries"]["message"] is None
+            assert "plan-baggage-queries" in body["queries"]["instructions"]
+            assert body["queries"]["schema"]["required"] == ["search_needs"]
+            assert body["normalization"]["model"] != body["queries"]["model"]
+            body = body["normalization"]["body"]
+        assert "plan-baggage-queries" not in str(body)
+        assert "search_needs" not in str(body)
 
 
 def test_cli_clarification_never_searches(monkeypatch, capsys, reply):
@@ -411,3 +461,112 @@ def test_replay_fixture_and_invalid_arguments(monkeypatch, capsys):
     with pytest.raises(SystemExit) as error:
         run_cli(monkeypatch, "inspect_retrieval.py", "--replay", str(saved), "--cases", str(saved))
     assert error.value.code == 2
+
+
+@pytest.mark.parametrize("invalid", ["query_in_input", "bad_category", "unresolved", "empty_items"])
+def test_blocked_input_never_calls_query_model(monkeypatch, capsys, reply, invalid):
+    post = mock_gemini(monkeypatch, reply)
+    first, _ = split(reply)
+    if invalid == "bad_category":
+        first["items"][0]["classifications"][0]["category_id"] = "unknown"
+    elif invalid == "query_in_input":
+        first = reply
+    elif invalid == "unresolved":
+        first["unresolved_mentions"] = ["kéo"]
+    else:
+        first["items"] = []
+    post.side_effect = [response(first)]
+    if invalid in ("unresolved", "empty_items"):
+        run_cli(monkeypatch, "inspect_retrieval.py", "--text", TEXT)
+        assert "Cần làm rõ" in capsys.readouterr().out
+    else:
+        with pytest.raises(SystemExit) as error:
+            run_cli(monkeypatch, "inspect_retrieval.py", "--text", TEXT)
+        assert error.value.code == 1
+    post.assert_called_once()
+
+
+@pytest.mark.parametrize("status", [404, 503, 200])
+def test_query_failure_does_not_retry_or_replace_input(monkeypatch, capsys, reply, status):
+    post = mock_gemini(monkeypatch, reply)
+    first, second = split(reply)
+    second["intent"] = "check_checked_item"
+    post.side_effect = [
+        response(first),
+        response(second) if status == 200 else httpx.Response(status),
+    ]
+    with pytest.raises(SystemExit) as error:
+        run_cli(monkeypatch, "inspect_retrieval.py", "--text", TEXT)
+    assert error.value.code == 1
+    assert post.call_count == 2
+    captured = capsys.readouterr()
+    assert "model viết truy vấn" in captured.err
+    assert VI not in captured.out
+    if status == 404:
+        assert "GEMINI_QUERY_MODEL" in captured.err and "GEMINI_INPUT_MODEL" not in captured.err
+
+
+def test_raw_pair_replays_with_no_network_and_custom_models(monkeypatch, capsys, tmp_path, reply):
+    post = mock_gemini(monkeypatch, reply)
+    monkeypatch.setenv("GEMINI_INPUT_MODEL", "reader-1")
+    monkeypatch.setenv("GEMINI_QUERY_MODEL", "writer-2")
+    run_cli(monkeypatch, "inspect_input.py", "--with-queries", "--raw", TEXT)
+    assert [c.args[0].split("/")[-1] for c in post.call_args_list] == [
+        "reader-1:generateContent",
+        "writer-2:generateContent",
+    ]
+    path = tmp_path / "both.json"
+    path.write_text(capsys.readouterr().out)
+    monkeypatch.delenv("GEMINI_API_KEY")
+    run_cli(monkeypatch, "inspect_retrieval.py", "--replay", str(path), "--text", TEXT)
+    assert VI in capsys.readouterr().out
+    assert post.call_count == 2
+
+
+def test_saved_normalization_only_calls_writer_after_validation(
+    monkeypatch, capsys, tmp_path, reply
+):
+    post = mock_gemini(monkeypatch, reply)
+    first, second = split(reply)
+    post.side_effect = [response(second)]
+    path = tmp_path / "reader.json"
+    path.write_text(json.dumps(first))
+    run_cli(monkeypatch, "inspect_retrieval.py", "--input-reply", str(path), "--text", TEXT)
+    assert VI in capsys.readouterr().out
+    assert post.call_args.args[0].endswith("/gemini-3.5-flash-lite:generateContent")
+    with pytest.raises(SystemExit):
+        run_cli(
+            monkeypatch,
+            "inspect_retrieval.py",
+            "--input-reply",
+            str(path),
+            "--text",
+            "Tôi mang kéo.",
+        )
+    post.assert_called_once()
+
+
+def test_whole_bag_uses_normalized_pieces_and_keeps_personal_details_local(reply):
+    reply.update(
+        intent="check_cabin_baggage",
+        baggage={
+            "pieces": [{"baggage_id": "bag-a", "personal_item": False, "item_ids": ["item-1"]}]
+        },
+    )
+    reply["items"][0]["location"] = "cabin"
+    reply["search_needs"] += [
+        {"purpose": "allowance", "vi": "Hạn mức xách tay", "en": "Carry-on allowance"},
+        {
+            "purpose": "piece_limits",
+            "baggage_id": "bag-a",
+            "vi": "Kích thước từng kiện",
+            "en": "Cabin bag size limits",
+        },
+    ]
+    _, payload = plan_from(reply, passenger={"passenger_type": "adult"})
+    facts = json.loads(payload["message"])
+    assert facts["baggage"]["pieces"] == [
+        {"baggage_id": "bag-a", "personal_item": False, "item_ids": ["item-1"]}
+    ]
+    assert facts["items"][0]["location"] == "cabin"
+    assert "adult" not in payload["message"] and "passenger" not in facts

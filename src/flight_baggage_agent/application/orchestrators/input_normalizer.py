@@ -9,10 +9,6 @@ from flight_baggage_agent.application.ports.language_model import (
     InvalidExtraction,
     LanguageModel,
 )
-from flight_baggage_agent.application.queries.generated_queries import (
-    DRAFTS,
-    QueryDraft,
-)
 from flight_baggage_agent.application.skills import input_instructions
 from flight_baggage_agent.domain.models.base import Text
 from flight_baggage_agent.domain.models.input import AgentInput, NormalizedInput
@@ -31,7 +27,7 @@ class Catalog(BaseModel):
     categories: tuple[Category, ...] = Field(min_length=1)
 
 
-def _output_schema(*, with_queries: bool = False) -> dict:
+def _output_schema() -> dict:
     """Use domain fields, excluding server-owned context and observation metadata."""
     schema = NormalizedInput.model_json_schema()
     definitions = schema["$defs"]
@@ -49,11 +45,6 @@ def _output_schema(*, with_queries: bool = False) -> dict:
     labels = definitions["ItemClassification"]
     del labels["properties"]["source"], labels["properties"]["method"]
     labels["required"] = ["category_id", "confidence"]
-    if with_queries:
-        drafts = DRAFTS.json_schema()
-        definitions.update(drafts.pop("$defs"))
-        schema["properties"]["search_needs"] = drafts
-        schema["required"].append("search_needs")
 
     def compact(node):
         if isinstance(node, list):
@@ -63,7 +54,7 @@ def _output_schema(*, with_queries: bool = False) -> dict:
         return {
             k: compact(v)
             for k, v in node.items()
-            if k not in {"title", "default", "pattern", "minLength", "maxLength"}
+            if k not in {"title", "default", "pattern", "minLength"}
         }
 
     return compact(schema)
@@ -97,11 +88,7 @@ class InputNormalizer:
     def __init__(self, model: LanguageModel, catalog: Catalog):
         self.model = model
         self.catalog = catalog
-        self.instructions = self._instructions(with_queries=False)
-        self.schema = _output_schema()
-
-    def _instructions(self, *, with_queries: bool) -> str:
-        return "\n\n".join(
+        self.instructions = "\n\n".join(
             (
                 (
                     "Trích xuất dữ kiện từ một lượt nhập hành lý. Chỉ trả JSON theo schema. "
@@ -109,59 +96,33 @@ class InputNormalizer:
                     "Không đưa ra kết luận vận chuyển. Mỗi thuộc tính đã biết chỉ gồm value và "
                     "raw_value. Bỏ trường chưa biết. Dùng danh sách rỗng khi không có phần tử."
                 ),
-                input_instructions(with_queries=with_queries),
-                "Danh mục nhóm hợp lệ\n" + self.catalog.model_dump_json(),
+                input_instructions(),
+                "Danh mục nhóm hợp lệ\n" + catalog.model_dump_json(),
             )
         )
+        self.schema = _output_schema()
 
-    def generate(self, request: AgentInput, *, with_queries: bool = False) -> str:
+    def generate(self, request: AgentInput) -> str:
         """Return untrusted model text for inspection only."""
-        message = request.model_dump(
-            mode="json", include={"raw_text", "locale", "intent_hint"}, exclude_none=True
-        )
-        if with_queries and request.trip:
-            # Keep the itinerary and passenger record local. Only structural hints are needed.
-            legs = request.trip.segments
-            message["has_transfer"] = len(legs) > 1
-            if legs and legs[0].origin and legs[-1].destination:
-                origin, arrival = legs[0].origin.country, legs[-1].destination.country
-                if origin and arrival:
-                    message["cross_border"] = origin != arrival
-        if with_queries and request.passenger:
-            infant = request.passenger.accompanied_infant.value
-            if infant is not None:
-                message["with_infant"] = infant
         return self.model.generate(
-            instructions=self._instructions(with_queries=True)
-            if with_queries
-            else self.instructions,
-            message=json.dumps(message, ensure_ascii=False, separators=(",", ":")),
-            schema=_output_schema(with_queries=True) if with_queries else self.schema,
+            instructions=self.instructions,
+            message=request.model_dump_json(
+                include={"raw_text", "locale", "intent_hint"}, exclude_none=True
+            ),
+            schema=self.schema,
         )
 
     def normalize(self, request: AgentInput) -> NormalizedInput:
-        return self._parse(request, self.generate(request), with_queries=False)[0]
+        return self.parse(request, self.generate(request))
 
-    def normalize_with_queries(
-        self, request: AgentInput
-    ) -> tuple[NormalizedInput, tuple[QueryDraft, ...]]:
-        """Extract facts and draft all searches in the same model response."""
-        return self._parse(request, self.generate(request, with_queries=True), with_queries=True)
-
-    def _parse(
-        self, request: AgentInput, answer: str, *, with_queries: bool
-    ) -> tuple[NormalizedInput, tuple[QueryDraft, ...]]:
+    def parse(self, request: AgentInput, answer: str) -> NormalizedInput:
+        """Validate a live or saved response before handing it to another stage."""
         try:
             data = json.loads(answer)
             if not isinstance(data, dict) or not set(self.schema["required"]) <= data.keys():
                 raise InvalidExtraction("Thiếu trường bắt buộc trong phản hồi.")
             if "original_input" in data:
                 raise InvalidExtraction("Không cho phép thay thế lượt nhập gốc.")
-            drafts = ()
-            if with_queries:
-                if "search_needs" not in data:
-                    raise InvalidExtraction("Thiếu danh sách truy vấn từ mô hình.")
-                drafts = DRAFTS.validate_python(data.pop("search_needs"))
             payload = _with_provenance(data, request.raw_text, self.catalog)
             # Trusted, pre-filled context stays local and takes precedence.
             if request.trip is not None:
@@ -185,4 +146,4 @@ class InputNormalizer:
             )
             if uncertain and item.raw_name not in result.unresolved_mentions:
                 raise InvalidExtraction("Thiếu tên vật cần xác nhận.")
-        return result, drafts
+        return result

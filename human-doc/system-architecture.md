@@ -6,12 +6,18 @@
 Ứng dụng / API / Broker worker
             |
             v
-LLM đọc câu và soạn truy vấn trong một lượt
+Model chuẩn hóa đọc câu gốc và xác định vật phẩm
             |
             v
 Kiểm tra cấu trúc, mã nhóm và liên kết vật với kiện
             |
             +------> Hỏi tăng dần
+            |
+            v
+Model viết truy vấn dùng riêng skill plan-baggage-queries
+            |
+            v
+Kiểm tra câu tìm kiếm và gắn bộ lọc theo chặng
             |
             v
 Truy xuất tài liệu + Rule engine
@@ -38,7 +44,11 @@ Nhận dạng ý định, quản lý trạng thái phiên, gọi các công cụ
 
 ### Đọc câu nhập bằng LLM
 
-Trong một lượt gọi, LLM đọc câu gốc cùng ba [skill nghiệp vụ](nhan-domain/input-normalization.md) để xác định mục đích, hành trình, vật phẩm, số đo và dữ kiện cần làm rõ. Khi cần tìm tài liệu, [skill soạn truy vấn](nhan-domain/retrieval-planning.md) bổ sung các câu tìm tiếng Việt và tiếng Anh ngay trong lượt này. Ứng dụng kiểm tra đối tượng, lọc nguồn theo chặng và thực thi truy vấn. Nếu thiếu loại hành lý, ứng dụng cần hỏi lại trước khi tìm.
+Model thứ nhất dùng ba [skill đọc câu](nhan-domain/input-normalization.md) để xác định mục đích, hành trình, vật phẩm, số đo và dữ kiện cần làm rõ. Ứng dụng kiểm tra kết quả và dừng để hỏi lại khi chưa rõ vật hoặc cách mang.
+
+### Soạn truy vấn bằng model riêng
+
+Model thứ hai chỉ dùng [skill soạn truy vấn](nhan-domain/retrieval-planning.md). Model nhận các dữ kiện đã kiểm tra và viết câu tìm tiếng Việt cùng tiếng Anh cho từng vấn đề. Ứng dụng kiểm tra các câu tìm, gắn bộ lọc theo chặng và chuyển từng câu đến bộ truy xuất. Hai model dùng chung khóa Gemini và có thể cấu hình độc lập qua `GEMINI_INPUT_MODEL` và `GEMINI_QUERY_MODEL`.
 
 ### Trip resolver
 

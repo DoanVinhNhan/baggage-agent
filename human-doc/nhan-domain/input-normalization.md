@@ -2,7 +2,7 @@
 
 [InputNormalizer](../../src/flight_baggage_agent/application/orchestrators/input_normalizer.py) gửi một lượt nhập cho mô hình ngôn ngữ. Mỗi lượt dùng một yêu cầu tạo dữ liệu có cấu trúc. Câu gốc được giữ nguyên, kể cả dấu câu, cách viết đơn vị và các cụm phủ định.
 
-Muốn LLM viết luôn câu tìm kiếm trong cùng lượt, xem [hướng dẫn lập kế hoạch truy xuất](retrieval-planning.md). Chế độ này dùng thêm skill thứ tư. Với hành trình và hành khách đã có sẵn, ứng dụng có thể gửi thêm các cờ về nối chuyến, qua biên giới và trẻ sơ sinh đi kèm. Hồ sơ đầy đủ vẫn ở máy.
+Model chuẩn hóa dùng ba skill để đọc câu. [Model viết truy vấn](retrieval-planning.md) có cấu hình và skill riêng. Ứng dụng kiểm tra kết quả chuẩn hóa trước khi chuyển các dữ kiện cần thiết cho model thứ hai.
 
 ## Ba skill nghiệp vụ
 
@@ -43,7 +43,7 @@ Chạy `uv run python scripts/dev/inspect_input.py --check` trong cùng terminal
 
 Lệnh sau in nguyên `NormalizedInput` dưới dạng JSON, gồm cả câu gốc. Thêm `--raw` trước câu hỏi để xem văn bản do model sinh ra trước khi kiểm tra. Nên dùng câu thử nghiệm vì đầu ra có thể chứa thông tin người dùng.
 
-Mỗi lần chạy với một câu hỏi mà thiếu `--dry-run` có thể dùng một lượt tạo nội dung, kể cả khi có `--raw`. Ứng dụng dừng ngay khi nhận lỗi, kể cả HTTP 503, và không tự gửi lại. Khi đó thông báo lỗi xuất hiện trên luồng báo lỗi và không có kết quả chuẩn hóa.
+Khi chỉ chuẩn hóa, mỗi câu dùng một lượt tạo nội dung kể cả khi có `--raw`. Tùy chọn `--with-queries` có thể dùng thêm một lượt cho model viết truy vấn. `--dry-run` không gửi yêu cầu. Ứng dụng dừng ngay khi nhận lỗi, kể cả HTTP 503, và không tự gửi lại. Khi đó thông báo lỗi xuất hiện trên luồng báo lỗi và không có kết quả chuẩn hóa.
 
 ```bash
 uv run python scripts/dev/inspect_input.py 'Vali xách tay 7 kg đựng laptop nặng 2 kg, pin dự phòng đã bỏ ra rồi.'

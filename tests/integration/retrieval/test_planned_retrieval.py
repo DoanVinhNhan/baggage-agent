@@ -12,7 +12,10 @@ from flight_baggage_agent.application.orchestrators.retrieval_executor import ex
 from flight_baggage_agent.application.orchestrators.retrieval_planner import RetrievalPlanner
 from flight_baggage_agent.application.queries.retrieval_terms import CATEGORY_TERMS, TOPICS
 from flight_baggage_agent.domain.models.input import AgentInput, NormalizedInput
-from flight_baggage_agent.interfaces.cli.input_normalizer import build_normalizer
+from flight_baggage_agent.interfaces.cli.input_normalizer import (
+    build_normalizer,
+    build_query_generator,
+)
 from flight_baggage_agent.knowledge.metadata.schema import DocumentChunk, SourceCatalog
 from flight_baggage_agent.knowledge.retrieval.adapter import KnowledgeRetrievalAdapter
 from flight_baggage_agent.knowledge.retrieval.query_encoder import GeminiQueryEncoder
@@ -172,15 +175,25 @@ def test_gemini_encoder_receives_only_planned_text_and_fallback_is_visible(http_
     assert {e.chunk_id for e in result.evidence} == {"syn-cabin-pb-01", "syn-vj-cabin-01"}
 
 
-def test_replay_query_skill_against_real_bm25_without_assuming_airline():
-    case = json.loads((FIXTURES / "retrieval/fish_sauce_queries.json").read_text(encoding="utf-8"))
-    model = Mock()
-    model.generate.return_value = json.dumps(case["output"], ensure_ascii=False)
+def replay_query_models(case):
+    first = dict(case["output"])
+    second = {"search_needs": first.pop("search_needs")}
+    reader, writer = Mock(), Mock()
+    reader.generate.return_value = json.dumps(first, ensure_ascii=False)
+    writer.generate.return_value = json.dumps(second, ensure_ascii=False)
     plan = RetrievalPlanner().plan_turn(
         AgentInput(conversation_id="replay", raw_text=case["text"]),
-        build_normalizer(ONTOLOGY, model=model),
+        build_normalizer(ONTOLOGY, model=reader),
+        build_query_generator(model=writer),
     )
-    model.generate.assert_called_once()
+    reader.generate.assert_called_once()
+    writer.generate.assert_called_once()
+    return plan
+
+
+def test_replay_query_skill_against_real_bm25_without_assuming_airline():
+    case = json.loads((FIXTURES / "retrieval/fish_sauce_queries.json").read_text(encoding="utf-8"))
+    plan = replay_query_models(case)
     assert [i.normalized_name for i in plan.normalized_input.items] == ["nước mắm"]
     assert all("kéo" not in q.query_text for n in plan.needs for q in n.queries)
     retriever = KnowledgeRetriever.from_paths(
@@ -202,12 +215,7 @@ def test_replay_query_skill_against_real_bm25_without_assuming_airline():
 
 def test_query_skill_sends_only_distinct_separate_phrases_to_encoder():
     case = json.loads((FIXTURES / "retrieval/fish_sauce_queries.json").read_text(encoding="utf-8"))
-    model = Mock()
-    model.generate.return_value = json.dumps(case["output"], ensure_ascii=False)
-    plan = RetrievalPlanner().plan_turn(
-        AgentInput(conversation_id="offline", raw_text=case["text"]),
-        build_normalizer(ONTOLOGY, model=model),
-    )
+    plan = replay_query_models(case)
     sent = []
 
     def post(url, headers, payload, timeout):

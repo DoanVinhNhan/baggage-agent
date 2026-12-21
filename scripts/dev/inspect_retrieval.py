@@ -16,7 +16,10 @@ from flight_baggage_agent.application.orchestrators.retrieval_planner import (
 from flight_baggage_agent.application.ports.language_model import ModelError
 from flight_baggage_agent.domain.models.input import AgentInput, NormalizedInput
 from flight_baggage_agent.domain.models.retrieval import RetrievalPlan
-from flight_baggage_agent.interfaces.cli.input_normalizer import build_normalizer
+from flight_baggage_agent.interfaces.cli.input_normalizer import (
+    build_normalizer,
+    build_query_generator,
+)
 from flight_baggage_agent.knowledge.retrieval import (
     GeminiQueryEncoder,
     KnowledgeRetriever,
@@ -37,6 +40,17 @@ class SavedReply:
 
     def generate(self, *, instructions: str, message: str, schema: dict) -> str:
         return json.dumps(self.output, ensure_ascii=False)
+
+
+def split_replay(output: dict) -> tuple[dict, dict]:
+    """Accept both independent replies and legacy combined offline fixtures."""
+    if "normalization" in output or "queries" in output:
+        first, second = output.get("normalization"), output.get("queries")
+        if not isinstance(first, dict) or not isinstance(second, dict):
+            raise ValueError("Cần đủ hai phản hồi chuẩn hóa và tạo truy vấn.")
+        return first, second
+    first = {key: value for key, value in output.items() if key != "search_needs"}
+    return first, {"search_needs": output.get("search_needs")}
 
 
 def turns(path: Path | None, text: str | None) -> Iterator[AgentInput]:
@@ -127,7 +141,12 @@ def report(
 def main() -> None:
     parser = argparse.ArgumentParser(description="Xem truy vấn và tài liệu tìm được theo từng vật.")
     parser.add_argument("path", nargs="?", type=Path, help="Dữ liệu đã chuẩn hóa hoặc tệp --cases.")
-    parser.add_argument("--text", help="Đọc câu và viết truy vấn trong một lần gọi Gemini.")
+    parser.add_argument("--text", help="Chuẩn hóa câu rồi gọi model riêng để viết truy vấn.")
+    parser.add_argument(
+        "--input-reply",
+        type=Path,
+        help="Dùng kết quả inspect_input.py --raw với --text để chỉ gọi model viết truy vấn.",
+    )
     parser.add_argument(
         "--replay", type=Path, help="Đọc phản hồi đã lưu, không gọi model sinh văn bản."
     )
@@ -139,7 +158,7 @@ def main() -> None:
     parser.add_argument(
         "--cases",
         action="store_true",
-        help="Gọi Gemini một lần cho mỗi câu để đọc đầu vào và viết truy vấn.",
+        help="Mỗi câu gọi model chuẩn hóa và chỉ gọi model viết truy vấn khi đủ dữ kiện.",
     )
     parser.add_argument("--backend", choices=("plan", "bm25", "gemini"), default="plan")
     parser.add_argument("--top-k", type=int, default=5)
@@ -148,6 +167,8 @@ def main() -> None:
         parser.error("--top-k phải nằm trong khoảng 1 đến 50.")
     if args.text is not None and (args.path or args.cases or not args.text.strip()):
         parser.error("Dùng --text với một câu riêng, không kèm tệp hoặc --cases.")
+    if args.input_reply and (not args.text or args.replay):
+        parser.error("Dùng --input-reply với --text và không kèm --replay.")
     if args.replay and (args.cases or args.path):
         parser.error("Dùng --replay riêng hoặc kèm --text với câu gốc.")
     if args.cases and args.path is None:
@@ -165,18 +186,28 @@ def main() -> None:
                 raise ValueError(
                     "Thiếu câu gốc hoặc phản hồi. Dùng --text cùng --replay để đọc JSON gốc."
                 )
-            reader = build_normalizer(ONTOLOGY, model=SavedReply(output))
+            first, second = split_replay(output)
+            reader = build_normalizer(ONTOLOGY, model=SavedReply(first))
             plan = planner.plan_turn(
-                AgentInput(conversation_id="replay", raw_text=question), reader
+                AgentInput(conversation_id="replay", raw_text=question),
+                reader,
+                build_query_generator(model=SavedReply(second)),
             )
             print("Truy vấn từ phản hồi đã lưu")
             report(plan, adapter, broaden_empty=args.broaden_empty)
         elif args.cases or args.text is not None:
-            normalizer = build_normalizer(ONTOLOGY)
+            saved_input = None
+            if args.input_reply:
+                first = json.loads(args.input_reply.read_bytes())
+                if not isinstance(first, dict):
+                    raise ValueError("Cần phản hồi gốc của model chuẩn hóa.")
+                saved_input = SavedReply(first)
+            normalizer = build_normalizer(ONTOLOGY, model=saved_input)
+            writer = build_query_generator()
             for request in turns(args.path, args.text):
                 print(f"\n{request.conversation_id} · Truy vấn do LLM soạn")
                 try:
-                    plan = planner.plan_turn(request, normalizer)
+                    plan = planner.plan_turn(request, normalizer, writer)
                 except PlanningError as exc:
                     print(f"Cần làm rõ trước khi tra cứu. {exc}")
                     continue

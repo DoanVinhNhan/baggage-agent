@@ -9,6 +9,7 @@ import httpx
 from flight_baggage_agent.application.ports.language_model import ModelError
 
 DEFAULT_MODEL = "gemini-4-hydrogen"
+DEFAULT_QUERY_MODEL = "gemini-3.5-flash-lite"
 MODELS = "https://generativelanguage.googleapis.com/v1beta/models"
 READ_TIMEOUT = 120.0
 
@@ -16,6 +17,10 @@ READ_TIMEOUT = 120.0
 def input_model_name() -> str:
     """Resolve the model for generation or offline inspection without reading a key."""
     return os.getenv("GEMINI_INPUT_MODEL") or DEFAULT_MODEL
+
+
+def query_model_name() -> str:
+    return os.getenv("GEMINI_QUERY_MODEL") or DEFAULT_QUERY_MODEL
 
 
 def generation_payload(*, instructions: str, message: str, schema: dict) -> dict:
@@ -55,14 +60,14 @@ def _network_error(error: httpx.HTTPError) -> str:
     return f"{code} — Không nhận được phản hồi HTTP từ Gemini."
 
 
-def _check_status(response: httpx.Response) -> None:
+def _check_status(response: httpx.Response, model_env: str) -> None:
     if response.is_success:
         return
     hints = {
         400: "Yêu cầu không hợp lệ. Kiểm tra khóa, model và schema.",
         401: "Xác thực thất bại. Kiểm tra GEMINI_API_KEY.",
         403: "Truy cập bị từ chối. Kiểm tra quyền sử dụng Gemini API.",
-        404: "Không tìm thấy tài nguyên. Kiểm tra GEMINI_INPUT_MODEL.",
+        404: f"Không tìm thấy tài nguyên. Kiểm tra {model_env}.",
         429: "Đã chạm giới hạn số lần gọi hoặc hạn mức.",
         503: "Dịch vụ tạm thời không sẵn sàng. Ứng dụng đã dừng và không tự gửi lại.",
     }
@@ -79,7 +84,9 @@ def _check_status(response: httpx.Response) -> None:
 
 
 class GeminiLanguageModel:
-    def __init__(self, *, api_key: str, model: str = DEFAULT_MODEL):
+    def __init__(
+        self, *, api_key: str, model: str = DEFAULT_MODEL, model_env: str = "GEMINI_INPUT_MODEL"
+    ):
         if not api_key.strip():
             raise ModelError("Thiếu GEMINI_API_KEY.")
         if not api_key.strip().isascii() or not api_key.strip().isprintable():
@@ -88,12 +95,21 @@ class GeminiLanguageModel:
             raise ModelError("Tên model Gemini không hợp lệ.")
         self._key = api_key.strip()
         self.model = model
+        self._model_env = model_env
 
     @classmethod
     def from_env(cls) -> "GeminiLanguageModel":
         return cls(
             api_key=os.getenv("GEMINI_API_KEY", ""),
             model=input_model_name(),
+        )
+
+    @classmethod
+    def for_queries(cls) -> "GeminiLanguageModel":
+        return cls(
+            api_key=os.getenv("GEMINI_API_KEY", ""),
+            model=query_model_name(),
+            model_env="GEMINI_QUERY_MODEL",
         )
 
     def check_access(self) -> None:
@@ -107,7 +123,7 @@ class GeminiLanguageModel:
             )
         except httpx.HTTPError as exc:
             raise ModelError(_network_error(exc)) from None
-        _check_status(response)
+        _check_status(response, self._model_env)
         try:
             methods = response.json()["supportedGenerationMethods"]
         except (KeyError, TypeError, ValueError):
@@ -127,7 +143,7 @@ class GeminiLanguageModel:
             )
         except httpx.HTTPError as exc:
             raise ModelError(_network_error(exc)) from None
-        _check_status(response)
+        _check_status(response, self._model_env)
         try:
             candidate = response.json()["candidates"][0]
             if candidate["finishReason"] != "STOP":

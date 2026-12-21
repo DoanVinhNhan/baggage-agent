@@ -4,18 +4,24 @@ import argparse
 import json
 from pathlib import Path
 
+from flight_baggage_agent.application.orchestrators.query_generator import query_schema
 from flight_baggage_agent.application.orchestrators.retrieval_planner import (
     PlanningError,
     RetrievalPlanner,
 )
 from flight_baggage_agent.application.ports.language_model import ModelError
+from flight_baggage_agent.application.skills import query_instructions
 from flight_baggage_agent.domain.models.input import AgentInput
 from flight_baggage_agent.infrastructure.llm.gemini import (
     GeminiLanguageModel,
     generation_payload,
     input_model_name,
+    query_model_name,
 )
-from flight_baggage_agent.interfaces.cli.input_normalizer import build_normalizer
+from flight_baggage_agent.interfaces.cli.input_normalizer import (
+    build_normalizer,
+    build_query_generator,
+)
 
 ONTOLOGY = Path(__file__).resolve().parents[2] / "data/processed/ontology/ontology_v0.json"
 
@@ -58,7 +64,7 @@ def main() -> None:
     parser.add_argument(
         "--with-queries",
         action="store_true",
-        help="Thêm skill viết truy vấn và in kế hoạch đã kiểm tra.",
+        help="Gọi riêng model viết truy vấn sau khi kiểm tra đầu vào. Tối đa hai lượt.",
     )
     args = parser.parse_args()
     if args.check and (args.text is not None or args.raw or args.dry_run or args.with_queries):
@@ -74,15 +80,52 @@ def main() -> None:
         turn = AgentInput(conversation_id="cli", raw_text=args.text)
         if args.dry_run:
             preview = build_normalizer(ONTOLOGY, model=OfflinePreview(raw=args.raw))
-            print(preview.generate(turn, with_queries=args.with_queries))
+            first = preview.generate(turn)
+            if args.with_queries and args.raw:
+                print(
+                    json.dumps(
+                        {
+                            "normalization": {
+                                "model": input_model_name(),
+                                "body": json.loads(first),
+                            },
+                            "queries": {
+                                "model": query_model_name(),
+                                "instructions": query_instructions(),
+                                "schema": query_schema(),
+                                "message": None,
+                            },
+                        },
+                        ensure_ascii=False,
+                        indent=2,
+                    )
+                )
+            else:
+                print(first)
+                if args.with_queries:
+                    print(f"Model viết truy vấn: {query_model_name()}. Chờ đầu vào đã kiểm tra.")
             return
         service = build_normalizer(ONTOLOGY)
-        if args.raw:
-            print(service.generate(turn, with_queries=args.with_queries))
-        elif args.with_queries:
-            print(RetrievalPlanner().plan_turn(turn, service).model_dump_json(indent=2))
+        if args.with_queries:
+            writer = build_query_generator()
+            if args.raw:
+                first = service.generate(turn)
+                context = service.parse(turn, first)
+                second = writer.generate(context)
+                print(
+                    json.dumps(
+                        {"normalization": json.loads(first), "queries": json.loads(second)},
+                        ensure_ascii=False,
+                    )
+                )
+            else:
+                print(RetrievalPlanner().plan_turn(turn, service, writer).model_dump_json(indent=2))
+        elif args.raw:
+            print(service.generate(turn))
         else:
             print(service.normalize(turn).model_dump_json(indent=2))
+    except json.JSONDecodeError:
+        parser.exit(1, "Model viết truy vấn trả về JSON không hợp lệ.\n")
     except (ModelError, OSError, PlanningError) as exc:
         parser.exit(1, f"{exc}\n")
 

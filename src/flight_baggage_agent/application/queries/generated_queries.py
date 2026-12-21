@@ -4,7 +4,7 @@ import re
 from typing import Annotated, Literal
 from unicodedata import normalize
 
-from pydantic import Field, StringConstraints, TypeAdapter
+from pydantic import Field, StringConstraints
 
 from flight_baggage_agent.application.ports.language_model import InvalidExtraction
 from flight_baggage_agent.domain.models.base import DomainModel, Text
@@ -43,7 +43,8 @@ class QueryDraft(DomainModel):
     broader: QueryText | None = None
 
 
-DRAFTS = TypeAdapter(Annotated[tuple[QueryDraft, ...], Field(max_length=48)])
+class QueryOutput(DomainModel):
+    search_needs: tuple[QueryDraft, ...] = Field(min_length=1, max_length=48)
 
 
 def _key(text: str) -> str:
