@@ -4,9 +4,9 @@ from typing import Self
 
 from pydantic import Field, model_validator
 
-from ..decisions.follow_up import FollowUpQuestion, Target
+from ..decisions.follow_up import FollowUpQuestion
 from ..decisions.status import DecisionStatus
-from .base import DomainModel, Text, unique_ids
+from .base import DomainModel, Target, Text, unique_ids
 from .input import NormalizedInput
 
 

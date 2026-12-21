@@ -1,8 +1,8 @@
 """Shared validation for immutable domain snapshots."""
 
-from typing import Annotated
+from typing import Annotated, Self
 
-from pydantic import BaseModel, ConfigDict, Field, StringConstraints
+from pydantic import BaseModel, ConfigDict, Field, StringConstraints, model_validator
 
 
 class DomainModel(BaseModel):
@@ -31,3 +31,23 @@ def unique_ids(values: tuple[str, ...], field: str) -> set[str]:
 def check_references(values: tuple[str, ...], known: set[str], field: str) -> None:
     if unique_ids(values, field) - known:
         raise ValueError(f"unknown {field}")
+
+
+class Target(DomainModel):
+    """An item or piece, optionally restricted to one leg of the trip."""
+
+    item_id: Text | None = None
+    baggage_id: Text | None = None
+    segment_id: Text | None = None
+
+    @model_validator(mode="after")
+    def single_subject(self) -> Self:
+        if self.item_id and self.baggage_id:
+            raise ValueError("choose one item or one baggage piece")
+        return self
+
+    def check_target(self, items: set[str], bags: set[str], segments: set[str]) -> None:
+        for key, ids in (("item_id", items), ("baggage_id", bags), ("segment_id", segments)):
+            value = getattr(self, key)
+            if value is not None and value not in ids:
+                raise ValueError(f"unknown {key}")
