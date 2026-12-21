@@ -88,7 +88,8 @@ def test_no_tools_or_second_call_and_private_context_stays_local(monkeypatch, ou
     assert url.endswith("/models/test-model:generateContent")
     assert "offline-test" not in url
     assert kwargs["headers"]["x-goog-api-key"] == "offline-test"
-    assert kwargs["timeout"] > 0 and kwargs["follow_redirects"] is False
+    assert kwargs["timeout"].connect == 15 and kwargs["timeout"].read == 120
+    assert kwargs["follow_redirects"] is False
     payload = kwargs["json"]
     assert set(payload) == {"systemInstruction", "contents", "generationConfig"}
     assert "private-id" not in str(payload) and "private-carrier" not in str(payload)

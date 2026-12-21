@@ -26,7 +26,11 @@ Lệnh gọi gửi câu gốc, ngôn ngữ và gợi ý ý định nếu có. M�
 
 Đặt `GEMINI_API_KEY` trong môi trường chạy. Có thể đổi model qua `GEMINI_INPUT_MODEL`. Mặc định dùng `gemini-3.6-flash` cho bước đọc câu. Cấu hình embedding của bước tìm nguồn độc lập với lựa chọn này.
 
-Lệnh sau in nguyên `NormalizedInput` dưới dạng JSON, gồm cả câu gốc. Thêm `--raw` trước câu hỏi để xem văn bản do model sinh ra trước khi kiểm tra. Mỗi lần chạy gửi đúng một yêu cầu. Nên dùng câu thử nghiệm vì đầu ra có thể chứa thông tin người dùng.
+Chạy `uv run python scripts/dev/inspect_input.py --check` trong cùng terminal đã đặt khóa để kiểm tra kết nối và quyền đọc thông tin model. Lệnh này không gửi câu hỏi và không kiểm tra hạn mức tạo nội dung. Nếu gặp lỗi, chỉ chia sẻ thông báo chẩn đoán, giữ kín khóa API.
+
+Lệnh sau in nguyên `NormalizedInput` dưới dạng JSON, gồm cả câu gốc. Thêm `--raw` trước câu hỏi để xem văn bản do model sinh ra trước khi kiểm tra. Nên dùng câu thử nghiệm vì đầu ra có thể chứa thông tin người dùng.
+
+Khi gặp HTTP 503, ứng dụng gửi lại cùng yêu cầu đến cùng model tối đa hai lần, với thời gian chờ tăng dần. Ứng dụng dừng nếu máy chủ yêu cầu chờ quá 30 giây hoặc trả thời điểm thử lại thay cho số giây. Lỗi xác thực, lỗi mạng và hết thời gian chờ không kích hoạt gửi lại.
 
 ```bash
 uv run python scripts/dev/inspect_input.py 'Vali xách tay 7 kg đựng laptop nặng 2 kg, pin dự phòng đã bỏ ra rồi.'
