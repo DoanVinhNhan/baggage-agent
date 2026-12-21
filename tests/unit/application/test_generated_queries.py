@@ -125,7 +125,10 @@ def test_separate_models_write_and_validate_queries(reply, monkeypatch):
         assert forbidden not in payload["message"]
     assert list(payload["schema"]["properties"]) == ["search_needs"]
     assert payload["schema"]["required"] == ["search_needs"]
-    assert set(payload["schema"]["$defs"]["QueryDraft"]["properties"]) == {
+    searches = payload["schema"]["properties"]["search_needs"]
+    assert "minItems" not in searches and "maxItems" not in searches
+    assert searches["items"]["required"] == ["purpose", "vi", "en"]
+    assert set(searches["items"]["properties"]) == {
         "item_id",
         "baggage_id",
         "purpose",
@@ -570,3 +573,96 @@ def test_whole_bag_uses_normalized_pieces_and_keeps_personal_details_local(reply
     ]
     assert facts["items"][0]["location"] == "cabin"
     assert "adult" not in payload["message"] and "passenger" not in facts
+
+
+POPCORN = "Bắp rang có được xách tay lên máy bay không?"
+
+
+def test_popcorn_writer_rejects_complex_schema_and_first_reply_is_reusable(
+    monkeypatch, capsys, tmp_path
+):
+    first = json.loads((ROOT / "tests/fixtures/retrieval/popcorn_input.json").read_bytes())
+    second = {
+        "search_needs": [
+            {
+                "purpose": "carriage",
+                "item_id": "item-1",
+                "vi": "Thực phẩm khô như bắp rang trong hành lý xách tay",
+                "en": "Dry food and popcorn in cabin baggage",
+            }
+        ]
+    }
+    error = {
+        "error": {
+            "status": "INVALID_ARGUMENT",
+            "message": "The specified schema produces a constraint with too many states. secret",
+        }
+    }
+    post = mock_gemini(monkeypatch, {**first, **second})
+    post.side_effect = [response(first), httpx.Response(400, json=error)]
+    with pytest.raises(SystemExit) as failed:
+        run_cli(monkeypatch, "inspect_input.py", "--with-queries", "--raw", POPCORN)
+    assert failed.value.code == 1 and post.call_count == 2
+    captured = capsys.readouterr()
+    assert json.loads(captured.out) == first
+    assert all(
+        s in captured.err
+        for s in (
+            "HTTP 400",
+            "gemini-3.5-flash-lite",
+            "INVALID_ARGUMENT",
+            "quá phức tạp",
+            "--input-reply",
+        )
+    )
+    assert "secret" not in captured.err and POPCORN not in captured.err
+    body = post.call_args.kwargs["json"]
+    schema = body["generationConfig"]["responseJsonSchema"]
+    for keyword in ("maxItems", "minItems", "$defs", "$ref", "anyOf"):
+        assert keyword not in str(schema)
+    assert "dry_food" in str(body["contents"]) and POPCORN not in str(body["contents"])
+    # Simulate the provider accepting the same request on a separate, explicit run.
+    saved = tmp_path / "normalization.json"
+    saved.write_text(captured.out, encoding="utf-8")
+    post.reset_mock()
+    post.side_effect = [response(second)]
+    run_cli(monkeypatch, "inspect_retrieval.py", "--input-reply", str(saved), "--text", POPCORN)
+    post.assert_called_once()
+    assert post.call_args.kwargs["json"] == body
+    assert "popcorn" in capsys.readouterr().out
+
+
+@pytest.mark.parametrize("case", ["unresolved", "malformed", "service_error"])
+def test_raw_keeps_only_validated_input_when_queries_unavailable(monkeypatch, capsys, reply, case):
+    if case == "unresolved":
+        reply["intent"] = None
+    first, _ = split(reply)
+    post = mock_gemini(monkeypatch, reply)
+    errors = {
+        "malformed": httpx.Response(
+            200,
+            json={
+                "candidates": [
+                    {"finishReason": "STOP", "content": {"parts": [{"text": "not valid JSON"}]}}
+                ]
+            },
+        ),
+        "service_error": httpx.Response(503),
+    }
+    post.side_effect = [response(first)] + ([errors[case]] if case in errors else [])
+    with pytest.raises(SystemExit) as error:
+        run_cli(monkeypatch, "inspect_input.py", "--with-queries", "--raw", TEXT)
+    assert error.value.code == 1
+    assert post.call_count == (1 if case == "unresolved" else 2)
+    captured = capsys.readouterr()
+    assert json.loads(captured.out) == first
+    assert "--input-reply" in captured.err
+
+
+def test_raw_first_failure_returns_no_untrusted_input(monkeypatch, capsys, reply):
+    reply["items"][0]["raw_name"] = "fake item"
+    post = mock_gemini(monkeypatch, reply)
+    with pytest.raises(SystemExit):
+        run_cli(monkeypatch, "inspect_input.py", "--with-queries", "--raw", TEXT)
+    post.assert_called_once()
+    assert not capsys.readouterr().out

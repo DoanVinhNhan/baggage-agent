@@ -174,3 +174,58 @@ def test_cli_dry_run_cannot_trigger_online_check(monkeypatch):
     with pytest.raises(SystemExit) as exc:
         runpy.run_path(str(CLI), run_name="__main__")
     assert exc.value.code == 2
+
+
+@pytest.mark.parametrize(
+    ("error", "expected"),
+    [
+        (
+            {
+                "status": "FAILED_PRECONDITION",
+                "message": "User location is not supported for the API use. secret",
+            },
+            "vị trí",
+        ),
+        (
+            {
+                "status": "INVALID_ARGUMENT",
+                "message": "secret",
+                "details": [
+                    {
+                        "fieldViolations": [
+                            {
+                                "field": "generation_config.response_json_schema",
+                                "description": "Bad value secret",
+                            }
+                        ]
+                    }
+                ],
+            },
+            "responseJsonSchema",
+        ),
+        ({"status": "INVALID_ARGUMENT", "message": "API key not valid. secret"}, "GEMINI_API_KEY"),
+        ({"message": "Model is not supported. secret"}, "GEMINI_QUERY_MODEL"),
+        ({"message": "Free tier billing secret"}, "thanh toán"),
+        ({"status": "FAILED_PRECONDITION", "message": "secret"}, "FAILED_PRECONDITION"),
+        (
+            {
+                "status": "secret",
+                "message": ["secret"],
+                "details": [None, {"fieldViolations": None}],
+            },
+            "Chưa xác định",
+        ),
+        (None, "Chưa xác định"),
+    ],
+)
+def test_safe_400_reasons_for_query_model(monkeypatch, error, expected):
+    monkeypatch.setenv("GEMINI_API_KEY", "secret")
+    monkeypatch.setenv("GEMINI_QUERY_MODEL", "writer-2")
+    post = Mock(return_value=httpx.Response(400, json={"error": error}))
+    monkeypatch.setattr(httpx, "post", post)
+    with pytest.raises(ModelError) as caught:
+        GeminiLanguageModel.for_queries().generate(instructions="", message="secret", schema={})
+    diagnostic = str(caught.value)
+    assert "HTTP 400" in diagnostic and "writer-2" in diagnostic
+    assert expected in diagnostic and "secret" not in diagnostic
+    post.assert_called_once()

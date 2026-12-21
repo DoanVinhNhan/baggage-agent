@@ -38,6 +38,20 @@ Lệnh sau xem trước hai cấu hình, chỉ dẫn và cấu trúc đầu ra t
 uv run --offline python scripts/dev/inspect_input.py --dry-run --raw --with-queries 'Sữa rửa mặt xách tay được không?'
 ```
 
+## Thử riêng model viết truy vấn
+
+Để kiểm tra nhanh bằng một lần gọi Gemini, dùng [dữ liệu chuẩn hóa mô phỏng](../../tests/fixtures/retrieval/popcorn_input.json) và câu gốc đi kèm. Ví dụ này giả định bắp rang thuộc nhóm thực phẩm khô. Kết quả chỉ phản ánh bước viết truy vấn vì lệnh bỏ qua lượt gọi model chuẩn hóa. Chế độ mặc định dừng trước bước tạo embedding.
+
+```bash
+uv run python scripts/dev/inspect_retrieval.py \
+  --text 'Bắp rang có được xách tay lên máy bay không?' \
+  --input-reply tests/fixtures/retrieval/popcorn_input.json
+```
+
+Nếu lệnh báo HTTP 400, đọc tên model, trạng thái và nhóm lỗi mà ứng dụng nhận diện được. Một số lỗi có thể liên quan đến cấu hình tài khoản hoặc schema đầu ra. Khi không có chi tiết phù hợp, mã HTTP riêng lẻ chưa đủ để xác định nguyên nhân. Ứng dụng không in nội dung lỗi thô từ dịch vụ.
+
+[Hướng dẫn của Google về giới hạn schema](https://ai.google.dev/gemini-api/docs/structured-output#simplifying-complex-schemas) giải thích rằng giới hạn số phần tử trong mảng có thể làm tăng độ phức tạp của quá trình sinh dữ liệu. Model viết truy vấn nhận schema rút gọn. Ứng dụng kiểm tra số lượng từ 1 đến 48 cặp khi lập kế hoạch.
+
 ## Tái sử dụng kết quả
 
 Để thay model viết truy vấn hoặc sửa skill mà vẫn dùng lại cùng một kết quả chuẩn hóa, lưu phản hồi gốc của model đầu. Lệnh thứ hai chỉ gọi model viết truy vấn sau khi đối chiếu phản hồi với câu gốc. Có thể chạy lại riêng lệnh thứ hai.
@@ -65,7 +79,9 @@ uv run python scripts/dev/inspect_input.py --with-queries --raw "$question" > "$
 uv run python scripts/dev/inspect_retrieval.py --replay "$reply_file" --text "$question" --backend bm25
 ```
 
-Lệnh thứ hai dùng đúng câu gốc để xác minh trích dẫn. Khi chạy `inspect_input.py --with-queries` mà không có `--raw`, kết quả là kế hoạch đã kiểm tra. Để chỉ lấy `NormalizedInput`, dùng [lệnh đọc câu](input-normalization.md) như trước.
+Nếu lệnh đầu thất bại sau khi đã kiểm tra thành công bước chuẩn hóa, `"$reply_file"` chỉ chứa phản hồi của bước này. Khi đó lệnh thứ hai dừng ở dấu `&&`. Có thể thử riêng bước viết truy vấn sau khi xử lý lỗi bằng `uv run python scripts/dev/inspect_retrieval.py --input-reply "$reply_file" --text "$question"`. Nếu cần làm rõ câu hỏi hoặc bước chuẩn hóa thất bại, cần chỉnh đầu vào trước khi chạy lại.
+
+Khi cả hai model đều trả kết quả, lệnh thứ hai dùng đúng câu gốc để xác minh trích dẫn. Khi chạy `inspect_input.py --with-queries` mà không có `--raw`, kết quả là kế hoạch đã kiểm tra. Để chỉ lấy `NormalizedInput`, dùng [lệnh đọc câu](input-normalization.md) như trước.
 
 ## Vai trò của skill
 

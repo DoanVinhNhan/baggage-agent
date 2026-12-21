@@ -60,11 +60,60 @@ def _network_error(error: httpx.HTTPError) -> str:
     return f"{code} — Không nhận được phản hồi HTTP từ Gemini."
 
 
-def _check_status(response: httpx.Response, model_env: str) -> None:
+def _client_error_hint(response: httpx.Response, model_env: str, fallback: str) -> str:
+    """Match provider diagnostics without echoing free text, keys or request data."""
+    try:
+        body = response.json()
+    except ValueError:
+        return fallback
+    error = body.get("error") if isinstance(body, dict) else None
+    if not isinstance(error, dict):
+        return fallback
+    details = error.get("details")
+    notes = [error.get("message")]
+    for detail in details if isinstance(details, list) else ():
+        if not isinstance(detail, dict):
+            continue
+        if detail.get("reason") == "API_KEY_INVALID":
+            return "Khóa API không hợp lệ. Kiểm tra GEMINI_API_KEY."
+        violations = detail.get("fieldViolations")
+        for issue in violations if isinstance(violations, list) else ():
+            if isinstance(issue, dict):
+                notes.extend((issue.get("field"), issue.get("description")))
+    if response.status_code != 400:
+        return fallback
+    status = error.get("status")
+    prefix = f"{status}. " if status in ("INVALID_ARGUMENT", "FAILED_PRECONDITION") else ""
+    text = " ".join(n for n in notes if isinstance(n, str)).lower().replace("_", "")
+    if "api key not valid" in text:
+        reason = "Khóa API không hợp lệ. Kiểm tra GEMINI_API_KEY."
+    elif "location is not supported" in text:
+        reason = "Gemini chưa hỗ trợ vị trí gửi yêu cầu."
+    elif any(
+        term in text
+        for term in ("too many states", "too many branching", "too complex", "schema complexity")
+    ):
+        reason = "Schema đầu ra quá phức tạp đối với model."
+    elif "schema" in text:
+        reason = "Gemini từ chối schema đầu ra (generationConfig.responseJsonSchema)."
+    elif "billing" in text or "free tier" in text:
+        reason = "Kiểm tra điều kiện sử dụng và thanh toán của dự án cho model này."
+    elif "model" in text and ("not supported" in text or "not available" in text):
+        reason = f"Model không hỗ trợ yêu cầu này. Kiểm tra {model_env}."
+    elif "generationconfig" in text:
+        reason = "Gemini từ chối cấu hình tạo nội dung (generationConfig)."
+    elif status == "FAILED_PRECONDITION":
+        reason = "Chưa đáp ứng điều kiện sử dụng của Gemini."
+    else:
+        reason = fallback
+    return prefix + reason
+
+
+def _check_status(response: httpx.Response, model_env: str, model: str) -> None:
     if response.is_success:
         return
     hints = {
-        400: "Yêu cầu không hợp lệ. Kiểm tra khóa, model và schema.",
+        400: "Gemini từ chối yêu cầu. Chưa xác định được nguyên nhân cụ thể.",
         401: "Xác thực thất bại. Kiểm tra GEMINI_API_KEY.",
         403: "Truy cập bị từ chối. Kiểm tra quyền sử dụng Gemini API.",
         404: f"Không tìm thấy tài nguyên. Kiểm tra {model_env}.",
@@ -72,15 +121,9 @@ def _check_status(response: httpx.Response, model_env: str) -> None:
         503: "Dịch vụ tạm thời không sẵn sàng. Ứng dụng đã dừng và không tự gửi lại.",
     }
     hint = hints.get(response.status_code, "")
-    # Only match known error codes. Never print provider messages.
     if response.status_code in (400, 401, 403):
-        try:
-            details = response.json()["error"]["details"]
-            if any(d.get("reason") == "API_KEY_INVALID" for d in details):
-                hint = "Khóa API không hợp lệ. Kiểm tra GEMINI_API_KEY."
-        except (ValueError, KeyError, TypeError, AttributeError):
-            pass
-    raise ModelError(f"Gemini trả về HTTP {response.status_code}. {hint}".rstrip())
+        hint = _client_error_hint(response, model_env, hint)
+    raise ModelError(f"Gemini trả về HTTP {response.status_code} ({model}). {hint}".rstrip())
 
 
 class GeminiLanguageModel:
@@ -123,7 +166,7 @@ class GeminiLanguageModel:
             )
         except httpx.HTTPError as exc:
             raise ModelError(_network_error(exc)) from None
-        _check_status(response, self._model_env)
+        _check_status(response, self._model_env, self.model)
         try:
             methods = response.json()["supportedGenerationMethods"]
         except (KeyError, TypeError, ValueError):
@@ -143,7 +186,7 @@ class GeminiLanguageModel:
             )
         except httpx.HTTPError as exc:
             raise ModelError(_network_error(exc)) from None
-        _check_status(response, self._model_env)
+        _check_status(response, self._model_env, self.model)
         try:
             candidate = response.json()["candidates"][0]
             if candidate["finishReason"] != "STOP":

@@ -59,7 +59,7 @@ def main() -> None:
     parser.add_argument(
         "--raw",
         action="store_true",
-        help="In câu trả lời gốc, hoặc toàn bộ nội dung sẽ gửi nếu kèm --dry-run.",
+        help="In phản hồi gốc. Nếu bước tạo truy vấn lỗi, giữ lại phản hồi chuẩn hóa đã kiểm tra.",
     )
     parser.add_argument(
         "--with-queries",
@@ -111,11 +111,23 @@ def main() -> None:
             if args.raw:
                 first = service.generate(turn)
                 context = service.parse(turn, first)
-                second = writer.generate(context)
+                try:
+                    second = json.loads(writer.generate(context))
+                except (ModelError, PlanningError, json.JSONDecodeError) as exc:
+                    # Preserve the validated first reply for inspect_retrieval.py --input-reply.
+                    print(first, flush=True)
+                    reason = (
+                        "Model viết truy vấn trả về JSON không hợp lệ."
+                        if isinstance(exc, json.JSONDecodeError)
+                        else str(exc)
+                    )
+                    parser.exit(
+                        1,
+                        f"{reason}\nĐã in riêng dữ liệu chuẩn hóa. Có thể lưu lại để dùng với --input-reply.\n",
+                    )
                 print(
                     json.dumps(
-                        {"normalization": json.loads(first), "queries": json.loads(second)},
-                        ensure_ascii=False,
+                        {"normalization": json.loads(first), "queries": second}, ensure_ascii=False
                     )
                 )
             else:
@@ -124,8 +136,6 @@ def main() -> None:
             print(service.generate(turn))
         else:
             print(service.normalize(turn).model_dump_json(indent=2))
-    except json.JSONDecodeError:
-        parser.exit(1, "Model viết truy vấn trả về JSON không hợp lệ.\n")
     except (ModelError, OSError, PlanningError) as exc:
         parser.exit(1, f"{exc}\n")
 

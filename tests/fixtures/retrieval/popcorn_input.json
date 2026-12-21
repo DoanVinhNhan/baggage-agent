@@ -1,0 +1,18 @@
+{
+  "intent": "check_cabin_item",
+  "items": [
+    {
+      "item_id": "item-1",
+      "raw_name": "Bắp rang",
+      "normalized_name": "bắp rang",
+      "classifications": [
+        {
+          "category_id": "food_biological",
+          "subtype_id": "dry_food",
+          "confidence": 1
+        }
+      ]
+    }
+  ],
+  "unresolved_mentions": []
+}

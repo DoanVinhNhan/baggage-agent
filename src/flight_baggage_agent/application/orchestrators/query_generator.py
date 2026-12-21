@@ -116,20 +116,34 @@ def query_message(context: NormalizedInput) -> str:
 
 
 def query_schema() -> dict:
-    """Only expose the output owned by the second model."""
-
-    def compact(node):
-        if isinstance(node, list):
-            return [compact(v) for v in node]
-        if isinstance(node, dict):
-            return {
-                k: compact(v)
-                for k, v in node.items()
-                if k not in {"title", "default", "minLength", "maxLength"}
+    """Keep Gemini's decoding grammar small. QueryOutput enforces the full limits."""
+    # A bounded list can replicate the whole item grammar at every position.
+    # Inline this single, non-recursive object and omit optional strings when absent.
+    draft = QueryDraft.model_json_schema()
+    fields = draft["properties"]
+    return {
+        "type": "object",
+        "additionalProperties": False,
+        "required": ["search_needs"],
+        "properties": {
+            "search_needs": {
+                "type": "array",
+                "description": "Từ 1 đến 48 cặp truy vấn. Bỏ qua các trường tùy chọn khi không dùng.",
+                "items": {
+                    "type": "object",
+                    "additionalProperties": False,
+                    "required": draft["required"],
+                    "properties": {
+                        name: {
+                            "type": "string",
+                            **({"enum": field["enum"]} if "enum" in field else {}),
+                        }
+                        for name, field in fields.items()
+                    },
+                },
             }
-        return node
-
-    return compact(QueryOutput.model_json_schema())
+        },
+    }
 
 
 class QueryGenerator:

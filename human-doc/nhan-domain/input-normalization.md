@@ -43,7 +43,7 @@ Chạy `uv run python scripts/dev/inspect_input.py --check` trong cùng terminal
 
 Lệnh sau in nguyên `NormalizedInput` dưới dạng JSON, gồm cả câu gốc. Thêm `--raw` trước câu hỏi để xem văn bản do model sinh ra trước khi kiểm tra. Nên dùng câu thử nghiệm vì đầu ra có thể chứa thông tin người dùng.
 
-Khi chỉ chuẩn hóa, mỗi câu dùng một lượt tạo nội dung kể cả khi có `--raw`. Tùy chọn `--with-queries` có thể dùng thêm một lượt cho model viết truy vấn. `--dry-run` không gửi yêu cầu. Ứng dụng dừng ngay khi nhận lỗi, kể cả HTTP 503, và không tự gửi lại. Khi đó thông báo lỗi xuất hiện trên luồng báo lỗi và không có kết quả chuẩn hóa.
+Khi chỉ chuẩn hóa, mỗi câu dùng một lượt tạo nội dung kể cả khi có `--raw`. Tùy chọn `--with-queries` có thể dùng thêm một lượt cho model viết truy vấn. `--dry-run` không gửi yêu cầu. Ứng dụng dừng ngay khi nhận lỗi, kể cả HTTP 503, và không tự gửi lại. Nếu bước chuẩn hóa lỗi, lệnh ghi thông báo vào luồng báo lỗi và dừng. Khi dùng `--with-queries --raw`, nếu bước viết truy vấn thất bại sau khi chuẩn hóa thành công, lệnh in riêng phản hồi chuẩn hóa đã qua kiểm tra, ghi lỗi vào luồng báo lỗi và trả mã thoát 1. Có thể lưu phần dữ liệu này để [thử riêng model viết truy vấn](retrieval-planning.md#thử-riêng-model-viết-truy-vấn).
 
 ```bash
 uv run python scripts/dev/inspect_input.py 'Vali xách tay 7 kg đựng laptop nặng 2 kg, pin dự phòng đã bỏ ra rồi.'
