@@ -1,6 +1,6 @@
 # Mô hình nghiệp vụ kiểm tra hành lý
 
-Phiên bản nội bộ `0.1.0` nằm trong [domain](../../src/flight_baggage_agent/domain/). Các model Pydantic mô tả một lượt kiểm tra, các dữ kiện đã biết và kết quả cần bàn giao. Chúng kiểm tra cấu trúc và tính nhất quán của dữ liệu. Việc đọc câu tự do, sinh truy vấn, tìm nguồn và thực thi quy định thuộc các bước triển khai tiếp theo.
+Phiên bản nội bộ `0.1.0` nằm trong [domain](../../src/flight_baggage_agent/domain/). Các model Pydantic mô tả một lượt kiểm tra, các dữ kiện đã biết và kết quả cần bàn giao. Chúng kiểm tra cấu trúc và tính nhất quán của dữ liệu. [Bộ chuẩn hóa](input-normalization.md) chuyển câu nhập tự do thành `NormalizedInput`. Sinh truy vấn, tìm nguồn và thực thi quy định là các bước riêng.
 
 ## Chạy thử một lượt kiểm tra
 
@@ -61,7 +61,7 @@ Dùng `model_validate` hoặc `model_validate_json` để kiểm tra dữ liệu
 
 `Measurement` lưu số thập phân và đơn vị chuẩn. Dùng `Charge` cho mAh, `Energy` cho Wh, `Voltage` cho V, `Weight` cho kg và `Length` cho cm. `Volume` mô tả dung tích vật chứa, `LiquidAmount` mô tả lượng chất lỏng thực tế và có thể bằng 0. Cả hai dùng ml. Dữ liệu JSON có thể ghi số thập phân dưới dạng chuỗi để bảo toàn độ chính xác.
 
-`Item` có bốn nhóm thuộc tính chuyên biệt cho pin, chất lỏng, vật sắc nhọn và đóng gói. Giá trị chưa biết không được tự suy ra từ tên vật. Nếu hai kiện chỉ biết tổng 40 kg, giữ khối lượng từng kiện chưa biết. Tương tự, tổng ba chiều không xác định ba cạnh.
+`Item` lưu khối lượng của vật và trạng thái tắt nguồn khi có thông tin. Các nhóm thuộc tính chuyên biệt mô tả pin, chất lỏng, nồng độ cồn theo thể tích, vật sắc nhọn và cách đóng gói. Giá trị chưa biết không được tự suy ra từ tên vật. Nếu hai kiện chỉ biết tổng 40 kg, giữ khối lượng từng kiện chưa biết. Tương tự, tổng ba chiều không xác định ba cạnh.
 
 ## Truy xuất và nguồn
 
