@@ -22,7 +22,18 @@ Lệnh gọi gửi câu gốc, ngôn ngữ và gợi ý ý định nếu có. M�
 
 Ứng dụng gắn lại dữ liệu gốc và kiểm tra [NormalizedInput](domain-models.md), trích dẫn nguyên văn, mã danh mục và liên kết giữa vật và kiện. Các kiểm tra này không bảo đảm model đã hiểu đúng ngữ nghĩa hay đổi đúng mọi số đo. Khi thiếu khóa, lỗi kết nối hoặc đầu ra sai cấu trúc, lớp gọi nhận `ModelError`. Không dùng kết quả lỗi để truy xuất hay suy ra kết luận vận chuyển.
 
-## Chạy thử tại thư mục gốc
+## Xem trước ngoại tuyến
+
+Từ thư mục gốc, dùng `--dry-run` để xem câu nhập, độ dài chỉ dẫn và số tệp đính kèm. Thêm `--raw` vào cùng lệnh để in toàn bộ phần thân JSON dự kiến gửi. Cả hai lệnh dưới đây đều chạy cục bộ và không cần khóa API.
+
+```bash
+uv run --offline python scripts/dev/inspect_input.py --dry-run 'Sữa rửa mặt có được phép đưa lên máy bay không?'
+uv run --offline python scripts/dev/inspect_input.py --dry-run --raw 'Sữa rửa mặt có được phép đưa lên máy bay không?'
+```
+
+Ứng dụng đọc nội dung ba file hướng dẫn và danh mục trên máy, rồi ghép vào chỉ dẫn hệ thống dưới dạng văn bản. Mẫu đầu ra nằm trong cấu hình của yêu cầu. Ứng dụng không tải tệp lên Gemini. Bản xem trước đầy đủ có thể chứa nội dung nội bộ và dữ liệu người dùng.
+
+## Chạy thử với Gemini
 
 Đặt `GEMINI_API_KEY` trong môi trường chạy. Có thể đổi model qua `GEMINI_INPUT_MODEL`. Mặc định dùng `gemini-3.6-flash` cho bước đọc câu. Cấu hình embedding của bước tìm nguồn độc lập với lựa chọn này.
 
@@ -30,7 +41,7 @@ Chạy `uv run python scripts/dev/inspect_input.py --check` trong cùng terminal
 
 Lệnh sau in nguyên `NormalizedInput` dưới dạng JSON, gồm cả câu gốc. Thêm `--raw` trước câu hỏi để xem văn bản do model sinh ra trước khi kiểm tra. Nên dùng câu thử nghiệm vì đầu ra có thể chứa thông tin người dùng.
 
-Khi gặp HTTP 503, ứng dụng gửi lại cùng yêu cầu đến cùng model tối đa hai lần, với thời gian chờ tăng dần. Ứng dụng dừng nếu máy chủ yêu cầu chờ quá 30 giây hoặc trả thời điểm thử lại thay cho số giây. Lỗi xác thực, lỗi mạng và hết thời gian chờ không kích hoạt gửi lại.
+Mỗi lần chạy với một câu hỏi mà thiếu `--dry-run` có thể dùng một lượt tạo nội dung, kể cả khi có `--raw`. Ứng dụng dừng ngay khi nhận lỗi, kể cả HTTP 503, và không tự gửi lại. Khi đó thông báo lỗi xuất hiện trên luồng báo lỗi và không có kết quả chuẩn hóa.
 
 ```bash
 uv run python scripts/dev/inspect_input.py 'Vali xách tay 7 kg đựng laptop nặng 2 kg, pin dự phòng đã bỏ ra rồi.'

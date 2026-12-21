@@ -1,5 +1,6 @@
 """Exercise redacted connectivity diagnostics without calling the provider."""
 
+import json
 import runpy
 import socket
 import ssl
@@ -93,47 +94,72 @@ def test_missing_key_has_separate_error(monkeypatch, capsys):
     assert capsys.readouterr().err.strip() == "Thiếu GEMINI_API_KEY."
 
 
-def test_503_recovers_using_same_model_and_payload(monkeypatch):
-    success = httpx.Response(
-        200, json={"candidates": [{"finishReason": "STOP", "content": {"parts": [{"text": "{}"}]}}]}
-    )
-    post = Mock(
-        side_effect=[
-            httpx.Response(503),
-            httpx.Response(503, headers={"Retry-After": "5"}),
-            success,
-        ]
-    )
-    sleep = Mock()
-    monkeypatch.setattr(httpx, "post", post)
-    monkeypatch.setattr("time.sleep", sleep)
-    result = GeminiLanguageModel(api_key="secret").generate(
-        instructions="", message="hello", schema={}
-    )
-    assert result == "{}"
-    assert post.call_count == 3
-    assert len({call.args[0] for call in post.call_args_list}) == 1
-    assert all(call.kwargs["json"] == post.call_args.kwargs["json"] for call in post.call_args_list)
-    first, second = [call.args[0] for call in sleep.call_args_list]
-    assert 1 <= first <= 1.5 and 5 <= second <= 5.5
-
-
 @pytest.mark.parametrize(
-    ("code", "headers", "count"),
+    ("code", "headers"),
     [
-        (503, {}, 3),
-        (503, {"Retry-After": "180"}, 1),
-        (400, {}, 1),
-        (401, {}, 1),
-        (403, {}, 1),
-        (429, {}, 1),
+        (503, {}),
+        (503, {"Retry-After": "5"}),
+        (503, {"Retry-After": "180"}),
+        (400, {}),
+        (401, {}),
+        (403, {}),
+        (429, {}),
     ],
 )
-def test_generation_retries_bounded(monkeypatch, code, headers, count):
+def test_generation_never_retries(monkeypatch, code, headers):
     post = Mock(return_value=httpx.Response(code, headers=headers, text="secret"))
     monkeypatch.setattr(httpx, "post", post)
-    monkeypatch.setattr("time.sleep", Mock())
+    monkeypatch.setattr("time.sleep", Mock(side_effect=AssertionError))
     with pytest.raises(ModelError, match=f"HTTP {code}") as exc:
         GeminiLanguageModel(api_key="secret").generate(instructions="", message="", schema={})
     assert "secret" not in str(exc.value)
-    assert post.call_count == count
+    post.assert_called_once()
+
+
+QUESTION = "Sữa rửa mặt có được phép đưa lên máy bay không?"
+
+
+def test_cli_preview_is_offline_without_key(monkeypatch, capsys):
+    monkeypatch.delenv("GEMINI_API_KEY", raising=False)
+    monkeypatch.setattr(httpx, "get", Mock(side_effect=AssertionError))
+    monkeypatch.setattr(httpx, "post", Mock(side_effect=AssertionError))
+    monkeypatch.setattr(sys, "argv", [str(CLI), "--dry-run", QUESTION])
+    runpy.run_path(str(CLI), run_name="__main__")
+    out = capsys.readouterr().out
+    assert "Chưa gửi" in out and QUESTION in out and "Số tệp đính kèm: 0" in out
+
+
+def test_cli_preview_matches_single_post_and_excludes_key(monkeypatch, capsys):
+    monkeypatch.setenv("GEMINI_API_KEY", "example-secret-key")
+    monkeypatch.setattr(httpx, "get", Mock(side_effect=AssertionError))
+    post = Mock(return_value=httpx.Response(503, headers={"Retry-After": "2"}))
+    monkeypatch.setattr(httpx, "post", post)
+    monkeypatch.setattr(sys, "argv", [str(CLI), "--dry-run", "--raw", QUESTION])
+    runpy.run_path(str(CLI), run_name="__main__")
+    post.assert_not_called()
+    out = capsys.readouterr().out
+    assert "example-secret-key" not in out
+    body = json.loads(out)
+    assert set(body) == {"systemInstruction", "contents", "generationConfig"}
+    assert body["generationConfig"]["responseJsonSchema"]
+    for msg in [body["systemInstruction"], *body["contents"]]:
+        assert all(set(part) == {"text"} for part in msg["parts"])
+    assert json.loads(body["contents"][0]["parts"][0]["text"])["raw_text"] == QUESTION
+
+    monkeypatch.setattr(sys, "argv", [str(CLI), QUESTION])
+    with pytest.raises(SystemExit) as exc:
+        runpy.run_path(str(CLI), run_name="__main__")
+    assert exc.value.code == 1
+    captured = capsys.readouterr()
+    assert not captured.out and "HTTP 503" in captured.err and "không tự gửi lại" in captured.err
+    post.assert_called_once()
+    assert post.call_args.kwargs["json"] == body
+
+
+def test_cli_dry_run_cannot_trigger_online_check(monkeypatch):
+    monkeypatch.setattr(httpx, "get", Mock(side_effect=AssertionError))
+    monkeypatch.setattr(httpx, "post", Mock(side_effect=AssertionError))
+    monkeypatch.setattr(sys, "argv", [str(CLI), "--dry-run", "--check"])
+    with pytest.raises(SystemExit) as exc:
+        runpy.run_path(str(CLI), run_name="__main__")
+    assert exc.value.code == 2

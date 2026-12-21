@@ -1,10 +1,8 @@
 """Gemini generateContent adapter for structured language understanding."""
 
 import os
-import random
 import socket
 import ssl
-import time
 
 import httpx
 
@@ -13,7 +11,18 @@ from flight_baggage_agent.application.ports.language_model import ModelError
 DEFAULT_MODEL = "gemini-3.6-flash"
 MODELS = "https://generativelanguage.googleapis.com/v1beta/models"
 READ_TIMEOUT = 120.0
-MAX_RETRIES = 2
+
+
+def generation_payload(*, instructions: str, message: str, schema: dict) -> dict:
+    """Build the text-only request body used for both preview and generation."""
+    return {
+        "systemInstruction": {"parts": [{"text": instructions}]},
+        "contents": [{"role": "user", "parts": [{"text": message}]}],
+        "generationConfig": {
+            "responseMimeType": "application/json",
+            "responseJsonSchema": schema,
+        },
+    }
 
 
 def _network_error(error: httpx.HTTPError) -> str:
@@ -50,7 +59,7 @@ def _check_status(response: httpx.Response) -> None:
         403: "Truy cập bị từ chối. Kiểm tra quyền sử dụng Gemini API.",
         404: "Không tìm thấy tài nguyên. Kiểm tra GEMINI_INPUT_MODEL.",
         429: "Đã chạm giới hạn số lần gọi hoặc hạn mức.",
-        503: "Dịch vụ tạm thời không sẵn sàng. Thử lại sau hoặc đổi GEMINI_INPUT_MODEL.",
+        503: "Dịch vụ tạm thời không sẵn sàng. Ứng dụng đã dừng và không tự gửi lại.",
     }
     hint = hints.get(response.status_code, "")
     # Only match known error codes. Never print provider messages.
@@ -102,35 +111,17 @@ class GeminiLanguageModel:
             raise ModelError("Model đã chọn không hỗ trợ generateContent.")
 
     def generate(self, *, instructions: str, message: str, schema: dict) -> str:
-        payload = {
-            "systemInstruction": {"parts": [{"text": instructions}]},
-            "contents": [{"role": "user", "parts": [{"text": message}]}],
-            "generationConfig": {
-                "responseMimeType": "application/json",
-                "responseJsonSchema": schema,
-            },
-        }
-        for attempt in range(MAX_RETRIES + 1):
-            try:
-                response = httpx.post(
-                    f"{MODELS}/{self.model}:generateContent",
-                    json=payload,
-                    headers={"x-goog-api-key": self._key},
-                    timeout=httpx.Timeout(READ_TIMEOUT, connect=15.0),
-                    follow_redirects=False,
-                )
-            except httpx.HTTPError as exc:
-                raise ModelError(_network_error(exc)) from None
-            # Do not repeat a POST after an ambiguous timeout or a client error.
-            if response.status_code != 503 or attempt == MAX_RETRIES:
-                break
-            retry_after = response.headers.get("Retry-After", "").strip()
-            if retry_after and (not retry_after.isdecimal() or len(retry_after) > 2):
-                break
-            delay = max(2**attempt, int(retry_after or 0))
-            if delay > 30:
-                break
-            time.sleep(delay + random.uniform(0, 0.5))
+        payload = generation_payload(instructions=instructions, message=message, schema=schema)
+        try:
+            response = httpx.post(
+                f"{MODELS}/{self.model}:generateContent",
+                json=payload,
+                headers={"x-goog-api-key": self._key},
+                timeout=httpx.Timeout(READ_TIMEOUT, connect=15.0),
+                follow_redirects=False,
+            )
+        except httpx.HTTPError as exc:
+            raise ModelError(_network_error(exc)) from None
         _check_status(response)
         try:
             candidate = response.json()["candidates"][0]
