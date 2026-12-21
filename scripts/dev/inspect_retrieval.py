@@ -13,7 +13,6 @@ from flight_baggage_agent.application.orchestrators.retrieval_planner import (
 )
 from flight_baggage_agent.domain.models.input import AgentInput, NormalizedInput
 from flight_baggage_agent.domain.models.retrieval import RetrievalPlan
-from flight_baggage_agent.knowledge.ontology import OntologyMatcher
 from flight_baggage_agent.knowledge.retrieval import GeminiQueryEncoder, KnowledgeRetriever
 from flight_baggage_agent.knowledge.retrieval.adapter import KnowledgeRetrievalAdapter
 
@@ -27,13 +26,22 @@ def inputs(path: Path, cases: bool) -> Iterator[NormalizedInput]:
     if not cases:
         yield NormalizedInput.model_validate_json(path.read_bytes())
         return
-    # The optional end-to-end path becomes available together with normalization.
-    from flight_baggage_agent.domain.services.input_normalizer import InputNormalizer
+    # Keep direct NormalizedInput inspection available without the optional input layer.
+    from flight_baggage_agent.application.ports.language_model import ModelError
+    from flight_baggage_agent.interfaces.cli.input_normalizer import build_normalizer
 
-    normalizer = InputNormalizer(OntologyMatcher.from_json(ONTOLOGY))
+    try:
+        normalizer = build_normalizer(ONTOLOGY)
+    except ModelError as exc:
+        raise ValueError(str(exc)) from None
     for case in json.loads(path.read_text(encoding="utf-8"))["cases"]:
         # Ignore expected outputs, including intent, categories and measurements.
-        yield normalizer.normalize(AgentInput(conversation_id=case["id"], raw_text=case["text"]))
+        try:
+            yield normalizer.normalize(
+                AgentInput(conversation_id=case["id"], raw_text=case["text"])
+            )
+        except ModelError as exc:
+            raise ValueError(f"Lỗi đọc câu {case['id']}. {exc}") from None
 
 
 def backend(mode: str) -> KnowledgeRetrievalAdapter | None:
@@ -102,7 +110,11 @@ def report(plan: RetrievalPlan, adapter: KnowledgeRetrievalAdapter | None) -> No
 def main() -> None:
     parser = argparse.ArgumentParser(description="Xem truy vấn và tài liệu tìm được theo từng vật.")
     parser.add_argument("path", nargs="?", type=Path, default=EXAMPLE)
-    parser.add_argument("--cases", action="store_true", help="Đọc bộ câu hỏi của InputNormalizer.")
+    parser.add_argument(
+        "--cases",
+        action="store_true",
+        help="Gửi câu gốc tới Gemini để đọc đầu vào, kể cả khi tìm bằng BM25.",
+    )
     parser.add_argument("--backend", choices=("plan", "bm25", "gemini"), default="plan")
     parser.add_argument("--top-k", type=int, default=5)
     args = parser.parse_args()
@@ -122,7 +134,10 @@ def main() -> None:
                 continue
             report(plan, adapter)
     except ModuleNotFoundError as exc:
-        if exc.name != "flight_baggage_agent.domain.services.input_normalizer":
+        if exc.name not in {
+            "flight_baggage_agent.application.ports.language_model",
+            "flight_baggage_agent.interfaces.cli.input_normalizer",
+        }:
             raise
         parser.error("Chế độ --cases cần tích hợp InputNormalizer trước.")
     except (OSError, ValueError, KeyError) as exc:

@@ -19,7 +19,7 @@ Khi cần thử truy xuất kết hợp, đặt `GEMINI_API_KEY` trong môi trư
 uv run python scripts/dev/inspect_retrieval.py --backend gemini --top-k 5
 ```
 
-Sau khi tích hợp `InputNormalizer` và bộ tình huống của bước chuẩn hóa, dùng lệnh sau để chạy nhiều câu. Chương trình chỉ đọc mã tình huống và câu hỏi. Các đáp án kỳ vọng trong tệp không được đưa vào bộ chuẩn hóa.
+Sau khi tích hợp phần đọc câu bằng LLM, chế độ `--cases` cần `GEMINI_API_KEY`. Mỗi câu gốc được gửi một lần tới Gemini cùng ba skill, kể cả khi dùng `--backend bm25` hoặc `--backend plan`. Chỉ dùng câu thử nghiệm phù hợp. Các đáp án kỳ vọng và mã tình huống được giữ cục bộ. Để chạy hoàn toàn ngoại tuyến, truyền mẫu `NormalizedInput` đã có và chọn `plan` hoặc `bm25`.
 
 ```bash
 uv run python scripts/dev/inspect_retrieval.py \
