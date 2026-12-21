@@ -1,0 +1,9 @@
+{
+  "declared_count": {"state": "provided", "value": 2},
+  "declared_weight_kg": {"state": "provided", "value": "40", "raw_value": "40 kg"},
+  "pieces_complete": true,
+  "pieces": [
+    {"baggage_id": "case-a", "baggage_type": "checked", "item_ids": ["power-1"]},
+    {"baggage_id": "case-b", "baggage_type": "checked"}
+  ]
+}

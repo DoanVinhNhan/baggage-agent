@@ -41,38 +41,54 @@ class Attribute(DomainModel, Generic[T]):
         return self
 
 
-Quantity = Attribute[Count]
-Flag = Attribute[StrictBool]
-Description = Attribute[Text]
-PositiveAmount = Annotated[Decimal, Field(gt=0)]
-NonNegativeAmount = Annotated[Decimal, Field(ge=0)]
+class Measurement(Attribute[Decimal]):
+    """Base for measurements with a known unit and a non-negative physical value."""
+
+    value: Annotated[Decimal, Field(ge=0)] | None = None
+    unit: Text
 
 
-class Weight(Attribute[PositiveAmount]):
+class PositiveMeasurement(Measurement):
+    value: Annotated[Decimal, Field(gt=0)] | None = None
+
+
+class Quantity(Attribute[Count]):
+    unit: None = None
+
+
+class Flag(Attribute[StrictBool]):
+    unit: None = None
+
+
+class Description(Attribute[Text]):
+    unit: None = None
+
+
+class Weight(PositiveMeasurement):
     unit: Literal["kg"] = "kg"
 
 
-class Length(Attribute[PositiveAmount]):
+class Length(PositiveMeasurement):
     unit: Literal["cm"] = "cm"
 
 
-class Volume(Attribute[PositiveAmount]):
+class Volume(PositiveMeasurement):
     unit: Literal["ml"] = "ml"
 
 
-class LiquidAmount(Attribute[NonNegativeAmount]):
+class LiquidAmount(Measurement):
     """An empty container can have zero content but a positive capacity."""
 
     unit: Literal["ml"] = "ml"
 
 
-class Energy(Attribute[PositiveAmount]):
+class Energy(PositiveMeasurement):
     unit: Literal["Wh"] = "Wh"
 
 
-class Charge(Attribute[PositiveAmount]):
+class Charge(PositiveMeasurement):
     unit: Literal["mAh"] = "mAh"
 
 
-class Voltage(Attribute[PositiveAmount]):
+class Voltage(PositiveMeasurement):
     unit: Literal["V"] = "V"

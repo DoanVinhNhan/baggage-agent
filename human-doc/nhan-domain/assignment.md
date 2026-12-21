@@ -2,7 +2,7 @@
 
 ## Mục tiêu
 
-Chuyển kế hoạch nghiệp vụ thành một đặc tả có thể dùng để xây rule, dữ liệu và kiểm thử.
+Triển khai các mô hình dữ liệu, quy tắc quyết định và kiểm thử nghiệp vụ trong lớp domain. Xem [mô hình nghiệp vụ](domain-models.md) để sử dụng các kiểu dữ liệu nội bộ và mẫu kiểm thử.
 
 ## Việc có thể bắt đầu ngay
 
@@ -28,7 +28,7 @@ Các việc sau dùng trực tiếp tài liệu hiện có và không cần ch�
 - Không trộn quy định xách tay và ký gửi.
 - Mọi ngưỡng hoặc điều kiện cụ thể có nguồn hoặc được đánh dấu chờ nguồn.
 - Có tình huống nội địa, quốc tế, quá cảnh và chuyến bay liên danh.
-- Đầu ra có thể được Huy chuyển thành dữ liệu và Mạnh chuyển thành rule/test.
+- Huy có thể đối chiếu truy vấn với bộ truy xuất, Mạnh có thể ánh xạ kết quả sang hợp đồng tích hợp và Huệ có thể dùng dữ liệu mẫu để kiểm tra giao diện.
 
 ## Điểm phối hợp
 

@@ -2,7 +2,11 @@ import pytest
 from pydantic import ValidationError
 
 from flight_baggage_agent.domain.models.attribute import Length, Quantity, Weight
-from flight_baggage_agent.domain.models.baggage import BaggageCollection, BaggagePiece, Dimensions
+from flight_baggage_agent.domain.models.baggage import (
+    BaggageCollection,
+    BaggagePiece,
+    Dimensions,
+)
 
 
 def test_total_is_never_distributed_or_mistaken_for_piece_weight():

@@ -30,7 +30,9 @@ class ConversationState(DomainModel):
     def validate_state(self) -> Self:
         current = self.normalized_input
         if self.pending_question:
-            self.pending_question.check_target(current.item_ids, current.baggage_ids, current.segment_ids)
+            self.pending_question.check_target(
+                current.item_ids, current.baggage_ids, current.segment_ids
+            )
         for previous in self.previous_decisions:
             if previous.revision >= self.revision:
                 raise ValueError("previous decision must precede the current revision")

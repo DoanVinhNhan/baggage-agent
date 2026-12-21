@@ -1,0 +1,17 @@
+{
+  "route_type": "international",
+  "segments": [
+    {
+      "segment_id": "outbound",
+      "origin": {"airport": "HAN", "country": "VN"},
+      "destination": {"airport": "SIN", "country": "SG"},
+      "marketing_carrier": "VN",
+      "operating_carrier": "VJ"
+    },
+    {
+      "segment_id": "connection",
+      "origin": {"airport": "SIN", "country": "SG"},
+      "destination": {"name": "Tokyo", "country": "JP"}
+    }
+  ]
+}

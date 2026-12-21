@@ -6,12 +6,22 @@ from flight_baggage_agent.domain.models.trip import FlightSegment, Trip
 
 
 def test_ordered_three_leg_mixed_trip_and_codeshare():
-    trip = Trip(route_type="mixed", segments=(
-        FlightSegment(segment_id="a", origin={"airport": "DAD"}, destination={"airport": "HAN"},
-                      marketing_carrier="VN", operating_carrier="VJ"),
-        FlightSegment(segment_id="b", origin={"airport": "HAN"}, destination={"airport": "SIN"}),
-        FlightSegment(segment_id="c", origin={"airport": "SIN"}, destination={"country": "JP"}),
-    ))
+    trip = Trip(
+        route_type="mixed",
+        segments=(
+            FlightSegment(
+                segment_id="a",
+                origin={"airport": "DAD"},
+                destination={"airport": "HAN"},
+                marketing_carrier="VN",
+                operating_carrier="VJ",
+            ),
+            FlightSegment(
+                segment_id="b", origin={"airport": "HAN"}, destination={"airport": "SIN"}
+            ),
+            FlightSegment(segment_id="c", origin={"airport": "SIN"}, destination={"country": "JP"}),
+        ),
+    )
     assert [s.segment_id for s in trip.segments] == ["a", "b", "c"]
     assert trip.segments[0].marketing_carrier != trip.segments[0].operating_carrier
     assert trip.segments[1].operating_carrier is None
@@ -26,10 +36,15 @@ def test_partial_trip_and_passenger_context():
         PassengerContext(passport_number="invalid")
 
 
-@pytest.mark.parametrize("data", [
-    {"operating_carrier": "Vietjet"}, {"origin": {"country": "VNM"}},
-    {"destination": {"airport": "JP"}}, {"departure_date": "2026-02-30"},
-])
+@pytest.mark.parametrize(
+    "data",
+    [
+        {"operating_carrier": "Vietjet"},
+        {"origin": {"country": "VNM"}},
+        {"destination": {"airport": "JP"}},
+        {"departure_date": "2026-02-30"},
+    ],
+)
 def test_invalid_segment_data(data):
     with pytest.raises(ValidationError):
         FlightSegment(segment_id="x", **data)

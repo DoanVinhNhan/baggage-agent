@@ -16,14 +16,15 @@
 ## Thư mục chỉnh sửa thường xuyên
 
 - `human-doc/nhan-domain/`
+- `src/flight_baggage_agent/domain/`
+- `tests/unit/domain/`
 - `data/eval/domain/`
 - `tests/fixtures/domain/`
 
 ## Khu vực thường phối hợp
 
 - `human-doc/agent-specification.md`
-- `src/flight_baggage_agent/domain/decisions/`
-- `src/flight_baggage_agent/domain/rules/`
+- `tests/contract/`
 - `contracts/`
 
 Khi thay đổi decision status, rule format hoặc thuộc tính vật phẩm, cần phối hợp với Huy, Mạnh và Huệ vì thay đổi có thể ảnh hưởng data, code và UI.

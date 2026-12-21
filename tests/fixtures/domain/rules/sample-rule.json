@@ -1,0 +1,29 @@
+{
+  "rule_id": "demo-packaging",
+  "version": "0.1.0",
+  "category_id": "liquids_gels_creams",
+  "scope": {
+    "baggage_type": "checked"
+  },
+  "condition": {
+    "operator": "all",
+    "conditions": [
+      {
+        "operator": "exists",
+        "attribute": "liquid.total_volume_ml"
+      },
+      {
+        "operator": "eq",
+        "attribute": "packaging.sealed",
+        "value": true
+      }
+    ]
+  },
+  "decision": "conditional",
+  "required_attributes": [
+    "packaging.sealed"
+  ],
+  "evidence_ids": [
+    "e1"
+  ]
+}

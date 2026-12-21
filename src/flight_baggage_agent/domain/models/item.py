@@ -4,7 +4,17 @@ from typing import Self
 
 from pydantic import model_validator
 
-from .attribute import Charge, Description, Energy, Flag, Length, LiquidAmount, Quantity, Voltage, Volume
+from .attribute import (
+    Charge,
+    Description,
+    Energy,
+    Flag,
+    Length,
+    LiquidAmount,
+    Quantity,
+    Voltage,
+    Volume,
+)
 from .base import DomainModel, RawText, Text, unique_ids
 from .category import ItemClassification
 from .intent import ItemLocation
@@ -32,6 +42,9 @@ class LiquidProperties(DomainModel):
         capacity, actual = self.container_volume_ml.value, self.actual_volume_ml.value
         if capacity is not None and actual is not None and actual > capacity:
             raise ValueError("actual content exceeds container capacity")
+        total = self.total_volume_ml.value
+        if actual is not None and total is not None and total < actual:
+            raise ValueError("total content cannot be less than one container's content")
         return self
 
 
@@ -69,6 +82,15 @@ class Item(DomainModel):
     packaging: PackagingProperties | None = None
 
     @model_validator(mode="after")
-    def distinct_categories(self) -> Self:
+    def validate_item(self) -> Self:
         unique_ids(tuple(c.category_id for c in self.classifications), "category_id")
+        if self.liquid and self.quantity.value is not None:
+            capacity = self.liquid.container_volume_ml.value
+            total = self.liquid.total_volume_ml.value
+            if (
+                capacity is not None
+                and total is not None
+                and total > capacity * self.quantity.value
+            ):
+                raise ValueError("total content exceeds capacity of all containers")
         return self

@@ -23,7 +23,10 @@ class SearchQuery(DomainModel):
     country: CountryCode | None = None
     flight_date: date | None = None
     doc_categories: tuple[DocumentCategory, ...] = (
-        "international_regulation", "national_law_security", "airline_policy", "airport_customs",
+        "international_regulation",
+        "national_law_security",
+        "airline_policy",
+        "airport_customs",
     )
     top_k: int = Field(default=5, ge=1, le=50, strict=True)
 

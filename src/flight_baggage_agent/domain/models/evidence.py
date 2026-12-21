@@ -10,8 +10,13 @@ from .intent import BaggageType
 
 VerificationStatus = Literal["unverified", "preliminary", "verified", "synthetic_test_fixture"]
 EffectiveStatus = Literal[
-    "active", "expired", "superseded", "draft", "issued_not_effective",
-    "partially_repealed", "suspended",
+    "active",
+    "expired",
+    "superseded",
+    "draft",
+    "issued_not_effective",
+    "partially_repealed",
+    "suspended",
 ]
 
 
@@ -41,3 +46,4 @@ class Evidence(SourceReference):
     excerpt: RawText
     baggage_scope: BaggageType | Literal["both", "not_applicable"]
     need_id: Text | None = None
+    segment_id: Text | None = None

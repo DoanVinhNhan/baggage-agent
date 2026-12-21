@@ -1,0 +1,98 @@
+{
+  "synthetic": true,
+  "normalized_input": {
+    "original_input": {
+      "conversation_id": "demo-check_checked_item",
+      "raw_text": "Tôi ký gửi 5 lít nước mắm đã đóng kín."
+    },
+    "intent": "check_checked_item",
+    "items": [
+      {
+        "item_id": "f1",
+        "raw_name": "nước mắm",
+        "normalized_name": "nước mắm",
+        "classifications": [
+          {
+            "category_id": "liquids_gels_creams",
+            "method": "fixture",
+            "source": "demo",
+            "confidence": 1
+          },
+          {
+            "category_id": "food_biological",
+            "method": "fixture",
+            "source": "demo",
+            "confidence": 1
+          }
+        ],
+        "liquid": {
+          "total_volume_ml": {
+            "state": "provided",
+            "value": "5000",
+            "raw_value": "5 lít"
+          }
+        },
+        "packaging": {
+          "sealed": {
+            "state": "provided",
+            "value": true
+          }
+        }
+      }
+    ]
+  },
+  "processing_status": "completed",
+  "overall_decision": {
+    "status": "conditional",
+    "reason": "Còn điều kiện đóng gói trong kịch bản thử.",
+    "evidence_ids": [
+      "e1"
+    ],
+    "conditions": [
+      {
+        "item_id": "f1",
+        "reason": "Mô phỏng yêu cầu đóng gói của nguồn thử nghiệm.",
+        "requirement": "Sử dụng bao bì chống rò rỉ.",
+        "evidence_ids": [
+          "e1"
+        ]
+      }
+    ]
+  },
+  "item_results": [
+    {
+      "item_id": "f1",
+      "status": "conditional",
+      "reason": "Còn điều kiện đóng gói trong kịch bản thử.",
+      "evidence_ids": [
+        "e1"
+      ],
+      "conditions": [
+        {
+          "item_id": "f1",
+          "reason": "Mô phỏng yêu cầu đóng gói của nguồn thử nghiệm.",
+          "requirement": "Sử dụng bao bì chống rò rỉ.",
+          "evidence_ids": [
+            "e1"
+          ]
+        }
+      ]
+    }
+  ],
+  "evidence": [
+    {
+      "evidence_id": "e1",
+      "source_id": "demo-policy",
+      "chunk_id": "demo-e1",
+      "title": "Tài liệu giả lập để kiểm thử",
+      "publisher": "Dữ liệu mẫu",
+      "version": "0.1.0",
+      "locator": "Mục thử nghiệm e1",
+      "excerpt": "Chỉ dùng để thử giao diện và kiểm tra liên kết dữ liệu.",
+      "baggage_scope": "checked",
+      "verification_status": "synthetic_test_fixture",
+      "effective_status": "active",
+      "authority_tier": 2
+    }
+  ]
+}

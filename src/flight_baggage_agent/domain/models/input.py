@@ -40,8 +40,12 @@ class NormalizedInput(DomainModel):
         return {p.baggage_id for p in self.baggage.pieces} if self.baggage else set()
 
     @property
+    def effective_trip(self) -> Trip | None:
+        return self.trip or self.original_input.trip
+
+    @property
     def segment_ids(self) -> set[str]:
-        trip = self.trip or self.original_input.trip
+        trip = self.effective_trip
         return {leg.segment_id for leg in trip.segments} if trip else set()
 
     @model_validator(mode="after")
@@ -50,9 +54,15 @@ class NormalizedInput(DomainModel):
         locations = {i.item_id: i.location for i in self.items}
         for piece in self.baggage.pieces if self.baggage else ():
             check_references(piece.item_ids, ids, "item_id")
-            if self.intent and piece.baggage_type and piece.baggage_type != self.intent.baggage_type:
+            if (
+                self.intent
+                and piece.baggage_type
+                and piece.baggage_type != self.intent.baggage_type
+            ):
                 raise ValueError("piece conflicts with check intent")
             kind = piece.baggage_type or (self.intent.baggage_type if self.intent else None)
+            if piece.personal_item and kind == BaggageType.CHECKED:
+                raise ValueError("personal item conflicts with checked intent")
             for item_id in piece.item_ids:
                 location = locations[item_id]
                 if location == ItemLocation.ON_PERSON:

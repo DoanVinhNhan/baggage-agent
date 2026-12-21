@@ -4,7 +4,16 @@ import pytest
 from pydantic import ValidationError
 
 from flight_baggage_agent.domain.models.attribute import (
-    Attribute, Charge, Energy, Flag, Length, LiquidAmount, Quantity, Voltage, Volume, Weight,
+    Attribute,
+    Charge,
+    Energy,
+    Flag,
+    Length,
+    LiquidAmount,
+    Quantity,
+    Voltage,
+    Volume,
+    Weight,
 )
 from flight_baggage_agent.domain.models.intent import BaggageType, Intent, ItemLocation
 
@@ -46,19 +55,33 @@ def test_inferred_data_needs_provenance(missing):
         Weight(**data)
 
 
-@pytest.mark.parametrize("data", [
-    {"state": "provided"}, {"confidence": -0.1}, {"confidence": 1.5},
-    {"confidence": float("nan")}, {"extra": "unknown"}, {"raw_value": "   "},
-])
+@pytest.mark.parametrize(
+    "data",
+    [
+        {"state": "provided"},
+        {"confidence": -0.1},
+        {"confidence": 1.5},
+        {"confidence": float("nan")},
+        {"extra": "unknown"},
+        {"raw_value": "   "},
+    ],
+)
 def test_invalid_attribute(data):
     with pytest.raises(ValidationError):
         Attribute[str](**data)
 
 
-@pytest.mark.parametrize("kind,unit", [
-    (Charge, "mAh"), (Voltage, "V"), (Energy, "Wh"), (Length, "cm"),
-    (Weight, "kg"), (Volume, "ml"),
-])
+@pytest.mark.parametrize(
+    "kind,unit",
+    [
+        (Charge, "mAh"),
+        (Voltage, "V"),
+        (Energy, "Wh"),
+        (Length, "cm"),
+        (Weight, "kg"),
+        (Volume, "ml"),
+    ],
+)
 def test_typed_measurements(kind, unit):
     assert kind().unit == unit
     assert kind(state="provided", value="0.125").value == Decimal("0.125")
@@ -79,3 +102,9 @@ def test_empty_liquid_content():
     assert LiquidAmount(state="provided", value=0).value == 0
     with pytest.raises(ValidationError):
         LiquidAmount(state="provided", value=-1)
+
+
+@pytest.mark.parametrize("kind,value", [(Flag, True), (Quantity, 2)])
+def test_unitless_attributes_cannot_be_mislabeled(kind, value):
+    with pytest.raises(ValidationError):
+        kind(state="provided", value=value, unit="Wh")

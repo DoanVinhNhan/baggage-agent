@@ -47,7 +47,7 @@ class BaggageCollection(DomainModel):
         unique_ids(tuple(i for p in self.pieces for i in p.item_ids), "item_id")
         count = self.declared_count.value
         if count is not None and (
-            count < len(self.pieces) or self.pieces_complete and count != len(self.pieces)
+            count < len(self.pieces) or (self.pieces_complete and count != len(self.pieces))
         ):
             raise ValueError("declared count contradicts the list of pieces")
         return self
