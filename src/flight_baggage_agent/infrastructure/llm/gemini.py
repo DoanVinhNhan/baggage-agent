@@ -8,9 +8,14 @@ import httpx
 
 from flight_baggage_agent.application.ports.language_model import ModelError
 
-DEFAULT_MODEL = "gemini-3.6-flash"
+DEFAULT_MODEL = "gemini-4-hydrogen"
 MODELS = "https://generativelanguage.googleapis.com/v1beta/models"
 READ_TIMEOUT = 120.0
+
+
+def input_model_name() -> str:
+    """Resolve the model for generation or offline inspection without reading a key."""
+    return os.getenv("GEMINI_INPUT_MODEL") or DEFAULT_MODEL
 
 
 def generation_payload(*, instructions: str, message: str, schema: dict) -> dict:
@@ -88,7 +93,7 @@ class GeminiLanguageModel:
     def from_env(cls) -> "GeminiLanguageModel":
         return cls(
             api_key=os.getenv("GEMINI_API_KEY", ""),
-            model=os.getenv("GEMINI_INPUT_MODEL") or DEFAULT_MODEL,
+            model=input_model_name(),
         )
 
     def check_access(self) -> None:

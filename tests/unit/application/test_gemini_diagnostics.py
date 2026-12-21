@@ -119,17 +119,27 @@ def test_generation_never_retries(monkeypatch, code, headers):
 QUESTION = "Sữa rửa mặt có được phép đưa lên máy bay không?"
 
 
-def test_cli_preview_is_offline_without_key(monkeypatch, capsys):
+@pytest.mark.parametrize(
+    ("configured", "expected"),
+    [(None, "gemini-4-hydrogen"), ("", "gemini-4-hydrogen"), ("test-model", "test-model")],
+)
+def test_cli_preview_is_offline_without_key(monkeypatch, capsys, configured, expected):
     monkeypatch.delenv("GEMINI_API_KEY", raising=False)
+    if configured is None:
+        monkeypatch.delenv("GEMINI_INPUT_MODEL", raising=False)
+    else:
+        monkeypatch.setenv("GEMINI_INPUT_MODEL", configured)
     monkeypatch.setattr(httpx, "get", Mock(side_effect=AssertionError))
     monkeypatch.setattr(httpx, "post", Mock(side_effect=AssertionError))
     monkeypatch.setattr(sys, "argv", [str(CLI), "--dry-run", QUESTION])
     runpy.run_path(str(CLI), run_name="__main__")
     out = capsys.readouterr().out
     assert "Chưa gửi" in out and QUESTION in out and "Số tệp đính kèm: 0" in out
+    assert f"Model dự kiến: {expected}." in out
 
 
 def test_cli_preview_matches_single_post_and_excludes_key(monkeypatch, capsys):
+    monkeypatch.delenv("GEMINI_INPUT_MODEL", raising=False)
     monkeypatch.setenv("GEMINI_API_KEY", "example-secret-key")
     monkeypatch.setattr(httpx, "get", Mock(side_effect=AssertionError))
     post = Mock(return_value=httpx.Response(503, headers={"Retry-After": "2"}))
@@ -153,6 +163,7 @@ def test_cli_preview_matches_single_post_and_excludes_key(monkeypatch, capsys):
     captured = capsys.readouterr()
     assert not captured.out and "HTTP 503" in captured.err and "không tự gửi lại" in captured.err
     post.assert_called_once()
+    assert post.call_args.args[0].endswith("/models/gemini-4-hydrogen:generateContent")
     assert post.call_args.kwargs["json"] == body
 
 

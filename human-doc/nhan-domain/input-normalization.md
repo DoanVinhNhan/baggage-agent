@@ -35,7 +35,7 @@ uv run --offline python scripts/dev/inspect_input.py --dry-run --raw 'Sữa rử
 
 ## Chạy thử với Gemini
 
-Đặt `GEMINI_API_KEY` trong môi trường chạy. Có thể đổi model qua `GEMINI_INPUT_MODEL`. Mặc định dùng `gemini-3.6-flash` cho bước đọc câu. Cấu hình embedding của bước tìm nguồn độc lập với lựa chọn này.
+Đặt `GEMINI_API_KEY` trong môi trường chạy. Bước đọc câu mặc định dùng Gemini 4 Hydrogen (`gemini-4-hydrogen`). Nếu đã đặt `GEMINI_INPUT_MODEL`, ứng dụng ưu tiên giá trị đó. Chạy `unset GEMINI_INPUT_MODEL` để dùng lại mặc định trong terminal hiện tại. Có thể xem tên model bằng `--dry-run`. Cấu hình embedding của bước tìm nguồn độc lập với lựa chọn này.
 
 Chạy `uv run python scripts/dev/inspect_input.py --check` trong cùng terminal đã đặt khóa để kiểm tra kết nối và quyền đọc thông tin model. Lệnh này không gửi câu hỏi và không kiểm tra hạn mức tạo nội dung. Nếu gặp lỗi, chỉ chia sẻ thông báo chẩn đoán, giữ kín khóa API.
 

@@ -6,7 +6,11 @@ from pathlib import Path
 
 from flight_baggage_agent.application.ports.language_model import ModelError
 from flight_baggage_agent.domain.models.input import AgentInput
-from flight_baggage_agent.infrastructure.llm.gemini import GeminiLanguageModel, generation_payload
+from flight_baggage_agent.infrastructure.llm.gemini import (
+    GeminiLanguageModel,
+    generation_payload,
+    input_model_name,
+)
 from flight_baggage_agent.interfaces.cli.input_normalizer import build_normalizer
 
 ONTOLOGY = Path(__file__).resolve().parents[2] / "data/processed/ontology/ontology_v0.json"
@@ -26,6 +30,7 @@ class OfflinePreview:
         attachments = sum("text" not in part for msg in messages for part in msg["parts"])
         return (
             "Xem trước ngoại tuyến. Chưa gửi yêu cầu tới Gemini.\n"
+            f"Model dự kiến: {input_model_name()}.\n"
             f"Chỉ dẫn hệ thống và danh mục gồm {len(instructions)} ký tự.\n"
             f"Số tệp đính kèm: {attachments}. Đầu ra yêu cầu theo mẫu JSON.\n"
             f"Nội dung người dùng: {message}"
