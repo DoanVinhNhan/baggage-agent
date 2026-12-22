@@ -21,3 +21,12 @@ def query_instructions() -> str:
     return (
         files(__package__).joinpath("plan-baggage-queries", "SKILL.md").read_text(encoding="utf-8")
     )
+
+
+def answer_instructions() -> str:
+    """The evidence reader has its own instructions, independent of earlier turns."""
+    return (
+        files(__package__)
+        .joinpath("answer-baggage-question", "SKILL.md")
+        .read_text(encoding="utf-8")
+    )

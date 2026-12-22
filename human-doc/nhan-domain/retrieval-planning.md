@@ -1,5 +1,7 @@
 # Lập kế hoạch truy xuất tài liệu
 
+Muốn đọc câu trả lời kèm căn cứ, thêm `--answer` theo [hướng dẫn chạy bước trả lời](answer-generation.md). Các bảng về số lượt gọi bên dưới áp dụng khi chưa bật `--answer`.
+
 ## Thử với một câu
 
 Ở thư mục gốc của nhánh `feature/retrieval-planning`, đặt `GEMINI_API_KEY` trong môi trường. Hai model dùng chung khóa, mỗi model có chỉ dẫn và cấu trúc đầu ra riêng.

@@ -10,6 +10,7 @@ from flight_baggage_agent.application.ports.language_model import ModelError
 
 DEFAULT_MODEL = "gemini-4-hydrogen"
 DEFAULT_QUERY_MODEL = "gemini-3.5-flash-lite"
+DEFAULT_ANSWER_MODEL = "gemini-3.8-flash"
 MODELS = "https://generativelanguage.googleapis.com/v1beta/models"
 READ_TIMEOUT = 120.0
 
@@ -21,6 +22,10 @@ def input_model_name() -> str:
 
 def query_model_name() -> str:
     return os.getenv("GEMINI_QUERY_MODEL") or DEFAULT_QUERY_MODEL
+
+
+def answer_model_name() -> str:
+    return os.getenv("GEMINI_ANSWER_MODEL") or DEFAULT_ANSWER_MODEL
 
 
 def generation_payload(*, instructions: str, message: str, schema: dict) -> dict:
@@ -153,6 +158,14 @@ class GeminiLanguageModel:
             api_key=os.getenv("GEMINI_API_KEY", ""),
             model=query_model_name(),
             model_env="GEMINI_QUERY_MODEL",
+        )
+
+    @classmethod
+    def for_answers(cls) -> "GeminiLanguageModel":
+        return cls(
+            api_key=os.getenv("GEMINI_API_KEY", ""),
+            model=answer_model_name(),
+            model_env="GEMINI_ANSWER_MODEL",
         )
 
     def check_access(self) -> None:

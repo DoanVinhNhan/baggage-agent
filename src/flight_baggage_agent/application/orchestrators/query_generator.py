@@ -59,7 +59,7 @@ def require_ready(context: NormalizedInput) -> None:
             raise PlanningError("Cần xác nhận tên hoặc nhóm vật trước khi viết truy vấn.")
 
 
-def _facts(record: DomainModel) -> dict:
+def known_facts(record: DomainModel) -> dict:
     """Keep only known values. Measurement field names already include their units."""
     facts = {}
     for name in type(record).model_fields:
@@ -67,13 +67,14 @@ def _facts(record: DomainModel) -> dict:
         if isinstance(attr, Attribute) and attr.value is not None:
             facts[name] = attr.value
         elif isinstance(attr, DomainModel) and not isinstance(attr, Attribute):
-            nested = _facts(attr)
+            nested = known_facts(attr)
             if nested:
                 facts[name] = nested
     return facts
 
 
-def query_message(context: NormalizedInput) -> str:
+def baggage_facts(context: NormalizedInput) -> dict:
+    """Share only normalized values with the query and answer models."""
     require_ready(context)
     trip = context.effective_trip or Trip()
     passenger = context.passenger or context.original_input.passenger
@@ -86,7 +87,7 @@ def query_message(context: NormalizedInput) -> str:
                 c.model_dump(include={"category_id", "subtype_id"}, exclude_none=True)
                 for c in item.classifications
             ],
-            **_facts(item),
+            **known_facts(item),
         }
         for item in context.items
     ]
@@ -101,18 +102,24 @@ def query_message(context: NormalizedInput) -> str:
         message["with_infant"] = passenger.accompanied_infant.value
     if context.intent.whole_baggage and context.baggage:
         message["baggage"] = {
-            **_facts(context.baggage),
+            **known_facts(context.baggage),
             "pieces": [
                 {
                     **piece.model_dump(
                         include={"baggage_id", "personal_item", "item_ids"}, exclude_none=True
                     ),
-                    **_facts(piece),
+                    **known_facts(piece),
                 }
                 for piece in context.baggage.pieces
             ],
         }
-    return json.dumps(message, ensure_ascii=False, default=str, separators=(",", ":"))
+    return message
+
+
+def query_message(context: NormalizedInput) -> str:
+    return json.dumps(
+        baggage_facts(context), ensure_ascii=False, default=str, separators=(",", ":")
+    )
 
 
 def query_schema() -> dict:

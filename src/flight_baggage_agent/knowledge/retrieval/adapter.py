@@ -4,6 +4,7 @@ from flight_baggage_agent.application.ports.retriever import SearchResponse
 from flight_baggage_agent.domain.models.evidence import Evidence
 from flight_baggage_agent.domain.models.retrieval import SearchQuery
 
+from ..metadata.schema import DocCategory, UsageRights
 from .retriever import KnowledgeRetriever, RetrievalQuery, RetrievedHit
 
 
@@ -24,7 +25,21 @@ def _evidence(hit: RetrievedHit) -> Evidence:
         verification_status=doc.verification_status.value,
         authority_tier=doc.authority_tier.value,
         excerpt=chunk.text,
-        baggage_scope=chunk.baggage_scope.value,
+        baggage_scope=(
+            doc.scope.baggage_scope.value
+            if chunk.baggage_scope.value == "both"
+            else chunk.baggage_scope.value
+        ),
+        public_for_llm=(
+            doc.usage_rights in {UsageRights.PUBLIC, UsageRights.PUBLIC_GUIDANCE_ONLY}
+            and doc.doc_category
+            not in {DocCategory.PROJECT_SPECIFICATION, DocCategory.TECHNICAL_INTEGRATION}
+        ),
+        review_overdue=doc.is_stale(),
+        carriers=tuple(doc.scope.carriers),
+        countries=tuple(doc.scope.countries),
+        airports=tuple(doc.scope.airports),
+        route_types=tuple(t.value for t in doc.scope.route_types),
     )
 
 
@@ -36,7 +51,11 @@ class KnowledgeRetrievalAdapter:
         payload = query.model_dump(mode="json", exclude={"query_id"})
         response = self.retriever.retrieve(RetrievalQuery.model_validate(payload))
         return SearchResponse(
-            hits=tuple(_evidence(hit) for hit in response.hits),
+            hits=tuple(
+                _evidence(hit)
+                for hit in response.hits
+                if hit.document.scope.baggage_scope.value in ("both", query.baggage_type)
+            ),
             retrieval_mode=response.retrieval_mode,
             fallback_reason=response.fallback_reason,
             freshness_warning=response.freshness_warning,

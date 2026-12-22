@@ -4,7 +4,7 @@ Repo dùng chung cho dự án Agent hỗ trợ kiểm tra vật phẩm và hành
 
 ## Trạng thái hiện tại
 
-Cập nhật ngày 2026-12-08:
+Có thể chạy [bản thử nghiệm trả lời từ tài liệu](human-doc/nhan-domain/answer-generation.md) tại dòng lệnh.
 
 | Hạng mục | Trạng thái |
 | --- | --- |
@@ -12,8 +12,8 @@ Cập nhật ngày 2026-12-08:
 | Schema nội bộ, đầu vào và kiến trúc nghiệp vụ | Đã mô tả ở mức kế hoạch |
 | Tài liệu Registry, Identity và Broker | Đã tập hợp vào `human-doc/` |
 | Phân công bốn thành viên | Đã tạo tài liệu chung và hướng dẫn riêng |
-| Mã nguồn Agent và ứng dụng | Chưa triển khai |
-| Kho dữ liệu và chỉ mục tra cứu | Chưa triển khai |
+| Mã nguồn Agent và ứng dụng | Có luồng thử nghiệm từ câu hỏi đến câu trả lời kèm nguồn trên dòng lệnh |
+| Kho dữ liệu và chỉ mục tra cứu | Đã có chỉ mục BM25 và Gemini. Nguồn nghiệp vụ còn chờ xác minh |
 | Kết nối staging với Registry, Identity và Broker | Chưa triển khai và chưa nghiệm thu |
 
 ## Chức năng mục tiêu
@@ -86,4 +86,3 @@ Kết quả phải nêu được kết luận, điều kiện áp dụng, thông
 ## Bắt đầu đóng góp
 
 Mỗi thành viên đọc `human-doc/assignment-announcement.md`, sau đó đọc tài liệu trong thư mục được giao. Trước khi viết mã, nhóm cần thống nhất Agent ID, capability, hợp đồng message và URL HTTPS của Broker staging.
-

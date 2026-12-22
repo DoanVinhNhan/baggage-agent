@@ -23,7 +23,7 @@ Kiểm tra câu tìm kiếm và gắn bộ lọc theo chặng
 Truy xuất tài liệu + Rule engine
             |
             v
-LLM tổng hợp và giải thích
+Model trả lời dùng riêng skill answer-baggage-question
             |
             v
 Verifier kiểm tra nguồn, hiệu lực và xung đột
@@ -49,6 +49,10 @@ Model thứ nhất dùng ba [skill đọc câu](nhan-domain/input-normalization.
 ### Soạn truy vấn bằng model riêng
 
 Model thứ hai chỉ dùng [skill soạn truy vấn](nhan-domain/retrieval-planning.md). Model nhận các dữ kiện đã kiểm tra và viết câu tìm tiếng Việt cùng tiếng Anh cho từng vấn đề. Ứng dụng kiểm tra các câu tìm, gắn bộ lọc theo chặng và chuyển từng câu đến bộ truy xuất. Hai model dùng chung khóa Gemini và có thể cấu hình độc lập qua `GEMINI_INPUT_MODEL` và `GEMINI_QUERY_MODEL`.
+
+### Phân tích tài liệu và trả lời
+
+[Model thứ ba](nhan-domain/answer-generation.md) có cấu hình riêng qua `GEMINI_ANSWER_MODEL`. Ứng dụng gắn từng ý với đoạn nguồn, vật, kiện và chặng, kiểm tra trích dẫn rồi tạo kết quả nghiệp vụ. Bản thử nghiệm chạy bằng `--answer` dùng các kiểm tra phạm vi, hiệu lực và mức xác minh nguồn. Bộ thực thi quy tắc định lượng trong kiến trúc mục tiêu chưa hoàn tất.
 
 ### Trip resolver
 

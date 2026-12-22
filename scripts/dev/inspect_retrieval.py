@@ -3,9 +3,11 @@
 import argparse
 import json
 import os
+import sys
 from collections.abc import Iterator
 from pathlib import Path
 
+from flight_baggage_agent.application.orchestrators.answer_generator import AnswerGenerator
 from flight_baggage_agent.application.orchestrators.retrieval_executor import (
     execute_plan,
 )
@@ -16,6 +18,7 @@ from flight_baggage_agent.application.orchestrators.retrieval_planner import (
 from flight_baggage_agent.application.ports.language_model import ModelError
 from flight_baggage_agent.domain.models.input import AgentInput, NormalizedInput
 from flight_baggage_agent.domain.models.retrieval import RetrievalPlan
+from flight_baggage_agent.interfaces.cli.answer import build_answer_generator, render_answer
 from flight_baggage_agent.interfaces.cli.input_normalizer import (
     build_normalizer,
     build_query_generator,
@@ -90,8 +93,20 @@ def backend(mode: str) -> KnowledgeRetrievalAdapter | None:
 
 
 def report(
-    plan: RetrievalPlan, adapter: KnowledgeRetrievalAdapter | None, *, broaden_empty: bool = False
+    plan: RetrievalPlan,
+    adapter: KnowledgeRetrievalAdapter | None,
+    *,
+    broaden_empty: bool = False,
+    answerer: AnswerGenerator | None = None,
 ) -> None:
+    if answerer is not None:
+        if adapter is None:
+            raise ValueError("Cần tra cứu tài liệu trước khi trả lời.")
+        result = execute_plan(plan, adapter, broaden_empty=broaden_empty)
+        if any(t.retrieval_mode == "bm25_fallback" for t in result.traces):
+            print("Một số truy vấn chỉ dùng BM25 vì không lấy được embedding.", file=sys.stderr)
+        print(render_answer(answerer.answer(result)))
+        return
     planned = {n.item_id for n in plan.needs}
     for item in plan.normalized_input.items:
         if item.item_id not in planned:
@@ -138,6 +153,12 @@ def report(
         print(f"Tìm được {len(result.evidence)} đoạn riêng biệt qua {len(result.traces)} truy vấn.")
 
 
+def clarify(error: PlanningError) -> str:
+    if "xách tay hay ký gửi" in str(error):
+        return "Bạn muốn mang vật này trong hành lý xách tay hay ký gửi?"
+    return f"{error} Bạn có thể mô tả rõ hơn vật và cách mang dự kiến không?"
+
+
 def main() -> None:
     parser = argparse.ArgumentParser(description="Xem truy vấn và tài liệu tìm được theo từng vật.")
     parser.add_argument("path", nargs="?", type=Path, help="Dữ liệu đã chuẩn hóa hoặc tệp --cases.")
@@ -145,10 +166,12 @@ def main() -> None:
     parser.add_argument(
         "--input-reply",
         type=Path,
-        help="Dùng kết quả inspect_input.py --raw với --text để chỉ gọi model viết truy vấn.",
+        help="Dùng kết quả inspect_input.py --raw với --text để bỏ qua bước chuẩn hóa bằng model.",
     )
     parser.add_argument(
-        "--replay", type=Path, help="Đọc phản hồi đã lưu, không gọi model sinh văn bản."
+        "--replay",
+        type=Path,
+        help="Dùng lại kết quả hai model đầu. Thêm --answer để phân tích các đoạn tìm được.",
     )
     parser.add_argument(
         "--broaden-empty",
@@ -160,9 +183,18 @@ def main() -> None:
         action="store_true",
         help="Mỗi câu gọi model chuẩn hóa và chỉ gọi model viết truy vấn khi đủ dữ kiện.",
     )
-    parser.add_argument("--backend", choices=("plan", "bm25", "gemini"), default="plan")
+    parser.add_argument(
+        "--answer",
+        action="store_true",
+        help="Trả lời bằng tiếng Việt với nguồn. Mặc định tra cứu bằng Gemini và BM25.",
+    )
+    parser.add_argument("--backend", choices=("plan", "bm25", "gemini"))
     parser.add_argument("--top-k", type=int, default=5)
     args = parser.parse_args()
+    if args.answer and (args.backend == "plan" or not (args.text or args.replay or args.path)):
+        parser.error("--answer cần câu hỏi hoặc tệp dữ liệu và backend bm25 hoặc gemini.")
+    if args.backend is None:
+        args.backend = "gemini" if args.answer else "plan"
     if not 1 <= args.top_k <= 50:
         parser.error("--top-k phải nằm trong khoảng 1 đến 50.")
     if args.text is not None and (args.path or args.cases or not args.text.strip()):
@@ -176,6 +208,7 @@ def main() -> None:
     planner = RetrievalPlanner(top_k=args.top_k)
     try:
         adapter = backend(args.backend)
+        answerer = build_answer_generator() if args.answer else None
         if args.replay:
             saved = json.loads(args.replay.read_bytes())
             if not isinstance(saved, dict):
@@ -193,8 +226,9 @@ def main() -> None:
                 reader,
                 build_query_generator(model=SavedReply(second)),
             )
-            print("Truy vấn từ phản hồi đã lưu")
-            report(plan, adapter, broaden_empty=args.broaden_empty)
+            if not args.answer:
+                print("Truy vấn từ phản hồi đã lưu")
+            report(plan, adapter, broaden_empty=args.broaden_empty, answerer=answerer)
         elif args.cases or args.text is not None:
             saved_input = None
             if args.input_reply:
@@ -205,19 +239,23 @@ def main() -> None:
             normalizer = build_normalizer(ONTOLOGY, model=saved_input)
             writer = build_query_generator()
             for request in turns(args.path, args.text):
-                print(f"\n{request.conversation_id} · Truy vấn do LLM soạn")
+                if not args.answer:
+                    print(f"\n{request.conversation_id} · Truy vấn do LLM soạn")
+                elif args.cases:
+                    print(f"\n{request.conversation_id}")
                 try:
                     plan = planner.plan_turn(request, normalizer, writer)
                 except PlanningError as exc:
-                    print(f"Cần làm rõ trước khi tra cứu. {exc}")
+                    print(clarify(exc) if args.answer else f"Cần làm rõ trước khi tra cứu. {exc}")
                     continue
-                report(plan, adapter, broaden_empty=args.broaden_empty)
+                report(plan, adapter, broaden_empty=args.broaden_empty, answerer=answerer)
         else:
             context = NormalizedInput.model_validate_json((args.path or EXAMPLE).read_bytes())
-            print("Đối chiếu · Truy vấn theo mẫu từ dữ liệu đã chuẩn hóa")
-            report(planner.plan(context), adapter)
+            if not args.answer:
+                print("Đối chiếu · Truy vấn theo mẫu từ dữ liệu đã chuẩn hóa")
+            report(planner.plan(context), adapter, answerer=answerer)
     except PlanningError as exc:
-        print(f"Cần làm rõ trước khi tra cứu. {exc}")
+        print(clarify(exc) if args.answer else f"Cần làm rõ trước khi tra cứu. {exc}")
     except ModelError as exc:
         parser.exit(1, f"{exc}\n")
     except (OSError, ValueError, KeyError) as exc:

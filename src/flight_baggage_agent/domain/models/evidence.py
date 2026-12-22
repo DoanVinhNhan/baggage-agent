@@ -3,7 +3,7 @@
 from datetime import date
 from typing import Annotated, Literal, Self
 
-from pydantic import AnyHttpUrl, Field, model_validator
+from pydantic import AnyHttpUrl, Field, StrictBool, model_validator
 
 from .base import DomainModel, RawText, Text
 from .intent import BaggageType
@@ -45,5 +45,12 @@ class Evidence(SourceReference):
     chunk_id: Text
     excerpt: RawText
     baggage_scope: BaggageType | Literal["both", "not_applicable"]
+    # Only the trusted catalog adapter can opt a retrieved excerpt into cloud analysis.
+    public_for_llm: StrictBool = False
+    review_overdue: StrictBool = False
+    carriers: tuple[Text, ...] = ()
+    countries: tuple[Text, ...] = ()
+    airports: tuple[Text, ...] = ()
+    route_types: tuple[Text, ...] = ()
     need_id: Text | None = None
     segment_id: Text | None = None
