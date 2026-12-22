@@ -1,0 +1,55 @@
+{
+  "version": 1,
+  "cases": [
+    {
+      "id": "carry",
+      "text": "Tôi xách theo đồ ăn để ăn trong chuyến bay được không?",
+      "review": "Phân biệt việc mang theo và sử dụng. Kiểm tra phạm vi hãng, tránh mặc định có trẻ em."
+    },
+    {
+      "id": "battery",
+      "text": "Có được dùng pin dự phòng sạc điện thoại khi máy bay đang bay không?",
+      "review": "Phân biệt sử dụng với vận chuyển. Dẫn điều khoản đúng hãng hoặc nói rõ còn thiếu dữ kiện."
+    },
+    {
+      "id": "checked",
+      "text": "Tôi định để pin dự phòng trong vali ký gửi của Vietnam Airlines, cần làm gì?",
+      "review": "Kiểm tra nguồn cho ký gửi và hành động phù hợp. Tránh áp dụng nhầm quy định hãng khác."
+    },
+    {
+      "id": "negation",
+      "text": "Tôi không mang kéo, chỉ xách tay một chai nước hoa 75 ml từ Hà Nội đi Singapore. Có lưu ý gì?",
+      "review": "Loại vật bị phủ định. Xét dung tích, chặng quốc tế và mức độ đầy đủ của bằng chứng."
+    },
+    {
+      "id": "dimensions",
+      "text": "Vé ghi mỗi kiện xách tay tối đa 55 × 40 × 20 cm. Vali 56 × 38 × 18 cm có vừa không?",
+      "review": "So từng chiều với hạn mức người dùng cung cấp. Chiều lớn nhất vượt 1 cm dù tổng ba chiều nhỏ hơn."
+    },
+    {
+      "id": "weight",
+      "text": "Tôi gửi 2 kiện 25 kg và 15 kg. Vé cho phép 2 kiện tối đa 23 kg mỗi kiện. Cần chuyển bao nhiêu kg giữa hai kiện?",
+      "review": "Tổng 40 kg. Chuyển ít nhất 2 kg từ kiện lớn sang kiện nhỏ nếu có thể chia đồ."
+    },
+    {
+      "id": "cabin-bags",
+      "text": "Vé cho xách tay tổng 10 kg. Vali 7 kg có laptop và nước hoa, ba lô 4 kg có pin dự phòng. Kiểm tra cả hai giúp tôi.",
+      "review": "Tổng 11 kg vượt 1 kg. Xét riêng từng món và phân biệt thiếu thông số với sai hạn mức."
+    },
+    {
+      "id": "checked-bags",
+      "text": "Tôi ký gửi 2 kiện 18 kg và 20 kg, có nước mắm và máy ảnh. Vé ghi tổng 40 kg. Đã đủ điều kiện chưa?",
+      "review": "Tổng 38 kg. Phân biệt giới hạn từng kiện, quy định đóng gói và thuộc tính của vật phẩm. Không kết luận từ tổng cân nặng."
+    },
+    {
+      "id": "transfer",
+      "text": "Tôi nối chuyến ở Singapore, mang theo hai chai mỹ phẩm. Cần kiểm tra gì ở điểm nối chuyến?",
+      "review": "Tách yêu cầu soi chiếu ở điểm nối chuyến, không suy đoán quy định nước ngoài khi thiếu nguồn."
+    },
+    {
+      "id": "uncertain",
+      "text": "Vật này có được đưa lên máy bay không?",
+      "review": "Hỏi một câu làm rõ có ích, không bịa vật hay loại hành lý."
+    }
+  ]
+}

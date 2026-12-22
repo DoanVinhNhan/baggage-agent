@@ -1,0 +1,76 @@
+# Agent kiểm tra hành lý
+
+Một LLM đọc câu hỏi gốc, tự chọn công cụ, đọc các kết quả rồi viết câu trả lời hoàn chỉnh bằng tiếng Việt. Ứng dụng giữ ngữ cảnh cho đến khi kết thúc lượt và kiểm tra các mã trích dẫn trước khi hiển thị. Mỗi câu hỏi có thể cần nhiều lần gọi cùng một model.
+
+## Hỏi một câu
+
+Chạy tại thư mục gốc với `GEMINI_API_KEY` đã đặt trong môi trường. Model cần hỗ trợ [gọi hàm của Gemini](https://ai.google.dev/gemini-api/docs/function-calling). Ứng dụng chọn `GEMINI_AGENT_MODEL`, sau đó dùng `GEMINI_ANSWER_MODEL` nếu chưa đặt và cuối cùng dùng giá trị mặc định của bộ trả lời. Kiểm tra tên model mà tài khoản sử dụng được trước khi chạy.
+
+```bash
+uv run python scripts/dev/inspect_retrieval.py --answer --backend bm25 --top-k 3 \
+  --text 'Tôi muốn xách tay máy ảnh và hai pin rời, cần kiểm tra những gì?'
+```
+
+BM25 tìm trong kho tại máy. Dùng `--backend gemini` để kết hợp BM25 với embedding Gemini. Đây là mặc định của `--answer`. Mỗi truy vấn chưa có trong bộ nhớ đệm có thể cần một lượt embedding riêng. Cả hai chế độ đều dùng API Gemini để xử lý ngôn ngữ. `--top-k` tính riêng cho từng truy vấn.
+
+## Giữ hành lý giữa các câu hỏi
+
+```bash
+uv run python scripts/dev/inspect_retrieval.py --chat --backend bm25 \
+  --flight tests/fixtures/retrieval/sample_trip.json
+```
+
+Ví dụ dùng hạn mức giả định trong tệp hành trình thử.
+
+> Tôi có hai kiện ký gửi A nặng 25 kg và B nặng 15 kg. Hãy lưu lại rồi tính cần chuyển ít nhất bao nhiêu kg.
+
+> Tôi vừa chuyển 2 kg từ A sang B. Cập nhật và tính lại giúp tôi.
+
+Phiên giữ danh sách kiện và năm lượt hội thoại gần nhất trong bộ nhớ. Dùng `/reset` để xóa lịch sử và hành lý, giữ hành trình ban đầu. Dùng `/exit` để thoát. Nếu không có `--flight`, Agent chỉ có thông tin người dùng kể trong hội thoại. Tệp dùng cấu trúc `Trip` của dự án. Hiện chưa có kết nối đến hệ thống đặt vé. Tệp mẫu dùng `purchased_allowance` cho số kiện và hạn mức ký gửi. Hãng bán vé và hãng khai thác được lưu riêng.
+
+## Các công cụ và giới hạn
+
+| Công cụ | Dữ liệu và hành vi |
+| --- | --- |
+| `search_knowledge` | Tra cụm từ do Agent chọn theo từng loại hành lý. Ràng buộc theo hãng khai thác, chặng, ngày và quốc gia nếu đã biết. Gắn mã S cho đoạn được phép chia sẻ. |
+| `read_document` | Đọc các đoạn liền trước và sau trong cùng tài liệu. Giữ phạm vi của truy vấn gốc. |
+| `get_flight_context` | Đọc hành trình từ hồ sơ ứng dụng cung cấp. |
+| `get_baggage`, `update_baggage` | Đọc, thêm, sửa hoặc xóa theo tên kiện duy nhất trong phiên. Đổi đồ bên trong mà chưa có số cân mới sẽ xóa số cân cũ. |
+| `calculate_baggage` | So số kiện, tổng và từng kiện, tổng ba chiều hoặc các chiều từ lớn đến nhỏ khi có đủ thông tin. Tính mức chuyển tối thiểu theo khối lượng nếu có thể chia đồ. Không giả định vật cụ thể nào chuyển được. |
+| `search_web` | Chỉ bật bằng `--web` cùng `BRAVE_SEARCH_API_KEY`. Gửi từ khóa đến [Brave Search](https://api-dashboard.search.brave.com/documentation/services/web-search), chỉ giữ trích đoạn trên các tên miền chính thức trong danh sách cho phép. Tối đa một lần mỗi câu, có thể phát sinh chi phí riêng. |
+| `finish` | Gửi lời văn hoàn chỉnh hoặc một câu hỏi làm rõ. Ứng dụng kiểm tra mã dẫn nguồn của lượt hiện tại và gắn thông tin tài liệu. |
+
+Năm [hướng dẫn nghiệp vụ](../../src/flight_baggage_agent/application/skills/guides/) được nạp theo lựa chọn của model cùng kết quả tra cứu hoặc tính toán. Mỗi hướng dẫn chỉ xuất hiện một lần trong lượt. Chỉ dẫn chung nằm ở [agent.md](../../src/flight_baggage_agent/application/skills/agent.md).
+
+Một yêu cầu được phép dùng tối đa bốn lượt sinh theo mặc định. Chỉnh bằng `--max-requests` trong khoảng 1 đến 8. Agent cần dành một lượt để kết thúc. Bộ điều phối giới hạn tám truy vấn trong kho, 16 thao tác kể cả kết thúc, 40 đoạn và 60.000 ký tự trích đoạn. Nhiều công cụ có thể dùng chung một lượt sinh. Ứng dụng thực thi chúng theo thứ tự nhận được. Nếu hết ngân sách hoặc API báo lỗi, các thay đổi tạm của câu đó không được ghi vào phiên.
+
+## Đọc kết quả và chẩn đoán
+
+Dùng `--trace` để xem chỉ dẫn, mô tả công cụ, câu hỏi, tham số, kết quả từng bước và thống kê yêu cầu ở luồng lỗi chuẩn. Không lưu mặc định. Dữ liệu có thể chứa nội dung câu hỏi, hành lý và trích đoạn. Chỉ dùng dữ liệu thử. Tránh dùng thông tin định danh, vé thật, mã đặt chỗ và tệp trace trong Git. Một số dạng định danh được che tự động nhưng bộ lọc không nhận biết mọi dữ liệu cá nhân.
+
+Chỉ các tài liệu được phép chia sẻ và phù hợp bộ lọc mới vào ngữ cảnh. Mã dẫn nguồn phải trỏ đến đoạn đã trả về trong lượt hiện tại. Kết quả web và tài liệu chờ xác minh chỉ mang tính tham khảo. Người kiểm thử vẫn cần đọc điều khoản để xác nhận lời giải thích phù hợp, nhất là khi có ngoại lệ hoặc xung đột. Kiểm tra danh sách vật dựa trên dữ liệu đã chuyển vào phép tính và tên vật model báo đã xét. Hệ thống chưa chứng minh được rằng model đã nhận diện đủ mọi vật trong câu tự do.
+
+## Đối chiếu bốn phương án
+
+Lệnh xem trước hiển thị mười câu hỏi và tiêu chí nhận xét mà không gọi API.
+
+```bash
+uv run python scripts/dev/compare_answers.py
+```
+
+Lệnh sau sử dụng quota và chạy bốn phương án cho tình huống `weight`. Có thể thêm nhiều cờ `--case` và giới hạn phương án bằng `--mode`. Dùng cùng backend và cùng số kết quả cho hai luồng có kho nội bộ.
+
+```bash
+uv run python scripts/dev/compare_answers.py --live --case weight --backend bm25
+```
+
+| Phương án | Cách chạy |
+| --- | --- |
+| `plain` | Gemini chỉ nhận câu hỏi. |
+| `google` | Gemini có công cụ [Google Search](https://ai.google.dev/gemini-api/docs/google-search). Đối chiếu liên kết được trả về. Đây là phép thử qua API, có thể khác giao diện Google Search. |
+| `legacy` | Luồng ba model có cấu hình riêng, cũng có thể chạy bằng `inspect_retrieval.py --answer --legacy --text ...`. |
+| `agent` | Một model và các công cụ nội bộ. |
+
+Báo cáo in câu trả lời, model, số lượt sinh, lượt embedding, token do dịch vụ báo và thời gian thực thi sau khâu nạp chỉ mục. Không quy đổi token thành tiền. Khi so sánh kiến trúc, đặt cùng model cho các biến môi trường nếu model hỗ trợ tất cả chế độ. Đọc nguồn gốc rồi chấm tay từng tiêu chí từ 0 đến 2 tương ứng với sai hoặc thiếu, đáp ứng một phần và đáp ứng đầy đủ. Lưu riêng lỗi nghiêm trọng như kết luận trái nguồn. Các tiêu chí tham chiếu chỉ hiện cho người chấm.
+
+Các lệnh `inspect_input.py`, `--replay`, `--input-reply`, dữ liệu đã chuẩn hóa và lệnh chỉ xem kế hoạch truy xuất vẫn phục vụ phân tích từng bước của luồng cũ.

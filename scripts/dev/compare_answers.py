@@ -1,0 +1,130 @@
+"""Compare four approaches on identical questions. Offline preview by default."""
+
+import argparse
+import json
+from time import monotonic
+
+from inspect_retrieval import (
+    DATA,
+    ONTOLOGY,
+    AgentInput,
+    PlanningError,
+    RetrievalPlanner,
+    backend,
+    build_answer_generator,
+    build_normalizer,
+    build_query_generator,
+    clarify,
+    execute_plan,
+    render_answer,
+)
+
+from flight_baggage_agent.application.orchestrators.baggage_agent import BaggageAgent
+from flight_baggage_agent.application.ports.language_model import ModelError
+from flight_baggage_agent.infrastructure.llm.agent import GeminiAgentModel
+from flight_baggage_agent.infrastructure.llm.gemini import GeminiLanguageModel
+
+CASES = DATA / "eval/domain/answer-comparison-v1.json"
+MODES = ("plain", "google", "legacy", "agent")
+
+
+def direct(model, text, google):
+    payload = {"contents": [{"role": "user", "parts": [{"text": text}]}]}
+    if google:
+        payload["tools"] = [{"googleSearch": {}}]
+    candidate = model.request(payload)
+    answer = "".join(
+        p.get("text", "") for p in candidate["content"]["parts"] if not p.get("thought")
+    )
+    if not answer.strip():
+        raise ModelError("Gemini trả về văn bản trống.")
+    if google:
+        metadata = candidate.get("groundingMetadata") or {}
+        urls = [
+            c["web"]["uri"]
+            for c in metadata.get("groundingChunks", [])
+            if c.get("web", {}).get("uri")
+        ]
+        answer += "\n\n" + (
+            "\n".join(dict.fromkeys(urls))
+            if urls
+            else "Không có liên kết đối chiếu từ Google Search."
+        )
+    return answer
+
+
+def measure(mode, text, args):
+    models = (
+        [
+            GeminiLanguageModel.from_env(),
+            GeminiLanguageModel.for_queries(),
+            GeminiLanguageModel.for_answers(),
+        ]
+        if mode == "legacy"
+        else [GeminiAgentModel.from_env()]
+    )
+    store = backend(args.backend) if mode in ("legacy", "agent") else None
+    started = monotonic()
+    try:
+        if mode in ("plain", "google"):
+            reply = direct(models[0], text, mode == "google")
+        elif mode == "agent":
+            reply = BaggageAgent(models[0], store, top_k=args.top_k).ask(text).render()
+        else:
+            plan = RetrievalPlanner(top_k=args.top_k).plan_turn(
+                AgentInput(conversation_id="eval", raw_text=text),
+                build_normalizer(ONTOLOGY, model=models[0]),
+                build_query_generator(model=models[1]),
+            )
+            answer = build_answer_generator(model=models[2]).answer(execute_plan(plan, store))
+            reply = render_answer(answer)
+    except PlanningError as exc:
+        reply = clarify(exc)
+    seconds = monotonic() - started
+    n = sum(m.requests_sent for m in models)
+    enc = getattr(store.retriever.query_encoder, "requests_sent", 0) if store else 0
+    tokens = sum(m.total_tokens for m in models)
+    print(f"### {mode} · {', '.join(m.model for m in models)}\n")
+    print(reply)
+    print(
+        f"\n*{seconds:.2f} giây · {n} lượt sinh · {enc} lượt embedding · {tokens or 'Chưa rõ'} token*\n",
+        flush=True,
+    )
+
+
+def main():
+    parser = argparse.ArgumentParser(
+        description="So sánh câu trả lời. Mặc định chỉ xem trước, không gửi yêu cầu."
+    )
+    parser.add_argument("--live", action="store_true", help="Thực sự gọi API và dùng quota.")
+    parser.add_argument("--case", action="append", help="Mã tình huống, có thể chọn nhiều lần.")
+    parser.add_argument("--mode", choices=MODES, action="append")
+    parser.add_argument("--backend", choices=("gemini", "bm25"), default="bm25")
+    parser.add_argument("--top-k", type=int, default=3, choices=range(1, 51))
+    args = parser.parse_args()
+    cases = json.loads(CASES.read_text(encoding="utf-8"))["cases"]
+    if args.case and set(args.case) - {c["id"] for c in cases}:
+        parser.error("Mã tình huống không tồn tại.")
+    if args.live and not args.case:
+        parser.error("Chọn rõ --case để giới hạn số lượt gọi API.")
+    print("# Đối chiếu chất lượng trả lời\n")
+    print(
+        "Chấm từng tiêu chí từ 0 đến 2 điểm. Xét đúng trọng tâm, chính xác, căn cứ, phạm vi, đầy đủ, hành động và mức cần thiết của câu hỏi thêm.\n"
+    )
+    if not args.live:
+        print("Xem trước ngoại tuyến. Chưa gọi dịch vụ.\n")
+    for case in cases:
+        if args.case and case["id"] not in args.case:
+            continue
+        print(f"## {case['id']}\n\n{case['text']}\n")
+        if args.live:
+            for mode in dict.fromkeys(args.mode or MODES):
+                try:
+                    measure(mode, case["text"], args)
+                except (ModelError, OSError, ValueError) as exc:
+                    parser.exit(1, f"Dừng ở {mode}. {exc}\n")
+        print("**Điểm cần kiểm tra**  \n" + case["review"] + "\n")
+
+
+if __name__ == "__main__":
+    main()

@@ -1,5 +1,7 @@
 # Đọc câu hành lý bằng LLM
 
+> Tài liệu đối chiếu cho luồng cũ. [Agent một model](single-agent.md) là luồng mặc định của `--answer --text`. Thêm `--legacy` khi cần chạy lại luồng cũ.
+
 [InputNormalizer](../../src/flight_baggage_agent/application/orchestrators/input_normalizer.py) gửi một lượt nhập cho mô hình ngôn ngữ. Mỗi lượt dùng một yêu cầu tạo dữ liệu có cấu trúc. Câu gốc được giữ nguyên, kể cả dấu câu, cách viết đơn vị và các cụm phủ định.
 
 Model chuẩn hóa dùng ba skill để đọc câu. [Model viết truy vấn](retrieval-planning.md) có cấu hình và skill riêng. Ứng dụng kiểm tra kết quả chuẩn hóa trước khi chuyển các dữ kiện cần thiết cho model thứ hai.

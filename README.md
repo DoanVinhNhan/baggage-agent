@@ -4,7 +4,13 @@ Repo dùng chung cho dự án Agent hỗ trợ kiểm tra vật phẩm và hành
 
 ## Trạng thái hiện tại
 
-Có thể chạy [bản thử nghiệm trả lời từ tài liệu](human-doc/nhan-domain/answer-generation.md) tại dòng lệnh.
+[Agent hành lý](human-doc/nhan-domain/single-agent.md) dùng một LLM để đọc câu hỏi, gọi công cụ và viết câu trả lời. Sau khi đặt `GEMINI_API_KEY` và chọn `GEMINI_AGENT_MODEL` có hỗ trợ gọi hàm, chạy từ thư mục gốc.
+
+```bash
+uv run python scripts/dev/inspect_retrieval.py --answer --backend bm25 --top-k 3 --text 'Tôi gửi hai kiện 25 kg và 15 kg, vé cho 23 kg mỗi kiện. Nên chuyển bao nhiêu?'
+```
+
+Dùng `--chat` để tiếp tục hội thoại và `--trace` để kiểm tra yêu cầu với dữ liệu thử. BM25 tra cứu tại máy, còn model vẫn dùng Gemini API. Xem trước [bộ so sánh câu trả lời](data/eval/domain/answer-comparison-v1.json) bằng `uv run python scripts/dev/compare_answers.py` mà không gọi API.
 
 | Hạng mục | Trạng thái |
 | --- | --- |

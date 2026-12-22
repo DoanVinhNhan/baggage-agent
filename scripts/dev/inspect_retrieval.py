@@ -7,7 +7,9 @@ import sys
 from collections.abc import Iterator
 from pathlib import Path
 
-from flight_baggage_agent.application.orchestrators.answer_generator import AnswerGenerator
+from flight_baggage_agent.application.orchestrators.answer_generator import (
+    AnswerGenerator,
+)
 from flight_baggage_agent.application.orchestrators.retrieval_executor import (
     execute_plan,
 )
@@ -18,7 +20,10 @@ from flight_baggage_agent.application.orchestrators.retrieval_planner import (
 from flight_baggage_agent.application.ports.language_model import ModelError
 from flight_baggage_agent.domain.models.input import AgentInput, NormalizedInput
 from flight_baggage_agent.domain.models.retrieval import RetrievalPlan
-from flight_baggage_agent.interfaces.cli.answer import build_answer_generator, render_answer
+from flight_baggage_agent.interfaces.cli.answer import (
+    build_answer_generator,
+    render_answer,
+)
 from flight_baggage_agent.interfaces.cli.input_normalizer import (
     build_normalizer,
     build_query_generator,
@@ -162,7 +167,7 @@ def clarify(error: PlanningError) -> str:
 def main() -> None:
     parser = argparse.ArgumentParser(description="Xem truy vấn và tài liệu tìm được theo từng vật.")
     parser.add_argument("path", nargs="?", type=Path, help="Dữ liệu đã chuẩn hóa hoặc tệp --cases.")
-    parser.add_argument("--text", help="Chuẩn hóa câu rồi gọi model riêng để viết truy vấn.")
+    parser.add_argument("--text", help="Nhập nguyên câu hỏi. Dùng với --answer để hỏi Agent.")
     parser.add_argument(
         "--input-reply",
         type=Path,
@@ -181,7 +186,7 @@ def main() -> None:
     parser.add_argument(
         "--cases",
         action="store_true",
-        help="Mỗi câu gọi model chuẩn hóa và chỉ gọi model viết truy vấn khi đủ dữ kiện.",
+        help="Mỗi câu hỏi bắt đầu một phiên riêng.",
     )
     parser.add_argument(
         "--answer",
@@ -190,8 +195,39 @@ def main() -> None:
     )
     parser.add_argument("--backend", choices=("plan", "bm25", "gemini"))
     parser.add_argument("--top-k", type=int, default=5)
+    parser.add_argument("--legacy", action="store_true", help="Đối chiếu với luồng ba model cũ.")
+    parser.add_argument(
+        "--chat", action="store_true", help="Giữ cuộc trò chuyện và hành lý trong bộ nhớ."
+    )
+    parser.add_argument(
+        "--trace",
+        action="store_true",
+        help="In ngữ cảnh công cụ ra stderr. Chỉ dùng với dữ liệu thử.",
+    )
+    parser.add_argument("--flight", type=Path, help="Tệp Trip của hành trình đã biết.")
+    parser.add_argument(
+        "--max-requests", type=int, default=4, help="Giới hạn lượt sinh của một câu hỏi."
+    )
+    parser.add_argument(
+        "--web", action="store_true", help="Bật tìm web trên trang chính thức qua Brave Search."
+    )
     args = parser.parse_args()
-    if args.answer and (args.backend == "plan" or not (args.text or args.replay or args.path)):
+    if args.chat:
+        args.answer = True
+    single = args.answer and not (
+        args.legacy or args.replay or args.input_reply or (args.path and not args.cases)
+    )
+    if (
+        args.chat or args.web or args.trace or args.flight or args.max_requests != 4
+    ) and not single:
+        parser.error("Các tùy chọn Agent cần --answer --text, --answer --cases hoặc --chat.")
+    if single and args.broaden_empty:
+        parser.error("Agent tự chọn truy vấn bổ sung. --broaden-empty chỉ áp dụng cho luồng cũ.")
+    if args.chat and (args.path or args.cases):
+        parser.error("--chat không dùng chung với tệp câu hỏi.")
+    if args.answer and (
+        args.backend == "plan" or not (args.text or args.replay or args.path or args.chat)
+    ):
         parser.error("--answer cần câu hỏi hoặc tệp dữ liệu và backend bm25 hoặc gemini.")
     if args.backend is None:
         args.backend = "gemini" if args.answer else "plan"
@@ -208,6 +244,14 @@ def main() -> None:
     planner = RetrievalPlanner(top_k=args.top_k)
     try:
         adapter = backend(args.backend)
+        if single:
+            from flight_baggage_agent.interfaces.cli.agent import run_agent
+
+            questions = (
+                (t.raw_text for t in turns(args.path, args.text)) if args.path or args.text else ()
+            )
+            run_agent(args, adapter, questions)
+            return
         answerer = build_answer_generator() if args.answer else None
         if args.replay:
             saved = json.loads(args.replay.read_bytes())

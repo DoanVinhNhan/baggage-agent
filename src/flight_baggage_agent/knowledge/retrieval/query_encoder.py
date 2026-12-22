@@ -83,6 +83,7 @@ class GeminiQueryEncoder:
         self.dimension = dimension
         self.api_base = api_base.rstrip("/")
         self.timeout_seconds = timeout_seconds
+        self.requests_sent = 0
         self.cache_size = max(0, cache_size)
         self._http_post = http_post or _default_http_post
         self._cache: OrderedDict[str, list[float]] = OrderedDict()
@@ -123,6 +124,7 @@ class GeminiQueryEncoder:
         }
 
         try:
+            self.requests_sent += 1
             resp = self._http_post(url, headers, payload, self.timeout_seconds)
             if resp.status_code != 200:
                 return None

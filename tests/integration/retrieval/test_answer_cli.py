@@ -150,7 +150,7 @@ def test_end_to_end_distinct_models_and_hybrid_retrieval(monkeypatch, capsys, ok
         return provider_reply(answer)
 
     monkeypatch.setattr(httpx, "post", post)
-    run(monkeypatch, "--answer", "--text", QUESTION, "--top-k", "2")
+    run(monkeypatch, "--legacy", "--answer", "--text", QUESTION, "--top-k", "2")
     captured = capsys.readouterr()
     assert "Bạn bay hãng nào?" in captured.out
     assert "Truy vấn do LLM" not in captured.out and "offline-test" not in captured.out
@@ -168,7 +168,7 @@ def test_ambiguous_input_stops_at_first_request(monkeypatch, capsys):
     first.update(intent=None, unresolved_mentions=["lên máy bay"])
     post = Mock(return_value=provider_reply(first))
     monkeypatch.setattr(httpx, "post", post)
-    run(monkeypatch, "--text", "Bắp rang lên máy bay được không?", "--answer", "--backend", "bm25")
+    run(monkeypatch, "--legacy", "--text", "Bắp rang lên máy bay được không?", "--answer", "--backend", "bm25")
     assert "xách tay hay ký gửi?" in capsys.readouterr().out
     post.assert_called_once()
 

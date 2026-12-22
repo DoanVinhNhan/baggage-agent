@@ -1,0 +1,26 @@
+{
+  "route_type": "domestic",
+  "segments": [
+    {
+      "segment_id": "leg-1",
+      "origin": {
+        "airport": "HAN",
+        "country": "VN"
+      },
+      "destination": {
+        "airport": "SGN",
+        "country": "VN"
+      },
+      "purchased_allowance": {
+        "pieces": {
+          "value": 2,
+          "state": "provided"
+        },
+        "per_piece_kg": {
+          "value": 23,
+          "state": "provided"
+        }
+      }
+    }
+  ]
+}

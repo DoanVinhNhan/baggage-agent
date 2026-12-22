@@ -4,12 +4,20 @@ from flight_baggage_agent.application.ports.retriever import SearchResponse
 from flight_baggage_agent.domain.models.evidence import Evidence
 from flight_baggage_agent.domain.models.retrieval import SearchQuery
 
-from ..metadata.schema import DocCategory, UsageRights
+from ..metadata.schema import (
+    DocCategory,
+    DocumentChunk,
+    SourceDocumentMetadata,
+    UsageRights,
+)
 from .retriever import KnowledgeRetriever, RetrievalQuery, RetrievedHit
 
 
 def _evidence(hit: RetrievedHit) -> Evidence:
-    doc, chunk = hit.document, hit.chunk
+    return _passage(hit.document, hit.chunk)
+
+
+def _passage(doc: SourceDocumentMetadata, chunk: DocumentChunk) -> Evidence:
     return Evidence(
         evidence_id=chunk.chunk_id,
         source_id=doc.source_id,
@@ -36,7 +44,7 @@ def _evidence(hit: RetrievedHit) -> Evidence:
             not in {DocCategory.PROJECT_SPECIFICATION, DocCategory.TECHNICAL_INTEGRATION}
         ),
         review_overdue=doc.is_stale(),
-        carriers=tuple(doc.scope.carriers),
+        carriers=tuple(doc.scope.carriers or chunk.carriers),
         countries=tuple(doc.scope.countries),
         airports=tuple(doc.scope.airports),
         route_types=tuple(t.value for t in doc.scope.route_types),
@@ -61,4 +69,18 @@ class KnowledgeRetrievalAdapter:
             freshness_warning=response.freshness_warning,
             conflict_warning=response.conflict_warning,
             filtered_outdated_sources=tuple(response.filtered_outdated_sources),
+        )
+
+    def neighbours(self, chunk_id: str) -> tuple[Evidence, ...]:
+        center = self.retriever.chunks_by_id[chunk_id]
+        doc = self.retriever.docs_by_id[center.source_id]
+        return tuple(
+            _passage(doc, chunk)
+            for chunk in self.retriever.chunks
+            if chunk.source_id == center.source_id
+            and (
+                doc.scope.baggage_scope.value == "both"
+                or chunk.baggage_scope.value in ("both", doc.scope.baggage_scope.value)
+            )
+            and abs(chunk.chunk_index - center.chunk_index) == 1
         )

@@ -1,6 +1,8 @@
 # Lập kế hoạch truy xuất tài liệu
 
-Muốn đọc câu trả lời kèm căn cứ, thêm `--answer` theo [hướng dẫn chạy bước trả lời](answer-generation.md). Các bảng về số lượt gọi bên dưới áp dụng khi chưa bật `--answer`.
+> Tài liệu đối chiếu cho luồng cũ. [Agent một model](single-agent.md) là luồng mặc định của `--answer --text`. Thêm `--legacy` khi cần chạy lại luồng cũ.
+
+Muốn đọc câu trả lời kèm căn cứ, thêm `--legacy --answer` theo [hướng dẫn chạy bước trả lời](answer-generation.md). Các bảng về số lượt gọi bên dưới áp dụng khi chưa bật `--answer`.
 
 ## Thử với một câu
 

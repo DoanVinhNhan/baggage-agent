@@ -141,6 +141,8 @@ class GeminiLanguageModel:
             raise ModelError("GEMINI_API_KEY có ký tự không hợp lệ.")
         if not model or any(not (c.isascii() and (c.isalnum() or c in "-._")) for c in model):
             raise ModelError("Tên model Gemini không hợp lệ.")
+        self.requests_sent = 0
+        self.total_tokens = 0
         self._key = api_key.strip()
         self.model = model
         self._model_env = model_env
@@ -187,8 +189,8 @@ class GeminiLanguageModel:
         if not isinstance(methods, list) or "generateContent" not in methods:
             raise ModelError("Model đã chọn không hỗ trợ generateContent.")
 
-    def generate(self, *, instructions: str, message: str, schema: dict) -> str:
-        payload = generation_payload(instructions=instructions, message=message, schema=schema)
+    def request(self, payload: dict) -> dict:
+        self.requests_sent += 1
         try:
             response = httpx.post(
                 f"{MODELS}/{self.model}:generateContent",
@@ -201,9 +203,21 @@ class GeminiLanguageModel:
             raise ModelError(_network_error(exc)) from None
         _check_status(response, self._model_env, self.model)
         try:
-            candidate = response.json()["candidates"][0]
+            body = response.json()
+            candidate = body["candidates"][0]
+            tokens = (body.get("usageMetadata") or {}).get("totalTokenCount")
+            if isinstance(tokens, int):
+                self.total_tokens += tokens
             if candidate["finishReason"] != "STOP":
                 raise ModelError("Gemini không hoàn thành phản hồi.")
+            return candidate
+        except (ValueError, KeyError, IndexError, TypeError, AttributeError):
+            raise ModelError("Phản hồi Gemini không hợp lệ.") from None
+
+    def generate(self, *, instructions: str, message: str, schema: dict) -> str:
+        payload = generation_payload(instructions=instructions, message=message, schema=schema)
+        candidate = self.request(payload)
+        try:
             parts = candidate["content"]["parts"]
             answer = "".join(part["text"] for part in parts if not part.get("thought"))
             if not answer.strip():

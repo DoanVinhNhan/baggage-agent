@@ -1,9 +1,11 @@
 # Trả lời hành khách dựa trên tài liệu
 
+> Tài liệu đối chiếu cho luồng cũ. [Agent một model](single-agent.md) là luồng mặc định của `--answer --text`. Thêm `--legacy` khi cần chạy lại luồng cũ.
+
 Chạy từ thư mục gốc của repo sau khi đặt `GEMINI_API_KEY` trong môi trường. Cờ `--answer` bật bước đọc tài liệu và trả lời bằng tiếng Việt. Khi bỏ cờ này, lệnh vẫn hiển thị truy vấn hoặc các đoạn tìm được như trước.
 
 ```bash
-uv run python scripts/dev/inspect_retrieval.py --answer --top-k 3 \
+uv run python scripts/dev/inspect_retrieval.py --legacy --answer --top-k 3 \
   --text 'Bắp rang có được xách tay lên máy bay không?'
 ```
 
@@ -21,7 +23,7 @@ Model thứ ba mặc định là [Gemini 3.8 Flash](https://ai.google.dev/gemini
 Lệnh dưới đây dùng lại dữ kiện và truy vấn mẫu về nước mắm. Ứng dụng tra cứu trên chỉ mục BM25 tại máy rồi gửi một yêu cầu cho model trả lời nếu tìm được đoạn phù hợp. Không gọi hai model trước hoặc dịch vụ embedding.
 
 ```bash
-uv run python scripts/dev/inspect_retrieval.py --answer --backend bm25 \
+uv run python scripts/dev/inspect_retrieval.py --legacy --answer --backend bm25 \
   --replay tests/fixtures/retrieval/fish_sauce_queries.json
 ```
 
