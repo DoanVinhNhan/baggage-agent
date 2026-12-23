@@ -4,14 +4,31 @@ Một LLM đọc câu hỏi gốc, tự chọn công cụ, đọc các kết qu�
 
 ## Hỏi một câu
 
-Chạy tại thư mục gốc với `GEMINI_API_KEY` đã đặt trong môi trường. Model cần hỗ trợ [gọi hàm của Gemini](https://ai.google.dev/gemini-api/docs/function-calling). Ứng dụng chọn `GEMINI_AGENT_MODEL`, sau đó dùng `GEMINI_ANSWER_MODEL` nếu chưa đặt và cuối cùng dùng giá trị mặc định của bộ trả lời. Kiểm tra tên model mà tài khoản sử dụng được trước khi chạy.
+Chạy tại thư mục gốc. Đặt khóa của dịch vụ đã chọn trong biến môi trường của terminal. Giữ khóa bên ngoài Git. Chỉ đặt khóa chưa làm đổi dịch vụ.
+
+### OpenRouter
+
+Sau khi đặt `OPENROUTER_API_KEY`, chạy lệnh sau để hỏi một câu.
 
 ```bash
-uv run python scripts/dev/inspect_retrieval.py --answer --backend bm25 --top-k 3 \
+export LLM_PROVIDER=openrouter
+export LLM_MODEL=deepseek/deepseek-v4-flash
+
+uv run python scripts/dev/inspect_retrieval.py --answer --top-k 3 \
   --text 'Tôi muốn xách tay máy ảnh và hai pin rời, cần kiểm tra những gì?'
 ```
 
-BM25 tìm trong kho tại máy. Dùng `--backend gemini` để kết hợp BM25 với embedding Gemini. Đây là mặc định của `--answer`. Mỗi truy vấn chưa có trong bộ nhớ đệm có thể cần một lượt embedding riêng. Cả hai chế độ đều dùng API Gemini để xử lý ngôn ngữ. `--top-k` tính riêng cho từng truy vấn.
+Đổi `LLM_MODEL` theo mã model trên OpenRouter. Nếu bỏ trống, Agent dùng [DeepSeek V4 Flash](https://openrouter.ai/deepseek/deepseek-v4-flash). Model cần hỗ trợ [gọi công cụ](https://openrouter.ai/docs/guides/features/tool-calling) với `tool_choice=required`, kể cả khi gửi câu trả lời qua `finish`. Adapter tắt chế độ suy luận của DeepSeek V4 để tương thích với [yêu cầu gọi công cụ bắt buộc](https://api-docs.deepseek.com/api/create-chat-completion). Ứng dụng không tự gửi lại yêu cầu lỗi hoặc đổi model.
+
+Thêm `--trace` với dữ liệu thử để xem số lượt gọi, token và `cost_usd` của từng câu hỏi. Đây là tổng [chi phí OpenRouter báo](https://openrouter.ai/docs/cookbook/administration/usage-accounting) qua các lượt sinh của câu đó. Nếu thiếu chi phí ở bất kỳ lượt nào, giá trị là `null`. Chi phí dịch vụ tìm web và embedding bên ngoài được tính riêng.
+
+### Gemini
+
+Đặt `LLM_PROVIDER=gemini` hoặc bỏ biến này để quay về Gemini. Cần `GEMINI_API_KEY` và model hỗ trợ [gọi hàm của Gemini](https://ai.google.dev/gemini-api/docs/function-calling). Ứng dụng ưu tiên `GEMINI_AGENT_MODEL`, sau đó là `GEMINI_ANSWER_MODEL` và cuối cùng là model mặc định của bộ trả lời.
+
+### Tra cứu tài liệu
+
+`--backend bm25` tìm tại máy và là mặc định khi dùng OpenRouter. `--backend gemini` kết hợp BM25 với embedding Gemini và là mặc định khi dùng Agent qua Gemini. Khi chọn cách tra cứu này, cần `GEMINI_API_KEY` kể cả khi model trả lời chạy trên OpenRouter. Mỗi truy vấn chưa có trong bộ nhớ đệm có thể cần một lượt embedding riêng. `--top-k` tính riêng cho từng truy vấn.
 
 ## Giữ hành lý giữa các câu hỏi
 
@@ -58,7 +75,7 @@ Lệnh xem trước hiển thị mười câu hỏi và tiêu chí nhận xét m
 uv run python scripts/dev/compare_answers.py
 ```
 
-Lệnh sau sử dụng quota và chạy bốn phương án cho tình huống `weight`. Có thể thêm nhiều cờ `--case` và giới hạn phương án bằng `--mode`. Dùng cùng backend và cùng số kết quả cho hai luồng có kho nội bộ.
+Với Gemini, lệnh sau sử dụng quota và chạy bốn phương án cho tình huống `weight`. Có thể thêm nhiều cờ `--case` và giới hạn phương án bằng `--mode`. Dùng cùng backend và cùng số kết quả cho hai luồng có kho nội bộ.
 
 ```bash
 uv run python scripts/dev/compare_answers.py --live --case weight --backend bm25
@@ -71,6 +88,12 @@ uv run python scripts/dev/compare_answers.py --live --case weight --backend bm25
 | `legacy` | Luồng ba model có cấu hình riêng, cũng có thể chạy bằng `inspect_retrieval.py --answer --legacy --text ...`. |
 | `agent` | Một model và các công cụ nội bộ. |
 
+Với `LLM_PROVIDER=openrouter`, lệnh so sánh chỉ chạy chế độ `agent`. Dùng cùng câu hỏi và backend rồi thay `LLM_MODEL` để so sánh các model. Lệnh sau gọi API thật.
+
+```bash
+uv run python scripts/dev/compare_answers.py --live --mode agent --case weight --backend bm25
+```
+
 Báo cáo in câu trả lời, model, số lượt sinh, lượt embedding, token do dịch vụ báo và thời gian thực thi sau khâu nạp chỉ mục. Không quy đổi token thành tiền. Khi so sánh kiến trúc, đặt cùng model cho các biến môi trường nếu model hỗ trợ tất cả chế độ. Đọc nguồn gốc rồi chấm tay từng tiêu chí từ 0 đến 2 tương ứng với sai hoặc thiếu, đáp ứng một phần và đáp ứng đầy đủ. Lưu riêng lỗi nghiêm trọng như kết luận trái nguồn. Các tiêu chí tham chiếu chỉ hiện cho người chấm.
 
-Các lệnh `inspect_input.py`, `--replay`, `--input-reply`, dữ liệu đã chuẩn hóa và lệnh chỉ xem kế hoạch truy xuất vẫn phục vụ phân tích từng bước của luồng cũ.
+Các bước cần model trong luồng cũ vẫn dùng Gemini. Các lệnh `inspect_input.py`, `--replay`, `--input-reply`, dữ liệu đã chuẩn hóa và lệnh chỉ xem kế hoạch truy xuất vẫn phục vụ phân tích từng bước của luồng cũ.

@@ -1,0 +1,178 @@
+"""OpenRouter Chat Completions adapter for the single-agent tool loop."""
+
+import json
+import math
+import os
+import re
+
+import httpx
+
+from flight_baggage_agent.application.ports.agent import Call
+from flight_baggage_agent.application.ports.language_model import ModelError
+
+ENDPOINT = "https://openrouter.ai/api/v1/chat/completions"
+DEFAULT_MODEL = "deepseek/deepseek-v4-flash"
+
+
+def _api_error(code: int) -> ModelError:
+    # A provider error body can include the original prompt or credentials.
+    hint = {
+        400: "Kiểm tra LLM_MODEL và khả năng gọi công cụ.",
+        401: "Kiểm tra OPENROUTER_API_KEY.",
+        402: "Kiểm tra số dư và hạn mức của khóa OpenRouter.",
+        403: "Khóa hoặc tài khoản không được phép gửi yêu cầu này.",
+        404: "Kiểm tra LLM_MODEL và nhà cung cấp hỗ trợ gọi công cụ.",
+        429: "Đã chạm giới hạn lượt gọi.",
+        502: "Nhà cung cấp model trả về lỗi.",
+        503: "Không có nhà cung cấp phù hợp đang sẵn sàng.",
+    }.get(code, "Không hoàn thành yêu cầu.")
+    return ModelError(f"OpenRouter trả về lỗi {code}. {hint}")
+
+
+class OpenRouterModel:
+    def __init__(self, *, api_key: str, model: str = DEFAULT_MODEL):
+        self._key = api_key.strip()
+        if not self._key:
+            raise ModelError("Thiếu OPENROUTER_API_KEY.")
+        if not re.fullmatch(r"[!-~]+", self._key):
+            raise ModelError("OPENROUTER_API_KEY có ký tự không hợp lệ.")
+        if not re.fullmatch(r"[\w.-]+/[\w.:-]+", model, re.ASCII):
+            raise ModelError("LLM_MODEL cần có dạng nhà-cung-cấp/tên-model của OpenRouter.")
+        self.model = model
+        self.requests_sent = 0
+        self.total_tokens = 0
+        self.turn_cost_usd: float | None = None
+
+    @classmethod
+    def from_env(cls) -> "OpenRouterModel":
+        return cls(
+            api_key=os.getenv("OPENROUTER_API_KEY", ""),
+            model=os.getenv("LLM_MODEL") or DEFAULT_MODEL,
+        )
+
+    def start(self, instructions: str, functions: list[dict]) -> "OpenRouterChat":
+        self.turn_cost_usd = 0.0
+        return OpenRouterChat(self, instructions, functions)
+
+    def _record_usage(self, usage: dict) -> None:
+        tokens = usage.get("total_tokens")
+        if type(tokens) is int and tokens >= 0:
+            self.total_tokens += tokens
+        cost = usage.get("cost")
+        if type(cost) not in (int, float) or not math.isfinite(cost) or cost < 0:
+            # A partial total would understate the actual charge for the turn.
+            self.turn_cost_usd = None
+        elif self.turn_cost_usd is not None:
+            self.turn_cost_usd += cost
+
+    def request(self, messages: list[dict], tools: list[dict]) -> dict:
+        payload = {
+            "model": self.model,
+            "messages": messages,
+            "tools": tools,
+            "tool_choice": "required",
+            "provider": {"require_parameters": True},
+        }
+        # DeepSeek V4 rejects forced tool calls in thinking mode.
+        if self.model.startswith("deepseek/deepseek-v4-"):
+            payload["reasoning"] = {"enabled": False}
+        self.requests_sent += 1
+        try:
+            response = httpx.post(
+                ENDPOINT,
+                headers={"Authorization": f"Bearer {self._key}"},
+                json=payload,
+                timeout=httpx.Timeout(120.0, connect=15.0),
+                follow_redirects=False,
+            )
+        except httpx.TimeoutException:
+            raise ModelError("Hết thời gian chờ OpenRouter.") from None
+        except httpx.HTTPError:
+            raise ModelError("Không kết nối được tới OpenRouter.") from None
+        if not response.is_success:
+            raise _api_error(response.status_code)
+        try:
+            body = response.json()
+            self._record_usage(body.get("usage") or {})
+            if "error" in body:
+                code = body["error"].get("code")
+                if type(code) is int and 400 <= code <= 599:
+                    raise _api_error(code)
+                raise ModelError("OpenRouter báo lỗi khi tạo phản hồi.")
+            choice = body["choices"][0]
+            if choice["finish_reason"] not in ("tool_calls", "stop"):
+                raise ModelError("OpenRouter không hoàn thành phản hồi.")
+            message = choice["message"]
+            if message["role"] != "assistant":
+                raise ValueError
+            return message
+        except (ValueError, KeyError, IndexError, TypeError, AttributeError, OverflowError):
+            raise ModelError("Phản hồi OpenRouter không hợp lệ.") from None
+
+
+def _parse_calls(message: dict) -> list[Call]:
+    try:
+        raw = message["tool_calls"]
+        if not isinstance(raw, list) or not raw:
+            raise ValueError
+        calls = []
+        ids = set()
+        for tool in raw:
+            call_id = tool["id"]
+            name = tool["function"]["name"]
+            args = json.loads(tool["function"]["arguments"])
+            if (
+                tool["type"] != "function"
+                or not isinstance(call_id, str)
+                or not call_id.strip()
+                or call_id in ids
+                or not isinstance(name, str)
+                or not name.strip()
+                or not isinstance(args, dict)
+            ):
+                raise ValueError
+            ids.add(call_id)
+            calls.append(Call(name, args, call_id))
+        return calls
+    except (KeyError, TypeError, ValueError, RecursionError):
+        raise ModelError("OpenRouter trả sai định dạng gọi công cụ.") from None
+
+
+class OpenRouterChat:
+    def __init__(self, model: OpenRouterModel, instructions: str, functions: list[dict]):
+        self.model = model
+        self.history = [{"role": "system", "content": instructions}]
+        self.calls: list[Call] = []
+        self.tools = [
+            {
+                "type": "function",
+                "function": {
+                    "name": f["name"],
+                    "description": f["description"],
+                    "parameters": f["parametersJsonSchema"],
+                },
+            }
+            for f in functions
+        ]
+
+    def step(self, question: str | None, results: list[dict]) -> list[Call]:
+        if (question is None) != bool(self.calls) or len(results) != len(self.calls):
+            raise ModelError("Kết quả không khớp với lượt gọi công cụ của OpenRouter.")
+        if question is not None:
+            self.history.append({"role": "user", "content": question})
+        else:
+            for call, result in zip(self.calls, results, strict=True):
+                self.history.append(
+                    {
+                        "role": "tool",
+                        "tool_call_id": call.id,
+                        "content": json.dumps(result, ensure_ascii=False),
+                    }
+                )
+        reply = self.model.request(list(self.history), self.tools)
+        self.calls = _parse_calls(reply)
+        # Preserve opaque provider state for follow-up calls, never expose it to the agent.
+        context = "reasoning_details" if reply.get("reasoning_details") else "reasoning"
+        fields = ("role", "content", "tool_calls", context)
+        self.history.append({field: reply[field] for field in fields if field in reply})
+        return self.calls

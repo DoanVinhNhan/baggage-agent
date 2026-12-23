@@ -1,4 +1,4 @@
-"""Run the shipped command and data. Replace only Gemini and web HTTP calls."""
+"""Run the shipped command and data. Replace only model and web HTTP calls."""
 
 import json
 import runpy
@@ -18,6 +18,8 @@ QUESTION = "Tôi xách theo đồ ăn để ăn trong chuyến bay được khô
 
 @pytest.fixture(autouse=True)
 def offline(monkeypatch):
+    for key in ("LLM_PROVIDER", "LLM_MODEL", "OPENROUTER_API_KEY"):
+        monkeypatch.delenv(key, raising=False)
     monkeypatch.setenv("GEMINI_API_KEY", "offline-credential")
     monkeypatch.setenv("GEMINI_AGENT_MODEL", "my-agent")
     monkeypatch.delenv("BRAVE_SEARCH_API_KEY", raising=False)
@@ -254,3 +256,99 @@ def test_malformed_gemini_call(monkeypatch, capsys):
         run(monkeypatch, "--answer", "--backend", "bm25", "--text", QUESTION)
     assert "sai định dạng" in capsys.readouterr().err
     stub.assert_called_once()
+
+
+def router_response(name, args):
+    return httpx.Response(
+        200,
+        json={
+            "choices": [
+                {
+                    "finish_reason": "tool_calls",
+                    "message": {
+                        "role": "assistant",
+                        "content": None,
+                        "reasoning_details": [{"data": "test-private-state"}],
+                        "tool_calls": [
+                            {
+                                "type": "function",
+                                "id": "id_" + name,
+                                "function": {"name": name, "arguments": json.dumps(args)},
+                            }
+                        ],
+                    },
+                }
+            ],
+            "usage": {"total_tokens": 135, "cost": 0.00013754},
+        },
+    )
+
+
+@pytest.mark.parametrize("hybrid", [False, True])
+def test_openrouter_uses_real_index_with_optional_gemini_embeddings(monkeypatch, capsys, hybrid):
+    monkeypatch.setenv("LLM_PROVIDER", "openrouter")
+    monkeypatch.setenv("OPENROUTER_API_KEY", "test-router-key")
+    monkeypatch.setenv("LLM_MODEL", "example/model:free")
+    if not hybrid:
+        monkeypatch.delenv("GEMINI_API_KEY")
+
+    def post(url, **kwargs):
+        if url.endswith(":embedContent"):
+            assert hybrid and "test-router-key" not in str(kwargs)
+            return httpx.Response(200, json={"embedding": {"values": [1.0] * 768}})
+        assert url == "https://openrouter.ai/api/v1/chat/completions"
+        assert "offline-credential" not in str(kwargs)
+        body = kwargs["json"]
+        assert body["model"] == "example/model:free"
+        assert "reasoning" not in body
+        history = body["messages"]
+        assert QUESTION in history[1]["content"]
+        assert "sk-or-v1-accidental" not in str(history)
+        if len(history) == 2:
+            return router_response(
+                "search_knowledge",
+                {"query": "Thực phẩm trong hành lý xách tay", "baggage_type": "cabin"},
+            )
+        assert history[-1]["tool_call_id"] == "id_search_knowledge"
+        assert json.loads(history[-1]["content"])["matches"][0]["text"]
+        return router_response("finish", {"kind": "policy", "answer": "Đối chiếu thử [S1]."})
+
+    monkeypatch.setattr(httpx, "post", post)
+    options = ["--backend", "gemini"] if hybrid else []
+    run(monkeypatch, "--answer", "--text", QUESTION + " sk-or-v1-accidental", "--trace", *options)
+    captured = capsys.readouterr()
+    assert "Đối chiếu thử [S1]" in captured.out and "Nguồn đối chiếu" in captured.out
+    assert "test-private-state" not in captured.err and "test-router-key" not in captured.err
+    assert "sk-or-v1-accidental" not in captured.err
+    summary = json.loads(captured.err.splitlines()[-1])
+    assert summary["tokens"] == 270 and summary["generation_requests"] == 2
+    assert summary["cost_usd"] == pytest.approx(0.00027508)
+    assert summary["provider"] == "openrouter" and summary["embedding_requests"] == int(hybrid)
+
+
+def test_comparison_openrouter_does_not_trigger_google_modes(monkeypatch, capsys):
+    monkeypatch.setenv("LLM_PROVIDER", "openrouter")
+    monkeypatch.setenv("OPENROUTER_API_KEY", "test-router-key")
+    monkeypatch.delenv("GEMINI_API_KEY")
+    post = Mock(
+        return_value=router_response("finish", {"kind": "clarify", "answer": "Bạn mang vật gì?"})
+    )
+    monkeypatch.setattr(httpx, "post", post)
+    comparison(monkeypatch, "--live", "--case", "uncertain")
+    post.assert_called_once()
+    out = capsys.readouterr().out
+    assert "### agent" in out and "Bạn mang vật gì?" in out and "0.00013754 USD" in out
+    with pytest.raises(SystemExit):
+        comparison(monkeypatch, "--live", "--case", "uncertain", "--mode", "google")
+    post.assert_called_once()
+
+
+@pytest.mark.parametrize("args", [[], ["--answer", "--legacy"]])
+def test_openrouter_selection_never_silently_runs_gemini_pipeline(monkeypatch, capsys, args):
+    monkeypatch.setenv("LLM_PROVIDER", "openrouter")
+    post = Mock()
+    monkeypatch.setattr(httpx, "post", post)
+    with pytest.raises(SystemExit):
+        run(monkeypatch, "--text", QUESTION, *args)
+    assert "OpenRouter" in capsys.readouterr().err
+    post.assert_not_called()

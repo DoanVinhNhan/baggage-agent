@@ -15,18 +15,46 @@ from flight_baggage_agent.application.queries.agent_sources import redact
 from flight_baggage_agent.domain.models.trip import Trip
 from flight_baggage_agent.infrastructure.llm.agent import GeminiAgentModel
 from flight_baggage_agent.infrastructure.llm.official_search import OfficialSearch
+from flight_baggage_agent.infrastructure.llm.openrouter import OpenRouterModel
+
+
+def agent_provider() -> str:
+    provider = os.getenv("LLM_PROVIDER", "gemini").strip().lower()
+    if provider not in ("gemini", "openrouter"):
+        raise ValueError("LLM_PROVIDER phải là gemini hoặc openrouter.")
+    return provider
+
+
+def build_agent_model() -> GeminiAgentModel | OpenRouterModel:
+    if agent_provider() == "openrouter":
+        return OpenRouterModel.from_env()
+    return GeminiAgentModel.from_env()
 
 
 def trace(event):
-    line = json.dumps(event, ensure_ascii=False)
-    for env in ("GEMINI_API_KEY", "BRAVE_SEARCH_API_KEY"):
-        if key := os.getenv(env):
-            line = line.replace(key, "…")
-    print(redact(line), file=sys.stderr)
+    secrets = [
+        os.getenv(env, "").strip()
+        for env in ("GEMINI_API_KEY", "OPENROUTER_API_KEY", "BRAVE_SEARCH_API_KEY")
+    ]
+
+    def clean(value):
+        # Redact text before JSON encoding. Long decimals in usage metrics are not phone numbers.
+        if isinstance(value, str):
+            for key in secrets:
+                if key:
+                    value = value.replace(key, "…")
+            return redact(value)
+        if isinstance(value, dict):
+            return {clean(k): clean(v) for k, v in value.items()}
+        if isinstance(value, (list, tuple)):
+            return [clean(v) for v in value]
+        return value
+
+    print(json.dumps(clean(event), ensure_ascii=False), file=sys.stderr)
 
 
 def run_agent(args, adapter, questions):
-    model = GeminiAgentModel.from_env()
+    model = build_agent_model()
     web = None
     if args.web:
         key = os.getenv("BRAVE_SEARCH_API_KEY")
@@ -59,7 +87,13 @@ def run_agent(args, adapter, questions):
         if args.trace:
             trace(
                 {
+                    "provider": agent_provider(),
                     "model": model.model,
+                    **(
+                        {"cost_usd": model.turn_cost_usd}
+                        if isinstance(model, OpenRouterModel)
+                        else {}
+                    ),
                     "generation_requests": answer.requests,
                     "tokens": model.total_tokens - tokens,
                     "embedding_requests": getattr(encoder, "requests_sent", 0) - before,

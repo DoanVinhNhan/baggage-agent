@@ -4,13 +4,20 @@ Repo dùng chung cho dự án Agent hỗ trợ kiểm tra vật phẩm và hành
 
 ## Trạng thái hiện tại
 
-[Agent hành lý](human-doc/nhan-domain/single-agent.md) dùng một LLM để đọc câu hỏi, gọi công cụ và viết câu trả lời. Sau khi đặt `GEMINI_API_KEY` và chọn `GEMINI_AGENT_MODEL` có hỗ trợ gọi hàm, chạy từ thư mục gốc.
+[Agent hành lý](human-doc/nhan-domain/single-agent.md) dùng một LLM để đọc câu hỏi, gọi công cụ và viết câu trả lời. Chọn dịch vụ trước khi chạy từ thư mục gốc.
+
+| Dịch vụ | Biến môi trường | Tra cứu mặc định của Agent |
+| --- | --- | --- |
+| Gemini (mặc định) | `GEMINI_API_KEY`, tùy chọn `GEMINI_AGENT_MODEL` | BM25 và embedding Gemini |
+| OpenRouter | `LLM_PROVIDER=openrouter`, `OPENROUTER_API_KEY`, tùy chọn `LLM_MODEL` | BM25 tại máy |
+
+Với OpenRouter, model mặc định là `deepseek/deepseek-v4-flash`. Xem [cách chọn model và theo dõi chi phí](human-doc/nhan-domain/single-agent.md#openrouter).
 
 ```bash
 uv run python scripts/dev/inspect_retrieval.py --answer --backend bm25 --top-k 3 --text 'Tôi gửi hai kiện 25 kg và 15 kg, vé cho 23 kg mỗi kiện. Nên chuyển bao nhiêu?'
 ```
 
-Dùng `--chat` để tiếp tục hội thoại và `--trace` để kiểm tra yêu cầu với dữ liệu thử. BM25 tra cứu tại máy, còn model vẫn dùng Gemini API. Xem trước [bộ so sánh câu trả lời](data/eval/domain/answer-comparison-v1.json) bằng `uv run python scripts/dev/compare_answers.py` mà không gọi API.
+Dùng `--chat` để tiếp tục hội thoại và `--trace` để kiểm tra yêu cầu với dữ liệu thử. BM25 tra cứu tại máy. Agent vẫn gọi API của dịch vụ đã chọn. Xem trước [bộ so sánh câu trả lời](data/eval/domain/answer-comparison-v1.json) bằng `uv run python scripts/dev/compare_answers.py` mà không gọi API.
 
 | Hạng mục | Trạng thái |
 | --- | --- |

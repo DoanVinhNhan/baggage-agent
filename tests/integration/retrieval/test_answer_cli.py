@@ -19,6 +19,7 @@ QUESTION = "Bắp rang có được xách tay lên máy bay không?"
 
 @pytest.fixture(autouse=True)
 def no_network(monkeypatch):
+    monkeypatch.delenv("LLM_PROVIDER", raising=False)
     monkeypatch.setenv("GEMINI_API_KEY", "offline-test")
     for name in ["INPUT", "QUERY", "ANSWER"]:
         monkeypatch.delenv("GEMINI_" + name + "_MODEL", raising=False)

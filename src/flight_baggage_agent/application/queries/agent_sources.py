@@ -17,7 +17,7 @@ SCOPES = {
 }
 
 PRIVATE = re.compile(
-    r"(?i)\b(?:pnr|mã đặt chỗ|booking (?:code|reference)|hộ chiếu|passport|api[_ ]?key|bearer)\b\s*[:=]?\s*[\w.-]+|[\w.+-]+@[\w.-]+|(?:\+?\d[ .-]?){9,}|AIza[\w-]{20,}"
+    r"(?i)\b(?:pnr|mã đặt chỗ|booking (?:code|reference)|hộ chiếu|passport|api[_ ]?key|bearer)\b\s*[:=]?\s*[\w.-]+|[\w.+-]+@[\w.-]+|(?:\+?\d[ .-]?){9,}|AIza[\w-]{20,}|sk-or-v1-[\w-]+"
 )
 
 

@@ -1,0 +1,150 @@
+"""OpenRouter protocol and error handling. No network access or real credentials."""
+
+import json
+from unittest.mock import Mock
+
+import httpx
+import pytest
+
+from flight_baggage_agent.application.ports.agent import Call
+from flight_baggage_agent.application.ports.language_model import ModelError
+from flight_baggage_agent.application.queries.agent_tools import declaration
+from flight_baggage_agent.infrastructure.llm.openrouter import DEFAULT_MODEL, OpenRouterModel
+from flight_baggage_agent.interfaces.cli.agent import build_agent_model
+
+
+@pytest.fixture(autouse=True)
+def offline(monkeypatch):
+    monkeypatch.setenv("LLM_PROVIDER", "openrouter")
+    monkeypatch.setenv("OPENROUTER_API_KEY", "fake-test-key")
+    monkeypatch.delenv("LLM_MODEL", raising=False)
+    monkeypatch.setattr(httpx.Client, "send", Mock(side_effect=AssertionError("network")))
+
+
+def call(id="abc", name="get_baggage", arguments="{}"):
+    return {"type": "function", "id": id, "function": {"name": name, "arguments": arguments}}
+
+
+def reply(*calls, reason="tool_calls", cost=0.002):
+    message = {
+        "role": "assistant",
+        "content": None,
+        "tool_calls": calls,
+        "reasoning_details": [{"type": "reasoning.encrypted", "data": "opaque-test-data"}],
+    }
+    return httpx.Response(
+        200,
+        json={
+            "choices": [{"finish_reason": reason, "message": message}],
+            "usage": {"total_tokens": 41, "cost": cost},
+        },
+    )
+
+
+def test_parallel_tool_results_and_turn_isolation(monkeypatch):
+    first = reply(call("a"), call("b", "get_flight_context"))
+    end = call("c", "finish", '{"kind":"clarify","answer":"Hãng nào?"}')
+    stub = Mock(side_effect=[first, reply(end), reply(end, cost=0)])
+    monkeypatch.setattr(httpx, "post", stub)
+    functions = [declaration(n) for n in ("get_baggage", "get_flight_context", "finish")]
+    model = build_agent_model()
+    assert isinstance(model, OpenRouterModel) and model.model == DEFAULT_MODEL
+    chat = model.start("instructions", functions)
+    assert chat.step("my question", []) == [
+        Call("get_baggage", {}, "a"),
+        Call("get_flight_context", {}, "b"),
+    ]
+    results = [{"pieces": ["Ba lô"]}, {"segments": []}]
+    assert chat.step(None, results) == [
+        Call("finish", {"kind": "clarify", "answer": "Hãng nào?"}, "c")
+    ]
+    initial, second = stub.call_args_list
+    assert initial.args == ("https://openrouter.ai/api/v1/chat/completions",)
+    assert initial.kwargs["headers"]["Authorization"] == "Bearer fake-test-key"
+    assert initial.kwargs["follow_redirects"] is False
+    body = initial.kwargs["json"]
+    assert body["model"] == DEFAULT_MODEL and "fake-test-key" not in str(body)
+    assert body["reasoning"] == {"enabled": False}
+    assert body["tool_choice"] == "required" and body["provider"]["require_parameters"]
+    assert body["tools"][-1]["function"]["parameters"] == functions[-1]["parametersJsonSchema"]
+    assert "parametersJsonSchema" not in str(body)
+    assert body["messages"] == [
+        {"role": "system", "content": "instructions"},
+        {"role": "user", "content": "my question"},
+    ]
+    followup = second.kwargs["json"]["messages"]
+    assert followup[2] == first.json()["choices"][0]["message"]
+    assert [r["tool_call_id"] for r in followup[3:] if r["role"] == "tool"] == ["a", "b"]
+    assert [json.loads(r["content"]) for r in followup[3:]] == results
+    assert model.turn_cost_usd == pytest.approx(0.004)
+    assert model.requests_sent == 2 and model.total_tokens == 82
+
+    model.start("new", functions).step("new question", [])
+    assert len(stub.call_args.kwargs["json"]["messages"]) == 2
+    assert model.turn_cost_usd == 0 and model.total_tokens == 123
+
+
+def test_missing_cost_is_not_reported_as_free(monkeypatch):
+    stub = Mock(side_effect=[reply(call(), cost=None), reply(call("new"))])
+    monkeypatch.setattr(httpx, "post", stub)
+    model = OpenRouterModel.from_env()
+    chat = model.start("test", [])
+    chat.step("first", [])
+    with pytest.raises(ModelError, match="không khớp"):
+        chat.step(None, [])
+    stub.assert_called_once()
+    chat.step(None, [{"pieces": []}])
+    assert model.turn_cost_usd is None
+
+
+@pytest.mark.parametrize("code", [302, 400, 401, 402, 403, 404, 429, 502, 503])
+def test_errors_are_sanitized_and_not_retried(monkeypatch, code):
+    error = {"error": {"message": "fake-test-key", "code": code}}
+    post = Mock(return_value=httpx.Response(code, json=error))
+    monkeypatch.setattr(httpx, "post", post)
+    with pytest.raises(ModelError, match=str(code)) as exc:
+        OpenRouterModel.from_env().start("test", []).step("secret-question", [])
+    assert "fake-test-key" not in str(exc.value)
+    post.assert_called_once()
+
+
+@pytest.mark.parametrize(
+    "response",
+    [
+        httpx.ConnectError("fake-test-key"),
+        httpx.ReadTimeout("fake-test-key"),
+        httpx.Response(200, json={"error": {"code": 429, "message": "fake-test-key"}}),
+        httpx.Response(200, text="fake-test-key"),
+        httpx.Response(200, json={"choices": []}),
+        reply(),
+        reply(call(), reason="length"),
+        reply(call(), call()),
+        reply(call(None)),
+        reply(call(name="")),
+        reply(call(arguments="fake-test-key")),
+        reply(call(arguments="[]")),
+    ],
+)
+def test_no_unvalidated_answers_or_raw_errors(monkeypatch, response):
+    post = Mock(side_effect=[response])
+    monkeypatch.setattr(httpx, "post", post)
+    with pytest.raises(ModelError, match="OpenRouter") as exc:
+        OpenRouterModel.from_env().start("test", []).step("test", [])
+    assert "fake-test-key" not in str(exc.value)
+    post.assert_called_once()
+
+
+@pytest.mark.parametrize(
+    "env, value, error",
+    [
+        ("OPENROUTER_API_KEY", "", "OPENROUTER_API_KEY"),
+        ("OPENROUTER_API_KEY", "test\nkey", "OPENROUTER_API_KEY"),
+        ("LLM_MODEL", "invalid model", "LLM_MODEL"),
+        ("LLM_PROVIDER", "openruter", "LLM_PROVIDER"),
+    ],
+)
+def test_bad_config_fails_locally(monkeypatch, env, value, error):
+    monkeypatch.setenv(env, value)
+    monkeypatch.setenv("GEMINI_API_KEY", "unused")
+    with pytest.raises((ValueError, ModelError), match=error):
+        build_agent_model()

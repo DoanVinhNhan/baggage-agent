@@ -36,6 +36,7 @@ EMPTY = SearchResponse(hits=(), retrieval_mode="bm25_only")
 
 @pytest.fixture(autouse=True)
 def offline(monkeypatch):
+    monkeypatch.delenv("LLM_PROVIDER", raising=False)
     for name in ("GEMINI_API_KEY", "GEMINI_INPUT_MODEL", "GEMINI_QUERY_MODEL"):
         monkeypatch.delenv(name, raising=False)
     monkeypatch.setattr(httpx.Client, "send", Mock(side_effect=AssertionError("Offline only")))

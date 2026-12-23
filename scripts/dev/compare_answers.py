@@ -23,6 +23,8 @@ from flight_baggage_agent.application.orchestrators.baggage_agent import Baggage
 from flight_baggage_agent.application.ports.language_model import ModelError
 from flight_baggage_agent.infrastructure.llm.agent import GeminiAgentModel
 from flight_baggage_agent.infrastructure.llm.gemini import GeminiLanguageModel
+from flight_baggage_agent.infrastructure.llm.openrouter import OpenRouterModel
+from flight_baggage_agent.interfaces.cli.agent import agent_provider, build_agent_model
 
 CASES = DATA / "eval/domain/answer-comparison-v1.json"
 MODES = ("plain", "google", "legacy", "agent")
@@ -54,15 +56,16 @@ def direct(model, text, google):
 
 
 def measure(mode, text, args):
-    models = (
-        [
+    if mode == "agent":
+        models = [build_agent_model()]
+    elif mode == "legacy":
+        models = [
             GeminiLanguageModel.from_env(),
             GeminiLanguageModel.for_queries(),
             GeminiLanguageModel.for_answers(),
         ]
-        if mode == "legacy"
-        else [GeminiAgentModel.from_env()]
-    )
+    else:
+        models = [GeminiAgentModel.from_env()]
     store = backend(args.backend) if mode in ("legacy", "agent") else None
     started = monotonic()
     try:
@@ -86,6 +89,13 @@ def measure(mode, text, args):
     tokens = sum(m.total_tokens for m in models)
     print(f"### {mode} · {', '.join(m.model for m in models)}\n")
     print(reply)
+    if isinstance(models[0], OpenRouterModel):
+        cost = models[0].turn_cost_usd
+        print(
+            f"Chi phí OpenRouter {cost:.8f} USD"
+            if cost is not None
+            else "Chưa rõ chi phí OpenRouter."
+        )
     print(
         f"\n*{seconds:.2f} giây · {n} lượt sinh · {enc} lượt embedding · {tokens or 'Chưa rõ'} token*\n",
         flush=True,
@@ -107,6 +117,15 @@ def main():
         parser.error("Mã tình huống không tồn tại.")
     if args.live and not args.case:
         parser.error("Chọn rõ --case để giới hạn số lượt gọi API.")
+    modes = args.mode or MODES
+    if args.live:
+        try:
+            if agent_provider() == "openrouter":
+                modes = args.mode or ("agent",)
+                if set(modes) != {"agent"}:
+                    parser.error("OpenRouter hỗ trợ --mode agent. Các chế độ khác dùng Gemini.")
+        except ValueError as exc:
+            parser.error(str(exc))
     print("# Đối chiếu chất lượng trả lời\n")
     print(
         "Chấm từng tiêu chí từ 0 đến 2 điểm. Xét đúng trọng tâm, chính xác, căn cứ, phạm vi, đầy đủ, hành động và mức cần thiết của câu hỏi thêm.\n"
@@ -118,7 +137,7 @@ def main():
             continue
         print(f"## {case['id']}\n\n{case['text']}\n")
         if args.live:
-            for mode in dict.fromkeys(args.mode or MODES):
+            for mode in dict.fromkeys(modes):
                 try:
                     measure(mode, case["text"], args)
                 except (ModelError, OSError, ValueError) as exc:

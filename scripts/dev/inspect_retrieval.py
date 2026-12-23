@@ -20,6 +20,7 @@ from flight_baggage_agent.application.orchestrators.retrieval_planner import (
 from flight_baggage_agent.application.ports.language_model import ModelError
 from flight_baggage_agent.domain.models.input import AgentInput, NormalizedInput
 from flight_baggage_agent.domain.models.retrieval import RetrievalPlan
+from flight_baggage_agent.interfaces.cli.agent import agent_provider, run_agent
 from flight_baggage_agent.interfaces.cli.answer import (
     build_answer_generator,
     render_answer,
@@ -191,7 +192,7 @@ def main() -> None:
     parser.add_argument(
         "--answer",
         action="store_true",
-        help="Trả lời bằng tiếng Việt với nguồn. Mặc định tra cứu bằng Gemini và BM25.",
+        help="Trả lời bằng tiếng Việt với nguồn. Chọn model qua LLM_PROVIDER.",
     )
     parser.add_argument("--backend", choices=("plan", "bm25", "gemini"))
     parser.add_argument("--top-k", type=int, default=5)
@@ -229,8 +230,6 @@ def main() -> None:
         args.backend == "plan" or not (args.text or args.replay or args.path or args.chat)
     ):
         parser.error("--answer cần câu hỏi hoặc tệp dữ liệu và backend bm25 hoặc gemini.")
-    if args.backend is None:
-        args.backend = "gemini" if args.answer else "plan"
     if not 1 <= args.top_k <= 50:
         parser.error("--top-k phải nằm trong khoảng 1 đến 50.")
     if args.text is not None and (args.path or args.cases or not args.text.strip()):
@@ -243,10 +242,17 @@ def main() -> None:
         parser.error("Hãy chỉ định tệp các tình huống kiểm thử cho --cases.")
     planner = RetrievalPlanner(top_k=args.top_k)
     try:
+        needs_model = args.answer or (not args.replay and (args.cases or args.text is not None))
+        if needs_model and agent_provider() == "openrouter":
+            if not single:
+                parser.error(
+                    "OpenRouter cần --answer với --text, --cases hoặc --chat. Luồng cũ dùng Gemini."
+                )
+            args.backend = args.backend or "bm25"
+        if args.backend is None:
+            args.backend = "gemini" if args.answer else "plan"
         adapter = backend(args.backend)
         if single:
-            from flight_baggage_agent.interfaces.cli.agent import run_agent
-
             questions = (
                 (t.raw_text for t in turns(args.path, args.text)) if args.path or args.text else ()
             )
