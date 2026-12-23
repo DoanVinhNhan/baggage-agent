@@ -1,0 +1,199 @@
+"""Exercise the live benchmark path against real indexes and offline HTTP replies."""
+
+import csv
+import importlib.util
+import json
+import sys
+from pathlib import Path
+from unittest.mock import Mock
+
+import httpx
+import pytest
+
+ROOT = Path(__file__).resolve().parents[3]
+
+
+@pytest.fixture
+def runner(tmp_path, monkeypatch):
+    monkeypatch.syspath_prepend(str(ROOT / "scripts/dev"))
+    spec = importlib.util.spec_from_file_location("bench", ROOT / "scripts/dev/bench.py")
+    bench = importlib.util.module_from_spec(spec)
+    spec.loader.exec_module(bench)
+    monkeypatch.setenv("LLM_PROVIDER", "openrouter")
+    monkeypatch.setenv("OPENROUTER_API_KEY", "router-test-secret")
+    monkeypatch.setenv("LLM_MODEL", "example/model")
+    monkeypatch.delenv("GEMINI_API_KEY", raising=False)
+    monkeypatch.setattr(httpx.Client, "send", Mock(side_effect=AssertionError("No network")))
+    bench.RUNS = tmp_path
+
+    def run(*args):
+        monkeypatch.setattr(sys, "argv", ["bench", *map(str, args)])
+        return bench.main()
+
+    return run
+
+
+def reply(search=False):
+    message = {
+        "role": "assistant",
+        "reasoning_details": [{"data": "private-details"}],
+        "content": "Đã xem [S1]. router-test-secret",
+    }
+    if search:
+        message.update(
+            content=None,
+            tool_calls=[
+                {
+                    "type": "function",
+                    "id": "id_1",
+                    "function": {
+                        "name": "search_knowledge",
+                        "arguments": json.dumps(
+                            {"query": "Thực phẩm trong hành lý xách tay", "baggage_type": "cabin"}
+                        ),
+                    },
+                }
+            ],
+        )
+    return httpx.Response(
+        200,
+        json={
+            "model": "example/model",
+            "id": "gen-1797562201-xyz123",
+            "provider": "test-provider",
+            "choices": [{"finish_reason": "tool_calls" if search else "stop", "message": message}],
+            "usage": {
+                "prompt_tokens": 72,
+                "completion_tokens": 13,
+                "total_tokens": 85,
+                "cost": 0.00013754,
+            },
+        },
+    )
+
+
+def lines(path):
+    return [json.loads(line) for line in path.read_text().splitlines()]
+
+
+def test_independent_questions_and_trace(runner, monkeypatch, tmp_path):
+    sent = []
+
+    def post(url, **kwargs):
+        assert url.endswith("/chat/completions")
+        history = kwargs["json"]["messages"]
+        if len(history) == 2:
+            first = json.loads(history[1]["content"])
+            assert first["history"] == first["bags"] == first["segments"] == []
+            sent.append(first["question"])
+            return reply(search=True)
+        assert len(history) == 4 and json.loads(history[-1]["content"])["matches"][0]["text"]
+        return reply()
+
+    monkeypatch.setattr(httpx, "post", post)
+    assert runner() == 0
+    (folder,) = tmp_path.iterdir()
+    cases = (folder / "questions.txt").read_text().splitlines()
+    assert len(cases) == len(set(cases)) == len(sent) == 30
+    assert sent[0] == cases[0] and "78 × 49 × 31" in sent[-1]
+    assert "CO₂" in sent[27]
+    rows = lines(folder / "results.jsonl")
+    assert [r["question"] for r in rows] == cases
+    assert [r["sent_question"] for r in rows] == sent
+    assert all(r["generation_requests"] == 2 and r["embedding_requests"] == 0 for r in rows)
+    assert all(
+        r["answer"]["kind"] == "draft"
+        and r["answer"]["citations"]["S1"]["chunk_id"] == r["shown"]["S1"]
+        for r in rows
+    )
+    assert rows[24]["prompt_changed"] == (sent[24] != cases[24])
+    assert cases[24] in (folder / "report.md").read_text()
+    assert len(list(csv.DictReader((folder / "attempts.csv").open(encoding="utf-8-sig")))) == 30
+    metrics = json.loads((folder / "summary.json").read_text())
+    assert metrics["answered"] == 30 and metrics["tokens"] == 60 * 85
+    assert metrics["reported_cost_usd"] == pytest.approx(60 * 0.00013754)
+    assert metrics["unknown_cost_attempts"] == 0
+    trace = lines(folder / "01/bm25/try-001/trace.jsonl")
+    assert trace[0]["instructions"] and trace[0]["functions"]
+    assert trace[1]["input"]["question"] == cases[0]
+    assert trace[2]["generation"]["usage"]["prompt_tokens"] == 72
+    assert trace[2]["generation"]["id"] == "gen-1797562201-xyz123"
+    assert trace[3]["calls"][0]["name"] == "search_knowledge"
+    search = trace[4]["retrieval"]
+    assert search["retrieval_mode"] == "bm25_only" and len(search["hits"]) == 3
+    assert search["hits"][0]["bm25_score"] > 0 and "expanded_terms" in search
+    assert trace[5]["input"][0]["matches"][0]["text"]
+    assert trace[-1]["answer"] == "Đã xem [S1]. …"
+    for path in folder.rglob("*"):
+        if path.is_file():
+            text = path.read_text()
+            assert "private-details" not in text and "router-test-secret" not in text
+    assert runner("--resume", folder) == 0
+    assert len(sent) == 30
+
+
+def test_preflight_and_hybrid_fallback(runner, monkeypatch, tmp_path):
+    post = Mock()
+    monkeypatch.setattr(httpx, "post", post)
+    assert runner("--dry-run") == 0
+    assert runner("--backend", "both") == 2
+    assert not list(tmp_path.iterdir())
+    post.assert_not_called()
+    monkeypatch.setenv("GEMINI_API_KEY", "gemini-test-secret")
+    post.side_effect = [
+        reply(True),
+        reply(),
+        reply(True),
+        httpx.Response(429),
+        reply(),
+        reply(True),
+        reply(),
+        reply(True),
+        httpx.Response(200, json={"embedding": {"values": [1.0] * 768}}),
+        reply(),
+    ]
+    assert runner("--backend", "both", "--limit", 2) == 0
+    (folder,) = tmp_path.iterdir()
+    rows = lines(folder / "results.jsonl")
+    assert [r["modes"] for r in rows] == [
+        ["bm25_only"],
+        ["bm25_fallback"],
+        ["bm25_only"],
+        ["hybrid"],
+    ]
+    assert [r["embedding_requests"] for r in rows] == [0, 1, 0, 1]
+    assert rows[1]["retrievals"][0]["fallback_reason"] == "query_encoder_unavailable"
+    assert "429" in (folder / "01/gemini/try-001/trace.jsonl").read_text()
+    assert "phải dùng BM25" in (folder / "report.md").read_text()
+    assert post.call_count == 10
+
+
+@pytest.mark.parametrize("failure", [httpx.Response(402, text="private-body"), KeyboardInterrupt()])
+def test_resume_preserves_attempts_and_counts_partial_usage(runner, monkeypatch, tmp_path, failure):
+    post = Mock(side_effect=[reply(), reply(True), failure, reply(), reply()])
+    monkeypatch.setattr(httpx, "post", post)
+    assert runner("--limit", 3) == 1
+    (folder,) = tmp_path.iterdir()
+    saved = folder / "02/bm25/try-001"
+    first = (saved / "result.json").read_text()
+    assert json.loads(first)["status"] in ("interrupted", "error")
+    assert json.loads(first)["tokens"] == 85 and not json.loads(first)["cost_complete"]
+    assert "private-body" not in (saved / "trace.jsonl").read_text()
+    assert runner("--resume", folder, "--top-k", 9) == 2
+    assert post.call_count == 3
+    assert runner("--resume", folder) == 0 and post.call_count == 5
+    assert (saved / "result.json").read_text() == first
+    assert (folder / "02/bm25/try-002/result.json").exists()
+    metrics = json.loads((folder / "summary.json").read_text())
+    assert metrics["attempts"] == 4 and metrics["answered"] == 3
+    assert metrics["unknown_cost_attempts"] == 1 and metrics["tokens"] == 85 * 4
+    assert len(lines(folder / "results.jsonl")) == 3
+
+
+def test_nonfatal_error_continues_without_guessing_cost(runner, monkeypatch, tmp_path):
+    monkeypatch.setattr(httpx, "post", Mock(side_effect=[httpx.Response(503), reply()]))
+    assert runner("--limit", 2) == 1
+    (folder,) = tmp_path.iterdir()
+    failed, ok = lines(folder / "results.jsonl")
+    assert failed["reported_cost_usd"] is None and "503" in failed["error"]
+    assert ok["status"] == "ok"

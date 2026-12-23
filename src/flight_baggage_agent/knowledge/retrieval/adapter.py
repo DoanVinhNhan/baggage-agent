@@ -1,5 +1,7 @@
 """Map focused domain queries to the existing BM25/hybrid knowledge stack."""
 
+from collections.abc import Callable
+
 from flight_baggage_agent.application.ports.retriever import SearchResponse
 from flight_baggage_agent.domain.models.evidence import Evidence
 from flight_baggage_agent.domain.models.retrieval import SearchQuery
@@ -10,7 +12,7 @@ from ..metadata.schema import (
     SourceDocumentMetadata,
     UsageRights,
 )
-from .retriever import KnowledgeRetriever, RetrievalQuery, RetrievedHit
+from .retriever import KnowledgeRetriever, RetrievalQuery, RetrievalResponse, RetrievedHit
 
 
 def _evidence(hit: RetrievedHit) -> Evidence:
@@ -54,10 +56,13 @@ def _passage(doc: SourceDocumentMetadata, chunk: DocumentChunk) -> Evidence:
 class KnowledgeRetrievalAdapter:
     def __init__(self, retriever: KnowledgeRetriever):
         self.retriever = retriever
+        self.on_retrieval: Callable[[SearchQuery, RetrievalResponse], None] | None = None
 
     def search(self, query: SearchQuery) -> SearchResponse:
         payload = query.model_dump(mode="json", exclude={"query_id"})
         response = self.retriever.retrieve(RetrievalQuery.model_validate(payload))
+        if self.on_retrieval is not None:
+            self.on_retrieval(query, response)
         return SearchResponse(
             hits=tuple(
                 _evidence(hit)

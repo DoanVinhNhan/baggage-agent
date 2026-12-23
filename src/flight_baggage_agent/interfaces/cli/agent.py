@@ -2,6 +2,7 @@
 
 import json
 import os
+import re
 import sys
 from time import monotonic
 
@@ -31,7 +32,7 @@ def build_agent_model() -> GeminiAgentModel | OpenRouterModel:
     return GeminiAgentModel.from_env()
 
 
-def trace(event):
+def clean_trace(event):
     secrets = [
         os.getenv(env, "").strip()
         for env in ("GEMINI_API_KEY", "OPENROUTER_API_KEY", "BRAVE_SEARCH_API_KEY")
@@ -43,6 +44,9 @@ def trace(event):
             for key in secrets:
                 if key:
                     value = value.replace(key, "…")
+            # Preserve OpenRouter generation IDs for matching usage against billing logs.
+            if re.fullmatch(r"gen-\d{10,13}-[a-zA-Z0-9]+", value):
+                return value
             return redact(value)
         if isinstance(value, dict):
             return {clean(k): clean(v) for k, v in value.items()}
@@ -50,7 +54,11 @@ def trace(event):
             return [clean(v) for v in value]
         return value
 
-    print(json.dumps(clean(event), ensure_ascii=False), file=sys.stderr)
+    return clean(event)
+
+
+def trace(event):
+    print(json.dumps(clean_trace(event), ensure_ascii=False), file=sys.stderr)
 
 
 def run_agent(args, adapter, questions):

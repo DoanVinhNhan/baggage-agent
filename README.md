@@ -19,6 +19,8 @@ uv run python scripts/dev/inspect_retrieval.py --answer --backend bm25 --top-k 3
 
 Lệnh thử mặc định hiển thị văn bản model trả về, kể cả khi thiếu nguồn. Thêm `--strict` để kiểm tra đầu ra. Dùng `--chat` để tiếp tục hội thoại và `--trace` để kiểm tra yêu cầu với dữ liệu thử. BM25 tra cứu tại máy. Agent vẫn gọi API của dịch vụ đã chọn. Xem trước [bộ so sánh câu trả lời](data/eval/domain/answer-comparison-v1.json) bằng `uv run python scripts/dev/compare_answers.py` mà không gọi API.
 
+Xem [cách chạy 30 câu độc lập và đọc kết quả](human-doc/nhan-domain/single-agent.md#chạy-30-câu-độc-lập). Lệnh `./scripts/dev/bench.sh --dry-run` kiểm tra cấu hình tại máy. Bỏ `--dry-run` để gọi API thật.
+
 | Hạng mục | Trạng thái |
 | --- | --- |
 | Phạm vi nghiệp vụ và bốn chức năng cốt lõi | Đã có bản kế hoạch ban đầu |

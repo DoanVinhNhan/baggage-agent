@@ -3,6 +3,7 @@
 import os
 import socket
 import ssl
+from collections.abc import Callable
 
 import httpx
 
@@ -142,6 +143,7 @@ class GeminiLanguageModel:
         if not model or any(not (c.isascii() and (c.isalnum() or c in "-._")) for c in model):
             raise ModelError("Tên model Gemini không hợp lệ.")
         self.requests_sent = 0
+        self.on_response: Callable[[httpx.Response], None] | None = None
         self.total_tokens = 0
         self._key = api_key.strip()
         self.model = model
@@ -201,6 +203,8 @@ class GeminiLanguageModel:
             )
         except httpx.HTTPError as exc:
             raise ModelError(_network_error(exc)) from None
+        if self.on_response is not None:
+            self.on_response(response)
         _check_status(response, self._model_env, self.model)
         try:
             body = response.json()

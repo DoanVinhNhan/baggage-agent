@@ -101,3 +101,25 @@ uv run python scripts/dev/compare_answers.py --live --mode agent --case weight -
 Báo cáo in câu trả lời, model, số lượt sinh, lượt embedding, token do dịch vụ báo và thời gian thực thi sau khâu nạp chỉ mục. Không quy đổi token thành tiền. Khi so sánh kiến trúc, đặt cùng model cho các biến môi trường nếu model hỗ trợ tất cả chế độ. Đọc nguồn gốc rồi chấm tay từng tiêu chí từ 0 đến 2 tương ứng với sai hoặc thiếu, đáp ứng một phần và đáp ứng đầy đủ. Lưu riêng lỗi nghiêm trọng như kết luận trái nguồn. Các tiêu chí tham chiếu chỉ hiện cho người chấm.
 
 Các bước cần model trong luồng cũ vẫn dùng Gemini. Các lệnh `inspect_input.py`, `--replay`, `--input-reply`, dữ liệu đã chuẩn hóa và lệnh chỉ xem kế hoạch truy xuất vẫn phục vụ phân tích từng bước của luồng cũ.
+
+## Chạy 30 câu độc lập
+
+Từ thư mục gốc, chạy `./scripts/dev/bench.sh --dry-run` để kiểm tra cấu hình và chỉ mục tại máy. Script đọc `.env` nếu có. Mỗi dòng trong [bộ 30 câu](../../data/eval/domain/independent-baggage-questions-30.txt) mở một phiên mới. Lệnh dưới đây gọi API thật và sử dụng hạn mức của model đã chọn.
+
+```bash
+./scripts/dev/bench.sh
+```
+
+Mặc định, Agent chạy ở chế độ thử nghiệm, tìm tối đa ba đoạn cho mỗi truy vấn BM25 và gọi model tối đa bốn lần mỗi câu. Dùng `--limit 1` để chỉ chạy câu đầu. Mỗi lần chạy mới tạo một thư mục riêng trong `tmp/bench/`. Đừng đặt dữ liệu hành khách thật vào bộ câu hỏi vì thư mục kết quả lưu nguyên văn tệp đầu vào.
+
+Muốn so sánh, chọn `--backend both`. Cùng một model trả lời từng câu hai lần, một lần với BM25 và một lần với BM25 kết hợp embedding Gemini. Tổng cộng có 60 phiên. Chọn `--backend gemini` để chỉ chạy phương án kết hợp. Cả hai lựa chọn đều cần thêm `GEMINI_API_KEY` nếu dùng OpenRouter. Model tự chọn truy vấn ở từng phiên, nên hai lần có thể dùng từ khóa khác nhau. Kiểm tra cả truy vấn và mục `bm25_fallback` trước khi so sánh kết quả.
+
+| Tệp | Cách đọc |
+| --- | --- |
+| `report.md` | Đọc từng câu, câu trả lời, truy vấn và nguồn. Nếu bộ lọc thay đổi câu gửi cho model, báo cáo hiển thị cả hai bản. |
+| `manifest.json` và `questions.txt` | Xác định cấu hình, phiên bản mã nguồn, dấu kiểm tra dữ liệu và bộ câu hỏi gốc. |
+| `results.jsonl` | Mỗi dòng là kết quả mới nhất của một câu trên một phương án tra cứu. Đối chiếu mã nguồn trong câu trả lời với các đoạn đã hiện cho model qua `shown`. |
+| `summary.json` và `attempts.csv` | Xem tổng và từng lần thử, kể cả lần lỗi. Chi phí chỉ cộng số liệu tạo câu trả lời mà dịch vụ đã báo. Xem `cost_complete` và `token_usage_complete` để nhận biết số liệu thiếu. |
+| `01/bm25/try-001/trace.jsonl` | Đọc theo thời gian từ chỉ dẫn, công cụ, nội dung gửi từng lượt đến truy vấn, điểm xếp hạng, đoạn thực sự trả cho model, số liệu sử dụng và lỗi. Tệp `result.json` cùng thư mục giữ kết quả của lần thử đó. |
+
+Khi chạy dở, dùng `./scripts/dev/bench.sh --resume đường-dẫn-thư-mục-lần-chạy` theo lệnh in ở cuối. Script bỏ qua câu đã trả lời, thử lại câu lỗi và giữ các lần thử trước. Nếu dịch vụ tạo câu trả lời báo lỗi 401, 402, 403, 404 hoặc 429, script dừng để người chạy kiểm tra cấu hình hoặc hạn mức. Số câu đã trả lời chỉ đo mức hoàn thành. Bộ câu hỏi chưa kèm đáp án chuẩn để chấm độ chính xác.

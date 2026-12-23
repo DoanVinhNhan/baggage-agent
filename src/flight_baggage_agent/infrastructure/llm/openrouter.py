@@ -4,6 +4,7 @@ import json
 import math
 import os
 import re
+from collections.abc import Callable
 
 import httpx
 
@@ -40,6 +41,7 @@ class OpenRouterModel:
             raise ModelError("LLM_MODEL cần có dạng nhà-cung-cấp/tên-model của OpenRouter.")
         self.model = model
         self.requests_sent = 0
+        self.on_response: Callable[[httpx.Response], None] | None = None
         self.total_tokens = 0
         self.turn_cost_usd: float | None = None
 
@@ -89,6 +91,8 @@ class OpenRouterModel:
             raise ModelError("Hết thời gian chờ OpenRouter.") from None
         except httpx.HTTPError:
             raise ModelError("Không kết nối được tới OpenRouter.") from None
+        if self.on_response is not None:
+            self.on_response(response)
         if not response.is_success:
             raise _api_error(response.status_code)
         try:
