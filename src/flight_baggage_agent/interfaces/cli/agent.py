@@ -70,6 +70,7 @@ def run_agent(args, adapter, questions):
         adapter,
         top_k=args.top_k,
         max_requests=args.max_requests,
+        strict=args.strict,
         web=web,
         trace=trace if args.trace else None,
     )

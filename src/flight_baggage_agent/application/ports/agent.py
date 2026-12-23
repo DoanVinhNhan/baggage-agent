@@ -1,7 +1,7 @@
 """Boundaries for a single conversation. Provider history stays opaque to the domain."""
 
 from dataclasses import dataclass
-from typing import Protocol
+from typing import Literal, Protocol
 
 from flight_baggage_agent.application.ports.retriever import Retriever
 from flight_baggage_agent.domain.models.evidence import Evidence
@@ -14,8 +14,13 @@ class Call:
     id: str | None = None
 
 
+ToolChoice = Literal["required", "auto", "none"]
+
+
 class Chat(Protocol):
-    def step(self, question: str | None, results: list[dict]) -> list[Call]: ...
+    def step(
+        self, question: str | None, results: list[dict], *, tool_choice: ToolChoice = "required"
+    ) -> list[Call] | str: ...
 
 
 class AgentModel(Protocol):

@@ -1,10 +1,14 @@
 # Agent kiểm tra hành lý
 
-Một LLM đọc câu hỏi gốc, tự chọn công cụ, đọc các kết quả rồi viết câu trả lời hoàn chỉnh bằng tiếng Việt. Ứng dụng giữ ngữ cảnh cho đến khi kết thúc lượt và kiểm tra các mã trích dẫn trước khi hiển thị. Mỗi câu hỏi có thể cần nhiều lần gọi cùng một model.
+Một LLM đọc câu hỏi gốc, tự chọn công cụ, đọc các kết quả rồi viết câu trả lời hoàn chỉnh bằng tiếng Việt. Ứng dụng giữ ngữ cảnh cho đến khi kết thúc lượt. Mỗi câu hỏi có thể cần nhiều lần gọi cùng một model.
 
 ## Hỏi một câu
 
-Chạy tại thư mục gốc. Đặt khóa của dịch vụ đã chọn trong biến môi trường của terminal. Giữ khóa bên ngoài Git. Chỉ đặt khóa chưa làm đổi dịch vụ.
+Chạy từ thư mục gốc. Có thể đặt khóa và tên model trong `.env` rồi chạy `uv run --env-file .env python ...`. Giữ khóa bên ngoài Git.
+
+Mặc định, `inspect_retrieval.py` với `--answer` hoặc `--chat` và phương án `agent` của `compare_answers.py` hiển thị bản thử nghiệm. Model có thể trả lời trực tiếp, kể cả khi thiếu nguồn hoặc sai định dạng trích dẫn. Chỉ các mã khớp tài liệu đã truy xuất mới có liên kết trong phần nguồn đối chiếu. Đọc lại bản gốc trước khi dùng kết quả để tư vấn.
+
+Thêm `--strict` để yêu cầu model kết thúc qua `finish` và bật kiểm tra đầu ra. Khi gọi `BaggageAgent` trực tiếp từ mã ứng dụng, chế độ này vẫn bật mặc định.
 
 ### OpenRouter
 
@@ -18,7 +22,7 @@ uv run python scripts/dev/inspect_retrieval.py --answer --top-k 3 \
   --text 'Tôi muốn xách tay máy ảnh và hai pin rời, cần kiểm tra những gì?'
 ```
 
-Đổi `LLM_MODEL` theo mã model trên OpenRouter. Nếu bỏ trống, Agent dùng [DeepSeek V4 Flash](https://openrouter.ai/deepseek/deepseek-v4-flash). Model cần hỗ trợ [gọi công cụ](https://openrouter.ai/docs/guides/features/tool-calling) với `tool_choice=required`, kể cả khi gửi câu trả lời qua `finish`. Adapter tắt chế độ suy luận của DeepSeek V4 để tương thích với [yêu cầu gọi công cụ bắt buộc](https://api-docs.deepseek.com/api/create-chat-completion). Ứng dụng không tự gửi lại yêu cầu lỗi hoặc đổi model.
+Đổi `LLM_MODEL` theo mã model trên OpenRouter. Nếu bỏ trống, Agent dùng [DeepSeek V4 Flash](https://openrouter.ai/deepseek/deepseek-v4-flash). Model cần hỗ trợ [gọi công cụ](https://openrouter.ai/docs/guides/features/tool-calling). Trong chế độ thử, Agent dùng `tool_choice=auto` và chuyển sang `none` ở lượt cuối để nhận văn bản. Chế độ `--strict` dùng `required`. Adapter tắt chế độ suy luận của DeepSeek V4 để tương thích với [yêu cầu gọi công cụ bắt buộc](https://api-docs.deepseek.com/api/create-chat-completion). Ứng dụng không tự gửi lại yêu cầu lỗi hoặc đổi model.
 
 Thêm `--trace` với dữ liệu thử để xem số lượt gọi, token và `cost_usd` của từng câu hỏi. Đây là tổng [chi phí OpenRouter báo](https://openrouter.ai/docs/cookbook/administration/usage-accounting) qua các lượt sinh của câu đó. Nếu thiếu chi phí ở bất kỳ lượt nào, giá trị là `null`. Chi phí dịch vụ tìm web và embedding bên ngoài được tính riêng.
 
@@ -55,17 +59,17 @@ Phiên giữ danh sách kiện và năm lượt hội thoại gần nhất trong
 | `get_baggage`, `update_baggage` | Đọc, thêm, sửa hoặc xóa theo tên kiện duy nhất trong phiên. Đổi đồ bên trong mà chưa có số cân mới sẽ xóa số cân cũ. |
 | `calculate_baggage` | So số kiện, tổng và từng kiện, tổng ba chiều hoặc các chiều từ lớn đến nhỏ khi có đủ thông tin. Tính mức chuyển tối thiểu theo khối lượng nếu có thể chia đồ. Không giả định vật cụ thể nào chuyển được. |
 | `search_web` | Chỉ bật bằng `--web` cùng `BRAVE_SEARCH_API_KEY`. Gửi từ khóa đến [Brave Search](https://api-dashboard.search.brave.com/documentation/services/web-search), chỉ giữ trích đoạn trên các tên miền chính thức trong danh sách cho phép. Tối đa một lần mỗi câu, có thể phát sinh chi phí riêng. |
-| `finish` | Gửi lời văn hoàn chỉnh hoặc một câu hỏi làm rõ. Ứng dụng kiểm tra mã dẫn nguồn của lượt hiện tại và gắn thông tin tài liệu. |
+| `finish` | Chỉ có khi bật `--strict`. Gửi lời văn hoàn chỉnh hoặc một câu hỏi làm rõ. Ứng dụng kiểm tra mã dẫn nguồn của lượt hiện tại và gắn thông tin tài liệu. |
 
 Năm [hướng dẫn nghiệp vụ](../../src/flight_baggage_agent/application/skills/guides/) được nạp theo lựa chọn của model cùng kết quả tra cứu hoặc tính toán. Mỗi hướng dẫn chỉ xuất hiện một lần trong lượt. Chỉ dẫn chung nằm ở [agent.md](../../src/flight_baggage_agent/application/skills/agent.md).
 
-Một yêu cầu được phép dùng tối đa bốn lượt sinh theo mặc định. Chỉnh bằng `--max-requests` trong khoảng 1 đến 8. Agent cần dành một lượt để kết thúc. Bộ điều phối giới hạn tám truy vấn trong kho, 16 thao tác kể cả kết thúc, 40 đoạn và 60.000 ký tự trích đoạn. Nhiều công cụ có thể dùng chung một lượt sinh. Ứng dụng thực thi chúng theo thứ tự nhận được. Nếu hết ngân sách hoặc API báo lỗi, các thay đổi tạm của câu đó không được ghi vào phiên.
+Một yêu cầu được phép dùng tối đa bốn lượt sinh theo mặc định. Với `inspect_retrieval.py`, có thể thay đổi bằng `--max-requests` với số nguyên dương. Chế độ `--strict` cho phép tối đa 8 lượt. Ở chế độ thử, model có thể trả lời sớm. Nếu đến lượt cuối, Agent yêu cầu trả lời bằng văn bản từ dữ liệu hiện có. Đặt `--max-requests 1` ở chế độ thử sẽ bỏ qua tra cứu công cụ. Bộ điều phối giới hạn tám truy vấn trong kho, 16 thao tác kể cả kết thúc, 40 đoạn và 60.000 ký tự trích đoạn. Nhiều công cụ có thể dùng chung một lượt sinh. Ứng dụng thực thi chúng theo thứ tự nhận được. Nếu hết ngân sách hoặc API báo lỗi, các thay đổi tạm của câu đó không được ghi vào phiên.
 
 ## Đọc kết quả và chẩn đoán
 
 Dùng `--trace` để xem chỉ dẫn, mô tả công cụ, câu hỏi, tham số, kết quả từng bước và thống kê yêu cầu ở luồng lỗi chuẩn. Không lưu mặc định. Dữ liệu có thể chứa nội dung câu hỏi, hành lý và trích đoạn. Chỉ dùng dữ liệu thử. Tránh dùng thông tin định danh, vé thật, mã đặt chỗ và tệp trace trong Git. Một số dạng định danh được che tự động nhưng bộ lọc không nhận biết mọi dữ liệu cá nhân.
 
-Chỉ các tài liệu được phép chia sẻ và phù hợp bộ lọc mới vào ngữ cảnh. Mã dẫn nguồn phải trỏ đến đoạn đã trả về trong lượt hiện tại. Kết quả web và tài liệu chờ xác minh chỉ mang tính tham khảo. Người kiểm thử vẫn cần đọc điều khoản để xác nhận lời giải thích phù hợp, nhất là khi có ngoại lệ hoặc xung đột. Kiểm tra danh sách vật dựa trên dữ liệu đã chuyển vào phép tính và tên vật model báo đã xét. Hệ thống chưa chứng minh được rằng model đã nhận diện đủ mọi vật trong câu tự do.
+Chỉ các tài liệu được phép chia sẻ và phù hợp bộ lọc mới vào ngữ cảnh. Khi bật `--strict`, mã dẫn nguồn phải trỏ đến đoạn đã trả về trong lượt hiện tại. Kết quả web và tài liệu chờ xác minh chỉ mang tính tham khảo. Người kiểm thử vẫn cần đọc điều khoản để xác nhận lời giải thích phù hợp, nhất là khi có ngoại lệ hoặc xung đột. Kiểm tra danh sách vật dựa trên dữ liệu đã chuyển vào phép tính và tên vật model báo đã xét. Hệ thống chưa chứng minh được rằng model đã nhận diện đủ mọi vật trong câu tự do.
 
 ## Đối chiếu bốn phương án
 

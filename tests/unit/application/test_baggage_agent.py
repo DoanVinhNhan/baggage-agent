@@ -24,13 +24,15 @@ class Fake:
     def __init__(self, *steps):
         self.steps = iter(steps)
         self.turns = []
+        self.choices = []
 
     def start(self, prompt, functions):
         self.prompt = prompt
         self.functions = functions
         return self
 
-    def step(self, question, results):
+    def step(self, question, results, *, tool_choice):
+        self.choices.append(tool_choice)
         self.turns.append((question, results))
         return next(self.steps)
 
@@ -356,3 +358,69 @@ def test_only_requested_guidance_loaded_once(guide):
     first, second = model.turns[1][1]
     assert first["guidance"] and first["guidance"] not in model.prompt
     assert "guidance" not in second
+
+
+@pytest.mark.parametrize(
+    "draft",
+    [
+        "Bản nháp thiếu nguồn.",
+        "Xem [S1] và [S99]. Xem https://example.org/other.",
+        "Bạn bay hãng nào? Chặng nào?",
+        "X" * 6600,
+    ],
+)
+def test_preview_preserves_prose_without_attaching_fake_sources(draft):
+    model = Fake([search()], draft)
+    answer = BaggageAgent(model, library(hit()), strict=False).ask("Thử")
+    assert model.choices == ["auto", "auto"]
+    assert "finish" not in model.prompt
+    assert "finish" not in [f["name"] for f in model.functions]
+    assert answer.text == draft and answer.kind == "draft"
+    assert set(answer.citations) == ({"S1"} if "[S1]" in draft else set())
+    assert "Bản thử nghiệm" in answer.render()
+
+
+def test_preview_allows_explicit_longer_budget_and_preserves_chat():
+    session = Session()
+    update = Call("update_baggage", {"baggage_type": "cabin", "name": "A", "weight_kg": 5})
+    model = Fake([update], *[[Call("get_baggage", {})] for _ in range(7)], "Xong.", "Vẫn còn A.")
+    agent = BaggageAgent(model, library(), strict=False, max_requests=9)
+    assert agent.ask("Thêm kiện", session).requests == 9
+    assert model.choices == ["auto"] * 8 + ["none"]
+    assert session.pieces[0].name == "A"
+    agent.ask("Kiện nào?", session)
+    assert json.loads(model.turns[-1][0])["history"] == [["Thêm kiện", "Xong."]]
+
+
+def test_preview_does_not_discard_legacy_finish_when_metadata_invalid():
+    model = Fake([Call("finish", {"answer": "Dữ liệu thử [S9].", "unexpected": 1}), search()])
+    lib = library()
+    answer = BaggageAgent(model, lib, strict=False, max_requests=1).ask("Thử")
+    assert answer.text == "Dữ liệu thử [S9]." and not answer.citations
+    assert model.choices == ["none"]
+    lib.search.assert_not_called()
+
+
+def test_preview_unexpected_last_tool_reports_name_without_side_effects():
+    session = Session()
+    first = Call("update_baggage", {"name": "A", "baggage_type": "checked"})
+    lib = library()
+    model = Fake([first], [search()])
+    with pytest.raises(ModelError, match="Lượt 2.*search_knowledge"):
+        BaggageAgent(model, lib, strict=False, max_requests=2).ask("Thử", session)
+    assert model.choices == ["auto", "none"]
+    assert not session.pieces and not session.history
+    lib.search.assert_not_called()
+
+
+def test_preview_reports_tool_errors_to_model_and_still_accepts_prose():
+    lib = library()
+    model = Fake(
+        [Call("search_web", {"query": "terms"}), Call("unknown", {})] + [search()] * 8,
+        "Chưa đủ dữ kiện.",
+    )
+    answer = BaggageAgent(model, lib, strict=False, max_requests=2).ask("Thử")
+    assert answer.text == "Chưa đủ dữ kiện."
+    results = model.turns[1][1]
+    assert len(results) == 10 and all("error" in results[i] for i in (0, 1, 8, 9))
+    lib.search.assert_called_once()

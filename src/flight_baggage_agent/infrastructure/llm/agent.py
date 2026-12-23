@@ -2,7 +2,7 @@
 
 import os
 
-from flight_baggage_agent.application.ports.agent import Call
+from flight_baggage_agent.application.ports.agent import Call, ToolChoice
 from flight_baggage_agent.application.ports.language_model import ModelError
 
 from .gemini import GeminiLanguageModel, answer_model_name
@@ -28,11 +28,12 @@ class GeminiChat:
         self.settings = {
             "systemInstruction": {"parts": [{"text": instructions}]},
             "tools": [{"functionDeclarations": functions}],
-            "toolConfig": {"functionCallingConfig": {"mode": "ANY"}},
         }
         self.calls: list[Call] = []
 
-    def step(self, question: str | None, results: list[dict]) -> list[Call]:
+    def step(
+        self, question: str | None, results: list[dict], *, tool_choice: ToolChoice = "required"
+    ) -> list[Call] | str:
         if question is not None:
             parts = [{"text": question}]
         else:
@@ -47,12 +48,25 @@ class GeminiChat:
                 for c, result in zip(self.calls, results, strict=True)
             ]
         self.history.append({"role": "user", "parts": parts})
-        candidate = self.model.request({**self.settings, "contents": list(self.history)})
+        mode = {"required": "ANY", "auto": "AUTO", "none": "NONE"}[tool_choice]
+        candidate = self.model.request(
+            {
+                **self.settings,
+                "contents": list(self.history),
+                "toolConfig": {"functionCallingConfig": {"mode": mode}},
+            }
+        )
         # Echo complete model parts including the original thought signatures and IDs.
         try:
             reply = candidate["content"]
             self.history.append(reply)
             self.calls = []
+            if tool_choice != "required":
+                text = "".join(p.get("text", "") for p in reply["parts"] if not p.get("thought"))
+                if text.strip() and (
+                    tool_choice == "none" or not any("functionCall" in p for p in reply["parts"])
+                ):
+                    return text
             for part in reply["parts"]:
                 if "functionCall" not in part:
                     continue

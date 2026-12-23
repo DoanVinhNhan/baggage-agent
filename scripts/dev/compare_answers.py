@@ -72,7 +72,8 @@ def measure(mode, text, args):
         if mode in ("plain", "google"):
             reply = direct(models[0], text, mode == "google")
         elif mode == "agent":
-            reply = BaggageAgent(models[0], store, top_k=args.top_k).ask(text).render()
+            agent = BaggageAgent(models[0], store, top_k=args.top_k, strict=args.strict)
+            reply = agent.ask(text).render()
         else:
             plan = RetrievalPlanner(top_k=args.top_k).plan_turn(
                 AgentInput(conversation_id="eval", raw_text=text),
@@ -109,6 +110,9 @@ def main():
     parser.add_argument("--live", action="store_true", help="Thực sự gọi API và dùng quota.")
     parser.add_argument("--case", action="append", help="Mã tình huống, có thể chọn nhiều lần.")
     parser.add_argument("--mode", choices=MODES, action="append")
+    parser.add_argument(
+        "--strict", action="store_true", help="Kiểm tra chặt đầu ra của chế độ agent."
+    )
     parser.add_argument("--backend", choices=("gemini", "bm25"), default="bm25")
     parser.add_argument("--top-k", type=int, default=3, choices=range(1, 51))
     args = parser.parse_args()

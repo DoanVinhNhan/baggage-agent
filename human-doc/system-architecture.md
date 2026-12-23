@@ -33,7 +33,7 @@ Nhận dạng ý định, quản lý trạng thái phiên, gọi các công cụ
 
 ### Hội thoại và công cụ
 
-Một model đọc yêu cầu gốc cùng lịch sử gần nhất và chọn công cụ theo nhu cầu. Chỉ dẫn theo chủ đề được nạp khi Agent yêu cầu. Trong một lượt, các phản hồi công cụ được chuyển về cùng model. Câu trả lời hoàn chỉnh do model viết. Ứng dụng kiểm tra mã trích dẫn, gắn liên kết gốc và chỉ cập nhật phiên sau khi nhận kết quả hợp lệ.
+Một model đọc yêu cầu gốc cùng lịch sử gần nhất và chọn công cụ theo nhu cầu. Chỉ dẫn theo chủ đề được nạp khi Agent yêu cầu. Trong một lượt, các phản hồi công cụ được chuyển về cùng model. Câu trả lời hoàn chỉnh do model viết. Theo mặc định, lớp `BaggageAgent` kiểm tra mã trích dẫn, gắn liên kết gốc và chỉ cập nhật phiên sau khi nhận kết quả hợp lệ. Các lệnh thử trong `scripts/dev` cho phép xem bản nháp trực tiếp. Dùng `--strict` để kiểm tra như trong ứng dụng.
 
 ### Trip resolver
 

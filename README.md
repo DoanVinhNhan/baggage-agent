@@ -17,7 +17,7 @@ Với OpenRouter, model mặc định là `deepseek/deepseek-v4-flash`. Xem [cá
 uv run python scripts/dev/inspect_retrieval.py --answer --backend bm25 --top-k 3 --text 'Tôi gửi hai kiện 25 kg và 15 kg, vé cho 23 kg mỗi kiện. Nên chuyển bao nhiêu?'
 ```
 
-Dùng `--chat` để tiếp tục hội thoại và `--trace` để kiểm tra yêu cầu với dữ liệu thử. BM25 tra cứu tại máy. Agent vẫn gọi API của dịch vụ đã chọn. Xem trước [bộ so sánh câu trả lời](data/eval/domain/answer-comparison-v1.json) bằng `uv run python scripts/dev/compare_answers.py` mà không gọi API.
+Lệnh thử mặc định hiển thị văn bản model trả về, kể cả khi thiếu nguồn. Thêm `--strict` để kiểm tra đầu ra. Dùng `--chat` để tiếp tục hội thoại và `--trace` để kiểm tra yêu cầu với dữ liệu thử. BM25 tra cứu tại máy. Agent vẫn gọi API của dịch vụ đã chọn. Xem trước [bộ so sánh câu trả lời](data/eval/domain/answer-comparison-v1.json) bằng `uv run python scripts/dev/compare_answers.py` mà không gọi API.
 
 | Hạng mục | Trạng thái |
 | --- | --- |

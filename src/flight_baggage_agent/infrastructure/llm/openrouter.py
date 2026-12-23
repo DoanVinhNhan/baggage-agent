@@ -7,7 +7,7 @@ import re
 
 import httpx
 
-from flight_baggage_agent.application.ports.agent import Call
+from flight_baggage_agent.application.ports.agent import Call, ToolChoice
 from flight_baggage_agent.application.ports.language_model import ModelError
 
 ENDPOINT = "https://openrouter.ai/api/v1/chat/completions"
@@ -65,12 +65,12 @@ class OpenRouterModel:
         elif self.turn_cost_usd is not None:
             self.turn_cost_usd += cost
 
-    def request(self, messages: list[dict], tools: list[dict]) -> dict:
+    def request(self, messages: list[dict], tools: list[dict], *, tool_choice: ToolChoice) -> dict:
         payload = {
             "model": self.model,
             "messages": messages,
             "tools": tools,
-            "tool_choice": "required",
+            "tool_choice": tool_choice,
             "provider": {"require_parameters": True},
         }
         # DeepSeek V4 rejects forced tool calls in thinking mode.
@@ -155,7 +155,9 @@ class OpenRouterChat:
             for f in functions
         ]
 
-    def step(self, question: str | None, results: list[dict]) -> list[Call]:
+    def step(
+        self, question: str | None, results: list[dict], *, tool_choice: ToolChoice = "required"
+    ) -> list[Call] | str:
         if (question is None) != bool(self.calls) or len(results) != len(self.calls):
             raise ModelError("Kết quả không khớp với lượt gọi công cụ của OpenRouter.")
         if question is not None:
@@ -169,7 +171,15 @@ class OpenRouterChat:
                         "content": json.dumps(result, ensure_ascii=False),
                     }
                 )
-        reply = self.model.request(list(self.history), self.tools)
+        reply = self.model.request(list(self.history), self.tools, tool_choice=tool_choice)
+        text = reply.get("content")
+        if (
+            tool_choice != "required"
+            and isinstance(text, str)
+            and text.strip()
+            and (tool_choice == "none" or not reply.get("tool_calls"))
+        ):
+            return text
         self.calls = _parse_calls(reply)
         # Preserve opaque provider state for follow-up calls, never expose it to the agent.
         context = "reasoning_details" if reply.get("reasoning_details") else "reasoning"

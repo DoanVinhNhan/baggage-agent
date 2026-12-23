@@ -88,7 +88,16 @@ def test_single_model_keeps_question_sources_and_signatures(monkeypatch, capsys,
 
     monkeypatch.setattr(httpx, "post", post)
     run(
-        monkeypatch, "--answer", "--backend", backend, "--text", QUESTION, "--top-k", "3", "--trace"
+        monkeypatch,
+        "--answer",
+        "--strict",
+        "--backend",
+        backend,
+        "--text",
+        QUESTION,
+        "--top-k",
+        "3",
+        "--trace",
     )
     captured = capsys.readouterr()
     assert len(requests) == 2
@@ -253,7 +262,7 @@ def test_malformed_gemini_call(monkeypatch, capsys):
     stub = Mock(return_value=reply)
     monkeypatch.setattr(httpx, "post", stub)
     with pytest.raises(SystemExit):
-        run(monkeypatch, "--answer", "--backend", "bm25", "--text", QUESTION)
+        run(monkeypatch, "--answer", "--strict", "--backend", "bm25", "--text", QUESTION)
     assert "sai định dạng" in capsys.readouterr().err
     stub.assert_called_once()
 
@@ -330,14 +339,13 @@ def test_comparison_openrouter_does_not_trigger_google_modes(monkeypatch, capsys
     monkeypatch.setenv("LLM_PROVIDER", "openrouter")
     monkeypatch.setenv("OPENROUTER_API_KEY", "test-router-key")
     monkeypatch.delenv("GEMINI_API_KEY")
-    post = Mock(
-        return_value=router_response("finish", {"kind": "clarify", "answer": "Bạn mang vật gì?"})
-    )
+    post = Mock(return_value=router_text("Bạn mang vật gì?"))
     monkeypatch.setattr(httpx, "post", post)
     comparison(monkeypatch, "--live", "--case", "uncertain")
     post.assert_called_once()
     out = capsys.readouterr().out
-    assert "### agent" in out and "Bạn mang vật gì?" in out and "0.00013754 USD" in out
+    assert "### agent" in out and "Bạn mang vật gì?" in out and "0.00010000 USD" in out
+    assert "Bản thử nghiệm" in out and post.call_args.kwargs["json"]["tool_choice"] == "auto"
     with pytest.raises(SystemExit):
         comparison(monkeypatch, "--live", "--case", "uncertain", "--mode", "google")
     post.assert_called_once()
@@ -352,3 +360,100 @@ def test_openrouter_selection_never_silently_runs_gemini_pipeline(monkeypatch, c
         run(monkeypatch, "--text", QUESTION, *args)
     assert "OpenRouter" in capsys.readouterr().err
     post.assert_not_called()
+
+
+def router_text(text):
+    return httpx.Response(
+        200,
+        json={
+            "choices": [
+                {
+                    "finish_reason": "stop",
+                    "message": {
+                        "role": "assistant",
+                        "content": text,
+                        "reasoning": "private-model-state",
+                    },
+                }
+            ],
+            "usage": {"total_tokens": 75, "cost": 0.0001},
+        },
+    )
+
+
+def test_openrouter_preview_fourth_step_answers_without_finish(monkeypatch, capsys):
+    monkeypatch.setenv("LLM_PROVIDER", "openrouter")
+    monkeypatch.setenv("OPENROUTER_API_KEY", "test-router-key")
+    monkeypatch.delenv("GEMINI_API_KEY")
+    text = "Có được xách theo đồ ăn lên máy bay ngồi ăn không?"
+    raw = "Câu trả lời thử chưa có trích dẫn."
+    stub = Mock(
+        side_effect=[
+            router_response("search_knowledge", {"query": "thực phẩm", "baggage_type": "cabin"}),
+            router_response("read_document", {"ref": "S1"}),
+            router_response("search_knowledge", {"query": "đồ ăn", "baggage_type": "cabin"}),
+            router_text(raw),
+        ]
+    )
+    monkeypatch.setattr(httpx, "post", stub)
+    run(monkeypatch, "--answer", "--backend", "bm25", "--top-k", "3", "--text", text, "--trace")
+    output = capsys.readouterr()
+    bodies = [c.kwargs["json"] for c in stub.call_args_list]
+    assert [b["tool_choice"] for b in bodies] == ["auto", "auto", "auto", "none"]
+    assert all(t["function"]["name"] != "finish" for b in bodies for t in b["tools"])
+    final = bodies[-1]["messages"]
+    assert text in final[1]["content"]
+    assert json.loads(final[3]["content"])["matches"][0]["text"]
+    assert "bằng văn bản" in json.loads(final[-1]["content"])["next"]
+    assert raw in output.out and "Bản thử nghiệm" in output.out
+    assert "private-model-state" not in output.err + output.out
+    stats = json.loads(output.err.splitlines()[-1])
+    assert stats["generation_requests"] == 4 and stats["embedding_requests"] == 0
+    assert stats["cost_usd"] == pytest.approx(3 * 0.00013754 + 0.0001)
+
+
+def test_openrouter_preview_accepts_first_text_and_strict_is_opt_in(monkeypatch, capsys):
+    monkeypatch.setenv("LLM_PROVIDER", "openrouter")
+    monkeypatch.setenv("OPENROUTER_API_KEY", "test-router-key")
+    stub = Mock(side_effect=[router_text("Văn bản trực tiếp."), router_text("Văn bản bị loại.")])
+    monkeypatch.setattr(httpx, "post", stub)
+    run(monkeypatch, "--answer", "--text", QUESTION)
+    assert "Văn bản trực tiếp." in capsys.readouterr().out
+    stub.assert_called_once()
+    with pytest.raises(SystemExit):
+        run(monkeypatch, "--answer", "--text", QUESTION, "--strict")
+    assert "Văn bản bị loại" not in capsys.readouterr().out
+    assert stub.call_args.kwargs["json"]["tool_choice"] == "required"
+
+
+def test_gemini_preview_uses_final_text_only_and_hides_internal_parts(monkeypatch, capsys):
+    parts = [
+        {"text": "private", "thought": True},
+        {"text": "Một "},
+        {"text": "câu trả lời [S1].", "thoughtSignature": "private"},
+    ]
+    stub = Mock(
+        side_effect=[
+            response(("search_knowledge", {"query": "thực phẩm", "baggage_type": "cabin"})),
+            httpx.Response(
+                200, json={"candidates": [{"content": {"parts": parts}, "finishReason": "STOP"}]}
+            ),
+        ]
+    )
+    monkeypatch.setattr(httpx, "post", stub)
+    run(
+        monkeypatch,
+        "--answer",
+        "--backend",
+        "bm25",
+        "--text",
+        QUESTION,
+        "--max-requests",
+        "2",
+        "--trace",
+    )
+    output = capsys.readouterr()
+    assert "Một câu trả lời [S1]." in output.out and "Nguồn đối chiếu" in output.out
+    assert "private" not in output.out + output.err
+    bodies = [c.kwargs["json"] for c in stub.call_args_list]
+    assert [b["toolConfig"]["functionCallingConfig"]["mode"] for b in bodies] == ["AUTO", "NONE"]

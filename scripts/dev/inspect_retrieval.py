@@ -194,6 +194,9 @@ def main() -> None:
         action="store_true",
         help="Trả lời bằng tiếng Việt với nguồn. Chọn model qua LLM_PROVIDER.",
     )
+    parser.add_argument(
+        "--strict", action="store_true", help="Bắt buộc finish và kiểm tra đầu ra của Agent."
+    )
     parser.add_argument("--backend", choices=("plan", "bm25", "gemini"))
     parser.add_argument("--top-k", type=int, default=5)
     parser.add_argument("--legacy", action="store_true", help="Đối chiếu với luồng ba model cũ.")
@@ -219,7 +222,7 @@ def main() -> None:
         args.legacy or args.replay or args.input_reply or (args.path and not args.cases)
     )
     if (
-        args.chat or args.web or args.trace or args.flight or args.max_requests != 4
+        args.chat or args.web or args.trace or args.flight or args.strict or args.max_requests != 4
     ) and not single:
         parser.error("Các tùy chọn Agent cần --answer --text, --answer --cases hoặc --chat.")
     if single and args.broaden_empty:
