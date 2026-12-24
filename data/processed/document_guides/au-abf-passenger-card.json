@@ -1,0 +1,142 @@
+{
+  "version": "1.0.0",
+  "model": "deepseek/deepseek-v4-flash",
+  "source_id": "au-abf-passenger-card",
+  "source_sha256": "3875e84c576d993e8212aefef8b5e58001d34bc9a0dcdc17cfff7dbb08517b53",
+  "chunks_sha256": "063acb028cdc9f217d593bac647399c5611fef16cbd119f0f50c74fdd49e5758",
+  "summary": "Tài liệu của Australian Border Force hướng dẫn hành khách đến Úc về Thẻ Hành khách Nhập cảnh (IPC) và Tờ khai Du lịch Úc (ATD). Nó giải thích ai cần khai báo, cách điền thông tin bằng tiếng Anh, các mục bắt buộc ở mặt trước và mặt sau thẻ, cũng như quy định khai thay cho người khác. Tài liệu cũng đề cập đến các mẫu thẻ dịch thuật và phiên bản kỹ thuật số ATD đang được triển khai thí điểm. Đây là văn bản hướng dẫn thủ tục, không phải văn bản quy phạm pháp luật chi tiết.",
+  "outline": [
+    {
+      "section_id": "au-abf-passenger-card-s001",
+      "title": "Giới thiệu về Thẻ Hành khách Nhập cảnh (IPC)",
+      "anchor": "Passengers arriving in Australia are required under Australian law",
+      "page_start": 1,
+      "page_end": 1,
+      "chunk_start": 0,
+      "chunk_end": 0,
+      "first_chunk_id": "au-abf-passenger-card-p01-c000-69a67644",
+      "last_chunk_id": "au-abf-passenger-card-p01-c000-69a67644"
+    },
+    {
+      "section_id": "au-abf-passenger-card-s002",
+      "title": "Định nghĩa thẻ hành khách",
+      "anchor": "A passenger card is a document providing passenger identification",
+      "page_start": 1,
+      "page_end": 1,
+      "chunk_start": 1,
+      "chunk_end": 1,
+      "first_chunk_id": "au-abf-passenger-card-p01-c001-afcd8ff9",
+      "last_chunk_id": "au-abf-passenger-card-p01-c001-afcd8ff9"
+    },
+    {
+      "section_id": "au-abf-passenger-card-s003",
+      "title": "Ai cần điền thẻ hành khách",
+      "anchor": "Most passengers are required to complete and present a passenger card",
+      "page_start": 1,
+      "page_end": 1,
+      "chunk_start": 2,
+      "chunk_end": 2,
+      "first_chunk_id": "au-abf-passenger-card-p01-c002-b6433476",
+      "last_chunk_id": "au-abf-passenger-card-p01-c002-b6433476"
+    },
+    {
+      "section_id": "au-abf-passenger-card-s004",
+      "title": "Điền thẻ bằng tiếng Anh",
+      "anchor": "An IPC must be completed in English",
+      "page_start": 1,
+      "page_end": 1,
+      "chunk_start": 3,
+      "chunk_end": 3,
+      "first_chunk_id": "au-abf-passenger-card-p01-c003-da4c0ce2",
+      "last_chunk_id": "au-abf-passenger-card-p01-c003-da4c0ce2"
+    },
+    {
+      "section_id": "au-abf-passenger-card-s005",
+      "title": "Hướng dẫn điền thẻ nhập cảnh",
+      "anchor": "Passengers entering Australia are required to accurately provide",
+      "page_start": 1,
+      "page_end": 1,
+      "chunk_start": 4,
+      "chunk_end": 4,
+      "first_chunk_id": "au-abf-passenger-card-p01-c004-5a8807b2",
+      "last_chunk_id": "au-abf-passenger-card-p01-c004-5a8807b2"
+    },
+    {
+      "section_id": "au-abf-passenger-card-s006",
+      "title": "Mặt trước thẻ",
+      "anchor": "family/surname, given names and passport number",
+      "page_start": 1,
+      "page_end": 1,
+      "chunk_start": 5,
+      "chunk_end": 5,
+      "first_chunk_id": "au-abf-passenger-card-p01-c005-245e3127",
+      "last_chunk_id": "au-abf-passenger-card-p01-c005-245e3127"
+    },
+    {
+      "section_id": "au-abf-passenger-card-s007",
+      "title": "Mặt sau thẻ",
+      "anchor": "the country in which they boarded the flight/vessel",
+      "page_start": 1,
+      "page_end": 1,
+      "chunk_start": 6,
+      "chunk_end": 6,
+      "first_chunk_id": "au-abf-passenger-card-p01-c006-40a06db1",
+      "last_chunk_id": "au-abf-passenger-card-p01-c006-40a06db1"
+    },
+    {
+      "section_id": "au-abf-passenger-card-s008",
+      "title": "Điền thẻ thay cho hành khách khác",
+      "anchor": "An IPC can be completed on behalf of another traveller",
+      "page_start": 1,
+      "page_end": 1,
+      "chunk_start": 7,
+      "chunk_end": 7,
+      "first_chunk_id": "au-abf-passenger-card-p01-c007-077650ba",
+      "last_chunk_id": "au-abf-passenger-card-p01-c007-077650ba"
+    },
+    {
+      "section_id": "au-abf-passenger-card-s009",
+      "title": "Thông tin thêm về hồ sơ hành khách",
+      "anchor": "Information about the Departments access to passenger information",
+      "page_start": 1,
+      "page_end": 1,
+      "chunk_start": 8,
+      "chunk_end": 8,
+      "first_chunk_id": "au-abf-passenger-card-p01-c008-f6d7577c",
+      "last_chunk_id": "au-abf-passenger-card-p01-c008-f6d7577c"
+    },
+    {
+      "section_id": "au-abf-passenger-card-s010",
+      "title": "Mẫu thẻ hành khách nhập cảnh (danh sách ngôn ngữ)",
+      "anchor": "Incoming Passenger Card, English",
+      "page_start": 1,
+      "page_end": 1,
+      "chunk_start": 9,
+      "chunk_end": 9,
+      "first_chunk_id": "au-abf-passenger-card-p01-c009-08619914",
+      "last_chunk_id": "au-abf-passenger-card-p01-c009-08619914"
+    },
+    {
+      "section_id": "au-abf-passenger-card-s011",
+      "title": "Mẫu thẻ hành khách nhập cảnh (tiếp theo)",
+      "anchor": "Incoming Passenger Card, Română (Romanian)",
+      "page_start": 1,
+      "page_end": 1,
+      "chunk_start": 10,
+      "chunk_end": 10,
+      "first_chunk_id": "au-abf-passenger-card-p01-c010-925806b3",
+      "last_chunk_id": "au-abf-passenger-card-p01-c010-925806b3"
+    },
+    {
+      "section_id": "au-abf-passenger-card-s012",
+      "title": "Tờ khai Du lịch Úc (ATD) kỹ thuật số",
+      "anchor": "The Australian Border Force (ABF) and Department of Agriculture",
+      "page_start": 1,
+      "page_end": 1,
+      "chunk_start": 11,
+      "chunk_end": 11,
+      "first_chunk_id": "au-abf-passenger-card-p01-c011-470a8380",
+      "last_chunk_id": "au-abf-passenger-card-p01-c011-470a8380"
+    }
+  ]
+}

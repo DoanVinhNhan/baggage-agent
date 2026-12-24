@@ -11,11 +11,12 @@ from __future__ import annotations
 
 import asyncio
 import re
+import unicodedata
 from dataclasses import dataclass, field
 from pathlib import Path
 from typing import Literal
 
-import fitz
+import pymupdf as fitz
 import html2text
 import pdfplumber
 from bs4 import BeautifulSoup
@@ -37,7 +38,8 @@ _HEADING_RE = re.compile(
     re.IGNORECASE,
 )
 _LEGAL_HEADING_RE = re.compile(
-    r"^(?:Chương|Phần|Mục|Điều|Phụ\s+lục)\s+[\dIVXLCDM]+(?:[.\s:–-].*)?$",
+    r"^(?:(?:Chương|Phần|Mục|Điều|Phụ\s+lục)\s+[\dIVXLCDM]+(?:[.\s:–-].*)?"
+    r"|Article\s+\d+\.(?:\s+.+)?)$",
     re.IGNORECASE,
 )
 
@@ -162,14 +164,20 @@ def format_table_to_markdown(table: list[list[str | None]]) -> str | None:
     return "\n".join([header, sep, *body])
 
 
+def heading_text(line: str) -> str:
+    """Compare headings in NFC without modifying the original text of a passage."""
+    line = " ".join(unicodedata.normalize("NFC", line).split()).lstrip("# ")
+    return re.sub(r"[*_`]+", "", line).strip()
+
+
 def detect_headings(text: str) -> list[str]:
     headings: list[str] = []
     for raw_line in text.splitlines():
-        line = re.sub(r"\s+", " ", raw_line).strip()
+        line = " ".join(unicodedata.normalize("NFC", raw_line).split())
         if not line or len(line) > 140:
             continue
         if line.startswith("#"):
-            headings.append(line.lstrip("# ").strip("*_ ").strip())
+            headings.append(heading_text(line))
             continue
         plain = re.sub(r"[*_`]+", "", line).strip()
         if not plain:
@@ -200,6 +208,60 @@ def _clean_page_text(raw_text: str) -> str:
             cleaned.append(line)
             prev_blank = False
     return "\n".join(cleaned).strip()
+
+
+def _expanded_table(table) -> str | None:
+    """Keep actual HTML cell boundaries before html2text discards merged cells."""
+    rows = table.find_all("tr")
+    if len(rows) < 3 or table.find("table") or table.find("caption"):
+        return None
+    grid: list[dict[int, str]] = [{} for _ in rows]
+    header_depth = 1
+    group_rows = set()
+    for i, row in enumerate(rows):
+        col = 0
+        for cell in row.find_all(["th", "td"], recursive=False):
+            while col in grid[i]:
+                col += 1
+            try:
+                width = int(cell.get("colspan", 1))
+                height = int(cell.get("rowspan", 1))
+            except (ValueError, TypeError):
+                return None
+            if not (1 <= width <= 64 and 1 <= height <= len(rows) - i):
+                return None
+            text = " ".join(cell.get_text(" ", strip=True).split())
+            if "|" in text:
+                return None
+            if i == 0:
+                header_depth = max(header_depth, height)
+            elif width == len(grid[0]) and width > 1:
+                group_rows.add(i)
+            for r in range(i, i + height):
+                for c in range(col, col + width):
+                    if c in grid[r]:
+                        return None
+                    grid[r][c] = text
+            col += width
+
+    columns = len(grid[0])
+    if columns < 2 or any(len(row) != columns for row in grid) or header_depth >= len(rows):
+        return None
+    # Preserve both levels of a merged heading, including columns with no subheading.
+    headings = []
+    for col in range(columns):
+        labels = dict.fromkeys(row[col] for row in grid[:header_depth] if row[col])
+        headings.append(" / ".join(labels))
+    if not all(headings[1:]) or len(set(headings)) == 1:
+        return None
+    lines = [" | ".join(headings), "|".join(["---"] * columns)]
+    for i, row in enumerate(grid[header_depth:], header_depth):
+        cells = [row[c] for c in range(columns)]
+        if i in group_rows:
+            # A group label spanning the entire table is not a row of answers.
+            cells = [cells[0]] + [""] * (columns - 1)
+        lines.append(" | ".join(cells).rstrip())
+    return "\n".join(lines)
 
 
 class DocumentExtractor:
@@ -244,8 +306,6 @@ class DocumentExtractor:
                 "header",
                 "footer",
                 "aside",
-                "form",
-                "button",
                 "select",
                 "input",
                 "iframe",
@@ -253,46 +313,78 @@ class DocumentExtractor:
         ):
             tag.decompose()
 
-        noise_re = re.compile(
-            r"(header|footer|navbar|nav-menu|breadcrumb|cookie|modal|sidebar|social-share|skip-to)",
-            re.IGNORECASE,
-        )
-        for el in list(soup.find_all(True)):
-            # Guard against already decomposed ancestors
-            if el.attrs is None:
+        # ASP.NET and similar sites wrap the entire article in a form. Keep its text.
+        for form in soup.find_all("form"):
+            form.unwrap()
+        for button in soup.find_all("button"):
+            if button.has_attr("aria-controls") or button.find_parent(["h2", "h3", "h4"]):
+                button.unwrap()
+            else:
+                button.decompose()
+
+        # Only remove specific UI nodes, never a layout ancestor such as
+        # body.sidebar-mini or div.content-sidebar-wrap.
+        for node in soup.select(
+            '[role="navigation"], [role="dialog"], .breadcrumb, .breadcrumbs, .navbar, '
+            '.cookie-banner, .social-share, .cmp-feedback-form, .pagefeedbackform, '
+            '.cmp-experiencefragment--feedback-form, .skip-to-content'
+        ):
+            if node.parent and node.name not in {"body", "html", "main", "article"}:
+                node.decompose()
+
+        # Keep the original converter as fallback for irregular or layout-only tables.
+        tables = {}
+        for table in soup.find_all("table"):
+            if table.find_parent("table") or not table.select_one("[rowspan], [colspan]"):
                 continue
-            attrs_text = " ".join(
-                [str(el.get("id") or ""), " ".join(el.get("class") or [])]
-            )
-            if attrs_text.strip() and noise_re.search(attrs_text):
-                el.decompose()
+            expanded = _expanded_table(table)
+            if expanded:
+                marker = f"BAGGAGETABLE{len(tables)}END"
+                if marker in html:
+                    continue
+                placeholder = soup.new_tag("p")
+                placeholder.string = marker
+                table.replace_with(placeholder)
+                tables[marker] = expanded
 
         converter = html2text.HTML2Text()
         converter.ignore_links = True
         converter.ignore_images = True
         converter.body_width = 0
 
+        def render(node):
+            markdown = _clean_page_text(converter.handle(str(node)))
+            for marker, expanded in tables.items():
+                markdown = markdown.replace(marker, expanded)
+            return markdown
+
         root_node = None
-        for selector in ("main", '[role="main"]', "article"):
-            candidate = soup.select_one(selector)
+        # VNA embeds search, feedback and a second footer inside <main>.
+        # Vietjet's article shares the parent of the title wrapper.
+        article = soup.select_one("#vna-main .vna-main-content > .cmp-container > .aem-Grid > .container")
+        title = soup.select_one("h1[class*='Pages_'], h1[class*='FAQs_']")
+        if article is None and title and title.parent and title.parent.parent:
+            article = title.parent.parent
+        for candidate in (article, soup.find("main"), soup.select_one('[role="main"]'), soup.find("article")):
             if candidate is not None:
-                cand_md = _clean_page_text(converter.handle(str(candidate)))
-                if len(cand_md) >= 300:
+                cand_md = render(candidate)
+                if len(cand_md) >= 300 or (candidate is article and len(cand_md) >= 100):
                     root_node = cand_md
                     break
 
         if root_node is not None:
             markdown = root_node
         else:
-            body = soup.body or soup
-            markdown = _clean_page_text(converter.handle(str(body)))
+            markdown = render(soup.body or soup)
 
+        if not markdown.strip():
+            raise ValueError(f"Không trích xuất được nội dung HTML cho {doc_meta.source_id}")
         headings = detect_headings(markdown)
         return [
             ExtractedPage(
                 source_id=doc_meta.source_id,
                 page_number=1,
-                text=markdown or doc_meta.title,
+                text=markdown,
                 detected_headings=headings,
                 extraction_method=ExtractionMethod.HTML_CLEAN,
                 compute_backend=ComputeBackend.LOCAL_CPU,
@@ -302,11 +394,13 @@ class DocumentExtractor:
 
     def _extract_text_file(self, doc_meta: SourceDocumentMetadata, path: Path) -> list[ExtractedPage]:
         content = _clean_page_text(path.read_text(encoding="utf-8", errors="replace"))
+        if not content:
+            raise ValueError(f"Tệp văn bản rỗng: {doc_meta.source_id}")
         return [
             ExtractedPage(
                 source_id=doc_meta.source_id,
                 page_number=1,
-                text=content or doc_meta.title,
+                text=content,
                 detected_headings=detect_headings(content),
                 extraction_method=ExtractionMethod.HTML_CLEAN,
                 compute_backend=ComputeBackend.LOCAL_CPU,
@@ -338,6 +432,7 @@ class DocumentExtractor:
                     t for raw_t in raw_tables if (t := format_table_to_markdown(raw_t)) is not None
                 ]
                 has_h_rules = len(getattr(p_page, "lines", []) or []) >= 2
+                p_page.close()
                 img_count = len(f_page.get_images(full=False))
 
                 decision = self.router.decide(

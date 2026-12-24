@@ -1,0 +1,54 @@
+{
+  "version": "1.0.0",
+  "model": "deepseek/deepseek-v4-flash",
+  "source_id": "uz-guide",
+  "source_sha256": "f6a56f646361abfd238707565657a8853cf30be5c4a3b981f4ebc23ec95b518e",
+  "chunks_sha256": "cef9e4069ec1b2db589c103d4f5d81d29092b45063680a99040970997c612b32",
+  "summary": "Tài liệu hướng dẫn hành khách đi đến hoặc trở về Uzbekistan cách khai báo hải quan điện tử trước qua cổng my.gov.uz, nhằm tiết kiệm thời gian tại biên giới. Nội dung bao quát các loại hàng hóa bắt buộc khai báo như điện thoại, trang sức, tiền mặt, và các hạn mức miễn thuế theo phương tiện vận chuyển. Cần lưu ý rằng tài liệu chỉ mang tính thông tin dịch vụ, không phải văn bản quy phạm pháp luật chi tiết.",
+  "outline": [
+    {
+      "section_id": "uz-guide-s001",
+      "title": "Giới thiệu dịch vụ khai báo hải quan điện tử trước",
+      "anchor": "You can now complete your passenger customs declaration online",
+      "page_start": 1,
+      "page_end": 1,
+      "chunk_start": 0,
+      "chunk_end": 0,
+      "first_chunk_id": "uz-guide-p01-c000-5a04303a",
+      "last_chunk_id": "uz-guide-p01-c000-5a04303a"
+    },
+    {
+      "section_id": "uz-guide-s002",
+      "title": "Lợi ích và cách sử dụng dịch vụ / Hàng hóa phải khai báo",
+      "anchor": "Are you travelling abroad or returning to Uzbekistan?",
+      "page_start": 1,
+      "page_end": 1,
+      "chunk_start": 1,
+      "chunk_end": 1,
+      "first_chunk_id": "uz-guide-p01-c001-87cbc187",
+      "last_chunk_id": "uz-guide-p01-c001-87cbc187"
+    },
+    {
+      "section_id": "uz-guide-s003",
+      "title": "Hạn mức miễn thuế nhập khẩu theo phương tiện",
+      "anchor": "The current duty-free allowances for importing goods",
+      "page_start": 1,
+      "page_end": 1,
+      "chunk_start": 2,
+      "chunk_end": 2,
+      "first_chunk_id": "uz-guide-p01-c002-3089121e",
+      "last_chunk_id": "uz-guide-p01-c002-3089121e"
+    },
+    {
+      "section_id": "uz-guide-s004",
+      "title": "Thông tin liên hệ và mạng xã hội",
+      "anchor": "Travel safely! Access public services remotely",
+      "page_start": 1,
+      "page_end": 1,
+      "chunk_start": 3,
+      "chunk_end": 4,
+      "first_chunk_id": "uz-guide-p01-c003-c7d25504",
+      "last_chunk_id": "uz-guide-p01-c004-2fc09aed"
+    }
+  ]
+}

@@ -14,7 +14,8 @@ from flight_baggage_agent.application.orchestrators.baggage_agent import (
 from flight_baggage_agent.application.ports.agent import Call, WebHit
 from flight_baggage_agent.application.ports.language_model import ModelError
 from flight_baggage_agent.application.ports.retriever import SearchResponse
-from flight_baggage_agent.application.queries.agent_tools import TOOLS, declaration
+from flight_baggage_agent.application.queries.agent_sources import Sources, redact
+from flight_baggage_agent.application.queries.agent_tools import TOOLS, Query, declaration
 from flight_baggage_agent.domain.models.evidence import Evidence
 from flight_baggage_agent.domain.models.trip import Trip
 from flight_baggage_agent.domain.services.packing import Limits, Piece, assess
@@ -26,10 +27,21 @@ class Fake:
         self.turns = []
         self.choices = []
 
-    def start(self, prompt, functions):
+    def start(self, prompt, functions, *, history):
+        self.history = history
         self.prompt = prompt
-        self.functions = functions
+        self.set_functions(functions)
         return self
+
+    def reset_context(self, instructions, history):
+        self.prompt = instructions
+        self.history = history
+
+    def replace_question(self, question):
+        self.refreshed = question
+
+    def set_functions(self, functions):
+        self.functions = functions
 
     def step(self, question, results, *, tool_choice):
         self.choices.append(tool_choice)
@@ -67,6 +79,10 @@ def hit(**changes):
 
 def library(*entries):
     lib = Mock()
+    lib.read_summary.return_value = {"summary": ""}
+    lib.read_document.side_effect = lambda cid, **kw: tuple(
+        e for e in entries if e.chunk_id == cid
+    )
     lib.search.return_value = SearchResponse(hits=entries, retrieval_mode="bm25_only")
     return lib
 
@@ -77,7 +93,7 @@ def test_parallel_search_original_question_and_complete_prose():
     model = Fake([search(), search(query="pin"), search()], finish(reply))
     lib = library(hit(verification_status="preliminary"))
     result = BaggageAgent(model, lib).ask(text)
-    assert json.loads(model.turns[0][0])["question"] == text
+    assert model.turns[0][0] == text
     assert "classify-baggage" not in model.prompt
     assert lib.search.call_count == 2
     assert model.turns[1][1][2]["repeated"]
@@ -165,6 +181,10 @@ def test_multi_leg_filters_and_conflicting_arguments():
     m = Fake([search(), search(carrier="VN", segment_id="b"), search(segment_id="b")], finish())
     lib = library(hit())
     BaggageAgent(m, lib).ask("Kiểm tra", Session(trip))
+    spec = next(f for f in m.functions if f["name"] == "search_knowledge")
+    schema = spec["parametersJsonSchema"]
+    assert schema["properties"]["segment_id"]["enum"] == ["a", "b"]
+    assert "segment_id" in schema["required"]
     lib.search.assert_called_once()
     assert lib.search.call_args.args[0].carrier == "VJ"
     assert all("error" in r for r in m.turns[1][1][:2])
@@ -196,6 +216,36 @@ def test_total_per_bag_and_axes_are_independent():
     unknown = assess((bag("A", None),), "checked", Limits(total_kg=10, pieces=0))
     assert unknown["total_kg"] is None and "total_excess_kg" not in unknown
     assert unknown["extra_pieces"] == 1
+
+
+@pytest.mark.parametrize(
+    "trip",
+    [
+        Trip(),
+        Trip(mentioned_carrier="Vietjet"),
+        Trip(route_type="domestic"),
+        Trip.model_validate({"segments": [{"segment_id": "A"}]}),
+    ],
+)
+@pytest.mark.parametrize("has_bags", [False, True])
+def test_session_readers_only_exposed_with_data(trip, has_bags):
+    session = Session(trip=trip, pieces=(bag("A", 5),) if has_bags else ())
+    model = Fake("Đã xem.")
+    BaggageAgent(model, library(), strict=False).ask("Tôi bay Vietjet, có một vali.", session)
+    names = {f["name"] for f in model.functions}
+    has_trip = bool(trip.mentioned_carrier or trip.route_type or trip.segments)
+    assert ("get_flight_context" in names) == has_trip
+    assert ("get_baggage" in names) == has_bags
+    assert {"update_baggage", "calculate_baggage"} <= names
+
+
+@pytest.mark.parametrize("name", ["get_flight_context", "get_baggage"])
+def test_hidden_session_readers_are_unavailable(name):
+    model = Fake([Call(name, {})], "Chưa có dữ liệu.")
+    BaggageAgent(model, library(), strict=False).ask("Xem giúp tôi.")
+    assert model.turns[1][1] == [{"error": "Công cụ không khả dụng."}]
+    with pytest.raises(ModelError, match="không khả dụng"):
+        BaggageAgent(Fake([Call(name, {})]), library()).ask("Xem giúp tôi.")
 
 
 def test_state_across_questions_and_ticket():
@@ -230,7 +280,8 @@ def test_state_across_questions_and_ticket():
     agent.ask("Thêm kiện A 25 kg.", session)
     agent.ask("Giảm còn 21 kg.", session)
     assert model.turns[1][1][1]["pieces"][0]["excess_kg"] == "2"
-    assert "Thêm kiện A" in model.turns[2][0]
+    assert model.history == (("Thêm kiện A 25 kg.", "Vượt 2 kg."),)
+    assert "Thêm kiện A" not in model.turns[2][0]
     assert model.turns[3][1][0]["pieces"][0]["weight_kg"] == "25"
     assert model.turns[3][1][1]["segments"][0]["segment_id"] == "a"
     assert model.turns[3][1][3]["pieces"][0]["spare_kg"] == "2"
@@ -326,7 +377,7 @@ def test_update_delete_and_separate_sessions():
     agent.ask("Xóa C", session)
     assert not session.pieces
     agent.ask("Có được không?")
-    assert not json.loads(model.turns[2][0])["history"]
+    assert not model.history
 
 
 @pytest.mark.parametrize(
@@ -389,7 +440,73 @@ def test_preview_allows_explicit_longer_budget_and_preserves_chat():
     assert model.choices == ["auto"] * 8 + ["none"]
     assert session.pieces[0].name == "A"
     agent.ask("Kiện nào?", session)
-    assert json.loads(model.turns[-1][0])["history"] == [["Thêm kiện", "Xong."]]
+    assert model.history == (("Thêm kiện", "Xong."),)
+
+
+@pytest.mark.parametrize("compact", [False, True])
+def test_final_context_reuses_restored_and_last_passages_once(compact):
+    first = hit(excerpt="Đoạn gốc.", verification_status="preliminary")
+    adjacent = hit(chunk_id="b", excerpt="Đoạn lân cận.")
+    lib = library(first)
+    lib.neighbours.return_value = (first, adjacent)
+    lib.read_summary.return_value = {"summary": "Tóm tắt tài liệu."}
+    lib.read_outline.return_value = [
+        {"section_id": "m1", "title": "Mục 1", "page_start": 1, "page_end": 2, "current": True}
+    ]
+    model = Fake(
+        [search()],
+        "Xem [S1].",
+        [
+            search(guidance="item-safety"),
+            Call("read_summary", {"ref": "S1"}),
+            Call("read_outline", {"ref": "S1"}),
+            Call("read_document", {"ref": "S1"}),
+        ],
+        "Xem [S1] và [S2].",
+    )
+    agent = BaggageAgent(model, lib, strict=False, compact_results=compact, max_requests=2)
+    session = Session()
+    agent.ask("Thử PNR ABC123", session)
+    answer = agent.ask("Còn điều kiện nào?", session)
+    assert model.history == (("Thử PNR …", "Xem [S1]."),)
+    question, results = model.turns[-1]
+    assert not results and set(answer.citations) == {"S1", "S2"}
+    assert not any(k in question for k in ("guidance", "pages_ref", "R1", "power bank", "ABC123"))
+    data = json.loads(question.split("\n\nDữ liệu phiên: ")[1])
+    assert [(r["ref"], r["text"]) for r in data["passages"]] == [
+        ("S1", first.excerpt), ("S2", adjacent.excerpt)
+    ]
+    assert data["passages"][0]["advisory"]
+    summary, outline = data["documents"]
+    assert summary["navigation_only"] and summary["summary"] == "Tóm tắt tài liệu."
+    section = outline["outline"][0]
+    assert section["title"] == "Mục 1" and section["page_end"] == 2 and "ref" not in section
+
+
+def test_final_context_keeps_only_current_bags_and_calculations_without_guidance():
+    calc = Call("calculate_baggage", {"baggage_type": "checked", "per_piece_kg": 23})
+    update = Call("update_baggage", {"name": "A", "baggage_type": "checked", "weight_kg": 21})
+    guided = Call("calculate_baggage", {**calc.args, "guidance": "baggage-assessment"})
+    model = Fake([calc, update, guided], "Đã kiểm tra.")
+    agent = BaggageAgent(model, library(), strict=False, max_requests=2)
+    agent.ask("Kiểm tra.", Session(pieces=(bag("A", 25),)))
+    question, results = model.turns[-1]
+    assert not results and "guidance" not in question
+    data = json.loads(question.split("\n\nDữ liệu phiên: ")[1])
+    assert data["bags"][0]["weight_kg"] == "21"
+    assert len(data["calculations"]) == 1
+    assert data["calculations"][0]["pieces"][0]["spare_kg"] == "2"
+
+
+def test_single_request_starts_with_synthesis_context_and_known_data():
+    model = Fake("Đã kiểm tra.")
+    agent = BaggageAgent(model, library(), strict=False, max_requests=1)
+    agent.ask("Kiểm tra PNR ABC123", Session(pieces=(bag("A", 21),)))
+    question, results = model.turns[0]
+    assert not results and not model.functions and model.choices == ["none"]
+    assert "ABC123" not in question and "công cụ" not in model.prompt
+    assert "Chỉ trích dẫn đoạn gốc" in model.prompt
+    assert json.loads(question.split("\n\nDữ liệu phiên: ")[1])["bags"][0]["weight_kg"] == "21"
 
 
 def test_preview_does_not_discard_legacy_finish_when_metadata_invalid():
@@ -398,7 +515,23 @@ def test_preview_does_not_discard_legacy_finish_when_metadata_invalid():
     answer = BaggageAgent(model, lib, strict=False, max_requests=1).ask("Thử")
     assert answer.text == "Dữ liệu thử [S9]." and not answer.citations
     assert model.choices == ["none"]
+    assert model.functions == []
     lib.search.assert_not_called()
+
+
+def test_preview_action_limit_forces_text_before_eighth_request():
+    model = Fake([search()] * 8, [search()] * 8, "Đã kiểm tra.")
+    events = []
+    agent = BaggageAgent(model, library(hit()), strict=False, trace=events.append)
+    assert agent.ask("Thử").requests == 3
+    assert model.choices == ["auto", "auto", "none"]
+    assert [e["functions"] for e in events if "functions" in e][-1] == []
+    assert model.functions == []
+    question, results = model.turns[-1]
+    assert results == [] and question.count(hit().excerpt) == 1
+    assert "already_shown" not in question and "công cụ" not in model.prompt
+    final = next(e for e in events if e.get("request") == 3)
+    assert len(final["input"]) == 8 and final["model_input"]["question"] == question
 
 
 def test_preview_unexpected_last_tool_reports_name_without_side_effects():
@@ -413,14 +546,458 @@ def test_preview_unexpected_last_tool_reports_name_without_side_effects():
     lib.search.assert_not_called()
 
 
-def test_preview_reports_tool_errors_to_model_and_still_accepts_prose():
+def test_preview_keeps_diagnostics_out_of_final_evidence():
     lib = library()
     model = Fake(
         [Call("search_web", {"query": "terms"}), Call("unknown", {})] + [search()] * 8,
         "Chưa đủ dữ kiện.",
     )
-    answer = BaggageAgent(model, lib, strict=False, max_requests=2).ask("Thử")
-    assert answer.text == "Chưa đủ dữ kiện."
-    results = model.turns[1][1]
+    trace = []
+    agent = BaggageAgent(model, lib, strict=False, max_requests=2, trace=trace.append)
+    assert agent.ask("Thử").text == "Chưa đủ dữ kiện."
+    assert model.turns[1] == ("Thử", [])
+    results = next(e["input"] for e in trace if e.get("request") == 2)
     assert len(results) == 10 and all("error" in results[i] for i in (0, 1, 8, 9))
     lib.search.assert_called_once()
+
+
+def test_agent_exposes_one_read_argument_and_no_manual_navigation_in_prompt():
+    model = Fake("Đã xem.")
+    BaggageAgent(model, library(), strict=False).ask("Tra quy định")
+    schemas = {f["name"]: f["parametersJsonSchema"] for f in model.functions}
+    assert "search_web" not in schemas
+    assert "web" not in model.prompt and "search_knowledge" not in model.prompt
+    assert "nhân viên tư vấn hành khách" in model.prompt
+    assert "toàn bộ cuộc hội thoại" in model.prompt
+    for name in ("read_summary", "read_outline", "read_document"):
+        assert name not in model.prompt
+        assert schemas[name]["required"] == ["ref"]
+        assert list(schemas[name]["properties"]) == ["ref"]
+        assert schemas[name]["additionalProperties"] is False
+    assert schemas["search_knowledge"]["required"] == ["queries"]
+    props = schemas["search_knowledge"]["properties"]
+    assert "query" not in props and props["queries"]["items"]["type"] == "string"
+    desc = next(f["description"] for f in model.functions if f["name"] == "search_knowledge")
+    assert "Mỗi truy vấn phải là một câu hoàn chỉnh" in desc
+    assert "Truy vấn đầu tiên diễn đạt đầy đủ" in desc and "độc lập" in desc
+    assert "Chỉ tra bằng từ khóa" not in model.prompt
+    assert "nhiều truy vấn" in desc and "đồng nghĩa" in desc and "loại vật phẩm" in desc
+    for name in ("search_knowledge", "calculate_baggage"):
+        assert not {"guidance", "level", "segment_id"} & schemas[name]["properties"].keys()
+
+
+def test_query_without_baggage_kind_keeps_scopes_separate():
+    lib = library(
+        hit(baggage_scope="cabin"), hit(chunk_id="b", baggage_scope="checked"),
+        hit(chunk_id="c", baggage_scope="not_applicable"),
+        hit(chunk_id="d", public_for_llm=False),
+    )
+    model = Fake([Call("search_knowledge", {"query": "pin"})], finish())
+    BaggageAgent(model, lib).ask("Mang pin sao cho đúng?")
+    query = lib.search.call_args.args[0]
+    assert query.baggage_type is None and query.level == "auto"
+    rows = model.turns[1][1][0]["matches"]
+    assert [row["baggage_scope"] for row in rows] == ["cabin", "checked"]
+    assert all(row["advisory"] for row in rows)
+
+
+def test_bad_read_returns_short_recovery_without_raw_arguments():
+    model = Fake(
+        [Call("read_document", {"ref": "S1", "section_id": "old", "page_radius": 0})],
+        finish("Thiếu căn cứ.", "insufficient"),
+    )
+    lib = library()
+    BaggageAgent(model, lib).ask("Đọc thêm")
+    assert model.turns[1][1] == [{"error": "Chỉ truyền ref đã nhận."}]
+    lib.read_document.assert_not_called()
+
+
+def test_batch_preserves_rank_per_query_and_reuses_refs():
+    lib = library()
+    lib.search.side_effect = [
+        SearchResponse(hits=(hit(), hit(chunk_id="b")), retrieval_mode="bm25_only"),
+        SearchResponse(hits=(hit(chunk_id="b"), hit(chunk_id="c")), retrieval_mode="bm25_only"),
+    ]
+    terms = ["bánh mì", "thực phẩm", "bánh mì"]
+    call = Call("search_knowledge", {"queries": terms, "carrier": "VJ"})
+    model = Fake([call], [call], finish())
+    answer = BaggageAgent(model, lib, top_k=2).ask("Vietjet cho mang bánh mì không?")
+    assert [q["query"] for q in answer.searches] == terms[:2]
+    assert all(c.args[0].carrier == "VJ" and c.args[0].top_k == 2 for c in lib.search.call_args_list)
+    assert lib.search.call_count == 2
+    first, repeated = (turn[1][0] for turn in model.turns[1:])
+    assert [r["ref"] for r in first["matches"]] == ["S1", "S2", "S3"]
+    assert first["by_query"] == {"bánh mì": ["S1", "S2"], "thực phẩm": ["S2", "S3"]}
+    assert repeated["repeated"] and repeated["refs"] == ["S1", "S2", "S3"]
+    assert "notice" not in first
+    assert repeated["notice"] == "Tìm thấy 3 kết quả. Không có nội dung mới."
+
+
+def test_repeat_notice_counts_distinct_passages_and_does_not_hide_new_or_skipped_hits():
+    lib = library(hit(), hit(chunk_id="b"))
+    sources = Sources(lib, Trip(), 3, None)
+    sources.search(Query(queries=["pin"]))
+    duplicate = sources.search(Query(queries=["pin", "pin dự phòng"]))
+    assert duplicate["notice"] == "Tìm thấy 2 kết quả. Không có nội dung mới."
+    lib.search.return_value = SearchResponse(
+        hits=(hit(), hit(chunk_id="c")), retrieval_mode="bm25_only"
+    )
+    mixed = sources.search(Query(queries=["pin", "sạc"]))
+    assert "notice" not in mixed and mixed["matches"][1]["ref"] == "S3"
+    sources.remaining = 0
+    lib.search.return_value = SearchResponse(
+        hits=(hit(), hit(chunk_id="d")), retrieval_mode="bm25_only"
+    )
+    limited = sources.search(Query(queries=["thiết bị"]))
+    assert "notice" not in limited and "skipped" in limited["matches"][-1]
+
+
+def test_empty_search_is_not_reported_as_already_seen():
+    sources = Sources(library(), Trip(), 3, None)
+    query = Query(queries=["pin"])
+    assert "notice" not in sources.search(query)
+    assert "notice" not in sources.search(query)
+
+
+@pytest.mark.parametrize("terms", [
+    [], ["pin", " "], ["pin", "PNR ABC123"], ["pin", "www.example.org"],
+    ["pin", "a" * 261], ["từ"] * 9, "pin",
+])
+def test_reject_entire_bad_batch_before_search(terms):
+    lib = library()
+    model = Fake([Call("search_knowledge", {"queries": terms})], "Đã dừng.")
+    BaggageAgent(model, lib, strict=False).ask("Tra pin")
+    assert "error" in model.turns[1][1][0]
+    lib.search.assert_not_called()
+
+
+def test_duplicate_across_filters_retains_citation_and_only_new_text_costs_budget():
+    lib = library(hit(baggage_scope="cabin"))
+    sources = Sources(lib, Trip(), 3, None)
+    first = sources.search(Query(queries=["Tra cứu A"], baggage_type="cabin"))
+    assert first["matches"][0]["text"] == hit().excerpt
+    remaining = sources.remaining
+    again = sources.search(Query(queries=["Tra cứu B"], scope="airline"))
+    assert again["matches"] == [{"ref": "S1", "already_shown": True, "advisory": True}]
+    assert sources.refs["S1"].query.baggage_type == "cabin"
+    assert sources.refs["S1"].advisory
+    assert sources.remaining == remaining
+    lib.search.return_value = SearchResponse(
+        hits=(hit(version="3"), hit(source_id="other")), retrieval_mode="hybrid"
+    )
+    fresh = sources.search(Query(queries=["Tra cứu C"]))
+    assert [r["ref"] for r in fresh["matches"]] == ["S2", "S3"]
+    assert sources.remaining == remaining - 2 * len(hit().excerpt)
+
+
+def recalled(prompt):
+    return json.loads(prompt.split("\n\nDữ liệu phiên: ", 1)[1])["passages"]
+
+
+@pytest.mark.parametrize("compact", [False, True])
+def test_follow_up_includes_original_once_and_keeps_citations(compact):
+    model = Fake([search()], finish(), [search()], finish())
+    agent = BaggageAgent(model, library(hit()), compact_results=compact)
+    session = Session()
+    agent.ask("Hỏi về pin.", session)
+    reply = agent.ask("Tra lại pin.", session)
+    assert model.history == (("Hỏi về pin.", "Xem điều kiện [S1]."),)
+    row, = recalled(model.turns[2][0])
+    assert row["ref"] == "S1" and row["text"] == hit().excerpt
+    assert ("chunk_id" in row) != compact
+    assert model.turns[3][1][0]["matches"] == [{"ref": "S1", "already_shown": True}]
+    assert model.turns[3][1][0]["notice"] == "Tìm thấy 1 kết quả. Không có nội dung mới."
+    assert reply.citations["S1"].chunk_id == "a"
+    assert len(reply.searches) == 1
+
+
+def test_violin_follow_up_recalls_uncited_s7_and_read_results_without_requery():
+    docs = tuple(hit(chunk_id=str(n), excerpt=f"Đoạn thử {n}.") for n in range(1, 25))
+    lib = library(*docs)
+    lib.search.return_value = SearchResponse(hits=docs[:21], retrieval_mode="hybrid")
+    lib.neighbours.return_value = docs[21:]
+    model = Fake(
+        [search()], [Call("read_document", {"ref": "S7"})],
+        finish("Bạn muốn để đàn ở đâu?", "clarify"),
+        finish("Đọc điều kiện đặt ghế [S7] và kích thước [S24]."),
+    )
+    agent, session = BaggageAgent(model, lib), Session()
+    agent.ask("Violin 80 cm của em bay Vietnam Airlines.", session)
+    reply = agent.ask("Em muốn mang vào khoang.", session)
+    rows = recalled(model.turns[3][0])
+    assert len(rows) == 24 and {row["ref"] for row in rows} == {f"S{i}" for i in range(1, 25)}
+    assert sum(row["text"] == "Đoạn thử 7." for row in rows) == 1
+    assert reply.requests == 1 and not reply.searches
+    assert reply.citations["S7"].chunk_id == "7" and reply.citations["S24"].chunk_id == "24"
+    lib.search.assert_called_once()
+
+
+@pytest.mark.parametrize(("size", "count"), [(10, 32), (1500, 30)])
+def test_history_prioritizes_cited_passages_and_leaves_space_for_new_ones(size, count):
+    docs = tuple(hit(chunk_id=str(i), excerpt=str(i).ljust(size, "x")) for i in range(1, 41))
+    lib = library(*docs)
+    model = Fake([search()], finish("Xem [S40]."), [search()], finish("Xem thêm [S41]."))
+    agent, session = BaggageAgent(model, lib), Session()
+    agent.ask("Tra giúp", session)
+    lib.search.return_value = SearchResponse(hits=(hit(chunk_id="new"),), retrieval_mode="hybrid")
+    answer = agent.ask("Thêm điều kiện nào?", session)
+    rows = recalled(model.turns[2][0])
+    assert len(rows) == count and rows[0]["ref"] == "S40"
+    assert answer.citations["S41"].chunk_id == "new"
+
+
+@pytest.mark.parametrize("compact", [True, False])
+def test_full_context_replaces_old_hits_and_reopens_by_stable_ref(compact):
+    docs = tuple(hit(chunk_id=str(i), excerpt=f"Đoạn {i}.") for i in range(1, 44))
+    lib = library(*docs)
+    lib.search.side_effect = [
+        SearchResponse(hits=docs[:27], retrieval_mode="hybrid"),
+        SearchResponse(hits=docs[27:], retrieval_mode="hybrid"),
+    ]
+    lib.neighbours.return_value = ()
+    model = Fake(
+        [search()], [Call("read_document", {"ref": "S26"})], "Xem [S27].",
+        [search()], [Call("read_document", {"ref": "S25"})], "Xem [S25] và [S43].",
+    )
+    agent = BaggageAgent(model, lib, strict=False, max_requests=3, compact_results=compact)
+    session = Session()
+    agent.ask("Hỏi trước.", session)
+    answer = agent.ask("Còn trường hợp này?", session)
+    assert len(recalled(model.turns[3][0])) == 27
+    refreshed = json.loads(model.refreshed.split("\n\nDữ liệu phiên: ")[1])
+    assert set(refreshed["archived_refs"]) == {"S23", "S24", "S25"}
+    assert [r["ref"] for r in refreshed["passages"][:2]] == ["S27", "S26"]
+    final = recalled(model.turns[-1][0])
+    refs = {r["ref"] for r in final}
+    assert len(final) == len(refs) == 40
+    assert {"S25", "S26", "S27", "S43"} <= refs
+    assert {f"S{i}" for i in range(28, 44)} <= refs
+    assert sum(r["text"] == "Đoạn 25." for r in final) == 1
+    assert answer.citations["S25"].chunk_id == "25" and "S43" in answer.citations
+    assert session.history[-1][0] == "Còn trường hợp này?"
+
+
+def test_reclaim_characters_is_atomic_and_preserves_cited_and_reused_evidence():
+    docs = [hit(chunk_id=str(i), excerpt=str(i).ljust(1500, "x")) for i in range(31)]
+    lib = library(*docs)
+    src = Sources(lib, Trip(), 3, None)
+    src.search(Query(queries=["Tra cứu."]))
+    follow = Sources(lib, Trip(), 3, None, memory=src.snapshot({"S30": src.refs["S30"]}))
+    rows = follow.restore()
+    assert len(rows) == 30 and "S31" in follow.archived
+    q = follow.refs["S30"].query
+    follow.add([docs[28]], q, None)
+    assert "skipped" in follow.add([hit(chunk_id="huge", excerpt="x"*60001)], q, None)[0]
+    assert len(rows) == 30 and follow.remaining == 15000
+    fresh, = follow.add([hit(chunk_id="extra", excerpt="y"*17500)], q, None)
+    assert fresh["ref"] == "S32" and follow.remaining == 500
+    assert len(rows) == 28 and {"S29", "S30", "S32"} <= follow.refs.keys()
+    assert {"S27", "S28", "S31"} == follow.archived.keys()
+    assert follow.add([docs[30]], q, None)[0]["ref"] == "S31"
+    assert "S31" not in follow.archived
+
+
+def test_read_handle_and_query_budget_survive_independently():
+    lib = library(hit(), hit(chunk_id="b", excerpt="B"))
+    lib.search.return_value = SearchResponse(
+        hits=(hit(),), retrieval_mode="hybrid",
+        navigation={"a": {"section_id": "ch1", "section_title": "Thông tin"}},
+    )
+    lib.read_document.side_effect = lambda cid, **kwargs: (
+        (hit(chunk_id="b", excerpt="B"),) if kwargs.get("section_id") == "ch1" else (hit(),)
+    )
+    def batch(prefix):
+        return Call("search_knowledge", {"queries": [f"{prefix} {i}" for i in range(8)]})
+
+    model = Fake(
+        [batch("một")], finish(),
+        [batch("hai"), Call("read_document", {"ref": "R1"})], finish("Thêm [S2]."),
+    )
+    agent, session = BaggageAgent(model, lib, document_context=False), Session()
+    agent.ask("Hỏi", session)
+    reply = agent.ask("Đọc tiếp", session)
+    row, = recalled(model.turns[2][0])
+    assert (row["section_title"], row["section_ref"], row["pages_ref"]) == ("Thông tin", "R1", "R2")
+    assert len(reply.searches) == 8 and lib.search.call_count == 16
+    assert model.turns[-1][1][1]["passages"][0]["text"] == "B"
+    assert reply.citations["S2"].chunk_id == "b"
+
+
+@pytest.mark.parametrize("change", [
+    {"version": "3"}, {"source_id": "other"}, {"public_for_llm": False},
+    {"effective_status": "expired"}, {"baggage_scope": "checked"}, {"carriers": ("VJ",)},
+])
+def test_invalidated_passage_and_historical_ref_are_not_sent(change):
+    lib = library(hit())
+    model = Fake([search(carrier="VN")], finish(), finish(), finish("Cần kiểm tra.", "insufficient"))
+    agent, session = BaggageAgent(model, lib), Session()
+    agent.ask("Tra giúp", session)
+    lib.read_document.side_effect = None
+    lib.read_document.return_value = (hit(**change, excerpt="NO"),)
+    reply = agent.ask("Xác nhận lại", session)
+    assert model.turns[2][0] == "Xác nhận lại" and "S1" not in repr(model.history)
+    assert "error" in model.turns[3][1][0] and not reply.citations
+
+
+def test_trip_change_rejects_old_refs_and_never_recycles_numbers():
+    lib = library(hit(), hit(chunk_id="b"))
+    lib.search.side_effect = [
+        SearchResponse(hits=(hit(),), retrieval_mode="hybrid"),
+        SearchResponse(hits=(hit(chunk_id="b"), hit()), retrieval_mode="hybrid")
+    ]
+    model = Fake([search()], finish(), [Call("read_document", {"ref": "S1"}), search()],
+                 finish("Đổi hãng [S2]."))
+    agent, session = BaggageAgent(model, lib), Session()
+    agent.ask("Hãng cũ", session)
+    session.trip = Trip.model_validate({"segments": [{"segment_id": "leg", "operating_carrier": "VJ"}]})
+    reply = agent.ask("Đổi chuyến", session)
+    assert "passages" not in model.turns[2][0] and "S1" not in repr(model.history)
+    assert "error" in model.turns[-1][1][0]
+    assert [r["ref"] for r in model.turns[-1][1][1]["matches"]] == ["S2", "S1"]
+    assert reply.citations["S2"].chunk_id == "b"
+
+
+def test_failed_turn_rolls_back_memory_and_web_passages_never_replay():
+    web = Mock()
+    web.search.return_value = [WebHit("Trang", "https://example.org", "web-snippet")]
+    model = Fake(
+        [Call("search_web", {"query": "terms"}), search()], finish("Xem [S1] [S2]."),
+        [search()], [search()], finish("Lại [S2]."),
+    )
+    lib = library(hit())
+    agent, session = BaggageAgent(model, lib, web=web, max_requests=2), Session()
+    agent.ask("Lượt đầu", session)
+    original = session.memory
+    lib.search.return_value = SearchResponse(hits=(hit(chunk_id="b"),), retrieval_mode="hybrid")
+    with pytest.raises(ModelError):
+        agent.ask("Lỗi", session)
+    assert session.memory is original and session.memory.serial == 2
+    reply = agent.ask("Tiếp", session)
+    assert "web-snippet" not in model.turns[-1][0] and "[S1]" not in repr(model.history)
+    assert reply.citations["S2"].chunk_id == "a"
+
+
+def test_old_unused_passages_age_out_but_preserve_identity_on_retrieval():
+    model = Fake([search()], finish(), *[finish("Hỏi thêm?", "clarify") for _ in range(5)],
+                 [search()], finish())
+    agent, session = BaggageAgent(model, library(hit())), Session()
+    agent.ask("Tra", session)
+    for _ in range(5):
+        agent.ask("Tiếp", session)
+    agent.ask("Tìm lại", session)
+    assert model.turns[-2][0] == "Tìm lại"
+    assert model.turns[-1][1][0]["matches"][0]["ref"] == "S1"
+
+
+def test_preview_reuses_grounded_references_but_not_provider_markup():
+    model = Fake([search()], "Xem [S1]. <｜DSML｜tool_calls>R32", "Đọc tiếp [S1].")
+    agent, session = BaggageAgent(model, library(hit()), strict=False), Session()
+    agent.ask("Tra", session)
+    result = agent.ask("Tiếp", session)
+    assert model.history == (("Tra", "Xem [S1]."),)
+    assert result.citations["S1"].chunk_id == "a"
+
+
+def test_budget_counts_distinct_queries_across_batches():
+    lib = library()
+    lib.search.side_effect = lambda q: SearchResponse(
+        hits=(hit(chunk_id=q.query_text),), retrieval_mode="bm25_only"
+    )
+    sources = Sources(lib, Trip(), 3, None)
+    sources.search(Query(queries=[f"pin {i}" for i in range(6)]))
+    batch = Query(queries=["pin 0", "pin 6", "pin 7", "pin 8", "pin 8", "pin 1"])
+    partial = sources.search(batch)
+    assert partial["by_query"] == {
+        "pin 0": ["S1"], "pin 6": ["S7"], "pin 7": ["S8"], "pin 1": ["S2"]
+    }
+    assert [row["ref"] for row in partial["matches"]] == ["S7", "S8"]
+    assert partial["skipped_queries"] == ["pin 8"] and "8" in partial["notice"]
+    assert "error" not in partial
+    cached = sources.search(batch)
+    assert cached["repeated"] and cached["refs"] == ["S1", "S7", "S8", "S2"]
+    assert cached["skipped_queries"] == ["pin 8"]
+    exhausted = sources.search(Query(queries=["pin 1"], carrier="VJ"))
+    assert exhausted["skipped_queries"] == ["pin 1"]
+    assert "repeated" not in exhausted and exhausted["matches"] == []
+    assert "skipped_queries" not in sources.search(Query(queries=["pin 1"]))
+    assert [c.args[0].query_text for c in lib.search.call_args_list] == [
+        f"pin {i}" for i in range(8)
+    ]
+    assert len(sources.trace) == 8
+
+
+def test_preserve_booking_context_in_conversation_but_mask_identifiers():
+    for message in ("Cùng mã đặt chỗ Vietjet.", "Hai mã đặt chỗ khác nhau.", "Chưa có mã đặt chỗ."):
+        assert redact(message) == message
+    assert redact("Mã đặt chỗ của tôi là AB12CD, đi cùng nhau.") == (
+        "Mã đặt chỗ của tôi là …, đi cùng nhau."
+    )
+    assert redact("PNR: abcdef, hộ chiếu B1234567.") == "PNR: …, hộ chiếu …."
+    assert redact("Mã đặt chỗ Vietjet là ABC123.") == "Mã đặt chỗ Vietjet là …."
+    assert redact("Mã đặt chỗ 2 người") == "Mã đặt chỗ 2 người"
+    model = Fake("Bạn đặt chung không?", "Đã rõ.")
+    agent = BaggageAgent(model, library(), strict=False)
+    session = Session()
+    agent.ask("Cùng mã đặt chỗ Vietjet. PNR ABC123", session)
+    agent.ask("Có, cả hai.", session)
+    assert model.history == (("Cùng mã đặt chỗ Vietjet. PNR …", "Bạn đặt chung không?"),)
+    assert model.turns[-1][0] == "Có, cả hai."
+
+
+@pytest.mark.parametrize("compact", [False, True])
+@pytest.mark.parametrize("context", [False, True])
+def test_context_and_compact_projection_are_independent(compact, context):
+    lib = library()
+    lib.search.return_value = SearchResponse(
+        hits=(hit(carriers=("VJ",)), hit(chunk_id="b"), hit(chunk_id="c", public_for_llm=False)),
+        retrieval_mode="hybrid",
+        navigation={k: {"section_id": "part2", "section_title": "Mục 2"} for k in "abc"},
+    )
+    lib.read_summary.return_value = {"summary": "Tóm tắt mẫu"}
+    lib.read_outline.return_value = [
+        {"section_id": f"part{i}", "title": f"Mục {i}"} for i in range(1, 5)
+    ]
+    model = Fake([search()], finish())
+    trace = []
+    agent = BaggageAgent(
+        model, lib, trace=trace.append, compact_results=compact, document_context=context
+    )
+    answer = agent.ask("Tra điều kiện")
+    data = model.turns[1][1][0]
+    row = data["matches"][0]
+    assert len(data["matches"]) == 2
+    assert row["text"] == hit().excerpt and row["advisory"]
+    if compact:
+        assert "hãng VJ" in row["scope"] and "xách tay" in row["scope"]
+        assert hit().title in row["source"] and hit().locator in row["source"]
+    else:
+        assert row["carriers"] == ["VJ"]
+    assert row["section_ref"] and row["pages_ref"]
+    assert ("chunk_id" in row) != compact
+    event = next(event for event in trace if event.get("request") == 2)
+    assert event["input"][0]["matches"][0]["chunk_id"] == answer.citations["S1"].chunk_id
+    assert event.get("model_input", event["input"]) == [data]
+    assert lib.read_summary.call_count == lib.read_outline.call_count == int(context)
+    assert ("documents" in data) == context
+    if context:
+        (doc,) = data["documents"]
+        assert doc["navigation_only"] and doc["refs"] == ["S1", "S2"]
+        assert doc["summary"] == "Tóm tắt mẫu"
+        assert [s["title"] for s in doc["outline"]] == ["Mục 1", "Mục 2", "Mục 3"]
+        assert doc["outline"][1]["ref"] == row["section_ref"]
+
+
+def test_context_with_summary_only_and_no_remaining_budget():
+    lib = library(hit())
+    lib.read_summary.return_value = {"summary": "Hướng dẫn"}
+    sources = Sources(lib, Trip(), 1, None)
+    response = sources.search(Query(queries=["pin"]))
+    assert response["documents"] == [
+        {"refs": ["S1"], "navigation_only": True, "summary": "Hướng dẫn"}
+    ]
+    lib.read_outline.assert_not_called()
+    sources = Sources(lib, Trip(), 1, None)
+    sources.remaining = len(hit().excerpt)
+    result = sources.search(Query(queries=["pin"]))
+    assert result["matches"][0]["text"] == hit().excerpt
+    assert "documents" not in result and sources.remaining == 0

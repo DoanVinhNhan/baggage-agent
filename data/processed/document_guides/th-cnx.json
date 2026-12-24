@@ -1,0 +1,32 @@
+{
+  "version": "1.0.0",
+  "model": "deepseek/deepseek-v4-flash",
+  "source_id": "th-cnx",
+  "source_sha256": "119709b388e63b1469fa3ab7756e888ca5e4586e59b8baf57d1c3306ec6b0e65",
+  "chunks_sha256": "a1312b2718f5f50ccb09ec79cab08683d35373391000bb038061eef26649c07e",
+  "summary": "Tài liệu hướng dẫn quy trình đến sân bay quốc tế Chiang Mai dành cho hành khách quốc tế và nội địa, bao gồm các bước từ khi hạ cánh đến khi rời sân bay. Nội dung tập trung vào các thủ tục bắt buộc như kiểm tra y tế, hải quan, và kiểm dịch, cùng với thông tin về khu vực nhận hành lý và các dịch vụ vận chuyển. Tài liệu không đề cập đến quy định chi tiết về hạn mức hàng hóa hay thời hạn cụ thể.",
+  "outline": [
+    {
+      "section_id": "th-cnx-s001",
+      "title": "Bước 1: Đến sân bay quốc tế Chiang Mai / Bước 2: Kiểm tra y tế (chỉ hành khách quốc tế) / Bước 3: Kiểm soát hộ chiếu (chỉ hành khách quốc tế) / Bước 4: Nhận hành lý ký gửi / Bước 5: Kiểm dịch (chỉ hành khách quốc tế)",
+      "anchor": "Arrival Procedure (Main Terminal)",
+      "page_start": 1,
+      "page_end": 1,
+      "chunk_start": 0,
+      "chunk_end": 0,
+      "first_chunk_id": "th-cnx-p01-c000-e4937cfa",
+      "last_chunk_id": "th-cnx-p01-c000-e4937cfa"
+    },
+    {
+      "section_id": "th-cnx-s002",
+      "title": "Bước 6: Hải quan (chỉ hành khách quốc tế) / Bước 7: Rời sân bay và phương tiện vận chuyển",
+      "anchor": "STEP 6 Customs (International Passenger only)",
+      "page_start": 1,
+      "page_end": 1,
+      "chunk_start": 1,
+      "chunk_end": 1,
+      "first_chunk_id": "th-cnx-p01-c001-d4c18f46",
+      "last_chunk_id": "th-cnx-p01-c001-d4c18f46"
+    }
+  ]
+}

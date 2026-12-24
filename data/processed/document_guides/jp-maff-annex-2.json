@@ -1,0 +1,230 @@
+{
+  "version": "1.0.0",
+  "model": "deepseek/deepseek-v4-flash",
+  "source_id": "jp-maff-annex-2",
+  "source_sha256": "1e9f5926de4a711a67221b6e29eaafa2cd414d87cb879afbdf77b792671d6a23",
+  "chunks_sha256": "2f6c90fc3db6cc2b580914cf89625b7823d4b883f6ce6811752dac702048ea2f",
+  "summary": "Tài liệu là Phụ lục về thực vật cấm nhập của MAFF Nhật Bản, liệt kê các loại thực vật và bộ phận thực vật bị cấm nhập khẩu từ các khu vực/quốc gia cụ thể do nguy cơ lây lan dịch hại kiểm dịch. Tài liệu bao gồm 23 mục chính (Item No. 1–23) và một Phụ lục (Appendix) gồm 92 mục, trong đó nêu rõ các trường hợp ngoại lệ được phép nhập khẩu nếu đáp ứng tiêu chuẩn. Cần tra cứu theo khu vực, loại thực vật và dịch hại tương ứng, chú ý các điều kiện miễn trừ trong Phụ lục.",
+  "outline": [
+    {
+      "section_id": "jp-maff-annex-2-s001",
+      "title": "Danh sách thực vật cấm nhập (Bảng phụ lục 2 của Pháp lệnh thi hành Luật Bảo vệ thực vật)",
+      "anchor": "# List of the import prohibited plants (Annexed Table 2 of the Ordinance for Enforcement of the Plant Protection Act)",
+      "page_start": 1,
+      "page_end": 1,
+      "chunk_start": 1,
+      "chunk_end": 1,
+      "first_chunk_id": "jp-maff-annex-2-p01-c001-df2758fd",
+      "last_chunk_id": "jp-maff-annex-2-p01-c001-df2758fd"
+    },
+    {
+      "section_id": "jp-maff-annex-2-s002",
+      "title": "Mục 1: Khu vực Trung Đông, châu Âu, châu Phi, Bắc Mỹ, châu Mỹ Latinh, châu Đại Dương - Quả tươi (dịch hại: Ruồi Địa Trung Hải)",
+      "anchor": "1 | **[Middle East]** Yemen, Israel, Iraq, Iran, Saudi Arabia, Syria, Türkiye, Jordan, Lebanon,",
+      "page_start": 1,
+      "page_end": 1,
+      "chunk_start": 2,
+      "chunk_end": 6,
+      "first_chunk_id": "jp-maff-annex-2-p01-c002-328da671",
+      "last_chunk_id": "jp-maff-annex-2-p01-c006-abdffcb8"
+    },
+    {
+      "section_id": "jp-maff-annex-2-s003",
+      "title": "Mục 2: Khu vực châu Á, Trung Đông, châu Âu, châu Phi, châu Mỹ Latinh, châu Đại Dương - Quả tươi (dịch hại: Ruồi đục quả phương Đông)",
+      "anchor": "2 | **[Asia]** India, Indonesia, Cambodia, Singapore, Sri Lanka, Thailand, Chinese Taipei, China (excluding Hong Kong, C",
+      "page_start": 1,
+      "page_end": 1,
+      "chunk_start": 7,
+      "chunk_end": 12,
+      "first_chunk_id": "jp-maff-annex-2-p01-c007-f3afcf5a",
+      "last_chunk_id": "jp-maff-annex-2-p01-c012-8539142e"
+    },
+    {
+      "section_id": "jp-maff-annex-2-s004",
+      "title": "Mục 3: Khu vực châu Đại Dương - Quả tươi (dịch hại: Ruồi đục quả Queensland)",
+      "anchor": "3 | **[Oceania]** Australia (excluding Tasmania), New Caledonia, Papua New Guinea, French Polynesia | **Fresh fruits of",
+      "page_start": 1,
+      "page_end": 1,
+      "chunk_start": 13,
+      "chunk_end": 16,
+      "first_chunk_id": "jp-maff-annex-2-p01-c013-dff87a4b",
+      "last_chunk_id": "jp-maff-annex-2-p01-c016-4461f2a5"
+    },
+    {
+      "section_id": "jp-maff-annex-2-s005",
+      "title": "Mục 4: Khu vực châu Á, Trung Đông, châu Phi, châu Đại Dương - Cây sống, bộ phận cây, hoa cắt cành, quả tươi (dịch hại: Ruồi dưa)",
+      "anchor": "4 | **[Asia]** India, Indonesia, Cambodia, Singapore, Sri Lanka, Thailand, Chinese Taipei, China (excluding Hong Kong, C",
+      "page_start": 1,
+      "page_end": 1,
+      "chunk_start": 17,
+      "chunk_end": 19,
+      "first_chunk_id": "jp-maff-annex-2-p01-c017-92a7358e",
+      "last_chunk_id": "jp-maff-annex-2-p01-c019-8e653f56"
+    },
+    {
+      "section_id": "jp-maff-annex-2-s006",
+      "title": "Mục 5: Khu vực châu Á, Trung Đông, châu Âu, châu Phi, Bắc Mỹ, châu Mỹ Latinh, châu Đại Dương - Quả tươi và quả hạch (dịch hại: Sâu bướm Codling)",
+      "anchor": "5 | **[Asia]** India, China (excluding Hong Kong, China), Pakistan,",
+      "page_start": 1,
+      "page_end": 1,
+      "chunk_start": 20,
+      "chunk_end": 21,
+      "first_chunk_id": "jp-maff-annex-2-p01-c020-cb069448",
+      "last_chunk_id": "jp-maff-annex-2-p01-c021-8ccccfd6"
+    },
+    {
+      "section_id": "jp-maff-annex-2-s007",
+      "title": "Mục 6: Khu vực châu Á, châu Phi, Bắc Mỹ, châu Mỹ Latinh, châu Đại Dương - Dây sống, thân, lá, củ (dịch hại: Mọt khoai lang)",
+      "anchor": "6 | **[Asia]** India, Indonesia, Cambodia, Singapore, Sri Lanka, Thailand, Chinese Taipei, Chagos Islands, China (exclud",
+      "page_start": 1,
+      "page_end": 1,
+      "chunk_start": 22,
+      "chunk_end": 23,
+      "first_chunk_id": "jp-maff-annex-2-p01-c022-2f674178",
+      "last_chunk_id": "jp-maff-annex-2-p01-c023-d7ad889a"
+    },
+    {
+      "section_id": "jp-maff-annex-2-s008",
+      "title": "Mục 7: Khu vực châu Á, Bắc Mỹ, châu Mỹ Latinh, châu Đại Dương - Dây sống, thân, lá, củ (dịch hại: Mọt khoai lang Tây Ấn)",
+      "anchor": "7 | **[Asia]** China (excluding Hong Kong, China),",
+      "page_start": 1,
+      "page_end": 1,
+      "chunk_start": 24,
+      "chunk_end": 24,
+      "first_chunk_id": "jp-maff-annex-2-p01-c024-b5b2268d",
+      "last_chunk_id": "jp-maff-annex-2-p01-c024-b5b2268d"
+    },
+    {
+      "section_id": "jp-maff-annex-2-s009",
+      "title": "Mục 9: Khu vực châu Á, Trung Đông, châu Âu, Bắc Mỹ, châu Mỹ Latinh - Thân và lá sống (dịch hại: Bọ cánh cứng Colorado)",
+      "anchor": "9 | **[Asia]** China (excluding Hong Kong, China),",
+      "page_start": 1,
+      "page_end": 1,
+      "chunk_start": 25,
+      "chunk_end": 25,
+      "first_chunk_id": "jp-maff-annex-2-p01-c025-0ca7ecd7",
+      "last_chunk_id": "jp-maff-annex-2-p01-c025-0ca7ecd7"
+    },
+    {
+      "section_id": "jp-maff-annex-2-s010",
+      "title": "Mục 10: Khu vực châu Á, Trung Đông, châu Âu, châu Phi, Bắc Mỹ, châu Mỹ Latinh, châu Đại Dương - Củ sống (dịch hại: Tuyến trùng nang khoai tây)",
+      "anchor": "10 | **[Asia]** India, Indonesia, Sri Lanka, Pakistan, Philippines,",
+      "page_start": 1,
+      "page_end": 1,
+      "chunk_start": 26,
+      "chunk_end": 26,
+      "first_chunk_id": "jp-maff-annex-2-p01-c026-012bdaae",
+      "last_chunk_id": "jp-maff-annex-2-p01-c026-012bdaae"
+    },
+    {
+      "section_id": "jp-maff-annex-2-s011",
+      "title": "Mục 11: Khu vực châu Á, Trung Đông, châu Âu, châu Phi, Bắc Mỹ, châu Mỹ Latinh, châu Đại Dương - Củ sống (dịch hại: Tuyến trùng nang khoai tây trắng)",
+      "anchor": "11 | **[Asia]** India, Pakistan,",
+      "page_start": 1,
+      "page_end": 1,
+      "chunk_start": 27,
+      "chunk_end": 28,
+      "first_chunk_id": "jp-maff-annex-2-p01-c027-c9986042",
+      "last_chunk_id": "jp-maff-annex-2-p01-c028-b8e00f78"
+    },
+    {
+      "section_id": "jp-maff-annex-2-s012",
+      "title": "Mục 13: Khu vực Bắc Mỹ, châu Đại Dương - Phần dưới mặt đất của cây sống (dịch hại: Tuyến trùng đào hang cam quýt)",
+      "anchor": "13 | **[North America]** United States of America,",
+      "page_start": 1,
+      "page_end": 1,
+      "chunk_start": 29,
+      "chunk_end": 29,
+      "first_chunk_id": "jp-maff-annex-2-p01-c029-1c74df13",
+      "last_chunk_id": "jp-maff-annex-2-p01-c029-1c74df13"
+    },
+    {
+      "section_id": "jp-maff-annex-2-s013",
+      "title": "Mục 14: Khu vực Trung Đông, châu Âu, châu Phi, Bắc Mỹ, châu Đại Dương - Thân và lá (dịch hại: Ruồi Hessian)",
+      "anchor": "14 | **[Middle East]** Israel, Iraq, Syria, Türkiye, Lebanon,",
+      "page_start": 1,
+      "page_end": 1,
+      "chunk_start": 30,
+      "chunk_end": 31,
+      "first_chunk_id": "jp-maff-annex-2-p01-c030-31349372",
+      "last_chunk_id": "jp-maff-annex-2-p01-c031-d3d72f94"
+    },
+    {
+      "section_id": "jp-maff-annex-2-s014",
+      "title": "Mục 15: Tất cả khu vực/quốc gia trừ Triều Tiên, Hàn Quốc và Đài Loan - Cây lúa, rơm rạ, thóc (dịch hại: Tuyến trùng thân lúa và các dịch hại khác)",
+      "anchor": "15 | All region/ countries excluding North Korea, Republic of Korea and Chinese Taipei | Rice plants, rice straw (includ",
+      "page_start": 1,
+      "page_end": 1,
+      "chunk_start": 32,
+      "chunk_end": 32,
+      "first_chunk_id": "jp-maff-annex-2-p01-c032-86ce9f17",
+      "last_chunk_id": "jp-maff-annex-2-p01-c032-86ce9f17"
+    },
+    {
+      "section_id": "jp-maff-annex-2-s015",
+      "title": "Mục 17: Khu vực châu Á, Trung Đông, châu Phi, Bắc Mỹ, châu Mỹ Latinh, châu Đại Dương - Cây sống và bộ phận cây (dịch hại: Vi khuẩn Liberibacter)",
+      "anchor": "17 | **[Asia]** India, Indonesia, Cambodia, Sri Lanka, Thailand, Chinese Taipei, China (excluding Hong Kong, China), Nep",
+      "page_start": 1,
+      "page_end": 1,
+      "chunk_start": 33,
+      "chunk_end": 34,
+      "first_chunk_id": "jp-maff-annex-2-p01-c033-52a079c9",
+      "last_chunk_id": "jp-maff-annex-2-p01-c034-94e4f8a4"
+    },
+    {
+      "section_id": "jp-maff-annex-2-s016",
+      "title": "Mục 18: Khu vực châu Mỹ Latinh - Quả tươi (dịch hại: Ruồi đục quả Nam Mỹ)",
+      "anchor": "18 | **[Latin America]** Argentina, Uruguay, Ecuador, El Salvador, Guyana, Guatemala, Costa Rica, Colombia, Suriname, Tr",
+      "page_start": 1,
+      "page_end": 1,
+      "chunk_start": 35,
+      "chunk_end": 37,
+      "first_chunk_id": "jp-maff-annex-2-p01-c035-65d5fb9d",
+      "last_chunk_id": "jp-maff-annex-2-p01-c037-ae81091b"
+    },
+    {
+      "section_id": "jp-maff-annex-2-s017",
+      "title": "Mục 19: Khu vực châu Mỹ Latinh - Quả tươi (dịch hại: Ruồi đục quả bầu bí Nam Mỹ) / Mục 20: Khu vực châu Mỹ Latinh - Quả tươi (dịch hại: Ruồi đục quả Mexico)",
+      "anchor": "19 | **[Latin America]** Argentina, Ecuador, Colombia, Panama, Paraguay, Brazil, Venezuela, Peru, Bolivia | **Fresh frui",
+      "page_start": 1,
+      "page_end": 1,
+      "chunk_start": 38,
+      "chunk_end": 38,
+      "first_chunk_id": "jp-maff-annex-2-p01-c038-767dfb9b",
+      "last_chunk_id": "jp-maff-annex-2-p01-c038-767dfb9b"
+    },
+    {
+      "section_id": "jp-maff-annex-2-s018",
+      "title": "Mục 21: Khu vực châu Mỹ Latinh - Quả tươi (dịch hại: Ruồi đục quả Tây Ấn) / Mục 22: Khu vực Bắc Mỹ, châu Mỹ Latinh - Quả tươi (dịch hại: Ruồi đục quả Caribe)",
+      "anchor": "21 | **[Latin America]** Ecuador, El Salvador, Guyana, Guatemala, Costa Rica, Colombia, Suriname, Nicaragua, West Indies",
+      "page_start": 1,
+      "page_end": 1,
+      "chunk_start": 39,
+      "chunk_end": 40,
+      "first_chunk_id": "jp-maff-annex-2-p01-c039-b07e4297",
+      "last_chunk_id": "jp-maff-annex-2-p01-c040-0029b8bf"
+    },
+    {
+      "section_id": "jp-maff-annex-2-s019",
+      "title": "Mục 23: Khu vực châu Mỹ Latinh - Quả tươi (dịch hại: Ruồi đục quả Anastrepha striata)",
+      "anchor": "23 | **[Latin America]** Ecuador, El Salvador, Netherlands Antilles (Aruba, Curacao, Saint Martin, Bonaire, Sint Eustati",
+      "page_start": 1,
+      "page_end": 1,
+      "chunk_start": 41,
+      "chunk_end": 43,
+      "first_chunk_id": "jp-maff-annex-2-p01-c041-d8ae3f93",
+      "last_chunk_id": "jp-maff-annex-2-p01-c043-a7b78bce"
+    },
+    {
+      "section_id": "jp-maff-annex-2-s020",
+      "title": "Phụ lục (Appendix) - Các trường hợp ngoại lệ được phép nhập khẩu",
+      "anchor": "Appendix**",
+      "page_start": 1,
+      "page_end": 1,
+      "chunk_start": 44,
+      "chunk_end": 55,
+      "first_chunk_id": "jp-maff-annex-2-p01-c044-301ebabb",
+      "last_chunk_id": "jp-maff-annex-2-p01-c055-c4ecaa44"
+    }
+  ]
+}

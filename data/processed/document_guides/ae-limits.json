@@ -1,0 +1,76 @@
+{
+  "version": "1.0.0",
+  "model": "deepseek/deepseek-v4-flash",
+  "source_id": "ae-limits",
+  "source_sha256": "9cd7bc799caa9c62ebf57be5ffbd3446f6ad869065863339559ee52f986eb474",
+  "chunks_sha256": "8a07bfd24ea917be0e89454536b0ca128388783b7af3f3743781da842636538f",
+  "summary": "Tài liệu của Cơ quan Hải quan Abu Dhabi liệt kê các mặt hàng bị cấm và hạn chế nhập khẩu, xuất khẩu tại UAE. Nó phân loại hàng hóa thành hai nhóm chính: hàng hạn chế cần phê duyệt trước từ các cơ quan quản lý cụ thể và hàng cấm tuyệt đối. Tài liệu cũng giới thiệu Công cụ Phân loại HS Thông minh để tra cứu mã số và yêu cầu liên quan. Đây là hướng dẫn tham khảo, không phải văn bản quy phạm pháp luật chi tiết.",
+  "outline": [
+    {
+      "section_id": "ae-limits-s001",
+      "title": "Giới thiệu về hàng cấm và hàng hạn chế",
+      "anchor": "The UAE Government prohibits the import of certain goods",
+      "page_start": 1,
+      "page_end": 1,
+      "chunk_start": 0,
+      "chunk_end": 1,
+      "first_chunk_id": "ae-limits-p01-c000-2dff322e",
+      "last_chunk_id": "ae-limits-p01-c001-70444114"
+    },
+    {
+      "section_id": "ae-limits-s002",
+      "title": "Hàng hạn chế và cơ quan quản lý (Phần 1)",
+      "anchor": "Live animals and animal products | Ministry of Climate Change and Environment",
+      "page_start": 1,
+      "page_end": 1,
+      "chunk_start": 2,
+      "chunk_end": 2,
+      "first_chunk_id": "ae-limits-p01-c002-334111bc",
+      "last_chunk_id": "ae-limits-p01-c002-334111bc"
+    },
+    {
+      "section_id": "ae-limits-s003",
+      "title": "Hàng hạn chế và cơ quan quản lý (Phần 2)",
+      "anchor": "Dolls, balloons, bicycles, remote-controlled aircraft | Ministry of Industry and Advanced Technology",
+      "page_start": 1,
+      "page_end": 1,
+      "chunk_start": 3,
+      "chunk_end": 3,
+      "first_chunk_id": "ae-limits-p01-c003-479b3210",
+      "last_chunk_id": "ae-limits-p01-c003-479b3210"
+    },
+    {
+      "section_id": "ae-limits-s004",
+      "title": "Hàng hạn chế và cơ quan quản lý (Phần 3)",
+      "anchor": "Radioactive materials, high-capacity electrical transformers, and heat exchangers",
+      "page_start": 1,
+      "page_end": 1,
+      "chunk_start": 4,
+      "chunk_end": 4,
+      "first_chunk_id": "ae-limits-p01-c004-c1580fb0",
+      "last_chunk_id": "ae-limits-p01-c004-c1580fb0"
+    },
+    {
+      "section_id": "ae-limits-s005",
+      "title": "Danh sách hàng cấm",
+      "anchor": "Weed, opium, heroin, morphine, cocaine, poppy and its shells/seeds",
+      "page_start": 1,
+      "page_end": 1,
+      "chunk_start": 5,
+      "chunk_end": 5,
+      "first_chunk_id": "ae-limits-p01-c005-54d9a73e",
+      "last_chunk_id": "ae-limits-p01-c005-54d9a73e"
+    },
+    {
+      "section_id": "ae-limits-s006",
+      "title": "Công cụ Phân loại HS Thông minh",
+      "anchor": "To ensure compliance and determine the correct Harmonised System (HS) code",
+      "page_start": 1,
+      "page_end": 1,
+      "chunk_start": 6,
+      "chunk_end": 6,
+      "first_chunk_id": "ae-limits-p01-c006-1e8b807c",
+      "last_chunk_id": "ae-limits-p01-c006-1e8b807c"
+    }
+  ]
+}

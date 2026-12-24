@@ -4,9 +4,12 @@ from __future__ import annotations
 
 import hashlib
 import json
-from dataclasses import asdict, dataclass
+import re
+from collections import defaultdict
+from dataclasses import asdict, dataclass, replace
 from datetime import datetime, timezone
 from pathlib import Path
+from unicodedata import normalize
 
 from flight_baggage_agent.knowledge.ingestion.chunker import (
     PIPELINE_VERSION,
@@ -16,6 +19,8 @@ from flight_baggage_agent.knowledge.ingestion.opencode_ocr import OpenCodeVision
 from flight_baggage_agent.knowledge.ingestion.pdf_extractor import (
     DocumentExtractor,
     OCRMode,
+    ExtractedPage,
+    detect_headings,
 )
 from flight_baggage_agent.knowledge.metadata.schema import (
     DocumentChunk,
@@ -25,6 +30,63 @@ from flight_baggage_agent.knowledge.metadata.validator import (
     MetadataValidator,
     ValidationReport,
 )
+
+
+# Physical page numbers, specific to the exact PDF editions inspected.
+_SKIP_PAGES = {
+    "5b1b295fbc4635783f10472f3326d0fec7847377e4c2a5762a87381993858753": {1, 2},  # kh-guide
+    "941f326c354d89786d7b2e313f356df79cf833e613b68e0a462d7c7897bfdcea": {2, 4},  # in-customs
+    "09d6eaee51675fa15a365e69a082f22c014d056b265b28248f5ff9445dc480f5": {50},  # it-charter
+}
+
+
+def content_pages(sha256: str, pages: list[ExtractedPage]) -> list[ExtractedPage]:
+    """Keep physical page numbers and remove non-source OCR commentary."""
+    result = []
+    for page in pages:
+        if page.page_number in _SKIP_PAGES.get(sha256, ()):
+            continue
+        text = page.text.strip()
+        if not text or re.fullmatch(r"\d+|\(Trang \d+ không có văn bản số\)", text):
+            continue
+        if page.extraction_method.value == "opencode_vlm_ocr":
+            text = re.split(
+                r"(?im)^\s*(?:## Ghi chú kỹ thuật khi dùng làm nguồn dữ liệu|"
+                r"(?:\*\*)?Ghi chú OCR:|Lưu ý: ảnh bạn gửi|Bạn muốn mình lưu)", text, 1
+            )[0].strip()
+            if page.source_id == "vj-baggage-and-dg-policy":
+                if page.page_number in {8, 9} and ("Agency Login" in text or "Vietjet Agent Portal" in text):
+                    continue
+                if "# Baggage service" in text:
+                    text = text[text.index("# Baggage service"):].split("**Chân trang:**")[0].strip()
+            if not text:
+                continue
+        if text != page.text:
+            page = replace(page, text=text, detected_headings=detect_headings(text))
+        result.append(page)
+    return result
+
+
+def reviewed_starts(guide: dict, pages: dict[int, str]) -> dict[int, dict[int, str]]:
+    """Check reviewed boundaries against the lines of this exact source edition."""
+    starts = defaultdict(dict)
+    if not any("line_start" in item for item in guide["outline"]):
+        return {}
+    lines = {number: text.splitlines() for number, text in pages.items()}
+    last = (0, 0)
+    for item in guide["outline"]:
+        page, line = item["page_start"], item.get("line_start")
+        if (type(line) is not int or line < 1 or line > len(lines.get(page, []))
+                or (page, line) <= last):
+            raise ValueError(f"Vị trí đề mục không hợp lệ trên trang {page}, dòng {line}.")
+        anchor = normalize("NFC", item["anchor"])
+        count = len(anchor.splitlines())
+        original = "\n".join(lines[page][line - 1 : line - 1 + count]).strip()
+        if not anchor or not normalize("NFC", original).startswith(anchor):
+            raise ValueError(f"Điểm neo đã thay đổi trên trang {page}, dòng {line}.")
+        starts[page][line] = item["title"]
+        last = page, line
+    return dict(starts)
 
 
 @dataclass(frozen=True)
@@ -91,7 +153,21 @@ class IngestionPipeline:
 
         for doc in catalog.documents:
             pages = self.extractor.extract_document(doc, self.repo_root, ocr_mode=ocr_mode)
-            chunks = self.chunker.chunk_document(doc, pages)
+            pages = content_pages(doc.sha256, pages)
+            guide_path = output_dir / "document_guides" / f"{doc.source_id}.json"
+            starts = {}
+            if not guide_path.is_file():
+                guide_path = self.repo_root / "data/processed/document_guides" / f"{doc.source_id}.json"
+            if guide_path.is_file():
+                guide = json.loads(guide_path.read_bytes())
+                if guide.get("source_id") == doc.source_id and guide.get("source_sha256") == doc.sha256:
+                    starts = reviewed_starts(guide, {p.page_number: p.text for p in pages})
+            if starts:
+                chunks = self.chunker.chunk_document(doc, pages, section_starts=starts)
+            else:
+                chunks = self.chunker.chunk_document(doc, pages)
+            if not chunks:
+                raise ValueError(f"Không có đoạn văn bản hợp lệ cho {doc.source_id}")
             all_pages.extend(pages)
             all_chunks.extend(chunks)
             per_doc_stats.append(

@@ -1,0 +1,21 @@
+{
+  "version": "1.0.0",
+  "model": "deepseek/deepseek-v4-flash",
+  "source_id": "vna-smart-luggage",
+  "source_sha256": "f0f74519df3d3941c2e0e22d9d2890eb6f9c2170609087fb45857eedb6878087",
+  "chunks_sha256": "b4b685c39bb44deabc011196eea10172a0c9e4fc3497c5cbe6941b5e115fe583",
+  "summary": "Tài liệu của Vietnam Airlines quy định về vận chuyển vali/túi thông minh có gắn pin lithium. Nội dung phân loại theo khả năng tháo rời pin và công suất pin, nêu rõ điều kiện được chấp nhận trong hành lý xách tay hoặc ký gửi. Cần tra cứu chi tiết theo từng trường hợp thiết kế pin cụ thể.",
+  "outline": [
+    {
+      "section_id": "vna-smart-luggage-s001",
+      "title": "Vali/túi gắn pin lithium với thiết kế pin có thể tháo rời (công suất pin tối đa 160 Wh) / Vali/túi gắn pin lithium với thiết kế pin không thể tháo rời khỏi thiết bị",
+      "anchor": "Vali/túi gắn pin lithium với thiết kế pin có thể tháo rời",
+      "page_start": 1,
+      "page_end": 1,
+      "chunk_start": 0,
+      "chunk_end": 1,
+      "first_chunk_id": "vna-smart-luggage-p01-c000-ba916fdf",
+      "last_chunk_id": "vna-smart-luggage-p01-c001-c2d1b264"
+    }
+  ]
+}

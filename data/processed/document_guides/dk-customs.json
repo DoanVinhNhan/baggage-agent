@@ -1,0 +1,197 @@
+{
+  "version": "1.0.0",
+  "model": "deepseek/deepseek-v4-flash",
+  "source_id": "dk-customs",
+  "source_sha256": "8cb2dc8043799eb5af83bde419ac698e491119f8118bca9456c87ac9724fcdf8",
+  "chunks_sha256": "66c84d8d00d56e77fe69c38c42448ac8c60d2aebd14bc97dd4b29a0144ee87cc",
+  "summary": "Tài liệu hướng dẫn hành khách nhập cảnh Đan Mạch từ ngoài EU về quy định hải quan, bao gồm ngưỡng giá trị hàng hóa, hạn mức số lượng rượu và thuốc lá, cũng như cách chọn làn đỏ hoặc xanh. Nội dung nêu rõ các trường hợp phải khai báo, mức phạt khi vi phạm và điều kiện hoàn thuế VAT cho khách du lịch. Tài liệu chỉ áp dụng cho nhập cảnh Đan Mạch, không đề cập quy định của nước khác.",
+  "outline": [
+    {
+      "section_id": "dk-customs-s001",
+      "title": "Điều 1: Tổng quan về ngưỡng giá trị hàng hóa",
+      "anchor": "When shopping while travelling outside the EU, you must pay attention to the total amount for your goods",
+      "page_start": 1,
+      "page_end": 1,
+      "chunk_start": 0,
+      "chunk_end": 0,
+      "first_chunk_id": "dk-customs-p01-c000-86a7eec0",
+      "last_chunk_id": "dk-customs-p01-c000-86a7eec0"
+    },
+    {
+      "section_id": "dk-customs-s002",
+      "title": "Điều 2: Làn đỏ hoặc làn xanh",
+      "anchor": "Choose the red lane if you need to declare your goods",
+      "page_start": 1,
+      "page_end": 1,
+      "chunk_start": 1,
+      "chunk_end": 1,
+      "first_chunk_id": "dk-customs-p01-c001-04ddffd4",
+      "last_chunk_id": "dk-customs-p01-c001-04ddffd4"
+    },
+    {
+      "section_id": "dk-customs-s003",
+      "title": "Điều 3: Ví dụ về thuốc lá",
+      "anchor": "You arrive from the United States with 600 cigarettes in your suitcase",
+      "page_start": 1,
+      "page_end": 1,
+      "chunk_start": 2,
+      "chunk_end": 2,
+      "first_chunk_id": "dk-customs-p01-c002-78c69d3d",
+      "last_chunk_id": "dk-customs-p01-c002-78c69d3d"
+    },
+    {
+      "section_id": "dk-customs-s004",
+      "title": "Điều 4: Làn đỏ: 1.208 DKK",
+      "anchor": "In the red lane, you must pay customs duty and excise duties on the 400 cigarettes",
+      "page_start": 1,
+      "page_end": 1,
+      "chunk_start": 3,
+      "chunk_end": 3,
+      "first_chunk_id": "dk-customs-p01-c003-22f4a88e",
+      "last_chunk_id": "dk-customs-p01-c003-22f4a88e"
+    },
+    {
+      "section_id": "dk-customs-s005",
+      "title": "Điều 5: Làn xanh: 3.608 DKK",
+      "anchor": "In green lane, it becomes significantly more expensive if you are stopped",
+      "page_start": 1,
+      "page_end": 1,
+      "chunk_start": 4,
+      "chunk_end": 4,
+      "first_chunk_id": "dk-customs-p01-c004-e5774e10",
+      "last_chunk_id": "dk-customs-p01-c004-e5774e10"
+    },
+    {
+      "section_id": "dk-customs-s006",
+      "title": "Điều 6: Hàng hóa gồm nhiều bộ phận",
+      "anchor": "If your item exceeds the amount threshold, you must pay customs duty, VAT and excise duties",
+      "page_start": 1,
+      "page_end": 1,
+      "chunk_start": 5,
+      "chunk_end": 5,
+      "first_chunk_id": "dk-customs-p01-c005-5c63e411",
+      "last_chunk_id": "dk-customs-p01-c005-5c63e411"
+    },
+    {
+      "section_id": "dk-customs-s007",
+      "title": "Điều 7: Rượu và thuốc lá",
+      "anchor": "Here you can see how much alcohol and tobacco you are allowed to bring into Denmark",
+      "page_start": 1,
+      "page_end": 1,
+      "chunk_start": 6,
+      "chunk_end": 6,
+      "first_chunk_id": "dk-customs-p01-c006-278a344f",
+      "last_chunk_id": "dk-customs-p01-c006-278a344f"
+    },
+    {
+      "section_id": "dk-customs-s008",
+      "title": "Điều 8: Rượu và thuốc lá không tính vào ngưỡng giá trị",
+      "anchor": "Alcohol and tobacco do not count towards the total amount threshold for goods of DKK 3,250 or DKK 2,250",
+      "page_start": 1,
+      "page_end": 1,
+      "chunk_start": 7,
+      "chunk_end": 7,
+      "first_chunk_id": "dk-customs-p01-c007-86c89f20",
+      "last_chunk_id": "dk-customs-p01-c007-86c89f20"
+    },
+    {
+      "section_id": "dk-customs-s009",
+      "title": "Điều 9: Nhiên liệu động cơ",
+      "anchor": "You are allowed to bring 10 litres of motor fuel in spare cans with you into Denmark",
+      "page_start": 1,
+      "page_end": 1,
+      "chunk_start": 8,
+      "chunk_end": 8,
+      "first_chunk_id": "dk-customs-p01-c008-43047a3f",
+      "last_chunk_id": "dk-customs-p01-c008-43047a3f"
+    },
+    {
+      "section_id": "dk-customs-s010",
+      "title": "Điều 10: Hàng hóa bị cấm hoặc cần giấy phép đặc biệt",
+      "anchor": "When visiting countries outside the EU, please note that special rules apply to certain types of goods",
+      "page_start": 1,
+      "page_end": 1,
+      "chunk_start": 9,
+      "chunk_end": 9,
+      "first_chunk_id": "dk-customs-p01-c009-aa4b426d",
+      "last_chunk_id": "dk-customs-p01-c009-aa4b426d"
+    },
+    {
+      "section_id": "dk-customs-s011",
+      "title": "Điều 11: Nhập cảnh bằng máy bay",
+      "anchor": "When arriving in Denmark by plane, you must, at some points of entry, go through a red or green exit",
+      "page_start": 1,
+      "page_end": 1,
+      "chunk_start": 10,
+      "chunk_end": 10,
+      "first_chunk_id": "dk-customs-p01-c010-86008499",
+      "last_chunk_id": "dk-customs-p01-c010-86008499"
+    },
+    {
+      "section_id": "dk-customs-s012",
+      "title": "Điều 12: Quá cảnh tại EU",
+      "anchor": "If you have purchased goods in a country outside the EU and you have a layover in an EU country",
+      "page_start": 1,
+      "page_end": 1,
+      "chunk_start": 11,
+      "chunk_end": 11,
+      "first_chunk_id": "dk-customs-p01-c011-c66eedb8",
+      "last_chunk_id": "dk-customs-p01-c011-c66eedb8"
+    },
+    {
+      "section_id": "dk-customs-s013",
+      "title": "Điều 13: Hoàn thuế VAT cho khách du lịch tại Đan Mạch",
+      "anchor": "As a tourist with a permanent address outside the EU, you are entitled to a VAT refund",
+      "page_start": 1,
+      "page_end": 1,
+      "chunk_start": 12,
+      "chunk_end": 12,
+      "first_chunk_id": "dk-customs-p01-c012-4006b385",
+      "last_chunk_id": "dk-customs-p01-c012-4006b385"
+    },
+    {
+      "section_id": "dk-customs-s014",
+      "title": "Điều 14: Điều kiện hoàn thuế VAT",
+      "anchor": "You must be able to document your home address or habitual place of residence outside the EU",
+      "page_start": 1,
+      "page_end": 1,
+      "chunk_start": 13,
+      "chunk_end": 13,
+      "first_chunk_id": "dk-customs-p01-c013-372f895f",
+      "last_chunk_id": "dk-customs-p01-c013-372f895f"
+    },
+    {
+      "section_id": "dk-customs-s015",
+      "title": "Điều 15: Vi phạm quy định",
+      "anchor": "If you violate the rules for how much you may bring into Denmark without having to pay customs duties",
+      "page_start": 1,
+      "page_end": 1,
+      "chunk_start": 14,
+      "chunk_end": 14,
+      "first_chunk_id": "dk-customs-p01-c014-c8e60de4",
+      "last_chunk_id": "dk-customs-p01-c014-c8e60de4"
+    },
+    {
+      "section_id": "dk-customs-s016",
+      "title": "Điều 16: Kiểm tra hành lý",
+      "anchor": "The customs officers are responsible for ensuring that no illegal or hazardous goods are brought into Denmark",
+      "page_start": 1,
+      "page_end": 1,
+      "chunk_start": 15,
+      "chunk_end": 15,
+      "first_chunk_id": "dk-customs-p01-c015-6655eaf4",
+      "last_chunk_id": "dk-customs-p01-c015-6655eaf4"
+    },
+    {
+      "section_id": "dk-customs-s017",
+      "title": "Điều 17: Các nước thành viên EU và vùng lãnh thổ ngoại lệ",
+      "anchor": "Are you not sure if the country you are visiting is part of the EU",
+      "page_start": 1,
+      "page_end": 1,
+      "chunk_start": 16,
+      "chunk_end": 16,
+      "first_chunk_id": "dk-customs-p01-c016-c9346d19",
+      "last_chunk_id": "dk-customs-p01-c016-c9346d19"
+    }
+  ]
+}

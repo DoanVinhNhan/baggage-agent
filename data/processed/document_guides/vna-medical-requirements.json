@@ -1,0 +1,76 @@
+{
+  "version": "1.0.0",
+  "model": "deepseek/deepseek-v4-flash",
+  "source_id": "vna-medical-requirements",
+  "source_sha256": "1f7a70526fccedc2e6d0771f204227f2f57f8390502e8b1d1d364f58a8d7b0a1",
+  "chunks_sha256": "b0e9cec05050953dff0345d1bff20cfbf8002cdb10c3d1f55c256bcca6c5b7cd",
+  "summary": "Tài liệu của Vietnam Airlines hướng dẫn hành khách mang thiết bị y tế cá nhân hoặc sử dụng dịch vụ y tế trên chuyến bay về thủ tục xác nhận sức khỏe. Nội dung bao gồm các trường hợp cần xác nhận, điều kiện cho người đi cùng, chuẩn bị giấy tờ, thời gian thực hiện và cách đặt dịch vụ. Tài liệu phân biệt rõ các yêu cầu cụ thể cho từng loại thiết bị và dịch vụ, đồng thời nêu ngoại lệ về người đi cùng. Không đề cập đến hạn mức, số liệu hay mức phí cụ thể.",
+  "outline": [
+    {
+      "section_id": "vna-medical-requirements-s001",
+      "title": "Các trường hợp cần xác nhận sức khỏe",
+      "anchor": "Hành khách mang theo thiết bị y tế cá nhân",
+      "page_start": 1,
+      "page_end": 1,
+      "chunk_start": 1,
+      "chunk_end": 1,
+      "first_chunk_id": "vna-medical-requirements-p01-c001-5b1c35a3",
+      "last_chunk_id": "vna-medical-requirements-p01-c001-5b1c35a3"
+    },
+    {
+      "section_id": "vna-medical-requirements-s002",
+      "title": "Điều kiện cho người đi cùng hành khách cần xác nhận sức khỏe",
+      "anchor": "Vietnam Airlines khuyến khích hành khách cần xác nhận sức khỏe nên có người đi cùng",
+      "page_start": 1,
+      "page_end": 1,
+      "chunk_start": 2,
+      "chunk_end": 2,
+      "first_chunk_id": "vna-medical-requirements-p01-c002-40e94a95",
+      "last_chunk_id": "vna-medical-requirements-p01-c002-40e94a95"
+    },
+    {
+      "section_id": "vna-medical-requirements-s003",
+      "title": "Chuẩn bị giấy tờ xác nhận sức khỏe",
+      "anchor": "Để xác nhận sức khỏe trước chuyến bay, hành khách chuẩn bị các giấy tờ sau",
+      "page_start": 1,
+      "page_end": 1,
+      "chunk_start": 3,
+      "chunk_end": 3,
+      "first_chunk_id": "vna-medical-requirements-p01-c003-ae3c2145",
+      "last_chunk_id": "vna-medical-requirements-p01-c003-ae3c2145"
+    },
+    {
+      "section_id": "vna-medical-requirements-s004",
+      "title": "Thời gian xác nhận sức khỏe trước chuyến bay",
+      "anchor": "Hành khách đặt dịch vụ cáng, bình oxy do Vietnam Airlines cung cấp",
+      "page_start": 1,
+      "page_end": 1,
+      "chunk_start": 4,
+      "chunk_end": 4,
+      "first_chunk_id": "vna-medical-requirements-p01-c004-855c8187",
+      "last_chunk_id": "vna-medical-requirements-p01-c004-855c8187"
+    },
+    {
+      "section_id": "vna-medical-requirements-s005",
+      "title": "Đặt dịch vụ",
+      "anchor": "Hành khách đăng ký trước dịch vụ tại phòng vé của Vietnam Airlines",
+      "page_start": 1,
+      "page_end": 1,
+      "chunk_start": 5,
+      "chunk_end": 5,
+      "first_chunk_id": "vna-medical-requirements-p01-c005-dbf2090e",
+      "last_chunk_id": "vna-medical-requirements-p01-c005-dbf2090e"
+    },
+    {
+      "section_id": "vna-medical-requirements-s006",
+      "title": "Thông tin liên quan",
+      "anchor": "Dịch vụ cho trẻ em",
+      "page_start": 1,
+      "page_end": 1,
+      "chunk_start": 6,
+      "chunk_end": 6,
+      "first_chunk_id": "vna-medical-requirements-p01-c006-75d01659",
+      "last_chunk_id": "vna-medical-requirements-p01-c006-75d01659"
+    }
+  ]
+}

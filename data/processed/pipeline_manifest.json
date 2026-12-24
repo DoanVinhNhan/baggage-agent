@@ -1,56 +1,26 @@
 {
   "pipeline_version": "0.1.0",
-  "document_count": 18,
-  "page_count": 209,
-  "chunk_count": 687,
-  "ocr_page_count": 11,
-  "chunks_sha256": "1cfe3dc41c135da6d8aec3128f5257e83f5931a476db4dbe5e56687458983a43",
+  "document_count": 113,
+  "page_count": 660,
+  "chunk_count": 2403,
+  "ocr_page_count": 9,
+  "chunks_sha256": "d6c9d4553a7beeca4dd30b11f5fbddf018ee9e5134de2e84bd8e956599dd52e2",
   "valid_locator_rate": 1.0,
   "validation_errors": 0,
-  "validation_warnings": 2,
-  "ocr_mode": "auto",
-  "generated_at_utc": "2026-12-16T03:54:58+00:00",
+  "validation_warnings": 0,
+  "ocr_mode": "never",
+  "generated_at_utc": "2026-12-24T13:34:04+00:00",
   "documents": [
-    {
-      "source_id": "proj-baggage-agent-plan",
-      "pages": 14,
-      "chunks": 47,
-      "ocr_pages": 0
-    },
-    {
-      "source_id": "infra-agent-team-auth-guide",
-      "pages": 5,
-      "chunks": 10,
-      "ocr_pages": 0
-    },
-    {
-      "source_id": "infra-auth-contract-guide",
-      "pages": 5,
-      "chunks": 11,
-      "ocr_pages": 0
-    },
-    {
-      "source_id": "infra-agent-registry-guide",
-      "pages": 5,
-      "chunks": 11,
-      "ocr_pages": 0
-    },
-    {
-      "source_id": "infra-broker-guide-legacy",
-      "pages": 4,
-      "chunks": 7,
-      "ocr_pages": 0
-    },
     {
       "source_id": "iata-lithium-battery-guidance",
       "pages": 36,
-      "chunks": 87,
+      "chunks": 88,
       "ocr_pages": 0
     },
     {
       "source_id": "vna-carry-on-baggage",
       "pages": 1,
-      "chunks": 10,
+      "chunks": 5,
       "ocr_pages": 0
     },
     {
@@ -62,19 +32,19 @@
     {
       "source_id": "vna-restricted-baggage",
       "pages": 1,
-      "chunks": 12,
+      "chunks": 7,
       "ocr_pages": 0
     },
     {
       "source_id": "vna-special-baggage",
       "pages": 1,
-      "chunks": 9,
+      "chunks": 4,
       "ocr_pages": 0
     },
     {
       "source_id": "vna-conditions-of-carriage",
       "pages": 1,
-      "chunks": 8,
+      "chunks": 3,
       "ocr_pages": 0
     },
     {
@@ -92,7 +62,7 @@
     {
       "source_id": "vn-caav-qd-1541",
       "pages": 1,
-      "chunks": 31,
+      "chunks": 32,
       "ocr_pages": 0
     },
     {
@@ -110,14 +80,614 @@
     {
       "source_id": "vj-conditions-of-carriage",
       "pages": 30,
-      "chunks": 91,
+      "chunks": 81,
       "ocr_pages": 0
     },
     {
       "source_id": "vj-baggage-and-dg-policy",
-      "pages": 10,
-      "chunks": 30,
-      "ocr_pages": 9
+      "pages": 7,
+      "chunks": 27,
+      "ocr_pages": 7
+    },
+    {
+      "source_id": "vna-food-and-drinks",
+      "pages": 1,
+      "chunks": 4,
+      "ocr_pages": 0
+    },
+    {
+      "source_id": "vna-medicine-cosmetics-aerosols",
+      "pages": 1,
+      "chunks": 2,
+      "ocr_pages": 0
+    },
+    {
+      "source_id": "vna-liquids",
+      "pages": 1,
+      "chunks": 4,
+      "ocr_pages": 0
+    },
+    {
+      "source_id": "vna-dry-ice",
+      "pages": 1,
+      "chunks": 2,
+      "ocr_pages": 0
+    },
+    {
+      "source_id": "vn-han-baggage-guide",
+      "pages": 1,
+      "chunks": 28,
+      "ocr_pages": 0
+    },
+    {
+      "source_id": "vna-lithium-batteries",
+      "pages": 1,
+      "chunks": 3,
+      "ocr_pages": 0
+    },
+    {
+      "source_id": "vna-portable-electronic-devices",
+      "pages": 1,
+      "chunks": 5,
+      "ocr_pages": 0
+    },
+    {
+      "source_id": "vna-smart-luggage",
+      "pages": 1,
+      "chunks": 2,
+      "ocr_pages": 0
+    },
+    {
+      "source_id": "vj-power-banks",
+      "pages": 1,
+      "chunks": 1,
+      "ocr_pages": 0
+    },
+    {
+      "source_id": "vna-medical-requirements",
+      "pages": 1,
+      "chunks": 7,
+      "ocr_pages": 0
+    },
+    {
+      "source_id": "vna-wheelchairs",
+      "pages": 1,
+      "chunks": 2,
+      "ocr_pages": 0
+    },
+    {
+      "source_id": "vna-reduced-mobility",
+      "pages": 1,
+      "chunks": 12,
+      "ocr_pages": 0
+    },
+    {
+      "source_id": "vna-additional-cabin-items",
+      "pages": 1,
+      "chunks": 1,
+      "ocr_pages": 0
+    },
+    {
+      "source_id": "vna-cabin-seat-baggage",
+      "pages": 1,
+      "chunks": 3,
+      "ocr_pages": 0
+    },
+    {
+      "source_id": "vna-sports-equipment",
+      "pages": 1,
+      "chunks": 4,
+      "ocr_pages": 0
+    },
+    {
+      "source_id": "vna-infants-children",
+      "pages": 1,
+      "chunks": 13,
+      "ocr_pages": 0
+    },
+    {
+      "source_id": "vj-baggage-rules-vi",
+      "pages": 1,
+      "chunks": 23,
+      "ocr_pages": 0
+    },
+    {
+      "source_id": "vna-airport-excess-fees",
+      "pages": 1,
+      "chunks": 13,
+      "ocr_pages": 0
+    },
+    {
+      "source_id": "vna-prepaid-baggage",
+      "pages": 1,
+      "chunks": 5,
+      "ocr_pages": 0
+    },
+    {
+      "source_id": "vna-checked-size-faq",
+      "pages": 1,
+      "chunks": 6,
+      "ocr_pages": 0
+    },
+    {
+      "source_id": "vj-baggage-faq",
+      "pages": 1,
+      "chunks": 12,
+      "ocr_pages": 0
+    },
+    {
+      "source_id": "vj-connecting-flights",
+      "pages": 1,
+      "chunks": 13,
+      "ocr_pages": 0
+    },
+    {
+      "source_id": "vj-connecting-faq",
+      "pages": 1,
+      "chunks": 15,
+      "ocr_pages": 0
+    },
+    {
+      "source_id": "vna-connecting-baggage",
+      "pages": 1,
+      "chunks": 6,
+      "ocr_pages": 0
+    },
+    {
+      "source_id": "vj-codeshare",
+      "pages": 1,
+      "chunks": 3,
+      "ocr_pages": 0
+    },
+    {
+      "source_id": "eu-air-luggage-guide",
+      "pages": 1,
+      "chunks": 5,
+      "ocr_pages": 0
+    },
+    {
+      "source_id": "jp-maff-passenger-quarantine-vi",
+      "pages": 1,
+      "chunks": 10,
+      "ocr_pages": 0
+    },
+    {
+      "source_id": "jp-maff-plant-import",
+      "pages": 1,
+      "chunks": 12,
+      "ocr_pages": 0
+    },
+    {
+      "source_id": "jp-customs-traveller-allowances",
+      "pages": 1,
+      "chunks": 4,
+      "ocr_pages": 0
+    },
+    {
+      "source_id": "jp-maff-annex-2",
+      "pages": 1,
+      "chunks": 56,
+      "ocr_pages": 0
+    },
+    {
+      "source_id": "au-abf-traveller-goods",
+      "pages": 1,
+      "chunks": 2,
+      "ocr_pages": 0
+    },
+    {
+      "source_id": "au-abf-passenger-food",
+      "pages": 1,
+      "chunks": 4,
+      "ocr_pages": 0
+    },
+    {
+      "source_id": "au-abf-passenger-card",
+      "pages": 1,
+      "chunks": 12,
+      "ocr_pages": 0
+    },
+    {
+      "source_id": "au-passenger-card-vi",
+      "pages": 2,
+      "chunks": 6,
+      "ocr_pages": 0
+    },
+    {
+      "source_id": "kr-icn-seafood-quarantine",
+      "pages": 1,
+      "chunks": 4,
+      "ocr_pages": 0
+    },
+    {
+      "source_id": "sg-hsa-personal-medication-form",
+      "pages": 6,
+      "chunks": 7,
+      "ocr_pages": 0
+    },
+    {
+      "source_id": "vna-medical-faq",
+      "pages": 1,
+      "chunks": 5,
+      "ocr_pages": 0
+    },
+    {
+      "source_id": "vj-med",
+      "pages": 1,
+      "chunks": 15,
+      "ocr_pages": 0
+    },
+    {
+      "source_id": "vj-terms",
+      "pages": 1,
+      "chunks": 74,
+      "ocr_pages": 0
+    },
+    {
+      "source_id": "vj-fee",
+      "pages": 1,
+      "chunks": 43,
+      "ocr_pages": 0
+    },
+    {
+      "source_id": "vj-fare",
+      "pages": 1,
+      "chunks": 9,
+      "ocr_pages": 0
+    },
+    {
+      "source_id": "vna-cabin-faq",
+      "pages": 1,
+      "chunks": 11,
+      "ocr_pages": 0
+    },
+    {
+      "source_id": "vna-carriage-full-terms",
+      "pages": 1,
+      "chunks": 100,
+      "ocr_pages": 0
+    },
+    {
+      "source_id": "vn-animal-quarantine-67",
+      "pages": 128,
+      "chunks": 324,
+      "ocr_pages": 0
+    },
+    {
+      "source_id": "kr-plant",
+      "pages": 1,
+      "chunks": 6,
+      "ocr_pages": 0
+    },
+    {
+      "source_id": "kr-declare",
+      "pages": 1,
+      "chunks": 6,
+      "ocr_pages": 0
+    },
+    {
+      "source_id": "cn-customs",
+      "pages": 1,
+      "chunks": 8,
+      "ocr_pages": 0
+    },
+    {
+      "source_id": "cn-declare",
+      "pages": 1,
+      "chunks": 1,
+      "ocr_pages": 0
+    },
+    {
+      "source_id": "th-med",
+      "pages": 1,
+      "chunks": 11,
+      "ocr_pages": 0
+    },
+    {
+      "source_id": "th-fda",
+      "pages": 1,
+      "chunks": 15,
+      "ocr_pages": 0
+    },
+    {
+      "source_id": "th-cnx",
+      "pages": 1,
+      "chunks": 2,
+      "ocr_pages": 0
+    },
+    {
+      "source_id": "th-arrival",
+      "pages": 1,
+      "chunks": 2,
+      "ocr_pages": 0
+    },
+    {
+      "source_id": "tw-plants",
+      "pages": 1,
+      "chunks": 1,
+      "ocr_pages": 0
+    },
+    {
+      "source_id": "tw-customs",
+      "pages": 1,
+      "chunks": 20,
+      "ocr_pages": 0
+    },
+    {
+      "source_id": "sg-guide",
+      "pages": 1,
+      "chunks": 5,
+      "ocr_pages": 0
+    },
+    {
+      "source_id": "sg-controlled-items",
+      "pages": 1,
+      "chunks": 7,
+      "ocr_pages": 0
+    },
+    {
+      "source_id": "sg-food",
+      "pages": 1,
+      "chunks": 10,
+      "ocr_pages": 0
+    },
+    {
+      "source_id": "my-customs",
+      "pages": 1,
+      "chunks": 19,
+      "ocr_pages": 0
+    },
+    {
+      "source_id": "jp-customs",
+      "pages": 1,
+      "chunks": 14,
+      "ocr_pages": 0
+    },
+    {
+      "source_id": "hk-customs",
+      "pages": 1,
+      "chunks": 1,
+      "ocr_pages": 0
+    },
+    {
+      "source_id": "hk-faq",
+      "pages": 1,
+      "chunks": 7,
+      "ocr_pages": 0
+    },
+    {
+      "source_id": "kh-guide",
+      "pages": 120,
+      "chunks": 266,
+      "ocr_pages": 0
+    },
+    {
+      "source_id": "ph-meat",
+      "pages": 1,
+      "chunks": 3,
+      "ocr_pages": 0
+    },
+    {
+      "source_id": "ph-entry",
+      "pages": 1,
+      "chunks": 8,
+      "ocr_pages": 0
+    },
+    {
+      "source_id": "ph-products",
+      "pages": 1,
+      "chunks": 8,
+      "ocr_pages": 0
+    },
+    {
+      "source_id": "in-customs",
+      "pages": 62,
+      "chunks": 77,
+      "ocr_pages": 0
+    },
+    {
+      "source_id": "id-customs",
+      "pages": 1,
+      "chunks": 18,
+      "ocr_pages": 0
+    },
+    {
+      "source_id": "ae-limits",
+      "pages": 1,
+      "chunks": 7,
+      "ocr_pages": 0
+    },
+    {
+      "source_id": "la-customs",
+      "pages": 1,
+      "chunks": 4,
+      "ocr_pages": 0
+    },
+    {
+      "source_id": "qa-customs",
+      "pages": 1,
+      "chunks": 3,
+      "ocr_pages": 0
+    },
+    {
+      "source_id": "mo-personal-goods",
+      "pages": 1,
+      "chunks": 2,
+      "ocr_pages": 0
+    },
+    {
+      "source_id": "tr-baggage",
+      "pages": 1,
+      "chunks": 17,
+      "ocr_pages": 0
+    },
+    {
+      "source_id": "kz-goods",
+      "pages": 1,
+      "chunks": 4,
+      "ocr_pages": 0
+    },
+    {
+      "source_id": "kz-allowance",
+      "pages": 1,
+      "chunks": 2,
+      "ocr_pages": 0
+    },
+    {
+      "source_id": "mm-airport",
+      "pages": 1,
+      "chunks": 23,
+      "ocr_pages": 0
+    },
+    {
+      "source_id": "uz-guide",
+      "pages": 1,
+      "chunks": 5,
+      "ocr_pages": 0
+    },
+    {
+      "source_id": "lk-customs",
+      "pages": 1,
+      "chunks": 13,
+      "ocr_pages": 0
+    },
+    {
+      "source_id": "bn-customs",
+      "pages": 1,
+      "chunks": 8,
+      "ocr_pages": 0
+    },
+    {
+      "source_id": "tm-customs",
+      "pages": 1,
+      "chunks": 22,
+      "ocr_pages": 0
+    },
+    {
+      "source_id": "il-guide-text",
+      "pages": 1,
+      "chunks": 5,
+      "ocr_pages": 0
+    },
+    {
+      "source_id": "eaeu-allowance",
+      "pages": 3,
+      "chunks": 7,
+      "ocr_pages": 0
+    },
+    {
+      "source_id": "ru-airport",
+      "pages": 24,
+      "chunks": 50,
+      "ocr_pages": 0
+    },
+    {
+      "source_id": "eu-food",
+      "pages": 1,
+      "chunks": 10,
+      "ocr_pages": 0
+    },
+    {
+      "source_id": "eu-duty",
+      "pages": 1,
+      "chunks": 18,
+      "ocr_pages": 0
+    },
+    {
+      "source_id": "eu-plant",
+      "pages": 1,
+      "chunks": 10,
+      "ocr_pages": 0
+    },
+    {
+      "source_id": "eu-sec",
+      "pages": 1,
+      "chunks": 7,
+      "ocr_pages": 0
+    },
+    {
+      "source_id": "de-customs",
+      "pages": 2,
+      "chunks": 5,
+      "ocr_pages": 0
+    },
+    {
+      "source_id": "fr-food",
+      "pages": 1,
+      "chunks": 9,
+      "ocr_pages": 0
+    },
+    {
+      "source_id": "dk-customs",
+      "pages": 1,
+      "chunks": 17,
+      "ocr_pages": 0
+    },
+    {
+      "source_id": "nl-food",
+      "pages": 1,
+      "chunks": 6,
+      "ocr_pages": 0
+    },
+    {
+      "source_id": "it-charter",
+      "pages": 49,
+      "chunks": 78,
+      "ocr_pages": 0
+    },
+    {
+      "source_id": "gb-food",
+      "pages": 1,
+      "chunks": 5,
+      "ocr_pages": 0
+    },
+    {
+      "source_id": "gb-duty",
+      "pages": 1,
+      "chunks": 13,
+      "ocr_pages": 0
+    },
+    {
+      "source_id": "us-food",
+      "pages": 1,
+      "chunks": 5,
+      "ocr_pages": 0
+    },
+    {
+      "source_id": "us-fruit",
+      "pages": 1,
+      "chunks": 7,
+      "ocr_pages": 0
+    },
+    {
+      "source_id": "mn-goods",
+      "pages": 1,
+      "chunks": 6,
+      "ocr_pages": 0
+    },
+    {
+      "source_id": "mn-law",
+      "pages": 1,
+      "chunks": 17,
+      "ocr_pages": 0
+    },
+    {
+      "source_id": "kr-kto",
+      "pages": 1,
+      "chunks": 18,
+      "ocr_pages": 0
+    },
+    {
+      "source_id": "kr-ktoq",
+      "pages": 1,
+      "chunks": 12,
+      "ocr_pages": 0
+    },
+    {
+      "source_id": "ae-medicine-service",
+      "pages": 1,
+      "chunks": 11,
+      "ocr_pages": 0
     }
   ]
 }

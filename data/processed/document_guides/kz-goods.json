@@ -1,0 +1,43 @@
+{
+  "version": "1.0.0",
+  "model": "deepseek/deepseek-v4-flash",
+  "source_id": "kz-goods",
+  "source_sha256": "759f4508e4cccc0b5fe91d98e992edb3d8ed86b23b69598aaef6ccb99cc1044a",
+  "chunks_sha256": "7cc2712ddfbf00ddb014e0cffb7e5d40bca66cdaa9164982478137e247afaf8d",
+  "summary": "Tài liệu hướng dẫn thủ tục nhập khẩu hàng dùng cá nhân vào Kazakhstan, thuộc thẩm quyền của Chính phủ Kazakhstan và Liên minh Kinh tế Á-Âu. Nội dung bao gồm định nghĩa hàng dùng cá nhân, các quy định về miễn thuế và hạn mức nhập khẩu theo phương thức vận chuyển, cũng như xử lý khi vượt quá hạn mức. Cần lưu ý phân biệt giữa hàng miễn thuế và hàng phải chịu thuế, đồng thời tuân thủ các giới hạn về giá trị, trọng lượng và số lượng để tránh bị coi là hàng thương mại.",
+  "outline": [
+    {
+      "section_id": "kz-goods-s001",
+      "title": "Thủ tục nhập khẩu hàng dùng cá nhân",
+      "anchor": "Goods for personal use are items intended for personal, family, or household needs",
+      "page_start": 1,
+      "page_end": 1,
+      "chunk_start": 0,
+      "chunk_end": 0,
+      "first_chunk_id": "kz-goods-p01-c000-16cc821e",
+      "last_chunk_id": "kz-goods-p01-c000-16cc821e"
+    },
+    {
+      "section_id": "kz-goods-s002",
+      "title": "Hạn mức miễn thuế và thuế suất",
+      "anchor": "According to the current legislation, individuals may import goods for personal use by air transport",
+      "page_start": 1,
+      "page_end": 1,
+      "chunk_start": 1,
+      "chunk_end": 1,
+      "first_chunk_id": "kz-goods-p01-c001-bf24ffa7",
+      "last_chunk_id": "kz-goods-p01-c001-bf24ffa7"
+    },
+    {
+      "section_id": "kz-goods-s003",
+      "title": "Thủ tục hải quan và khuyến nghị",
+      "anchor": "In other words, when importing goods into Kazakhstan, it is important to comply with the established limits",
+      "page_start": 1,
+      "page_end": 1,
+      "chunk_start": 2,
+      "chunk_end": 3,
+      "first_chunk_id": "kz-goods-p01-c002-0b126494",
+      "last_chunk_id": "kz-goods-p01-c003-4f1ade73"
+    }
+  ]
+}

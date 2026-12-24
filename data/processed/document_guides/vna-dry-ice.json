@@ -1,0 +1,21 @@
+{
+  "version": "1.0.0",
+  "model": "deepseek/deepseek-v4-flash",
+  "source_id": "vna-dry-ice",
+  "source_sha256": "8253ef38fd9e8a7d9238ae0a66d71737f3abd3ca1e4bd8c896fe5eb143de86c6",
+  "chunks_sha256": "6c5f33f353b3d3cebf8c6e25b1b884425043fedd246d1a63928e385800d869cd",
+  "summary": "Tài liệu của Vietnam Airlines quy định về việc vận chuyển đá khô và chất kết dính trong hành lý. Nội dung bao gồm giới hạn khối lượng, điều kiện đóng gói và yêu cầu ghi nhãn đối với đá khô dùng để bảo quản hàng dễ hỏng. Chất kết dính không nguy hiểm được vận chuyển tự do. Tài liệu không đề cập đến các quy định chi tiết khác ngoài hai loại vật phẩm này.",
+  "outline": [
+    {
+      "section_id": "vna-dry-ice-s001",
+      "title": "Đá khô / Chất kết dính",
+      "anchor": "Hành khách liên hệ Vietnam Airlines để được chấp nhận vận chuyển đá khô",
+      "page_start": 1,
+      "page_end": 1,
+      "chunk_start": 0,
+      "chunk_end": 1,
+      "first_chunk_id": "vna-dry-ice-p01-c000-f3f60fa1",
+      "last_chunk_id": "vna-dry-ice-p01-c001-ac9c1336"
+    }
+  ]
+}

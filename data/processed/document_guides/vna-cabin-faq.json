@@ -1,0 +1,65 @@
+{
+  "version": "1.0.0",
+  "model": "deepseek/deepseek-v4-flash",
+  "source_id": "vna-cabin-faq",
+  "source_sha256": "5ee205904a97ba8863fd7da9615806f3f1258d2f1cc2c0c0ee09bac916f2ea34",
+  "chunks_sha256": "c45af6c03d563337a33f08dca23ce94aee6837a7bd79e681e42fa605a2d0ca6f",
+  "summary": "Tài liệu của Vietnam Airlines giải thích tiêu chuẩn hành lý xách tay miễn cước, bao gồm quy định về số kiện, trọng lượng, kích thước cho từng hạng vé và thời điểm xuất vé. Nội dung cũng đề cập đến các vật phẩm đặc biệt như chất lỏng, đồ uống có cồn, trái cây có mùi, và danh sách vật dụng bị cấm hoặc hạn chế. Cần phân biệt giữa quy định chung và các ngoại lệ chi tiết cho từng trường hợp cụ thể.",
+  "outline": [
+    {
+      "section_id": "vna-cabin-faq-s001",
+      "title": "1. Hành lý xách tay miễn cước cho trẻ em dưới 2 tuổi / 2. Hành lý xách tay miễn cước cho hành khách từ 2 tuổi trở lên",
+      "anchor": "Hành lý xách tay cho trẻ em dưới 2 tuổi",
+      "page_start": 1,
+      "page_end": 1,
+      "chunk_start": 0,
+      "chunk_end": 2,
+      "first_chunk_id": "vna-cabin-faq-p01-c000-e16519a2",
+      "last_chunk_id": "vna-cabin-faq-p01-c002-566f554d"
+    },
+    {
+      "section_id": "vna-cabin-faq-s002",
+      "title": "Câu hỏi thường gặp: Tiêu chuẩn hành lý cho trẻ em dưới 2 tuổi / Câu hỏi thường gặp: Vật phẩm có mùi (sầu riêng, nước mắm)",
+      "anchor": "Tiêu chuẩn hành lý miễn cước cho trẻ em dưới 2 tuổi",
+      "page_start": 1,
+      "page_end": 1,
+      "chunk_start": 3,
+      "chunk_end": 4,
+      "first_chunk_id": "vna-cabin-faq-p01-c003-df4a88e3",
+      "last_chunk_id": "vna-cabin-faq-p01-c004-d1cc9aeb"
+    },
+    {
+      "section_id": "vna-cabin-faq-s003",
+      "title": "Câu hỏi thường gặp: Quy định về chất lỏng trong hành lý xách tay / Câu hỏi thường gặp: Thiết bị điện tử cầm tay / Câu hỏi thường gặp: Số kiện hành lý xách tay",
+      "anchor": "Mỗi hành khách mang tối đa không quá 01 lít chất lỏng",
+      "page_start": 1,
+      "page_end": 1,
+      "chunk_start": 5,
+      "chunk_end": 6,
+      "first_chunk_id": "vna-cabin-faq-p01-c005-98a5077e",
+      "last_chunk_id": "vna-cabin-faq-p01-c006-9ddfd225"
+    },
+    {
+      "section_id": "vna-cabin-faq-s004",
+      "title": "Câu hỏi thường gặp: Vật dụng bị cấm mang trong hành lý xách tay nhưng được ký gửi",
+      "anchor": "Các vật sắc nhọn, vũ khí hoặc vật phẩm có hình dáng tương tự vũ khí thật",
+      "page_start": 1,
+      "page_end": 1,
+      "chunk_start": 7,
+      "chunk_end": 7,
+      "first_chunk_id": "vna-cabin-faq-p01-c007-02cc882e",
+      "last_chunk_id": "vna-cabin-faq-p01-c007-02cc882e"
+    },
+    {
+      "section_id": "vna-cabin-faq-s005",
+      "title": "Câu hỏi thường gặp: Vật dụng bị cấm mang theo khi đi máy bay / Câu hỏi thường gặp: Đồ uống có cồn",
+      "anchor": "Các loại chất nổ và vật phẩm chứa chất nổ",
+      "page_start": 1,
+      "page_end": 1,
+      "chunk_start": 8,
+      "chunk_end": 10,
+      "first_chunk_id": "vna-cabin-faq-p01-c008-5cc0d56a",
+      "last_chunk_id": "vna-cabin-faq-p01-c010-894e97b0"
+    }
+  ]
+}

@@ -1,0 +1,208 @@
+{
+  "version": "1.0.0",
+  "model": "deepseek/deepseek-v4-flash",
+  "source_id": "vn-customs-nd-134-duty-free",
+  "source_sha256": "47e450b98a4f3d169a7e63abd3a2ea7a470f872a8e08b5fd1c03cb0eb9fefc53",
+  "chunks_sha256": "99179e303e2e1040e76b637e1785a9bbac2cea645368315b40fe87700cd1e317",
+  "summary": "Nghị định 134/2016/NĐ-CP quy định chi tiết thi hành Luật thuế xuất khẩu, thuế nhập khẩu, bao gồm miễn thuế đối với hành lý của người xuất nhập cảnh. Tài liệu nêu rõ định mức miễn thuế cho rượu, thuốc lá, đồ dùng cá nhân và vật phẩm khác, cùng các ngoại lệ cho một số đối tượng như phi công, thuyền viên. Cần phân biệt giữa quy định miễn thuế hành lý (Điều 6) và các điều khoản về tài sản di chuyển, quà biếu tặng. Không đưa ra kết luận hay lời khuyên cho hành khách.",
+  "outline": [
+    {
+      "section_id": "vn-customs-nd-134-duty-free-s001",
+      "title": "Chương I - Quy định chung (Điều 1 Phạm vi điều chỉnh, đối tượng áp dụng)",
+      "anchor": "Nghị định này quy định về đối tượng chịu thuế",
+      "page_start": 1,
+      "page_end": 1,
+      "chunk_start": 1,
+      "chunk_end": 1,
+      "first_chunk_id": "vn-customs-nd-134-duty-free-p01-c001-dbdacd7e",
+      "last_chunk_id": "vn-customs-nd-134-duty-free-p01-c001-dbdacd7e"
+    },
+    {
+      "section_id": "vn-customs-nd-134-duty-free-s002",
+      "title": "Điều 6 - Miễn thuế hành lý người nhập cảnh (rượu, thuốc lá, đồ dùng cá nhân)",
+      "anchor": "Người nhập cảnh bằng hộ chiếu hoặc giấy tờ thay hộ chiếu",
+      "page_start": 1,
+      "page_end": 1,
+      "chunk_start": 2,
+      "chunk_end": 2,
+      "first_chunk_id": "vn-customs-nd-134-duty-free-p01-c002-816fd3dd",
+      "last_chunk_id": "vn-customs-nd-134-duty-free-p01-c002-816fd3dd"
+    },
+    {
+      "section_id": "vn-customs-nd-134-duty-free-s003",
+      "title": "Điều 6 - Vật phẩm khác và ngoại lệ cho người điều khiển phương tiện",
+      "anchor": "Các vật phẩm khác ngoài hàng hóa quy định tại các điểm a, b, và c",
+      "page_start": 1,
+      "page_end": 1,
+      "chunk_start": 3,
+      "chunk_end": 3,
+      "first_chunk_id": "vn-customs-nd-134-duty-free-p01-c003-53101066",
+      "last_chunk_id": "vn-customs-nd-134-duty-free-p01-c003-53101066"
+    },
+    {
+      "section_id": "vn-customs-nd-134-duty-free-s004",
+      "title": "Điều 6 - Miễn thuế hành lý người xuất cảnh và hồ sơ thủ tục",
+      "anchor": "Người xuất cảnh bằng hộ chiếu hoặc giấy tờ thay hộ chiếu",
+      "page_start": 1,
+      "page_end": 1,
+      "chunk_start": 4,
+      "chunk_end": 4,
+      "first_chunk_id": "vn-customs-nd-134-duty-free-p01-c004-390a30b2",
+      "last_chunk_id": "vn-customs-nd-134-duty-free-p01-c004-390a30b2"
+    },
+    {
+      "section_id": "vn-customs-nd-134-duty-free-s005",
+      "title": "Điều 7 - Miễn thuế tài sản di chuyển (đối tượng và định mức)",
+      "anchor": "Tổ chức, cá nhân có tài sản di chuyển theo quy định tại khoản 20 Điều 4",
+      "page_start": 1,
+      "page_end": 1,
+      "chunk_start": 5,
+      "chunk_end": 5,
+      "first_chunk_id": "vn-customs-nd-134-duty-free-p01-c005-1257819f",
+      "last_chunk_id": "vn-customs-nd-134-duty-free-p01-c005-1257819f"
+    },
+    {
+      "section_id": "vn-customs-nd-134-duty-free-s006",
+      "title": "Điều 7 - Hồ sơ miễn thuế tài sản di chuyển",
+      "anchor": "Giấy phép lao động hoặc văn bản có giá trị tương đương",
+      "page_start": 1,
+      "page_end": 1,
+      "chunk_start": 6,
+      "chunk_end": 6,
+      "first_chunk_id": "vn-customs-nd-134-duty-free-p01-c006-0d950b31",
+      "last_chunk_id": "vn-customs-nd-134-duty-free-p01-c006-0d950b31"
+    },
+    {
+      "section_id": "vn-customs-nd-134-duty-free-s007",
+      "title": "Điều 7 - Hồ sơ miễn thuế (tiếp) và thủ tục",
+      "anchor": "Sổ hộ khẩu thường trú do cơ quan Công an cấp",
+      "page_start": 1,
+      "page_end": 1,
+      "chunk_start": 7,
+      "chunk_end": 7,
+      "first_chunk_id": "vn-customs-nd-134-duty-free-p01-c007-fdc6ebcf",
+      "last_chunk_id": "vn-customs-nd-134-duty-free-p01-c007-fdc6ebcf"
+    },
+    {
+      "section_id": "vn-customs-nd-134-duty-free-s008",
+      "title": "Điều 8 - Miễn thuế quà biếu tặng (đối tượng và định mức cho tổ chức, cá nhân)",
+      "anchor": "Quà biếu, quà tặng được miễn thuế theo quy định tại khoản 2 Điều 16",
+      "page_start": 1,
+      "page_end": 1,
+      "chunk_start": 8,
+      "chunk_end": 8,
+      "first_chunk_id": "vn-customs-nd-134-duty-free-p01-c008-efac7c4f",
+      "last_chunk_id": "vn-customs-nd-134-duty-free-p01-c008-efac7c4f"
+    },
+    {
+      "section_id": "vn-customs-nd-134-duty-free-s009",
+      "title": "Điều 8 - Định mức miễn thuế quà biếu tặng (tiếp) và hồ sơ",
+      "anchor": "Quà biếu, quà tặng của tổ chức, cá nhân nước ngoài cho cơ quan, tổ chức Việt Nam",
+      "page_start": 1,
+      "page_end": 1,
+      "chunk_start": 9,
+      "chunk_end": 9,
+      "first_chunk_id": "vn-customs-nd-134-duty-free-p01-c009-b6cc2701",
+      "last_chunk_id": "vn-customs-nd-134-duty-free-p01-c009-b6cc2701"
+    },
+    {
+      "section_id": "vn-customs-nd-134-duty-free-s010",
+      "title": "Điều 8 - Hồ sơ miễn thuế quà biếu tặng (tiếp)",
+      "anchor": "Người nhận quà tặng là cá nhân có trách nhiệm kê khai chính xác",
+      "page_start": 1,
+      "page_end": 1,
+      "chunk_start": 10,
+      "chunk_end": 10,
+      "first_chunk_id": "vn-customs-nd-134-duty-free-p01-c010-7f31a9b2",
+      "last_chunk_id": "vn-customs-nd-134-duty-free-p01-c010-7f31a9b2"
+    },
+    {
+      "section_id": "vn-customs-nd-134-duty-free-s011",
+      "title": "Điều 29 - Miễn thuế hàng hóa theo điều ước quốc tế, chuyển phát nhanh, trị giá tối thiểu",
+      "anchor": "Hàng hóa xuất khẩu, nhập khẩu được miễn thuế xuất khẩu, thuế nhập khẩu theo điều ước quốc tế",
+      "page_start": 1,
+      "page_end": 1,
+      "chunk_start": 11,
+      "chunk_end": 11,
+      "first_chunk_id": "vn-customs-nd-134-duty-free-p01-c011-d4727c75",
+      "last_chunk_id": "vn-customs-nd-134-duty-free-p01-c011-d4727c75"
+    },
+    {
+      "section_id": "vn-customs-nd-134-duty-free-s012",
+      "title": "Điều 29 - Miễn thuế hàng hóa trị giá tối thiểu và hồ sơ",
+      "anchor": "Hàng hóa có tổng trị giá hải quan dưới 500.000 đồng Việt Nam",
+      "page_start": 1,
+      "page_end": 1,
+      "chunk_start": 12,
+      "chunk_end": 12,
+      "first_chunk_id": "vn-customs-nd-134-duty-free-p01-c012-b684c85e",
+      "last_chunk_id": "vn-customs-nd-134-duty-free-p01-c012-b684c85e"
+    },
+    {
+      "section_id": "vn-customs-nd-134-duty-free-s013",
+      "title": "Điều 31 - Hồ sơ, thủ tục miễn thuế khi làm thủ tục hải quan (chứng từ bổ sung)",
+      "anchor": "Hồ sơ miễn thuế là hồ sơ hải quan theo quy định tại Luật hải quan",
+      "page_start": 1,
+      "page_end": 1,
+      "chunk_start": 13,
+      "chunk_end": 13,
+      "first_chunk_id": "vn-customs-nd-134-duty-free-p01-c013-fd417ae8",
+      "last_chunk_id": "vn-customs-nd-134-duty-free-p01-c013-fd417ae8"
+    },
+    {
+      "section_id": "vn-customs-nd-134-duty-free-s014",
+      "title": "Điều 31 - Chứng từ bổ sung (tiếp) và thủ tục miễn thuế",
+      "anchor": "Hợp đồng cho thuê tài chính trong trường hợp cho thuê tài chính nhập khẩu hàng hóa",
+      "page_start": 1,
+      "page_end": 1,
+      "chunk_start": 14,
+      "chunk_end": 14,
+      "first_chunk_id": "vn-customs-nd-134-duty-free-p01-c014-c1452621",
+      "last_chunk_id": "vn-customs-nd-134-duty-free-p01-c014-c1452621"
+    },
+    {
+      "section_id": "vn-customs-nd-134-duty-free-s015",
+      "title": "Điều 31 - Thủ tục miễn thuế (tiếp) và xử lý Danh mục miễn thuế",
+      "anchor": "Trường hợp thông báo Danh mục miễn thuế thông qua Hệ thống xử lý dữ liệu điện tử",
+      "page_start": 1,
+      "page_end": 1,
+      "chunk_start": 15,
+      "chunk_end": 15,
+      "first_chunk_id": "vn-customs-nd-134-duty-free-p01-c015-d89bbf44",
+      "last_chunk_id": "vn-customs-nd-134-duty-free-p01-c015-d89bbf44"
+    },
+    {
+      "section_id": "vn-customs-nd-134-duty-free-s016",
+      "title": "Điều 31 - Thủ tục miễn thuế hàng hóa vượt định mức",
+      "anchor": "Thủ tục miễn thuế đối với hàng hóa vượt định mức miễn thuế của tổ chức",
+      "page_start": 1,
+      "page_end": 1,
+      "chunk_start": 16,
+      "chunk_end": 16,
+      "first_chunk_id": "vn-customs-nd-134-duty-free-p01-c016-1416f8f0",
+      "last_chunk_id": "vn-customs-nd-134-duty-free-p01-c016-1416f8f0"
+    },
+    {
+      "section_id": "vn-customs-nd-134-duty-free-s017",
+      "title": "Điều 31 - Thủ tục miễn thuế vượt định mức (tiếp)",
+      "anchor": "Trường hợp hồ sơ đề nghị miễn thuế chưa đầy đủ, trong thời hạn tối đa 05 ngày làm việc",
+      "page_start": 1,
+      "page_end": 1,
+      "chunk_start": 17,
+      "chunk_end": 17,
+      "first_chunk_id": "vn-customs-nd-134-duty-free-p01-c017-d6d5f370",
+      "last_chunk_id": "vn-customs-nd-134-duty-free-p01-c017-d6d5f370"
+    },
+    {
+      "section_id": "vn-customs-nd-134-duty-free-s018",
+      "title": "Điều 38 - Hiệu lực thi hành",
+      "anchor": "Nghị định này có hiệu lực thi hành từ ngày 01 tháng 9 năm 2016",
+      "page_start": 1,
+      "page_end": 1,
+      "chunk_start": 18,
+      "chunk_end": 18,
+      "first_chunk_id": "vn-customs-nd-134-duty-free-p01-c018-46a8fb06",
+      "last_chunk_id": "vn-customs-nd-134-duty-free-p01-c018-46a8fb06"
+    }
+  ]
+}

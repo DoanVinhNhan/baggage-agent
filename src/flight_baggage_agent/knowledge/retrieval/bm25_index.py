@@ -6,12 +6,21 @@ import hashlib
 import json
 import math
 from collections import Counter
+from collections.abc import Iterable
 from pathlib import Path
 
 from flight_baggage_agent.knowledge.metadata.schema import DocumentChunk
 from flight_baggage_agent.knowledge.ontology.normalizer_vi import tokenize_bilingual
 
 BM25_INDEX_VERSION = "0.1.0"
+
+
+def entry_hash(key, text):
+    return hashlib.sha256((key + "\0" + text).encode()).digest()
+
+
+def content_hash(items):
+    return hashlib.sha256(b"".join(entry_hash(k, text) for k, text in items)).hexdigest()
 
 
 class BM25Index:
@@ -41,17 +50,21 @@ class BM25Index:
 
     @classmethod
     def build(cls, chunks: list[DocumentChunk]) -> BM25Index:
+        return cls.build_texts((c.chunk_id, c.text) for c in chunks)
+
+    @classmethod
+    def build_texts(cls, items: Iterable[tuple[str, str]]) -> BM25Index:
         chunk_ids: list[str] = []
         doc_freqs: Counter[str] = Counter()
         term_freqs: list[dict[str, int]] = []
         doc_lengths: list[int] = []
         digest = hashlib.sha256()
 
-        for chunk in chunks:
-            digest.update(chunk.chunk_id.encode("utf-8"))
-            tokens = tokenize_bilingual(chunk.text)
+        for key, text in items:
+            digest.update(entry_hash(key, text))
+            tokens = tokenize_bilingual(text)
             tf = Counter(tokens)
-            chunk_ids.append(chunk.chunk_id)
+            chunk_ids.append(key)
             term_freqs.append(dict(tf))
             doc_lengths.append(len(tokens))
             for term in tf:

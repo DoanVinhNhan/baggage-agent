@@ -250,6 +250,2620 @@
       "acquisition_method": "browser_print_to_pdf_register",
       "portal_url": "https://www.vietjetair.com/vi/pages/dieu-le-van-chuyen-635b5a86d5d5904bb6bf0c3f",
       "target_subdir": "data/raw/airlines/vj"
+    },
+    {
+      "source_id": "vna-food-and-drinks",
+      "title": "Thực phẩm, đồ uống và hàng có mùi",
+      "publisher": "Vietnam Airlines",
+      "doc_category": "airline_policy",
+      "authority_tier": 2,
+      "version": "snapshot-2026-12-23",
+      "language": "vi",
+      "review_interval_days": 30,
+      "usage_rights": "public",
+      "countries": [
+        "VN",
+        "INTL"
+      ],
+      "airports": [],
+      "carriers": [
+        "VN"
+      ],
+      "baggage_scope": "both",
+      "route_types": [
+        "domestic",
+        "international",
+        "transit"
+      ],
+      "acquisition_method": "direct_fetch",
+      "direct_url": "https://www.vietnamairlines.com/lk/vi/travel-information/baggage/restricted-baggage/food-and-drinks",
+      "portal_url": "https://www.vietnamairlines.com/lk/vi/travel-information/baggage/restricted-baggage/food-and-drinks",
+      "target_subdir": "data/raw/collection/policy/vna"
+    },
+    {
+      "source_id": "vna-medicine-cosmetics-aerosols",
+      "title": "Mỹ phẩm, thuốc và bình xịt",
+      "publisher": "Vietnam Airlines",
+      "doc_category": "airline_policy",
+      "authority_tier": 2,
+      "version": "snapshot-2026-12-23",
+      "language": "vi",
+      "review_interval_days": 30,
+      "usage_rights": "public",
+      "countries": [
+        "VN",
+        "INTL"
+      ],
+      "airports": [],
+      "carriers": [
+        "VN"
+      ],
+      "baggage_scope": "both",
+      "route_types": [
+        "domestic",
+        "international",
+        "transit"
+      ],
+      "acquisition_method": "direct_fetch",
+      "direct_url": "https://www.vietnamairlines.com/vn/vi/travel-information/baggage/restricted-baggage/medical-drugs-make-up-aerosol",
+      "portal_url": "https://www.vietnamairlines.com/vn/vi/travel-information/baggage/restricted-baggage/medical-drugs-make-up-aerosol",
+      "target_subdir": "data/raw/collection/policy/vna"
+    },
+    {
+      "source_id": "vna-liquids",
+      "title": "Chất lỏng, gel và thuốc dạng lỏng",
+      "publisher": "Vietnam Airlines",
+      "doc_category": "airline_policy",
+      "authority_tier": 2,
+      "version": "snapshot-2026-12-23",
+      "language": "vi",
+      "review_interval_days": 30,
+      "usage_rights": "public",
+      "countries": [
+        "VN",
+        "INTL"
+      ],
+      "airports": [],
+      "carriers": [
+        "VN"
+      ],
+      "baggage_scope": "both",
+      "route_types": [
+        "domestic",
+        "international",
+        "transit"
+      ],
+      "acquisition_method": "direct_fetch",
+      "direct_url": "https://www.vietnamairlines.com/au/vi/travel-information/baggage/restricted-baggage/Liquids",
+      "portal_url": "https://www.vietnamairlines.com/au/vi/travel-information/baggage/restricted-baggage/Liquids",
+      "target_subdir": "data/raw/collection/policy/vna"
+    },
+    {
+      "source_id": "vna-dry-ice",
+      "title": "Đá khô bảo quản hàng dễ hỏng",
+      "publisher": "Vietnam Airlines",
+      "doc_category": "airline_policy",
+      "authority_tier": 2,
+      "version": "snapshot-2026-12-23",
+      "language": "vi",
+      "review_interval_days": 30,
+      "usage_rights": "public",
+      "countries": [
+        "VN",
+        "INTL"
+      ],
+      "airports": [],
+      "carriers": [
+        "VN"
+      ],
+      "baggage_scope": "both",
+      "route_types": [
+        "domestic",
+        "international",
+        "transit"
+      ],
+      "acquisition_method": "direct_fetch",
+      "direct_url": "https://www.vietnamairlines.com/vn/vi/travel-information/baggage/restricted-baggage/dry-ice-sticky-substances",
+      "portal_url": "https://www.vietnamairlines.com/vn/vi/travel-information/baggage/restricted-baggage/dry-ice-sticky-substances",
+      "target_subdir": "data/raw/collection/policy/vna"
+    },
+    {
+      "source_id": "vn-han-baggage-guide",
+      "title": "Hướng dẫn hành lý tại Nội Bài",
+      "publisher": "Cảng HKQT Nội Bài",
+      "doc_category": "airport_customs",
+      "authority_tier": 4,
+      "version": "snapshot-2026-12-23",
+      "language": "vi",
+      "review_interval_days": 30,
+      "usage_rights": "public",
+      "countries": [
+        "VN"
+      ],
+      "airports": [
+        "HAN"
+      ],
+      "carriers": [],
+      "baggage_scope": "both",
+      "route_types": [
+        "domestic",
+        "international",
+        "transit"
+      ],
+      "acquisition_method": "manual",
+      "direct_url": null,
+      "portal_url": "https://noibaiairport.vn/vi/guide/baggage",
+      "target_subdir": "data/raw/collection/policy/vn-border"
+    },
+    {
+      "source_id": "vna-lithium-batteries",
+      "title": "Pin lithium",
+      "publisher": "Vietnam Airlines",
+      "doc_category": "airline_policy",
+      "authority_tier": 2,
+      "version": "snapshot-2026-12-23",
+      "language": "vi",
+      "review_interval_days": 30,
+      "usage_rights": "public",
+      "countries": [
+        "VN",
+        "INTL"
+      ],
+      "airports": [],
+      "carriers": [
+        "VN"
+      ],
+      "baggage_scope": "both",
+      "route_types": [
+        "domestic",
+        "international",
+        "transit"
+      ],
+      "acquisition_method": "direct_fetch",
+      "direct_url": "https://www.vietnamairlines.com/hk/vi/travel-information/baggage/restricted-baggage/pin-lithium",
+      "portal_url": "https://www.vietnamairlines.com/hk/vi/travel-information/baggage/restricted-baggage/pin-lithium",
+      "target_subdir": "data/raw/collection/policy/vna"
+    },
+    {
+      "source_id": "vna-portable-electronic-devices",
+      "title": "Thiết bị điện tử cầm tay",
+      "publisher": "Vietnam Airlines",
+      "doc_category": "airline_policy",
+      "authority_tier": 2,
+      "version": "snapshot-2026-12-23",
+      "language": "vi",
+      "review_interval_days": 30,
+      "usage_rights": "public",
+      "countries": [
+        "VN",
+        "INTL"
+      ],
+      "airports": [],
+      "carriers": [
+        "VN"
+      ],
+      "baggage_scope": "both",
+      "route_types": [
+        "domestic",
+        "international",
+        "transit"
+      ],
+      "acquisition_method": "direct_fetch",
+      "direct_url": "https://www.vietnamairlines.com/vn/vi/travel-information/baggage/restricted-baggage/portable-electronic-devices",
+      "portal_url": "https://www.vietnamairlines.com/vn/vi/travel-information/baggage/restricted-baggage/portable-electronic-devices",
+      "target_subdir": "data/raw/collection/policy/vna"
+    },
+    {
+      "source_id": "vna-smart-luggage",
+      "title": "Vali thông minh",
+      "publisher": "Vietnam Airlines",
+      "doc_category": "airline_policy",
+      "authority_tier": 2,
+      "version": "snapshot-2026-12-23",
+      "language": "vi",
+      "review_interval_days": 30,
+      "usage_rights": "public",
+      "countries": [
+        "VN",
+        "INTL"
+      ],
+      "airports": [],
+      "carriers": [
+        "VN"
+      ],
+      "baggage_scope": "both",
+      "route_types": [
+        "domestic",
+        "international",
+        "transit"
+      ],
+      "acquisition_method": "direct_fetch",
+      "direct_url": "https://www.vietnamairlines.com/sg/vi/travel-information/baggage/restricted-baggage/smart-luggage",
+      "portal_url": "https://www.vietnamairlines.com/sg/vi/travel-information/baggage/restricted-baggage/smart-luggage",
+      "target_subdir": "data/raw/collection/policy/vna"
+    },
+    {
+      "source_id": "vj-power-banks",
+      "title": "Sạc dự phòng trên chuyến bay Vietjet",
+      "publisher": "Vietjet Air",
+      "doc_category": "airline_policy",
+      "authority_tier": 2,
+      "version": "snapshot-2026-12-23",
+      "language": "vi",
+      "review_interval_days": 30,
+      "usage_rights": "public",
+      "countries": [
+        "VN",
+        "INTL"
+      ],
+      "airports": [],
+      "carriers": [
+        "VJ"
+      ],
+      "baggage_scope": "both",
+      "route_types": [
+        "domestic",
+        "international",
+        "transit"
+      ],
+      "acquisition_method": "direct_fetch",
+      "direct_url": "https://seo.vietjetair.com/vi/pages/quy-dinh-an-toan-voi-pin-sac-du-phong-khi-bay-cung-vietjet-1784606319161",
+      "portal_url": "https://seo.vietjetair.com/vi/pages/quy-dinh-an-toan-voi-pin-sac-du-phong-khi-bay-cung-vietjet-1784606319161",
+      "target_subdir": "data/raw/collection/policy/vietjet"
+    },
+    {
+      "source_id": "vna-medical-requirements",
+      "title": "Thiết bị y tế cá nhân và xác nhận sức khỏe",
+      "publisher": "Vietnam Airlines",
+      "doc_category": "airline_policy",
+      "authority_tier": 2,
+      "version": "snapshot-2026-12-23",
+      "language": "vi",
+      "review_interval_days": 30,
+      "usage_rights": "public",
+      "countries": [
+        "VN",
+        "INTL"
+      ],
+      "airports": [],
+      "carriers": [
+        "VN"
+      ],
+      "baggage_scope": "both",
+      "route_types": [
+        "domestic",
+        "international",
+        "transit"
+      ],
+      "acquisition_method": "direct_fetch",
+      "direct_url": "https://www.vietnamairlines.com/vn/vi/travel-information/special-services/passengers-with-medical-requirements",
+      "portal_url": "https://www.vietnamairlines.com/vn/vi/travel-information/special-services/passengers-with-medical-requirements",
+      "target_subdir": "data/raw/collection/policy/vna"
+    },
+    {
+      "source_id": "vna-wheelchairs",
+      "title": "Xe lăn và thiết bị hỗ trợ di chuyển",
+      "publisher": "Vietnam Airlines",
+      "doc_category": "airline_policy",
+      "authority_tier": 2,
+      "version": "snapshot-2026-12-23",
+      "language": "vi",
+      "review_interval_days": 30,
+      "usage_rights": "public",
+      "countries": [
+        "VN",
+        "INTL"
+      ],
+      "airports": [],
+      "carriers": [
+        "VN"
+      ],
+      "baggage_scope": "both",
+      "route_types": [
+        "domestic",
+        "international",
+        "transit"
+      ],
+      "acquisition_method": "direct_fetch",
+      "direct_url": "https://www.vietnamairlines.com/vn/vi/travel-information/baggage/restricted-baggage/wheelchairs",
+      "portal_url": "https://www.vietnamairlines.com/vn/vi/travel-information/baggage/restricted-baggage/wheelchairs",
+      "target_subdir": "data/raw/collection/policy/vna"
+    },
+    {
+      "source_id": "vna-reduced-mobility",
+      "title": "Dịch vụ cho hành khách hạn chế khả năng di chuyển",
+      "publisher": "Vietnam Airlines",
+      "doc_category": "airline_policy",
+      "authority_tier": 2,
+      "version": "snapshot-2026-12-23",
+      "language": "vi",
+      "review_interval_days": 30,
+      "usage_rights": "public",
+      "countries": [
+        "VN",
+        "INTL"
+      ],
+      "airports": [],
+      "carriers": [
+        "VN"
+      ],
+      "baggage_scope": "both",
+      "route_types": [
+        "domestic",
+        "international",
+        "transit"
+      ],
+      "acquisition_method": "direct_fetch",
+      "direct_url": "https://www.vietnamairlines.com/au/vi/travel-information/special-services/passengers-with-disabilities",
+      "portal_url": "https://www.vietnamairlines.com/au/vi/travel-information/special-services/passengers-with-disabilities",
+      "target_subdir": "data/raw/collection/policy/vna"
+    },
+    {
+      "source_id": "vna-additional-cabin-items",
+      "title": "Vật dụng cá nhân được mang thêm",
+      "publisher": "Vietnam Airlines",
+      "doc_category": "airline_policy",
+      "authority_tier": 2,
+      "version": "snapshot-2026-12-23",
+      "language": "vi",
+      "review_interval_days": 30,
+      "usage_rights": "public",
+      "countries": [
+        "VN",
+        "INTL"
+      ],
+      "airports": [],
+      "carriers": [
+        "VN"
+      ],
+      "baggage_scope": "cabin",
+      "route_types": [
+        "domestic",
+        "international",
+        "transit"
+      ],
+      "acquisition_method": "direct_fetch",
+      "direct_url": "https://www.vietnamairlines.com/vn/vi/travel-information/baggage/baggage-allowance/addition-items-can-take-onboard-pop-up",
+      "portal_url": "https://www.vietnamairlines.com/vn/vi/travel-information/baggage/baggage-allowance/addition-items-can-take-onboard-pop-up",
+      "target_subdir": "data/raw/collection/policy/vna"
+    },
+    {
+      "source_id": "vna-cabin-seat-baggage",
+      "title": "Nhạc cụ và hành lý đặt trên ghế",
+      "publisher": "Vietnam Airlines",
+      "doc_category": "airline_policy",
+      "authority_tier": 2,
+      "version": "snapshot-2026-12-23",
+      "language": "vi",
+      "review_interval_days": 30,
+      "usage_rights": "public",
+      "countries": [
+        "VN",
+        "INTL"
+      ],
+      "airports": [],
+      "carriers": [
+        "VN"
+      ],
+      "baggage_scope": "cabin",
+      "route_types": [
+        "domestic",
+        "international",
+        "transit"
+      ],
+      "acquisition_method": "direct_fetch",
+      "direct_url": "https://www.vietnamairlines.com/se/vi/travel-information/baggage/special-baggage/cabin-baggage",
+      "portal_url": "https://www.vietnamairlines.com/se/vi/travel-information/baggage/special-baggage/cabin-baggage",
+      "target_subdir": "data/raw/collection/policy/vna"
+    },
+    {
+      "source_id": "vna-sports-equipment",
+      "title": "Dụng cụ thể thao",
+      "publisher": "Vietnam Airlines",
+      "doc_category": "airline_policy",
+      "authority_tier": 2,
+      "version": "snapshot-2026-12-23",
+      "language": "vi",
+      "review_interval_days": 30,
+      "usage_rights": "public",
+      "countries": [
+        "VN",
+        "INTL"
+      ],
+      "airports": [],
+      "carriers": [
+        "VN"
+      ],
+      "baggage_scope": "both",
+      "route_types": [
+        "domestic",
+        "international",
+        "transit"
+      ],
+      "acquisition_method": "direct_fetch",
+      "direct_url": "https://www.vietnamairlines.com/gb/vi/travel-information/baggage/special-baggage/sports-equipments",
+      "portal_url": "https://www.vietnamairlines.com/gb/vi/travel-information/baggage/special-baggage/sports-equipments",
+      "target_subdir": "data/raw/collection/policy/vna"
+    },
+    {
+      "source_id": "vna-infants-children",
+      "title": "Trẻ em, xe nôi và xe đẩy",
+      "publisher": "Vietnam Airlines",
+      "doc_category": "airline_policy",
+      "authority_tier": 2,
+      "version": "snapshot-2026-12-23",
+      "language": "vi",
+      "review_interval_days": 30,
+      "usage_rights": "public",
+      "countries": [
+        "VN",
+        "INTL"
+      ],
+      "airports": [],
+      "carriers": [
+        "VN"
+      ],
+      "baggage_scope": "both",
+      "route_types": [
+        "domestic",
+        "international",
+        "transit"
+      ],
+      "acquisition_method": "direct_fetch",
+      "direct_url": "https://www.vietnamairlines.com/vn/vi/travel-information/special-services/infants-children",
+      "portal_url": "https://www.vietnamairlines.com/vn/vi/travel-information/special-services/infants-children",
+      "target_subdir": "data/raw/collection/policy/vna"
+    },
+    {
+      "source_id": "vj-baggage-rules-vi",
+      "title": "Quy định hành lý tiếng Việt",
+      "publisher": "Vietjet Air",
+      "doc_category": "airline_policy",
+      "authority_tier": 2,
+      "version": "snapshot-2026-12-23",
+      "language": "vi",
+      "review_interval_days": 30,
+      "usage_rights": "public",
+      "countries": [
+        "VN",
+        "INTL"
+      ],
+      "airports": [],
+      "carriers": [
+        "VJ"
+      ],
+      "baggage_scope": "both",
+      "route_types": [
+        "domestic",
+        "international",
+        "transit"
+      ],
+      "acquisition_method": "direct_fetch",
+      "direct_url": "https://seo.vietjetair.com/vi/pages/quy-dinh-hanh-ly-1578483259803",
+      "portal_url": "https://seo.vietjetair.com/vi/pages/quy-dinh-hanh-ly-1578483259803",
+      "target_subdir": "data/raw/collection/policy/vietjet"
+    },
+    {
+      "source_id": "vna-airport-excess-fees",
+      "title": "Phí hành lý tại sân bay",
+      "publisher": "Vietnam Airlines",
+      "doc_category": "airline_policy",
+      "authority_tier": 3,
+      "version": "snapshot-2026-12-23",
+      "language": "vi",
+      "review_interval_days": 30,
+      "usage_rights": "public",
+      "countries": [
+        "VN",
+        "INTL"
+      ],
+      "airports": [],
+      "carriers": [
+        "VN"
+      ],
+      "baggage_scope": "checked",
+      "route_types": [
+        "domestic",
+        "international",
+        "transit"
+      ],
+      "acquisition_method": "direct_fetch",
+      "direct_url": "https://www.vietnamairlines.com/in/vi/travel-information/baggage/excess-baggage/excess-baggage-fee-at-airport",
+      "portal_url": "https://www.vietnamairlines.com/in/vi/travel-information/baggage/excess-baggage/excess-baggage-fee-at-airport",
+      "target_subdir": "data/raw/collection/policy/vna"
+    },
+    {
+      "source_id": "vna-prepaid-baggage",
+      "title": "Mua thêm hành lý ký gửi",
+      "publisher": "Vietnam Airlines",
+      "doc_category": "airline_policy",
+      "authority_tier": 3,
+      "version": "snapshot-2026-12-23",
+      "language": "vi",
+      "review_interval_days": 30,
+      "usage_rights": "public",
+      "countries": [
+        "VN",
+        "INTL"
+      ],
+      "airports": [],
+      "carriers": [
+        "VN"
+      ],
+      "baggage_scope": "checked",
+      "route_types": [
+        "domestic",
+        "international",
+        "transit"
+      ],
+      "acquisition_method": "direct_fetch",
+      "direct_url": "https://www.vietnamairlines.com/vn/vi/help-desk/common-topics/Baggage/how-to-buy-prepaid-baggage",
+      "portal_url": "https://www.vietnamairlines.com/vn/vi/help-desk/common-topics/Baggage/how-to-buy-prepaid-baggage",
+      "target_subdir": "data/raw/collection/policy/vna"
+    },
+    {
+      "source_id": "vna-checked-size-faq",
+      "title": "Trọng lượng, kích thước từng kiện",
+      "publisher": "Vietnam Airlines",
+      "doc_category": "airline_policy",
+      "authority_tier": 4,
+      "version": "snapshot-2026-12-23",
+      "language": "vi",
+      "review_interval_days": 30,
+      "usage_rights": "public",
+      "countries": [
+        "VN",
+        "INTL"
+      ],
+      "airports": [],
+      "carriers": [
+        "VN"
+      ],
+      "baggage_scope": "checked",
+      "route_types": [
+        "domestic",
+        "international",
+        "transit"
+      ],
+      "acquisition_method": "direct_fetch",
+      "direct_url": "https://www.vietnamairlines.com/go/vi/help-desk/common-topics/Baggage/checked-baggage-regulations",
+      "portal_url": "https://www.vietnamairlines.com/go/vi/help-desk/common-topics/Baggage/checked-baggage-regulations",
+      "target_subdir": "data/raw/collection/policy/vna"
+    },
+    {
+      "source_id": "vj-baggage-faq",
+      "title": "Câu hỏi thường gặp về hành lý",
+      "publisher": "Vietjet Air",
+      "doc_category": "airline_policy",
+      "authority_tier": 4,
+      "version": "snapshot-2026-12-23",
+      "language": "vi",
+      "review_interval_days": 30,
+      "usage_rights": "public",
+      "countries": [
+        "VN",
+        "INTL"
+      ],
+      "airports": [],
+      "carriers": [
+        "VJ"
+      ],
+      "baggage_scope": "both",
+      "route_types": [
+        "domestic",
+        "international",
+        "transit"
+      ],
+      "acquisition_method": "direct_fetch",
+      "direct_url": "https://seo.vietjetair.com/vi/faq/hanh-ly-16558311732950",
+      "portal_url": "https://seo.vietjetair.com/vi/faq/hanh-ly-16558311732950",
+      "target_subdir": "data/raw/collection/policy/vietjet"
+    },
+    {
+      "source_id": "vj-connecting-flights",
+      "title": "Nối chuyến và gửi hành lý đến điểm cuối",
+      "publisher": "Vietjet Air",
+      "doc_category": "airline_policy",
+      "authority_tier": 2,
+      "version": "snapshot-2026-12-23",
+      "language": "vi",
+      "review_interval_days": 30,
+      "usage_rights": "public",
+      "countries": [
+        "VN",
+        "INTL"
+      ],
+      "airports": [],
+      "carriers": [
+        "VJ"
+      ],
+      "baggage_scope": "both",
+      "route_types": [
+        "domestic",
+        "international",
+        "transit"
+      ],
+      "acquisition_method": "direct_fetch",
+      "direct_url": "https://seo.vietjetair.com/vi/pages/thong-tin-noi-chuyen-1578483387074",
+      "portal_url": "https://seo.vietjetair.com/vi/pages/thong-tin-noi-chuyen-1578483387074",
+      "target_subdir": "data/raw/collection/policy/vietjet"
+    },
+    {
+      "source_id": "vj-connecting-faq",
+      "title": "Tình huống nối chuyến và nhận lại hành lý",
+      "publisher": "Vietjet Air",
+      "doc_category": "airline_policy",
+      "authority_tier": 4,
+      "version": "snapshot-2026-12-23",
+      "language": "vi",
+      "review_interval_days": 30,
+      "usage_rights": "public",
+      "countries": [
+        "VN",
+        "INTL"
+      ],
+      "airports": [],
+      "carriers": [
+        "VJ"
+      ],
+      "baggage_scope": "both",
+      "route_types": [
+        "domestic",
+        "international",
+        "transit"
+      ],
+      "acquisition_method": "direct_fetch",
+      "direct_url": "https://seo.vietjetair.com/vi/faq/faqs---noi-chuyen-16798927661990",
+      "portal_url": "https://seo.vietjetair.com/vi/faq/faqs---noi-chuyen-16798927661990",
+      "target_subdir": "data/raw/collection/policy/vietjet"
+    },
+    {
+      "source_id": "vna-connecting-baggage",
+      "title": "Hỗ trợ hành lý nối chuyến",
+      "publisher": "Vietnam Airlines",
+      "doc_category": "airline_policy",
+      "authority_tier": 2,
+      "version": "snapshot-2026-12-23",
+      "language": "vi",
+      "review_interval_days": 30,
+      "usage_rights": "public",
+      "countries": [
+        "VN",
+        "INTL"
+      ],
+      "airports": [],
+      "carriers": [
+        "VN"
+      ],
+      "baggage_scope": "checked",
+      "route_types": [
+        "domestic",
+        "international",
+        "transit"
+      ],
+      "acquisition_method": "direct_fetch",
+      "direct_url": "https://www.vietnamairlines.com/be/vi/help-desk/common-topics/Baggage/support-baggage-for-connecting-flights",
+      "portal_url": "https://www.vietnamairlines.com/be/vi/help-desk/common-topics/Baggage/support-baggage-for-connecting-flights",
+      "target_subdir": "data/raw/collection/policy/vna"
+    },
+    {
+      "source_id": "vj-codeshare",
+      "title": "Chuyến bay liên danh và liên hãng",
+      "publisher": "Vietjet Air",
+      "doc_category": "airline_policy",
+      "authority_tier": 2,
+      "version": "snapshot-2026-12-23",
+      "language": "en",
+      "review_interval_days": 30,
+      "usage_rights": "public",
+      "countries": [
+        "VN",
+        "INTL"
+      ],
+      "airports": [],
+      "carriers": [
+        "VJ"
+      ],
+      "baggage_scope": "both",
+      "route_types": [
+        "domestic",
+        "international",
+        "transit"
+      ],
+      "acquisition_method": "direct_fetch",
+      "direct_url": "https://seo.vietjetair.com/en/pages/guide-to-codeshare-flights-1780305662063",
+      "portal_url": "https://seo.vietjetair.com/en/pages/guide-to-codeshare-flights-1780305662063",
+      "target_subdir": "data/raw/collection/policy/vietjet"
+    },
+    {
+      "source_id": "eu-air-luggage-guide",
+      "title": "Chất lỏng và hàng miễn thuế tại EU",
+      "publisher": "Your Europe",
+      "doc_category": "airport_customs",
+      "authority_tier": 4,
+      "version": "snapshot-2026-12-23",
+      "language": "en",
+      "review_interval_days": 30,
+      "usage_rights": "public",
+      "countries": [
+        "DE",
+        "DK",
+        "FR",
+        "IT",
+        "NL",
+        "CZ",
+        "PL",
+        "SK"
+      ],
+      "airports": [],
+      "carriers": [],
+      "baggage_scope": "both",
+      "route_types": [
+        "international",
+        "transit"
+      ],
+      "acquisition_method": "manual",
+      "direct_url": null,
+      "portal_url": "https://europa.eu/youreurope/citizens/travel/carry/luggage-restrictions/indexamp_en.htm",
+      "target_subdir": "data/raw/collection/policy/eu"
+    },
+    {
+      "source_id": "jp-maff-passenger-quarantine-vi",
+      "title": "Kiểm dịch hành khách bằng tiếng Việt",
+      "publisher": "MAFF Nhật Bản",
+      "doc_category": "airport_customs",
+      "authority_tier": 4,
+      "version": "snapshot-2026-12-23",
+      "language": "vi",
+      "review_interval_days": 30,
+      "usage_rights": "public",
+      "countries": [
+        "JP"
+      ],
+      "airports": [],
+      "carriers": [],
+      "baggage_scope": "both",
+      "route_types": [
+        "international"
+      ],
+      "acquisition_method": "manual",
+      "direct_url": null,
+      "portal_url": "https://www.maff.go.jp/pps/j/pqaqinfo_vn.html",
+      "target_subdir": "data/raw/collection/policy/jp"
+    },
+    {
+      "source_id": "jp-maff-plant-import",
+      "title": "Điều kiện nhập thực vật vào Nhật",
+      "publisher": "MAFF Nhật Bản",
+      "doc_category": "airport_customs",
+      "authority_tier": 4,
+      "version": "snapshot-2026-12-23",
+      "language": "en",
+      "review_interval_days": 30,
+      "usage_rights": "public",
+      "countries": [
+        "JP"
+      ],
+      "airports": [],
+      "carriers": [],
+      "baggage_scope": "both",
+      "route_types": [
+        "international"
+      ],
+      "acquisition_method": "manual",
+      "direct_url": null,
+      "portal_url": "https://www.maff.go.jp/pps/j/introduction/english.html",
+      "target_subdir": "data/raw/collection/policy/jp"
+    },
+    {
+      "source_id": "jp-customs-traveller-allowances",
+      "title": "Định mức miễn thuế khi nhập cảnh Nhật",
+      "publisher": "Hải quan Nhật Bản",
+      "doc_category": "airport_customs",
+      "authority_tier": 4,
+      "version": "snapshot-2026-12-23",
+      "language": "en",
+      "review_interval_days": 30,
+      "usage_rights": "public",
+      "countries": [
+        "JP"
+      ],
+      "airports": [],
+      "carriers": [],
+      "baggage_scope": "both",
+      "route_types": [
+        "international"
+      ],
+      "acquisition_method": "manual",
+      "direct_url": null,
+      "portal_url": "https://www.customs.go.jp/english/c-answer_e/keitaibetsuso/7105_e.htm",
+      "target_subdir": "data/raw/collection/policy/jp"
+    },
+    {
+      "source_id": "jp-maff-annex-2",
+      "title": "Phụ lục về thực vật cấm nhập",
+      "publisher": "MAFF Nhật Bản",
+      "doc_category": "airport_customs",
+      "authority_tier": 4,
+      "version": "snapshot-2026-12-23",
+      "language": "en",
+      "review_interval_days": 30,
+      "usage_rights": "public",
+      "countries": [
+        "JP"
+      ],
+      "airports": [],
+      "carriers": [],
+      "baggage_scope": "both",
+      "route_types": [
+        "international"
+      ],
+      "acquisition_method": "manual",
+      "direct_url": null,
+      "portal_url": "https://www.maff.go.jp/pps/j/law/houki/shorei/E_Annexed_Table2.html",
+      "target_subdir": "data/raw/collection/policy/jp"
+    },
+    {
+      "source_id": "au-abf-traveller-goods",
+      "title": "Danh sách mặt hàng phổ biến khi đến Úc",
+      "publisher": "Australian Border Force",
+      "doc_category": "airport_customs",
+      "authority_tier": 4,
+      "version": "snapshot-2026-12-23",
+      "language": "en",
+      "review_interval_days": 30,
+      "usage_rights": "public",
+      "countries": [
+        "AU"
+      ],
+      "airports": [],
+      "carriers": [],
+      "baggage_scope": "both",
+      "route_types": [
+        "international"
+      ],
+      "acquisition_method": "manual",
+      "direct_url": null,
+      "portal_url": "https://www.abf.gov.au/entering-and-leaving-australia/can-you-bring-it-in/overview",
+      "target_subdir": "data/raw/collection/policy/au"
+    },
+    {
+      "source_id": "au-abf-passenger-food",
+      "title": "Khai báo thực phẩm khi đến Úc",
+      "publisher": "Australian Border Force",
+      "doc_category": "airport_customs",
+      "authority_tier": 4,
+      "version": "snapshot-2026-12-23",
+      "language": "en",
+      "review_interval_days": 30,
+      "usage_rights": "public",
+      "countries": [
+        "AU"
+      ],
+      "airports": [],
+      "carriers": [],
+      "baggage_scope": "both",
+      "route_types": [
+        "international"
+      ],
+      "acquisition_method": "manual",
+      "direct_url": null,
+      "portal_url": "https://www.abf.gov.au/entering-and-leaving-australia/can-you-bring-it-in/categories/food",
+      "target_subdir": "data/raw/collection/policy/au"
+    },
+    {
+      "source_id": "au-abf-passenger-card",
+      "title": "Phiếu thông tin hành khách đến Úc",
+      "publisher": "Australian Border Force",
+      "doc_category": "airport_customs",
+      "authority_tier": 4,
+      "version": "snapshot-2026-12-23",
+      "language": "en",
+      "review_interval_days": 30,
+      "usage_rights": "public",
+      "countries": [
+        "AU"
+      ],
+      "airports": [],
+      "carriers": [],
+      "baggage_scope": "both",
+      "route_types": [
+        "international"
+      ],
+      "acquisition_method": "manual",
+      "direct_url": null,
+      "portal_url": "https://www.abf.gov.au/crossing/Pages/incoming-passenger-card.aspx",
+      "target_subdir": "data/raw/collection/policy/au"
+    },
+    {
+      "source_id": "au-passenger-card-vi",
+      "title": "Phiếu nhập cảnh Úc mẫu tiếng Việt",
+      "publisher": "Australian Border Force",
+      "doc_category": "airport_customs",
+      "authority_tier": 4,
+      "version": "snapshot-2026-12-23",
+      "language": "vi",
+      "review_interval_days": 30,
+      "usage_rights": "public",
+      "countries": [
+        "AU"
+      ],
+      "airports": [],
+      "carriers": [],
+      "baggage_scope": "both",
+      "route_types": [
+        "international"
+      ],
+      "acquisition_method": "manual",
+      "direct_url": null,
+      "portal_url": "https://www.abf.gov.au/entering-leaving-australia/files/ipc-sample-vietnamese.pdf",
+      "target_subdir": "data/raw/collection/policy/au"
+    },
+    {
+      "source_id": "kr-icn-seafood-quarantine",
+      "title": "Kiểm dịch thủy sản mang theo người",
+      "publisher": "Sân bay Incheon",
+      "doc_category": "airport_customs",
+      "authority_tier": 4,
+      "version": "snapshot-2026-12-23",
+      "language": "en",
+      "review_interval_days": 30,
+      "usage_rights": "public",
+      "countries": [
+        "KR"
+      ],
+      "airports": [
+        "ICN"
+      ],
+      "carriers": [],
+      "baggage_scope": "both",
+      "route_types": [
+        "international"
+      ],
+      "acquisition_method": "manual",
+      "direct_url": null,
+      "portal_url": "https://www.airport.kr/ap_en/1444/subview.do",
+      "target_subdir": "data/raw/collection/policy/kr"
+    },
+    {
+      "source_id": "sg-hsa-personal-medication-form",
+      "title": "Hồ sơ thuốc cá nhân vào Singapore",
+      "publisher": "HSA Singapore",
+      "doc_category": "airport_customs",
+      "authority_tier": 4,
+      "version": "snapshot-2026-12-23",
+      "language": "en",
+      "review_interval_days": 30,
+      "usage_rights": "public",
+      "countries": [
+        "SG"
+      ],
+      "airports": [],
+      "carriers": [],
+      "baggage_scope": "both",
+      "route_types": [
+        "international"
+      ],
+      "acquisition_method": "manual",
+      "direct_url": null,
+      "portal_url": "https://file.go.gov.sg/document-guide-for-bringing-in-personal-medications.pdf",
+      "target_subdir": "data/raw/collection/policy/sg"
+    },
+    {
+      "source_id": "vna-medical-faq",
+      "title": "Thiết bị y tế cá nhân và xác nhận sức khỏe",
+      "publisher": "Vietnam Airlines",
+      "doc_category": "airline_policy",
+      "authority_tier": 4,
+      "version": "snapshot-2026-12-23",
+      "language": "vi",
+      "review_interval_days": 30,
+      "usage_rights": "public",
+      "countries": [
+        "VN",
+        "INTL"
+      ],
+      "airports": [],
+      "carriers": [
+        "VN"
+      ],
+      "baggage_scope": "both",
+      "route_types": [
+        "domestic",
+        "international",
+        "transit"
+      ],
+      "acquisition_method": "direct_fetch",
+      "direct_url": "https://www.vietnamairlines.com/ch/vi/help-desk/common-topics/additional-services-and-special-services/how-to-register-service-for-pax-with-medical-requirements",
+      "portal_url": "https://www.vietnamairlines.com/ch/vi/help-desk/common-topics/additional-services-and-special-services/how-to-register-service-for-pax-with-medical-requirements",
+      "target_subdir": "data/raw/collection/policy/vna"
+    },
+    {
+      "source_id": "vj-med",
+      "title": "Dịch vụ hỗ trợ đặc biệt, xe lăn và y tế",
+      "publisher": "Vietjet Air",
+      "doc_category": "airline_policy",
+      "authority_tier": 2,
+      "version": "snapshot-2026-12-23",
+      "language": "vi",
+      "review_interval_days": 30,
+      "usage_rights": "public",
+      "countries": [
+        "VN",
+        "INTL"
+      ],
+      "airports": [],
+      "carriers": [
+        "VJ"
+      ],
+      "baggage_scope": "both",
+      "route_types": [
+        "domestic",
+        "international",
+        "transit"
+      ],
+      "acquisition_method": "direct_fetch",
+      "direct_url": "https://seo.vietjetair.com/vi/pages/dich-vu-dac-biet-1601999003316",
+      "portal_url": "https://seo.vietjetair.com/vi/pages/dich-vu-dac-biet-1601999003316",
+      "target_subdir": "data/raw/collection/policy/vietjet"
+    },
+    {
+      "source_id": "vj-terms",
+      "title": "Điều lệ vận chuyển Vietjet, hành lý đặc biệt và nhạc cụ",
+      "publisher": "Vietjet Air",
+      "doc_category": "airline_policy",
+      "authority_tier": 2,
+      "version": "snapshot-2026-12-23",
+      "language": "vi",
+      "review_interval_days": 30,
+      "usage_rights": "public",
+      "countries": [
+        "VN",
+        "INTL"
+      ],
+      "airports": [],
+      "carriers": [
+        "VJ"
+      ],
+      "baggage_scope": "both",
+      "route_types": [
+        "domestic",
+        "international",
+        "transit"
+      ],
+      "acquisition_method": "direct_fetch",
+      "direct_url": "https://seo.vietjetair.com/vi/pages/dieu-le-van-chuyen-vietjet-1618221808366",
+      "portal_url": "https://seo.vietjetair.com/vi/pages/dieu-le-van-chuyen-vietjet-1618221808366",
+      "target_subdir": "data/raw/collection/policy/vietjet"
+    },
+    {
+      "source_id": "vj-fee",
+      "title": "Biểu phí và phụ thu hành lý",
+      "publisher": "Vietjet Air",
+      "doc_category": "airline_policy",
+      "authority_tier": 3,
+      "version": "snapshot-2026-12-23",
+      "language": "vi",
+      "review_interval_days": 30,
+      "usage_rights": "public",
+      "countries": [
+        "VN",
+        "INTL"
+      ],
+      "airports": [],
+      "carriers": [
+        "VJ"
+      ],
+      "baggage_scope": "both",
+      "route_types": [
+        "domestic",
+        "international",
+        "transit"
+      ],
+      "acquisition_method": "direct_fetch",
+      "direct_url": "https://seo.vietjetair.com/vi/pages/phi-va-le-phi-1578483039924",
+      "portal_url": "https://seo.vietjetair.com/vi/pages/phi-va-le-phi-1578483039924",
+      "target_subdir": "data/raw/collection/policy/vietjet"
+    },
+    {
+      "source_id": "vj-fare",
+      "title": "Điều kiện hạng vé và quyền lợi hành lý",
+      "publisher": "Vietjet Air",
+      "doc_category": "airline_policy",
+      "authority_tier": 3,
+      "version": "snapshot-2026-12-23",
+      "language": "vi",
+      "review_interval_days": 30,
+      "usage_rights": "public",
+      "countries": [
+        "VN",
+        "INTL"
+      ],
+      "airports": [],
+      "carriers": [
+        "VJ"
+      ],
+      "baggage_scope": "both",
+      "route_types": [
+        "domestic",
+        "international",
+        "transit"
+      ],
+      "acquisition_method": "direct_fetch",
+      "direct_url": "https://seo.vietjetair.com/vi/pages/dieu-kien-ve-1641466500765",
+      "portal_url": "https://seo.vietjetair.com/vi/pages/dieu-kien-ve-1641466500765",
+      "target_subdir": "data/raw/collection/policy/vietjet"
+    },
+    {
+      "source_id": "vna-cabin-faq",
+      "title": "Hỏi đáp về tiêu chuẩn hành lý xách tay",
+      "publisher": "Vietnam Airlines",
+      "doc_category": "airline_policy",
+      "authority_tier": 4,
+      "version": "snapshot-2026-12-23",
+      "language": "vi",
+      "review_interval_days": 30,
+      "usage_rights": "public",
+      "countries": [
+        "VN",
+        "INTL"
+      ],
+      "airports": [],
+      "carriers": [
+        "VN"
+      ],
+      "baggage_scope": "cabin",
+      "route_types": [
+        "domestic",
+        "international",
+        "transit"
+      ],
+      "acquisition_method": "direct_fetch",
+      "direct_url": "https://www.vietnamairlines.com/vn/vi/help-desk/common-topics/Baggage/hand-baggage-regulations",
+      "portal_url": "https://www.vietnamairlines.com/vn/vi/help-desk/common-topics/Baggage/hand-baggage-regulations",
+      "target_subdir": "data/raw/collection/policy/vna"
+    },
+    {
+      "source_id": "vna-carriage-full-terms",
+      "title": "Điều lệ vận chuyển, chuyến liên danh và hành lý",
+      "publisher": "Vietnam Airlines",
+      "doc_category": "airline_policy",
+      "authority_tier": 2,
+      "version": "snapshot-2026-12-23",
+      "language": "vi",
+      "review_interval_days": 30,
+      "usage_rights": "public",
+      "countries": [
+        "VN",
+        "INTL"
+      ],
+      "airports": [],
+      "carriers": [
+        "VN"
+      ],
+      "baggage_scope": "both",
+      "route_types": [
+        "domestic",
+        "international",
+        "transit"
+      ],
+      "acquisition_method": "direct_fetch",
+      "direct_url": "https://www.vietnamairlines.com/in/vi/legal/conditions-of-carriage/carriage-conditions-of-VNA-Vasco",
+      "portal_url": "https://www.vietnamairlines.com/in/vi/legal/conditions-of-carriage/carriage-conditions-of-VNA-Vasco",
+      "target_subdir": "data/raw/collection/policy/vna"
+    },
+    {
+      "source_id": "vn-animal-quarantine-67",
+      "title": "67/VBHN-BNNMT, kiểm dịch động vật và sản phẩm trên cạn",
+      "publisher": "Bộ Nông nghiệp và Môi trường",
+      "doc_category": "national_law_security",
+      "authority_tier": 4,
+      "version": "67/VBHN-BNNMT",
+      "language": "vi",
+      "review_interval_days": 30,
+      "usage_rights": "public",
+      "countries": [
+        "VN"
+      ],
+      "airports": [],
+      "carriers": [],
+      "baggage_scope": "both",
+      "route_types": [
+        "international"
+      ],
+      "acquisition_method": "manual",
+      "direct_url": null,
+      "portal_url": "https://cccnty.snnmt.gialai.gov.vn/wp-content/uploads/2026/06/67-VBHN-BNNMT-Van-ban-hop-nhat-Thong-tu-quy-dinh-ve-kiem-dich-dong-vat-san-pham-dong-vat-tren-can.pdf",
+      "target_subdir": "data/raw/collection/policy/vn-border"
+    },
+    {
+      "source_id": "kr-plant",
+      "title": "Kiểm dịch thực vật và động vật tại Incheon",
+      "publisher": "Incheon International Airport",
+      "doc_category": "airport_customs",
+      "authority_tier": 4,
+      "version": "snapshot-2026-12-23",
+      "language": "en",
+      "review_interval_days": 30,
+      "usage_rights": "public",
+      "countries": [
+        "KR"
+      ],
+      "airports": [
+        "ICN"
+      ],
+      "carriers": [],
+      "baggage_scope": "both",
+      "route_types": [
+        "international"
+      ],
+      "acquisition_method": "manual",
+      "direct_url": null,
+      "portal_url": "https://www.airport.kr/ap_en/1443/subview.do",
+      "target_subdir": "data/raw/collection/policy/kr"
+    },
+    {
+      "source_id": "kr-declare",
+      "title": "Khai báo hải quan tại Incheon",
+      "publisher": "Incheon International Airport",
+      "doc_category": "airport_customs",
+      "authority_tier": 4,
+      "version": "snapshot-2026-12-23",
+      "language": "en",
+      "review_interval_days": 30,
+      "usage_rights": "public",
+      "countries": [
+        "KR"
+      ],
+      "airports": [
+        "ICN"
+      ],
+      "carriers": [],
+      "baggage_scope": "both",
+      "route_types": [
+        "international"
+      ],
+      "acquisition_method": "manual",
+      "direct_url": null,
+      "portal_url": "https://www.airport.kr/ap_en/1445/subview.do",
+      "target_subdir": "data/raw/collection/policy/kr"
+    },
+    {
+      "source_id": "cn-customs",
+      "title": "Trung Quốc, thông quan hành lý nhập cảnh",
+      "publisher": "Chính quyền Thượng Hải",
+      "doc_category": "airport_customs",
+      "authority_tier": 4,
+      "version": "snapshot-2026-12-23",
+      "language": "en",
+      "review_interval_days": 30,
+      "usage_rights": "public",
+      "countries": [
+        "CN"
+      ],
+      "airports": [],
+      "carriers": [],
+      "baggage_scope": "both",
+      "route_types": [
+        "international"
+      ],
+      "acquisition_method": "manual",
+      "direct_url": null,
+      "portal_url": "https://english.shanghai.gov.cn/en-Individuals-ImmigrationandVisas-Customsclearance/20260813/8582012c04ad46be9f2fec3e99479278.html",
+      "target_subdir": "data/raw/collection/policy/cn"
+    },
+    {
+      "source_id": "cn-declare",
+      "title": "Thông báo 43/2025 về khai báo hành lý xuất nhập cảnh",
+      "publisher": "Tổng cục Hải quan Trung Quốc",
+      "doc_category": "airport_customs",
+      "authority_tier": 4,
+      "version": "snapshot-2026-12-23",
+      "language": "zh",
+      "review_interval_days": 30,
+      "usage_rights": "public",
+      "countries": [
+        "CN"
+      ],
+      "airports": [],
+      "carriers": [],
+      "baggage_scope": "both",
+      "route_types": [
+        "international"
+      ],
+      "acquisition_method": "manual",
+      "direct_url": null,
+      "portal_url": "https://app.www.gov.cn/govdata/gov/202504/05/526129/article.html",
+      "target_subdir": "data/raw/collection/policy/cn"
+    },
+    {
+      "source_id": "th-med",
+      "title": "Thái Lan, thuốc, mỹ phẩm và thực phẩm mang theo",
+      "publisher": "Thai FDA",
+      "doc_category": "airport_customs",
+      "authority_tier": 4,
+      "version": "snapshot-2026-12-23",
+      "language": "en",
+      "review_interval_days": 30,
+      "usage_rights": "public",
+      "countries": [
+        "TH"
+      ],
+      "airports": [],
+      "carriers": [],
+      "baggage_scope": "both",
+      "route_types": [
+        "international"
+      ],
+      "acquisition_method": "manual",
+      "direct_url": null,
+      "portal_url": "https://en.fda.moph.go.th/guideline-of-importation-for-personal-use/bringing-of-health-products-into-the-kingdom-of-thailand-01/",
+      "target_subdir": "data/raw/collection/policy/th"
+    },
+    {
+      "source_id": "th-fda",
+      "title": "Thái Lan, hỏi đáp về thuốc dùng cá nhân",
+      "publisher": "Thai FDA",
+      "doc_category": "airport_customs",
+      "authority_tier": 4,
+      "version": "snapshot-2026-12-23",
+      "language": "en",
+      "review_interval_days": 30,
+      "usage_rights": "public",
+      "countries": [
+        "TH"
+      ],
+      "airports": [],
+      "carriers": [],
+      "baggage_scope": "both",
+      "route_types": [
+        "international"
+      ],
+      "acquisition_method": "manual",
+      "direct_url": null,
+      "portal_url": "https://en.fda.moph.go.th/our-services-new/our-services-frequently-asked-questions/",
+      "target_subdir": "data/raw/collection/policy/th"
+    },
+    {
+      "source_id": "th-cnx",
+      "title": "Chiang Mai, thủ tục đến và luồng khai báo",
+      "publisher": "Airports of Thailand",
+      "doc_category": "airport_customs",
+      "authority_tier": 4,
+      "version": "snapshot-2026-12-23",
+      "language": "en",
+      "review_interval_days": 30,
+      "usage_rights": "public",
+      "countries": [
+        "TH"
+      ],
+      "airports": [
+        "CNX"
+      ],
+      "carriers": [],
+      "baggage_scope": "both",
+      "route_types": [
+        "international"
+      ],
+      "acquisition_method": "manual",
+      "direct_url": null,
+      "portal_url": "https://chiangmai.airportthai.co.th/service/airport-guide/detail/ArrivalProcedure_CNX",
+      "target_subdir": "data/raw/collection/policy/th"
+    },
+    {
+      "source_id": "th-arrival",
+      "title": "Suvarnabhumi, thủ tục nhập cảnh và hải quan",
+      "publisher": "Airports of Thailand",
+      "doc_category": "airport_customs",
+      "authority_tier": 4,
+      "version": "snapshot-2026-12-23",
+      "language": "th",
+      "review_interval_days": 30,
+      "usage_rights": "public",
+      "countries": [
+        "TH"
+      ],
+      "airports": [
+        "BKK"
+      ],
+      "carriers": [],
+      "baggage_scope": "both",
+      "route_types": [
+        "international"
+      ],
+      "acquisition_method": "manual",
+      "direct_url": null,
+      "portal_url": "https://suvarnabhumi.airportthai.co.th/service/airport-guide/detail/Arrival_MTB",
+      "target_subdir": "data/raw/collection/policy/th"
+    },
+    {
+      "source_id": "tw-plants",
+      "title": "Đài Loan, kiểm dịch động thực vật",
+      "publisher": "Hải quan Đài Bắc",
+      "doc_category": "airport_customs",
+      "authority_tier": 4,
+      "version": "snapshot-2026-12-23",
+      "language": "en",
+      "review_interval_days": 30,
+      "usage_rights": "public",
+      "countries": [
+        "TW"
+      ],
+      "airports": [],
+      "carriers": [],
+      "baggage_scope": "both",
+      "route_types": [
+        "international"
+      ],
+      "acquisition_method": "manual",
+      "direct_url": null,
+      "portal_url": "https://web.customs.gov.tw/etaipei/singlehtml/1367?cntId=cus12_86121_1367",
+      "target_subdir": "data/raw/collection/policy/tw"
+    },
+    {
+      "source_id": "tw-customs",
+      "title": "Đài Loan, tài sản cá nhân phải khai khi đến",
+      "publisher": "Hải quan Cơ Long",
+      "doc_category": "airport_customs",
+      "authority_tier": 4,
+      "version": "snapshot-2026-12-23",
+      "language": "en",
+      "review_interval_days": 30,
+      "usage_rights": "public",
+      "countries": [
+        "TW"
+      ],
+      "airports": [],
+      "carriers": [],
+      "baggage_scope": "both",
+      "route_types": [
+        "international"
+      ],
+      "acquisition_method": "manual",
+      "direct_url": null,
+      "portal_url": "https://web.customs.gov.tw/ekeelung/singlehtml/6c16ac26ae8e4ab8a9f79ff892cdb916?cntId=c6997183ba834b7d9175a0668355d580",
+      "target_subdir": "data/raw/collection/policy/tw"
+    },
+    {
+      "source_id": "sg-guide",
+      "title": "Singapore, phân luồng và khai báo hành lý",
+      "publisher": "ICA Singapore",
+      "doc_category": "airport_customs",
+      "authority_tier": 4,
+      "version": "snapshot-2026-12-23",
+      "language": "en",
+      "review_interval_days": 30,
+      "usage_rights": "public",
+      "countries": [
+        "SG"
+      ],
+      "airports": [],
+      "carriers": [],
+      "baggage_scope": "both",
+      "route_types": [
+        "international"
+      ],
+      "acquisition_method": "manual",
+      "direct_url": null,
+      "portal_url": "https://www.ica.gov.sg/information-and-e-services/entry-and-departure/immigration-and-clearance/baggage-clearance-guidelines",
+      "target_subdir": "data/raw/collection/policy/sg"
+    },
+    {
+      "source_id": "sg-controlled-items",
+      "title": "Singapore, hàng cấm, kiểm soát và chịu thuế",
+      "publisher": "ICA Singapore",
+      "doc_category": "airport_customs",
+      "authority_tier": 4,
+      "version": "snapshot-2026-12-23",
+      "language": "en",
+      "review_interval_days": 30,
+      "usage_rights": "public",
+      "countries": [
+        "SG"
+      ],
+      "airports": [],
+      "carriers": [],
+      "baggage_scope": "both",
+      "route_types": [
+        "international"
+      ],
+      "acquisition_method": "manual",
+      "direct_url": null,
+      "portal_url": "https://www.ica.gov.sg/information-and-e-services/entry-and-departure/immigration-and-clearance/baggage-clearance-guidelines/prohibited-controlled-dutiable-goods",
+      "target_subdir": "data/raw/collection/policy/sg"
+    },
+    {
+      "source_id": "sg-food",
+      "title": "Singapore, danh mục thực phẩm mang theo cá nhân",
+      "publisher": "Singapore Food Agency",
+      "doc_category": "airport_customs",
+      "authority_tier": 4,
+      "version": "snapshot-2026-12-23",
+      "language": "en",
+      "review_interval_days": 30,
+      "usage_rights": "public",
+      "countries": [
+        "SG"
+      ],
+      "airports": [],
+      "carriers": [],
+      "baggage_scope": "both",
+      "route_types": [
+        "international"
+      ],
+      "acquisition_method": "manual",
+      "direct_url": null,
+      "portal_url": "https://www.sfa.gov.sg/bringing-food-for-private-consumption-from-overseas/list-of-food---food-products-allowed",
+      "target_subdir": "data/raw/collection/policy/sg"
+    },
+    {
+      "source_id": "my-customs",
+      "title": "Malaysia, hướng dẫn hành khách nhập cảnh",
+      "publisher": "Hải quan Malaysia",
+      "doc_category": "airport_customs",
+      "authority_tier": 4,
+      "version": "snapshot-2026-12-23",
+      "language": "en",
+      "review_interval_days": 30,
+      "usage_rights": "public",
+      "countries": [
+        "MY"
+      ],
+      "airports": [],
+      "carriers": [],
+      "baggage_scope": "both",
+      "route_types": [
+        "international"
+      ],
+      "acquisition_method": "manual",
+      "direct_url": null,
+      "portal_url": "https://www.customs.gov.my/en/individu/pengembara/travelers-guide",
+      "target_subdir": "data/raw/collection/policy/my"
+    },
+    {
+      "source_id": "jp-customs",
+      "title": "Nhật Bản, thủ tục thông quan hành lý",
+      "publisher": "Japan Customs",
+      "doc_category": "airport_customs",
+      "authority_tier": 4,
+      "version": "snapshot-2026-12-23",
+      "language": "en",
+      "review_interval_days": 30,
+      "usage_rights": "public",
+      "countries": [
+        "JP"
+      ],
+      "airports": [],
+      "carriers": [],
+      "baggage_scope": "both",
+      "route_types": [
+        "international"
+      ],
+      "acquisition_method": "manual",
+      "direct_url": null,
+      "portal_url": "https://www.customs.go.jp/english/summary/passenger.htm",
+      "target_subdir": "data/raw/collection/policy/jp"
+    },
+    {
+      "source_id": "hk-customs",
+      "title": "Hồng Kông, hàng bị cấm hoặc kiểm soát",
+      "publisher": "Hải quan Hồng Kông",
+      "doc_category": "airport_customs",
+      "authority_tier": 4,
+      "version": "snapshot-2026-12-23",
+      "language": "en",
+      "review_interval_days": 30,
+      "usage_rights": "public",
+      "countries": [
+        "HK"
+      ],
+      "airports": [],
+      "carriers": [],
+      "baggage_scope": "both",
+      "route_types": [
+        "international"
+      ],
+      "acquisition_method": "manual",
+      "direct_url": null,
+      "portal_url": "https://www.customs.gov.hk/en/service-enforcement-information/passenger-clearance/prohibited-controlled-items/index.html",
+      "target_subdir": "data/raw/collection/policy/hk"
+    },
+    {
+      "source_id": "hk-faq",
+      "title": "Hồng Kông, hỏi đáp hành khách",
+      "publisher": "Hải quan Hồng Kông",
+      "doc_category": "airport_customs",
+      "authority_tier": 4,
+      "version": "snapshot-2026-12-23",
+      "language": "en",
+      "review_interval_days": 30,
+      "usage_rights": "public",
+      "countries": [
+        "HK"
+      ],
+      "airports": [],
+      "carriers": [],
+      "baggage_scope": "both",
+      "route_types": [
+        "international"
+      ],
+      "acquisition_method": "manual",
+      "direct_url": null,
+      "portal_url": "https://www.customs.gov.hk/en/service-enforcement-information/passenger-clearance/faqs/index.html?print=1",
+      "target_subdir": "data/raw/collection/policy/hk"
+    },
+    {
+      "source_id": "kh-guide",
+      "title": "Campuchia, sổ tay thủ tục hải quan",
+      "publisher": "Hải quan Campuchia",
+      "doc_category": "airport_customs",
+      "authority_tier": 4,
+      "version": "snapshot-2026-12-23",
+      "language": "en",
+      "review_interval_days": 30,
+      "usage_rights": "public",
+      "countries": [
+        "KH"
+      ],
+      "airports": [],
+      "carriers": [],
+      "baggage_scope": "both",
+      "route_types": [
+        "international"
+      ],
+      "acquisition_method": "manual",
+      "direct_url": null,
+      "portal_url": "https://tools.customs.gov.kh/documents/reader/17709/17373560374410226/Manual%20on%20Customs%20Procedures%20in%20Cambodia%20%28English%29",
+      "target_subdir": "data/raw/collection/policy/kh"
+    },
+    {
+      "source_id": "ph-meat",
+      "title": "Philippines, thịt và sản phẩm từ thịt",
+      "publisher": "Bureau of Animal Industry Philippines",
+      "doc_category": "airport_customs",
+      "authority_tier": 4,
+      "version": "snapshot-2026-12-23",
+      "language": "en",
+      "review_interval_days": 30,
+      "usage_rights": "public",
+      "countries": [
+        "PH"
+      ],
+      "airports": [],
+      "carriers": [],
+      "baggage_scope": "both",
+      "route_types": [
+        "international"
+      ],
+      "acquisition_method": "manual",
+      "direct_url": null,
+      "portal_url": "https://www.bai.gov.ph/Stakeholders/MeatProductsImport",
+      "target_subdir": "data/raw/collection/policy/ph"
+    },
+    {
+      "source_id": "ph-entry",
+      "title": "Philippines, khai hải quan qua eTravel",
+      "publisher": "Đại sứ quán Philippines tại Đức",
+      "doc_category": "airport_customs",
+      "authority_tier": 4,
+      "version": "snapshot-2026-12-23",
+      "language": "en",
+      "review_interval_days": 30,
+      "usage_rights": "public",
+      "countries": [
+        "PH"
+      ],
+      "airports": [],
+      "carriers": [],
+      "baggage_scope": "both",
+      "route_types": [
+        "international"
+      ],
+      "acquisition_method": "manual",
+      "direct_url": null,
+      "portal_url": "https://philippine-embassy.de/2024/05/03/implementation-of-the-e-travel-customs-system/",
+      "target_subdir": "data/raw/collection/policy/ph"
+    },
+    {
+      "source_id": "ph-products",
+      "title": "Philippines, sản phẩm quản lý chuyên ngành cho cá nhân",
+      "publisher": "Đại sứ quán Philippines tại Đức",
+      "doc_category": "airport_customs",
+      "authority_tier": 4,
+      "version": "snapshot-2026-12-23",
+      "language": "en",
+      "review_interval_days": 30,
+      "usage_rights": "public",
+      "countries": [
+        "PH"
+      ],
+      "airports": [],
+      "carriers": [],
+      "baggage_scope": "both",
+      "route_types": [
+        "international"
+      ],
+      "acquisition_method": "manual",
+      "direct_url": null,
+      "portal_url": "https://philippine-embassy.de/bringing-regulated-products-for-personal-use-into-the-philippines/",
+      "target_subdir": "data/raw/collection/policy/ph"
+    },
+    {
+      "source_id": "in-customs",
+      "title": "Ấn Độ, cẩm nang hải quan hành khách năm 2026",
+      "publisher": "CBIC Ấn Độ",
+      "doc_category": "airport_customs",
+      "authority_tier": 4,
+      "version": "snapshot-2026-12-23",
+      "language": "en",
+      "review_interval_days": 30,
+      "usage_rights": "public",
+      "countries": [
+        "IN"
+      ],
+      "airports": [],
+      "carriers": [],
+      "baggage_scope": "both",
+      "route_types": [
+        "international"
+      ],
+      "acquisition_method": "manual",
+      "direct_url": null,
+      "portal_url": "https://www.cbic.gov.in/resources/htdocs-cbec/travellerguide_atithi.pdf",
+      "target_subdir": "data/raw/collection/policy/in"
+    },
+    {
+      "source_id": "id-customs",
+      "title": "Indonesia, hàng mang theo người",
+      "publisher": "Hải quan Indonesia",
+      "doc_category": "airport_customs",
+      "authority_tier": 4,
+      "version": "snapshot-2026-12-23",
+      "language": "id",
+      "review_interval_days": 30,
+      "usage_rights": "public",
+      "countries": [
+        "ID"
+      ],
+      "airports": [],
+      "carriers": [],
+      "baggage_scope": "both",
+      "route_types": [
+        "international"
+      ],
+      "acquisition_method": "manual",
+      "direct_url": null,
+      "portal_url": "https://www.beacukai.go.id/barang-penumpang",
+      "target_subdir": "data/raw/collection/policy/id"
+    },
+    {
+      "source_id": "ae-limits",
+      "title": "Abu Dhabi, hàng hạn chế và hàng cấm",
+      "publisher": "Abu Dhabi Customs",
+      "doc_category": "airport_customs",
+      "authority_tier": 4,
+      "version": "snapshot-2026-12-23",
+      "language": "en",
+      "review_interval_days": 30,
+      "usage_rights": "public",
+      "countries": [
+        "AE"
+      ],
+      "airports": [
+        "AUH"
+      ],
+      "carriers": [],
+      "baggage_scope": "both",
+      "route_types": [
+        "international"
+      ],
+      "acquisition_method": "manual",
+      "direct_url": null,
+      "portal_url": "https://www.adcustoms.gov.ae/en/Policies-and-Regulations/Restricted-Banned-Commodities",
+      "target_subdir": "data/raw/collection/policy/ae"
+    },
+    {
+      "source_id": "la-customs",
+      "title": "Lào, hành lý và định mức của hành khách",
+      "publisher": "Lao Trade Portal",
+      "doc_category": "airport_customs",
+      "authority_tier": 4,
+      "version": "snapshot-2026-12-23",
+      "language": "en",
+      "review_interval_days": 30,
+      "usage_rights": "public",
+      "countries": [
+        "LA"
+      ],
+      "airports": [],
+      "carriers": [],
+      "baggage_scope": "both",
+      "route_types": [
+        "international"
+      ],
+      "acquisition_method": "manual",
+      "direct_url": null,
+      "portal_url": "https://laotradeportal.gov.la/en-gb/site/display/61",
+      "target_subdir": "data/raw/collection/policy/la"
+    },
+    {
+      "source_id": "qa-customs",
+      "title": "Qatar, định mức miễn thuế cho hành khách nhập cảnh",
+      "publisher": "Hải quan Qatar",
+      "doc_category": "airport_customs",
+      "authority_tier": 4,
+      "version": "snapshot-2026-12-23",
+      "language": "en",
+      "review_interval_days": 30,
+      "usage_rights": "public",
+      "countries": [
+        "QA"
+      ],
+      "airports": [],
+      "carriers": [],
+      "baggage_scope": "both",
+      "route_types": [
+        "international"
+      ],
+      "acquisition_method": "manual",
+      "direct_url": null,
+      "portal_url": "https://www.customs.gov.qa/English/PassengersIndividualsPortal/Pages/TravelersDeclaration.aspx",
+      "target_subdir": "data/raw/collection/policy/qa"
+    },
+    {
+      "source_id": "mo-personal-goods",
+      "title": "Ma Cao, danh mục hàng dùng cá nhân",
+      "publisher": "Hải quan Ma Cao",
+      "doc_category": "airport_customs",
+      "authority_tier": 4,
+      "version": "snapshot-2026-12-23",
+      "language": "zh",
+      "review_interval_days": 30,
+      "usage_rights": "public",
+      "countries": [
+        "MO"
+      ],
+      "airports": [],
+      "carriers": [],
+      "baggage_scope": "both",
+      "route_types": [
+        "international"
+      ],
+      "acquisition_method": "manual",
+      "direct_url": null,
+      "portal_url": "https://eservice.customs.gov.mo/cn/notice_passengers_item3.html",
+      "target_subdir": "data/raw/collection/policy/mo"
+    },
+    {
+      "source_id": "tr-baggage",
+      "title": "Thổ Nhĩ Kỳ, hàng hóa và miễn thuế của hành khách",
+      "publisher": "Bộ Thương mại Thổ Nhĩ Kỳ",
+      "doc_category": "airport_customs",
+      "authority_tier": 4,
+      "version": "snapshot-2026-12-23",
+      "language": "en",
+      "review_interval_days": 30,
+      "usage_rights": "public",
+      "countries": [
+        "TR"
+      ],
+      "airports": [],
+      "carriers": [],
+      "baggage_scope": "both",
+      "route_types": [
+        "international"
+      ],
+      "acquisition_method": "manual",
+      "direct_url": null,
+      "portal_url": "https://www.ticaret.gov.tr/gumruk-islemleri/sikca-sorulan-sorular/english/passenger-transactions",
+      "target_subdir": "data/raw/collection/policy/tr"
+    },
+    {
+      "source_id": "kz-goods",
+      "title": "Kazakhstan, hàng dùng cá nhân",
+      "publisher": "Chính phủ Kazakhstan",
+      "doc_category": "airport_customs",
+      "authority_tier": 4,
+      "version": "snapshot-2026-12-23",
+      "language": "en",
+      "review_interval_days": 30,
+      "usage_rights": "public",
+      "countries": [
+        "KZ"
+      ],
+      "airports": [],
+      "carriers": [],
+      "baggage_scope": "both",
+      "route_types": [
+        "international"
+      ],
+      "acquisition_method": "manual",
+      "direct_url": null,
+      "portal_url": "https://www.gov.kz/org/kgd-vko/press/article/details/237238?lang=en",
+      "target_subdir": "data/raw/collection/policy/kz"
+    },
+    {
+      "source_id": "kz-allowance",
+      "title": "Kazakhstan, khai báo hàng dùng cá nhân",
+      "publisher": "Chính phủ Kazakhstan",
+      "doc_category": "airport_customs",
+      "authority_tier": 4,
+      "version": "snapshot-2026-12-23",
+      "language": "en",
+      "review_interval_days": 30,
+      "usage_rights": "public",
+      "countries": [
+        "KZ"
+      ],
+      "airports": [],
+      "carriers": [],
+      "baggage_scope": "both",
+      "route_types": [
+        "international"
+      ],
+      "acquisition_method": "manual",
+      "direct_url": null,
+      "portal_url": "https://www.gov.kz/org/kgd-astana/press/news/details/1342461?lang=en",
+      "target_subdir": "data/raw/collection/policy/kz"
+    },
+    {
+      "source_id": "mm-airport",
+      "title": "Yangon, thủ tục đến và hải quan",
+      "publisher": "Yangon International Airport",
+      "doc_category": "airport_customs",
+      "authority_tier": 4,
+      "version": "snapshot-2026-12-23",
+      "language": "en",
+      "review_interval_days": 30,
+      "usage_rights": "public",
+      "countries": [
+        "MM"
+      ],
+      "airports": [
+        "RGN"
+      ],
+      "carriers": [],
+      "baggage_scope": "both",
+      "route_types": [
+        "international"
+      ],
+      "acquisition_method": "manual",
+      "direct_url": null,
+      "portal_url": "https://yangonairport.aero/passenger-guide/",
+      "target_subdir": "data/raw/collection/policy/mm"
+    },
+    {
+      "source_id": "uz-guide",
+      "title": "Uzbekistan, tờ khai điện tử của hành khách",
+      "publisher": "my.gov.uz",
+      "doc_category": "airport_customs",
+      "authority_tier": 4,
+      "version": "snapshot-2026-12-23",
+      "language": "en",
+      "review_interval_days": 30,
+      "usage_rights": "public",
+      "countries": [
+        "UZ"
+      ],
+      "airports": [],
+      "carriers": [],
+      "baggage_scope": "both",
+      "route_types": [
+        "international"
+      ],
+      "acquisition_method": "manual",
+      "direct_url": null,
+      "portal_url": "https://my.gov.uz/en/news/5cdd1fdf-5078-4c05-8ea9-ae6d6c0c8107",
+      "target_subdir": "data/raw/collection/policy/uz"
+    },
+    {
+      "source_id": "lk-customs",
+      "title": "Sri Lanka, hướng dẫn hành lý hành khách",
+      "publisher": "Sri Lanka Customs",
+      "doc_category": "airport_customs",
+      "authority_tier": 4,
+      "version": "snapshot-2026-12-23",
+      "language": "en",
+      "review_interval_days": 30,
+      "usage_rights": "public",
+      "countries": [
+        "LK"
+      ],
+      "airports": [],
+      "carriers": [],
+      "baggage_scope": "both",
+      "route_types": [
+        "international"
+      ],
+      "acquisition_method": "manual",
+      "direct_url": null,
+      "portal_url": "https://www.customs.gov.lk/personal/travellers/",
+      "target_subdir": "data/raw/collection/policy/lk"
+    },
+    {
+      "source_id": "bn-customs",
+      "title": "Brunei, miễn thuế hành khách",
+      "publisher": "Hải quan Brunei",
+      "doc_category": "airport_customs",
+      "authority_tier": 4,
+      "version": "snapshot-2026-12-23",
+      "language": "en",
+      "review_interval_days": 30,
+      "usage_rights": "public",
+      "countries": [
+        "BN"
+      ],
+      "airports": [],
+      "carriers": [],
+      "baggage_scope": "both",
+      "route_types": [
+        "international"
+      ],
+      "acquisition_method": "manual",
+      "direct_url": null,
+      "portal_url": "https://www.customs.gov.bn/ref-rced-passenger-concession/",
+      "target_subdir": "data/raw/collection/policy/bn"
+    },
+    {
+      "source_id": "tm-customs",
+      "title": "Turkmenistan, thủ tục hải quan hành khách",
+      "publisher": "Hải quan Turkmenistan",
+      "doc_category": "airport_customs",
+      "authority_tier": 4,
+      "version": "snapshot-2026-12-23",
+      "language": "en",
+      "review_interval_days": 30,
+      "usage_rights": "public",
+      "countries": [
+        "TM"
+      ],
+      "airports": [],
+      "carriers": [],
+      "baggage_scope": "both",
+      "route_types": [
+        "international"
+      ],
+      "acquisition_method": "manual",
+      "direct_url": null,
+      "portal_url": "https://www.customs.gov.tm/en/customs-info/for-individuals",
+      "target_subdir": "data/raw/collection/policy/tm"
+    },
+    {
+      "source_id": "il-guide-text",
+      "title": "Israel, hướng dẫn hải quan cho khách du lịch",
+      "publisher": "Israel Tax Authority",
+      "doc_category": "airport_customs",
+      "authority_tier": 4,
+      "version": "snapshot-2026-12-23",
+      "language": "en",
+      "review_interval_days": 30,
+      "usage_rights": "public",
+      "countries": [
+        "IL"
+      ],
+      "airports": [],
+      "carriers": [],
+      "baggage_scope": "both",
+      "route_types": [
+        "international"
+      ],
+      "acquisition_method": "manual",
+      "direct_url": null,
+      "portal_url": "https://www.gov.il/en/pages/guide-tourist-customs?chapterIndex=3",
+      "target_subdir": "data/raw/collection/policy/il"
+    },
+    {
+      "source_id": "eaeu-allowance",
+      "title": "EAEU, phụ lục 1 quyết định 107 về hàng dùng cá nhân",
+      "publisher": "Ủy ban Kinh tế Á Âu",
+      "doc_category": "airport_customs",
+      "authority_tier": 4,
+      "version": "snapshot-2026-12-23",
+      "language": "ru",
+      "review_interval_days": 30,
+      "usage_rights": "public",
+      "countries": [
+        "RU",
+        "KZ",
+        "BY"
+      ],
+      "airports": [],
+      "carriers": [],
+      "baggage_scope": "both",
+      "route_types": [
+        "international"
+      ],
+      "acquisition_method": "manual",
+      "direct_url": null,
+      "portal_url": "https://eec.eaeunion.org/upload/medialibrary/f10/20q0ib40qipuw2rqxux3giq629afbkij/Prilozhenie-1_107.pdf",
+      "target_subdir": "data/raw/collection/policy/eaeu"
+    },
+    {
+      "source_id": "ru-airport",
+      "title": "Sheremetyevo, sổ tay hành khách",
+      "publisher": "Sân bay Sheremetyevo",
+      "doc_category": "airport_customs",
+      "authority_tier": 4,
+      "version": "snapshot-2026-12-23",
+      "language": "ru",
+      "review_interval_days": 30,
+      "usage_rights": "public",
+      "countries": [
+        "RU"
+      ],
+      "airports": [
+        "SVO"
+      ],
+      "carriers": [],
+      "baggage_scope": "both",
+      "route_types": [
+        "international"
+      ],
+      "acquisition_method": "manual",
+      "direct_url": null,
+      "portal_url": "https://www.svo.aero/bitrix/upload/sprint.editor/b2b/b2b5c4ee5d5b65675170cb094e9f6d04.pdf",
+      "target_subdir": "data/raw/collection/policy/ru"
+    },
+    {
+      "source_id": "eu-food",
+      "title": "EU, thực phẩm và sản phẩm động thực vật",
+      "publisher": "Liên minh châu Âu",
+      "doc_category": "airport_customs",
+      "authority_tier": 4,
+      "version": "snapshot-2026-12-23",
+      "language": "en",
+      "review_interval_days": 30,
+      "usage_rights": "public",
+      "countries": [
+        "DE",
+        "DK",
+        "FR",
+        "IT",
+        "NL",
+        "CZ",
+        "PL",
+        "SK"
+      ],
+      "airports": [],
+      "carriers": [],
+      "baggage_scope": "both",
+      "route_types": [
+        "international"
+      ],
+      "acquisition_method": "manual",
+      "direct_url": null,
+      "portal_url": "https://europa.eu/youreurope/citizens/travel/carry/meat-dairy-animal/",
+      "target_subdir": "data/raw/collection/policy/eu"
+    },
+    {
+      "source_id": "eu-duty",
+      "title": "EU, rượu và thuốc lá trong hành lý",
+      "publisher": "Liên minh châu Âu",
+      "doc_category": "airport_customs",
+      "authority_tier": 4,
+      "version": "snapshot-2026-12-23",
+      "language": "en",
+      "review_interval_days": 30,
+      "usage_rights": "public",
+      "countries": [
+        "DE",
+        "DK",
+        "FR",
+        "IT",
+        "NL",
+        "CZ",
+        "PL",
+        "SK"
+      ],
+      "airports": [],
+      "carriers": [],
+      "baggage_scope": "both",
+      "route_types": [
+        "international"
+      ],
+      "acquisition_method": "manual",
+      "direct_url": null,
+      "portal_url": "https://europa.eu/youreurope/citizens/travel/carry/alcohol-tobacco-cash/index_en.htm",
+      "target_subdir": "data/raw/collection/policy/eu"
+    },
+    {
+      "source_id": "eu-plant",
+      "title": "EU, thực vật trong hành lý cá nhân",
+      "publisher": "Ủy ban châu Âu",
+      "doc_category": "airport_customs",
+      "authority_tier": 4,
+      "version": "snapshot-2026-12-23",
+      "language": "en",
+      "review_interval_days": 30,
+      "usage_rights": "public",
+      "countries": [
+        "DE",
+        "DK",
+        "FR",
+        "IT",
+        "NL",
+        "CZ",
+        "PL",
+        "SK"
+      ],
+      "airports": [],
+      "carriers": [],
+      "baggage_scope": "both",
+      "route_types": [
+        "international"
+      ],
+      "acquisition_method": "manual",
+      "direct_url": null,
+      "portal_url": "https://food.ec.europa.eu/plants/plant-health-and-biosecurity/trade-plants-plant-products-non-eu-countries_en",
+      "target_subdir": "data/raw/collection/policy/eu"
+    },
+    {
+      "source_id": "eu-sec",
+      "title": "EU, soi chiếu và chất lỏng của hành khách",
+      "publisher": "Ủy ban châu Âu",
+      "doc_category": "airport_customs",
+      "authority_tier": 4,
+      "version": "snapshot-2026-12-23",
+      "language": "en",
+      "review_interval_days": 30,
+      "usage_rights": "public",
+      "countries": [
+        "DE",
+        "DK",
+        "FR",
+        "IT",
+        "NL",
+        "CZ",
+        "PL",
+        "SK"
+      ],
+      "airports": [],
+      "carriers": [],
+      "baggage_scope": "both",
+      "route_types": [
+        "international",
+        "transit"
+      ],
+      "acquisition_method": "manual",
+      "direct_url": null,
+      "portal_url": "https://transport.ec.europa.eu/transport-modes/air/aviation-security/information-air-travellers_en",
+      "target_subdir": "data/raw/collection/policy/eu"
+    },
+    {
+      "source_id": "de-customs",
+      "title": "Đức, hướng dẫn thông quan khi đi du lịch",
+      "publisher": "Hải quan Đức",
+      "doc_category": "airport_customs",
+      "authority_tier": 4,
+      "version": "snapshot-2026-12-23",
+      "language": "en",
+      "review_interval_days": 30,
+      "usage_rights": "public",
+      "countries": [
+        "DE"
+      ],
+      "airports": [],
+      "carriers": [],
+      "baggage_scope": "both",
+      "route_types": [
+        "international"
+      ],
+      "acquisition_method": "manual",
+      "direct_url": null,
+      "portal_url": "https://www.zoll.de/SharedDocs/Downloads/DE/Publikation/Broschuere/Reise-Post/faltblatt_reisen_fast_ohne_grenzen_en.pdf?__blob=publicationFile&v=8",
+      "target_subdir": "data/raw/collection/policy/de"
+    },
+    {
+      "source_id": "fr-food",
+      "title": "Pháp, thực phẩm mang theo khi đi du lịch",
+      "publisher": "Hải quan Pháp",
+      "doc_category": "airport_customs",
+      "authority_tier": 4,
+      "version": "snapshot-2026-12-23",
+      "language": "en",
+      "review_interval_days": 30,
+      "usage_rights": "public",
+      "countries": [
+        "FR"
+      ],
+      "airports": [],
+      "carriers": [],
+      "baggage_scope": "both",
+      "route_types": [
+        "international"
+      ],
+      "acquisition_method": "manual",
+      "direct_url": null,
+      "portal_url": "https://www.douane.gouv.fr/en/actualites/traveling-abroad-what-food-can-you-carry-your-suitcase",
+      "target_subdir": "data/raw/collection/policy/fr"
+    },
+    {
+      "source_id": "dk-customs",
+      "title": "Đan Mạch, nhập cảnh từ ngoài EU",
+      "publisher": "Hải quan Đan Mạch",
+      "doc_category": "airport_customs",
+      "authority_tier": 4,
+      "version": "snapshot-2026-12-23",
+      "language": "en",
+      "review_interval_days": 30,
+      "usage_rights": "public",
+      "countries": [
+        "DK"
+      ],
+      "airports": [],
+      "carriers": [],
+      "baggage_scope": "both",
+      "route_types": [
+        "international"
+      ],
+      "acquisition_method": "manual",
+      "direct_url": null,
+      "portal_url": "https://toldst.dk/en-us/individuals/travel/travelling-outside-the-eu",
+      "target_subdir": "data/raw/collection/policy/dk"
+    },
+    {
+      "source_id": "nl-food",
+      "title": "Hà Lan, thực phẩm và sản phẩm động vật",
+      "publisher": "Hải quan Hà Lan",
+      "doc_category": "airport_customs",
+      "authority_tier": 4,
+      "version": "snapshot-2026-12-23",
+      "language": "en",
+      "review_interval_days": 30,
+      "usage_rights": "public",
+      "countries": [
+        "NL"
+      ],
+      "airports": [],
+      "carriers": [],
+      "baggage_scope": "both",
+      "route_types": [
+        "international"
+      ],
+      "acquisition_method": "manual",
+      "direct_url": null,
+      "portal_url": "https://www.douane.nl/en/themes/travel-and-holiday/restricted-prohibited-to-import-or-export/animal-products-and-foodstuffs/",
+      "target_subdir": "data/raw/collection/policy/nl"
+    },
+    {
+      "source_id": "it-charter",
+      "title": "Ý, cẩm nang hải quan hành khách tháng 8/2026",
+      "publisher": "Hải quan Ý",
+      "doc_category": "airport_customs",
+      "authority_tier": 4,
+      "version": "snapshot-2026-12-23",
+      "language": "en",
+      "review_interval_days": 30,
+      "usage_rights": "public",
+      "countries": [
+        "IT"
+      ],
+      "airports": [],
+      "carriers": [],
+      "baggage_scope": "both",
+      "route_types": [
+        "international"
+      ],
+      "acquisition_method": "manual",
+      "direct_url": null,
+      "portal_url": "https://www.adm.gov.it/portale/documents/20182/909438/traveller+s+custom+charter+-+august+2026.pdf/c33a02da-2b92-01cb-96cb-0249d521da6b?t=1787291623757",
+      "target_subdir": "data/raw/collection/policy/it"
+    },
+    {
+      "source_id": "gb-food",
+      "title": "Great Britain, thịt, sữa và sản phẩm động vật",
+      "publisher": "Chính phủ Anh",
+      "doc_category": "airport_customs",
+      "authority_tier": 4,
+      "version": "snapshot-2026-12-23",
+      "language": "en",
+      "review_interval_days": 30,
+      "usage_rights": "public",
+      "countries": [
+        "GB"
+      ],
+      "airports": [],
+      "carriers": [],
+      "baggage_scope": "both",
+      "route_types": [
+        "international"
+      ],
+      "acquisition_method": "manual",
+      "direct_url": null,
+      "portal_url": "https://www.gov.uk/bringing-food-into-great-britain/meat-dairy-fish-animal-products",
+      "target_subdir": "data/raw/collection/policy/gb"
+    },
+    {
+      "source_id": "gb-duty",
+      "title": "Great Britain, hàng cá nhân và miễn thuế",
+      "publisher": "Chính phủ Anh",
+      "doc_category": "airport_customs",
+      "authority_tier": 4,
+      "version": "snapshot-2026-12-23",
+      "language": "en",
+      "review_interval_days": 30,
+      "usage_rights": "public",
+      "countries": [
+        "GB"
+      ],
+      "airports": [],
+      "carriers": [],
+      "baggage_scope": "both",
+      "route_types": [
+        "international"
+      ],
+      "acquisition_method": "manual",
+      "direct_url": null,
+      "portal_url": "https://www.gov.uk/bringing-goods-into-uk-personal-use/arriving-in-Great-Britain",
+      "target_subdir": "data/raw/collection/policy/gb"
+    },
+    {
+      "source_id": "us-food",
+      "title": "Hoa Kỳ, khai báo nông sản khi nhập cảnh",
+      "publisher": "USDA APHIS",
+      "doc_category": "airport_customs",
+      "authority_tier": 4,
+      "version": "snapshot-2026-12-23",
+      "language": "en",
+      "review_interval_days": 30,
+      "usage_rights": "public",
+      "countries": [
+        "US"
+      ],
+      "airports": [],
+      "carriers": [],
+      "baggage_scope": "both",
+      "route_types": [
+        "international"
+      ],
+      "acquisition_method": "manual",
+      "direct_url": null,
+      "portal_url": "https://www.aphis.usda.gov/traveling-with-ag-products/another-country",
+      "target_subdir": "data/raw/collection/policy/us"
+    },
+    {
+      "source_id": "us-fruit",
+      "title": "Hoa Kỳ, trái cây và rau trong hành lý hành khách",
+      "publisher": "USDA APHIS",
+      "doc_category": "airport_customs",
+      "authority_tier": 4,
+      "version": "snapshot-2026-12-23",
+      "language": "en",
+      "review_interval_days": 30,
+      "usage_rights": "public",
+      "countries": [
+        "US"
+      ],
+      "airports": [],
+      "carriers": [],
+      "baggage_scope": "both",
+      "route_types": [
+        "international"
+      ],
+      "acquisition_method": "manual",
+      "direct_url": null,
+      "portal_url": "https://www.aphis.usda.gov/web/traveling-with-ag-products/fruits-vegetables",
+      "target_subdir": "data/raw/collection/policy/us"
+    },
+    {
+      "source_id": "mn-goods",
+      "title": "Mông Cổ, hàng kiểm soát qua biên giới",
+      "publisher": "Chính phủ Mông Cổ",
+      "doc_category": "airport_customs",
+      "authority_tier": 4,
+      "version": "snapshot-2026-12-23",
+      "language": "mn",
+      "review_interval_days": 30,
+      "usage_rights": "public",
+      "countries": [
+        "MN"
+      ],
+      "airports": [],
+      "carriers": [],
+      "baggage_scope": "both",
+      "route_types": [
+        "international"
+      ],
+      "acquisition_method": "manual",
+      "direct_url": null,
+      "portal_url": "https://www.gov.mn/news/n/2e6a",
+      "target_subdir": "data/raw/collection/policy/mn"
+    },
+    {
+      "source_id": "mn-law",
+      "title": "Mông Cổ, quy trình hải quan đối với đồ cá nhân",
+      "publisher": "Hải quan Mông Cổ",
+      "doc_category": "airport_customs",
+      "authority_tier": 4,
+      "version": "snapshot-2026-12-23",
+      "language": "mn",
+      "review_interval_days": 30,
+      "usage_rights": "public",
+      "countries": [
+        "MN"
+      ],
+      "airports": [],
+      "carriers": [],
+      "baggage_scope": "both",
+      "route_types": [
+        "international"
+      ],
+      "acquisition_method": "manual",
+      "direct_url": null,
+      "portal_url": "https://legalinfo.mn/mn/detail?lawId=210201",
+      "target_subdir": "data/raw/collection/policy/mn"
+    },
+    {
+      "source_id": "kr-kto",
+      "title": "Hàn Quốc, khai báo hải quan khi nhập cảnh",
+      "publisher": "Tổng cục Du lịch Hàn Quốc",
+      "doc_category": "airport_customs",
+      "authority_tier": 4,
+      "version": "snapshot-2026-12-23",
+      "language": "en",
+      "review_interval_days": 30,
+      "usage_rights": "public",
+      "countries": [
+        "KR"
+      ],
+      "airports": [],
+      "carriers": [],
+      "baggage_scope": "both",
+      "route_types": [
+        "international"
+      ],
+      "acquisition_method": "manual",
+      "direct_url": null,
+      "portal_url": "https://english.visitkorea.or.kr/svc/contents/infoHtmlView.do?menuSn=177&vcontsId=140627",
+      "target_subdir": "data/raw/collection/policy/kr"
+    },
+    {
+      "source_id": "kr-ktoq",
+      "title": "Hàn Quốc, động vật và thực vật phải khai báo",
+      "publisher": "Tổng cục Du lịch Hàn Quốc",
+      "doc_category": "airport_customs",
+      "authority_tier": 4,
+      "version": "snapshot-2026-12-23",
+      "language": "en",
+      "review_interval_days": 30,
+      "usage_rights": "public",
+      "countries": [
+        "KR"
+      ],
+      "airports": [],
+      "carriers": [],
+      "baggage_scope": "both",
+      "route_types": [
+        "international"
+      ],
+      "acquisition_method": "manual",
+      "direct_url": null,
+      "portal_url": "https://english.visitkorea.or.kr/svc/contents/infoHtmlView.do?vcontsId=140629",
+      "target_subdir": "data/raw/collection/policy/kr"
+    },
+    {
+      "source_id": "ae-medicine-service",
+      "title": "UAE, hồ sơ mang thuốc kiểm soát cho nhu cầu cá nhân",
+      "publisher": "Emirates Drug Establishment",
+      "doc_category": "airport_customs",
+      "authority_tier": 4,
+      "version": "snapshot-2026-12-23",
+      "language": "en",
+      "review_interval_days": 30,
+      "usage_rights": "public",
+      "countries": [
+        "AE"
+      ],
+      "airports": [],
+      "carriers": [],
+      "baggage_scope": "both",
+      "route_types": [
+        "international"
+      ],
+      "acquisition_method": "manual",
+      "direct_url": null,
+      "portal_url": "https://www.ede.gov.ae/en/w/issue-of-permit-to-import-medicines-for-personal-use",
+      "target_subdir": "data/raw/collection/policy/ae"
     }
   ]
 }

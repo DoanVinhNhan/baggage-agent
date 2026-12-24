@@ -165,6 +165,8 @@ def evaluate_knowledge_stack(
 
         # Outdated/superseded document filtering check
         for fsid in case.forbidden_source_ids:
+            if fsid not in docs_by_id:
+                continue  # An absent source cannot exercise the time filter.
             if fsid in inactive_source_ids or not docs_by_id[fsid].is_effective_on(case.flight_date):
                 outdated_checks += 1
                 if fsid not in returned_source_ids:

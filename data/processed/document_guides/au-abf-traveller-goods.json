@@ -1,0 +1,21 @@
+{
+  "version": "1.0.0",
+  "model": "deepseek/deepseek-v4-flash",
+  "source_id": "au-abf-traveller-goods",
+  "source_sha256": "080c8d5e0ec09fff7bd1595675a22ff62f2f30e787f2a194affbf31aec923749",
+  "chunks_sha256": "4325804e8556f7f6d45be412c8db81300cc65df6c42b8cf12df4f78e1de36f9f",
+  "summary": "Tài liệu hướng dẫn hành khách về các mặt hàng phổ biến khi nhập cảnh Úc, bao gồm trái cây tươi, hàng miễn thuế, thuốc kê đơn và thực phẩm tự làm. Nội dung phân biệt các mặt hàng được phép mang, cần khai báo hoặc bị cấm, nhưng không nêu chi tiết điều kiện hay hạn mức cụ thể.",
+  "outline": [
+    {
+      "section_id": "au-abf-traveller-goods-s001",
+      "title": "Các mặt hàng phổ biến",
+      "anchor": "There are a few items that we come across",
+      "page_start": 1,
+      "page_end": 1,
+      "chunk_start": 1,
+      "chunk_end": 1,
+      "first_chunk_id": "au-abf-traveller-goods-p01-c001-907fadd9",
+      "last_chunk_id": "au-abf-traveller-goods-p01-c001-907fadd9"
+    }
+  ]
+}

@@ -57,7 +57,7 @@ def _make_sample_doc(
     )
 
 
-def test_real_catalog_matches_five_pdfs_and_reference_checksums() -> None:
+def test_real_catalog_matches_public_files_and_excludes_internal_documents() -> None:
     catalog_path = REPO_ROOT / "data" / "raw" / "catalog.json"
     catalog = SourceCatalog.model_validate_json(catalog_path.read_text(encoding="utf-8"))
     assert len(catalog.documents) >= 5
@@ -66,9 +66,20 @@ def test_real_catalog_matches_five_pdfs_and_reference_checksums() -> None:
     report = validator.validate_all(catalog, verify_files_on_disk=True)
     assert report.is_valid, f"Catalog có lỗi: {report.errors}"
 
-    # broker-guide.pdf phải được phát hiện là superseded
-    warning_codes = {(w.source_id, w.code) for w in report.warnings}
-    assert ("infra-broker-guide-legacy", "document_superseded") in warning_codes
+    for doc in catalog.documents:
+        assert doc.file_path.startswith("data/raw/")
+        assert doc.authority_tier != AuthorityTier.INTERNAL_TECHNICAL
+        assert doc.doc_category not in {DocCategory.TECHNICAL_INTEGRATION, DocCategory.PROJECT_SPECIFICATION}
+        assert doc.usage_rights != UsageRights.INTERNAL_NON_SECRET
+
+
+def test_superseded_document_warning():
+    old = _make_sample_doc(source_id="old-policy", effective_status=EffectiveStatus.SUPERSEDED,
+                           superseded_by="new-policy")
+    current = _make_sample_doc(source_id="new-policy", sha256="b" * 64, file_path="data/raw/new.pdf")
+    catalog = SourceCatalog(catalog_version="0.1.0", updated_at=date(2026, 12, 15), documents=[old, current])
+    report = MetadataValidator(REPO_ROOT).validate_all(catalog, verify_files_on_disk=False)
+    assert ("old-policy", "document_superseded") in {(w.source_id, w.code) for w in report.warnings}
 
 
 def test_schema_rejects_invalid_dates_and_missing_superseded_by() -> None:

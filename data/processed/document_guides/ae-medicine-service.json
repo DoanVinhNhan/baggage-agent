@@ -1,0 +1,76 @@
+{
+  "version": "1.0.0",
+  "model": "deepseek/deepseek-v4-flash",
+  "source_id": "ae-medicine-service",
+  "source_sha256": "dbf4972f1ad25085b69c6de35c9fbc620a4e49fc7d5b36e17b463d8f50abbc46",
+  "chunks_sha256": "d2dd098080f146fffe6b1b6bd695fdb5fbabc1cc29ae5339a146f7809db6b775",
+  "summary": "Tài liệu hướng dẫn về dịch vụ cấp giấy phép nhập khẩu thuốc kiểm soát cho nhu cầu cá nhân tại UAE, do Emirates Drug Establishment quản lý. Dịch vụ áp dụng cho cả khách du lịch và cư dân, với thời gian xử lý 1 ngày làm việc và miễn phí. Cần lưu ý các điều kiện về đơn thuốc, báo cáo y tế, và giới hạn số lượng tối đa 3 tháng. Tài liệu bao gồm các câu hỏi thường gặp về thủ tục, chứng thực tài liệu và quy định cho hành khách quá cảnh.",
+  "outline": [
+    {
+      "section_id": "ae-medicine-service-s001",
+      "title": "Giới thiệu dịch vụ",
+      "anchor": "# Issue of Permit to Import Medicines for Personal Use",
+      "page_start": 1,
+      "page_end": 1,
+      "chunk_start": 0,
+      "chunk_end": 0,
+      "first_chunk_id": "ae-medicine-service-p01-c000-60541ead",
+      "last_chunk_id": "ae-medicine-service-p01-c000-60541ead"
+    },
+    {
+      "section_id": "ae-medicine-service-s002",
+      "title": "Mô tả dịch vụ",
+      "anchor": "## Service Description",
+      "page_start": 1,
+      "page_end": 1,
+      "chunk_start": 1,
+      "chunk_end": 1,
+      "first_chunk_id": "ae-medicine-service-p01-c001-67788baa",
+      "last_chunk_id": "ae-medicine-service-p01-c001-67788baa"
+    },
+    {
+      "section_id": "ae-medicine-service-s003",
+      "title": "Quy trình dịch vụ",
+      "anchor": "## Service Process",
+      "page_start": 1,
+      "page_end": 1,
+      "chunk_start": 2,
+      "chunk_end": 2,
+      "first_chunk_id": "ae-medicine-service-p01-c002-aac39abb",
+      "last_chunk_id": "ae-medicine-service-p01-c002-aac39abb"
+    },
+    {
+      "section_id": "ae-medicine-service-s004",
+      "title": "Điều kiện và yêu cầu",
+      "anchor": "## Conditions & Requirements",
+      "page_start": 1,
+      "page_end": 1,
+      "chunk_start": 3,
+      "chunk_end": 3,
+      "first_chunk_id": "ae-medicine-service-p01-c003-a1ed4eca",
+      "last_chunk_id": "ae-medicine-service-p01-c003-a1ed4eca"
+    },
+    {
+      "section_id": "ae-medicine-service-s005",
+      "title": "Tài liệu cần thiết",
+      "anchor": "## Required Documents",
+      "page_start": 1,
+      "page_end": 1,
+      "chunk_start": 4,
+      "chunk_end": 4,
+      "first_chunk_id": "ae-medicine-service-p01-c004-1ff3ac56",
+      "last_chunk_id": "ae-medicine-service-p01-c004-1ff3ac56"
+    },
+    {
+      "section_id": "ae-medicine-service-s006",
+      "title": "Câu hỏi thường gặp",
+      "anchor": "## FAQ’s",
+      "page_start": 1,
+      "page_end": 1,
+      "chunk_start": 5,
+      "chunk_end": 10,
+      "first_chunk_id": "ae-medicine-service-p01-c005-cd514183",
+      "last_chunk_id": "ae-medicine-service-p01-c010-75a557c9"
+    }
+  ]
+}

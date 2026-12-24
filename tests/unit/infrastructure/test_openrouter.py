@@ -41,6 +41,35 @@ def reply(*calls, reason="tool_calls", cost=0.002):
     )
 
 
+def test_replace_question_refreshes_only_current_evidence_for_both_providers(monkeypatch):
+    from flight_baggage_agent.infrastructure.llm.agent import GeminiChat
+
+    history = (("Câu cũ", "Phản hồi cũ"),)
+    stub = Mock(side_effect=[reply(call()), reply(call())])
+    monkeypatch.setattr(httpx, "post", stub)
+    chat = build_agent_model().start("Hướng dẫn", [declaration("get_baggage")], history=history)
+    chat.step("Đoạn cũ", [])
+    chat.replace_question("Đoạn còn lại")
+    chat.step(None, [{"pieces": []}])
+    first, second = [c.kwargs["json"]["messages"] for c in stub.call_args_list]
+    assert first[3]["content"] == "Đoạn cũ"
+    assert first[:3] == second[:3] and second[3]["content"] == "Đoạn còn lại"
+    assert second[-1]["tool_call_id"] == "abc"
+
+    provider = Mock()
+    reply_part = {"functionCall": {"name": "get_baggage", "args": {}, "id": "abc"}}
+    provider.request.return_value = {"content": {"role": "model", "parts": [reply_part]}}
+    gemini = GeminiChat(provider, "Hướng dẫn", [], history)
+    gemini.step("Đoạn cũ", [])
+    gemini.replace_question("Đoạn còn lại")
+    gemini.step(None, [{"pieces": []}])
+    first, second = [c.args[0]["contents"] for c in provider.request.call_args_list]
+    assert first[:2] == second[:2] and first[2]["parts"][0]["text"] == "Đoạn cũ"
+    assert second[2]["parts"][0]["text"] == "Đoạn còn lại"
+    assert second[3]["parts"] == [reply_part]
+    assert second[-1]["parts"][0]["functionResponse"]["id"] == "abc"
+
+
 def test_parallel_tool_results_and_turn_isolation(monkeypatch):
     first = reply(call("a"), call("b", "get_flight_context"))
     end = call("c", "finish", '{"kind":"clarify","answer":"Hãng nào?"}')
@@ -82,6 +111,28 @@ def test_parallel_tool_results_and_turn_isolation(monkeypatch):
     model.start("new", functions).step("new question", [])
     assert len(stub.call_args.kwargs["json"]["messages"]) == 2
     assert model.turn_cost_usd == 0 and model.total_tokens == 123
+
+
+@pytest.mark.parametrize("content", [None, "", "  ", "\n<｜DSML｜tool_calls>read_document"])
+def test_final_step_rejects_missing_prose_without_retry(monkeypatch, content):
+    response = reply(reason="stop").json()
+    response["choices"][0]["message"]["content"] = content
+    stub = Mock(return_value=httpx.Response(200, json=response))
+    monkeypatch.setattr(httpx, "post", stub)
+    chat = build_agent_model().start("Hướng dẫn", [declaration("read_document")])
+    with pytest.raises(ModelError, match="văn bản|cú pháp"):
+        chat.step("Thử", [], tool_choice="none")
+    stub.assert_called_once()
+    assert {"tools", "tool_choice"}.isdisjoint(stub.call_args.kwargs["json"])
+    assert stub.call_args.kwargs["json"]["reasoning"] == {"enabled": False}
+
+
+def test_final_step_keeps_only_prose_before_inline_call(monkeypatch):
+    response = reply(reason="stop").json()
+    response["choices"][0]["message"]["content"] = "Đã xem [S1]. \n<｜DSML｜tool_calls>R32"
+    monkeypatch.setattr(httpx, "post", Mock(return_value=httpx.Response(200, json=response)))
+    chat = build_agent_model().start("Hướng dẫn", [])
+    assert chat.step("Thử", [], tool_choice="none") == "Đã xem [S1]."
 
 
 def test_missing_cost_is_not_reported_as_free(monkeypatch):
@@ -148,3 +199,17 @@ def test_bad_config_fails_locally(monkeypatch, env, value, error):
     monkeypatch.setenv("GEMINI_API_KEY", "unused")
     with pytest.raises((ValueError, ModelError), match=error):
         build_agent_model()
+
+
+def test_followup_has_native_roles(monkeypatch):
+    stub = Mock(return_value=reply(call()))
+    monkeypatch.setattr(httpx, "post", stub)
+    model = build_agent_model()
+    history = (("Mang đồ ăn lên máy bay được không?", "Bạn bay hãng nào?"),)
+    model.start("Hướng dẫn", [], history=history).step("Vietjet, mình mang bánh mì.", [])
+    assert stub.call_args.kwargs["json"]["messages"] == [
+        {"role": "system", "content": "Hướng dẫn"},
+        {"role": "user", "content": history[0][0]},
+        {"role": "assistant", "content": history[0][1]},
+        {"role": "user", "content": "Vietjet, mình mang bánh mì."},
+    ]

@@ -1,0 +1,54 @@
+{
+  "version": "1.0.0",
+  "model": "deepseek/deepseek-v4-flash",
+  "source_id": "kr-icn-seafood-quarantine",
+  "source_sha256": "4f79833fc8dc4e4b07de47a18aac64d397e5ba3ddbc65ae28eb2865727a5fca6",
+  "chunks_sha256": "93330483f02c35d5dd61174081c9e2aa4a6fb19c0f369962b92659cc47239a84",
+  "summary": "Tài liệu hướng dẫn kiểm dịch thủy sản mang theo người tại sân bay Incheon. Nêu rõ các loại thủy sản phải khai báo, thủ tục khai báo và các mặt hàng bị cấm nhập khẩu. Cảnh báo về mức phạt nếu không khai báo và miễn kiểm tra đối với sản phẩm đã nấu chín hoặc sấy khô.",
+  "outline": [
+    {
+      "section_id": "kr-icn-seafood-quarantine-s001",
+      "title": "Thông tin kiểm dịch thủy sản",
+      "anchor": "Travelers carrying live fish, shellfish, crustaceans, or frozen/refrigerated abalone, oysters, and shrimp must check",
+      "page_start": 1,
+      "page_end": 1,
+      "chunk_start": 0,
+      "chunk_end": 0,
+      "first_chunk_id": "kr-icn-seafood-quarantine-p01-c000-64c56302",
+      "last_chunk_id": "kr-icn-seafood-quarantine-p01-c000-64c56302"
+    },
+    {
+      "section_id": "kr-icn-seafood-quarantine-s002",
+      "title": "Các mặt hàng phải khai báo",
+      "anchor": "Live aquatic animals (fish, shellfish, crustaceans)",
+      "page_start": 1,
+      "page_end": 1,
+      "chunk_start": 1,
+      "chunk_end": 1,
+      "first_chunk_id": "kr-icn-seafood-quarantine-p01-c001-cbb6cf64",
+      "last_chunk_id": "kr-icn-seafood-quarantine-p01-c001-cbb6cf64"
+    },
+    {
+      "section_id": "kr-icn-seafood-quarantine-s003",
+      "title": "Các mặt hàng bị cấm nhập khẩu",
+      "anchor": "Live aquatic animals suspected to be for breeding or classified as designated quarantine items",
+      "page_start": 1,
+      "page_end": 1,
+      "chunk_start": 2,
+      "chunk_end": 2,
+      "first_chunk_id": "kr-icn-seafood-quarantine-p01-c002-618051ae",
+      "last_chunk_id": "kr-icn-seafood-quarantine-p01-c002-618051ae"
+    },
+    {
+      "section_id": "kr-icn-seafood-quarantine-s004",
+      "title": "Phương pháp khai báo",
+      "anchor": "Complete the relevant section of the customs declaration form",
+      "page_start": 1,
+      "page_end": 1,
+      "chunk_start": 3,
+      "chunk_end": 3,
+      "first_chunk_id": "kr-icn-seafood-quarantine-p01-c003-06cdf5a1",
+      "last_chunk_id": "kr-icn-seafood-quarantine-p01-c003-06cdf5a1"
+    }
+  ]
+}

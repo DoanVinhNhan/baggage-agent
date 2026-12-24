@@ -1,0 +1,54 @@
+{
+  "version": "1.0.0",
+  "model": "deepseek/deepseek-v4-flash",
+  "source_id": "vna-special-baggage",
+  "source_sha256": "6470be01f665a5e85c0880545ea0eb188472ac1562ac066e1ad9a742e961ad1a",
+  "chunks_sha256": "257952d95e9aa6002fca62a12546c0249a99bb2fa9a25bfb0a9ae317939650d5",
+  "summary": "Tài liệu này của Vietnam Airlines trình bày quy định về hành lý đặc biệt, bao gồm dụng cụ thể thao, thiết bị y tế và xe đẩy. Nội dung nêu rõ các loại hành lý này được tính ngoài tiêu chuẩn miễn cước, trừ một số trường hợp cụ thể. Tài liệu cũng lưu ý hành khách cần kiểm tra quy định của nhà chức trách tại các sân bay và chính sách chỉ áp dụng trên chuyến bay do Vietnam Airlines khai thác. Các mục liên quan đến thông tin hỗ trợ và liên kết đến các trang khác chỉ mang tính tham khảo, không phải điều kiện chi tiết.",
+  "outline": [
+    {
+      "section_id": "vna-special-baggage-s001",
+      "title": "Hành lý đặc biệt",
+      "anchor": "Hành lý đặc biệt được tính ngoài tiêu chuẩn Hành lý ký gửi miễn cước",
+      "page_start": 1,
+      "page_end": 1,
+      "chunk_start": 0,
+      "chunk_end": 0,
+      "first_chunk_id": "vna-special-baggage-p01-c000-ca2c1ed6",
+      "last_chunk_id": "vna-special-baggage-p01-c000-ca2c1ed6"
+    },
+    {
+      "section_id": "vna-special-baggage-s002",
+      "title": "Một số lưu ý khi mang theo hành lý đặc biệt",
+      "anchor": "Hành khách tìm hiểu các quy định của nhà chức trách tại các sân bay",
+      "page_start": 1,
+      "page_end": 1,
+      "chunk_start": 1,
+      "chunk_end": 1,
+      "first_chunk_id": "vna-special-baggage-p01-c001-f83913f6",
+      "last_chunk_id": "vna-special-baggage-p01-c001-f83913f6"
+    },
+    {
+      "section_id": "vna-special-baggage-s003",
+      "title": "Thông tin hỗ trợ",
+      "anchor": "Để được tư vấn về hành lý đặc biệt, hành khách vui lòng liên hệ",
+      "page_start": 1,
+      "page_end": 1,
+      "chunk_start": 2,
+      "chunk_end": 2,
+      "first_chunk_id": "vna-special-baggage-p01-c002-b429411c",
+      "last_chunk_id": "vna-special-baggage-p01-c002-b429411c"
+    },
+    {
+      "section_id": "vna-special-baggage-s004",
+      "title": "Thông tin liên quan",
+      "anchor": "Gặp vấn đề với hành lý",
+      "page_start": 1,
+      "page_end": 1,
+      "chunk_start": 3,
+      "chunk_end": 3,
+      "first_chunk_id": "vna-special-baggage-p01-c003-04b5ce7d",
+      "last_chunk_id": "vna-special-baggage-p01-c003-04b5ce7d"
+    }
+  ]
+}

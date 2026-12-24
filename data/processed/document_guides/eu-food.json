@@ -1,0 +1,98 @@
+{
+  "version": "1.0.0",
+  "model": "deepseek/deepseek-v4-flash",
+  "source_id": "eu-food",
+  "source_sha256": "fa6badb2c2d98d262b042a6fb2c4dac9579451de2d0da371102b2a64f5937e78",
+  "chunks_sha256": "c1ecdbdee61eb395007abe45af8660f098a0b2a2fc58bb0aef7a87a8de44bbf6",
+  "summary": "Tài liệu hướng dẫn về việc mang theo sản phẩm động vật, thực phẩm và thực vật khi đi lại trong và ngoài Liên minh châu Âu. Nội dung bao gồm quy định chung cho du lịch nội khối EU, ngoại lệ cho Quần đảo Faroe và Greenland, quy tắc khi nhập cảnh từ nước ngoài EU, và các kiểm tra tại cửa khẩu. Cần lưu ý các hạn chế về số lượng và yêu cầu giấy tờ đối với một số mặt hàng đặc thù.",
+  "outline": [
+    {
+      "section_id": "eu-food-s001",
+      "title": "Mang theo sản phẩm động vật, thực phẩm hoặc thực vật trong EU",
+      "anchor": "If you are travelling in the EU you can carry meat or dairy products",
+      "page_start": 1,
+      "page_end": 1,
+      "chunk_start": 0,
+      "chunk_end": 0,
+      "first_chunk_id": "eu-food-p01-c000-c9fd6f60",
+      "last_chunk_id": "eu-food-p01-c000-c9fd6f60"
+    },
+    {
+      "section_id": "eu-food-s002",
+      "title": "Cảnh báo về dịch bệnh động vật hoặc sâu bệnh",
+      "anchor": "In cases of localised animal disease or pest outbreaks restrictions may apply",
+      "page_start": 1,
+      "page_end": 1,
+      "chunk_start": 1,
+      "chunk_end": 1,
+      "first_chunk_id": "eu-food-p01-c001-6e8ca6a0",
+      "last_chunk_id": "eu-food-p01-c001-6e8ca6a0"
+    },
+    {
+      "section_id": "eu-food-s003",
+      "title": "Quy tắc đặc biệt cho Quần đảo Faroe và Greenland",
+      "anchor": "If you are travelling from the Faroe Islands or Greenland, you are allowed to bring small quantities",
+      "page_start": 1,
+      "page_end": 1,
+      "chunk_start": 2,
+      "chunk_end": 2,
+      "first_chunk_id": "eu-food-p01-c002-e33cc8bc",
+      "last_chunk_id": "eu-food-p01-c002-e33cc8bc"
+    },
+    {
+      "section_id": "eu-food-s004",
+      "title": "Ngoại lệ – sữa bột trẻ em, thực phẩm y tế, thức ăn thú cưng đặc biệt",
+      "anchor": "You can bring a limited amount (less than 10 kg) of powdered baby milk",
+      "page_start": 1,
+      "page_end": 1,
+      "chunk_start": 3,
+      "chunk_end": 3,
+      "first_chunk_id": "eu-food-p01-c003-67617d9f",
+      "last_chunk_id": "eu-food-p01-c003-67617d9f"
+    },
+    {
+      "section_id": "eu-food-s005",
+      "title": "Quy tắc khi đi từ nước ngoài EU",
+      "anchor": "If you travel to the EU from a non-EU country, you are not allowed to bring any meat",
+      "page_start": 1,
+      "page_end": 1,
+      "chunk_start": 4,
+      "chunk_end": 5,
+      "first_chunk_id": "eu-food-p01-c004-5e384504",
+      "last_chunk_id": "eu-food-p01-c005-a7f5f3df"
+    },
+    {
+      "section_id": "eu-food-s006",
+      "title": "Kiểm tra khi nhập cảnh EU",
+      "anchor": "When arriving in the EU you may have to undergo official controls by the authorities",
+      "page_start": 1,
+      "page_end": 1,
+      "chunk_start": 6,
+      "chunk_end": 6,
+      "first_chunk_id": "eu-food-p01-c006-f48b9f49",
+      "last_chunk_id": "eu-food-p01-c006-f48b9f49"
+    },
+    {
+      "section_id": "eu-food-s007",
+      "title": "Sản phẩm có nguồn gốc động vật khác và thực vật",
+      "anchor": "You may carry animal derived products - when you are travelling in the EU",
+      "page_start": 1,
+      "page_end": 1,
+      "chunk_start": 7,
+      "chunk_end": 7,
+      "first_chunk_id": "eu-food-p01-c007-e54ccf55",
+      "last_chunk_id": "eu-food-p01-c007-e54ccf55"
+    },
+    {
+      "section_id": "eu-food-s008",
+      "title": "Câu hỏi thường gặp và pháp luật EU",
+      "anchor": "FAQs - Taking animal products, food or plants with you",
+      "page_start": 1,
+      "page_end": 1,
+      "chunk_start": 8,
+      "chunk_end": 9,
+      "first_chunk_id": "eu-food-p01-c008-aae9a995",
+      "last_chunk_id": "eu-food-p01-c009-278f578f"
+    }
+  ]
+}

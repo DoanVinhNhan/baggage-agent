@@ -1,0 +1,21 @@
+{
+  "version": "1.0.0",
+  "model": "deepseek/deepseek-v4-flash",
+  "source_id": "hk-customs",
+  "source_sha256": "b05e7291af854abe4a3e5b6b0a0d9c5e6f4ec1bd30b3beb19b424bcfa59a47c3",
+  "chunks_sha256": "8b59daa3e9acf397f1c5d6d3fe15095da6576a0fd7678668c6d9697d4c8b449a",
+  "summary": "Tài liệu của Hải quan Hồng Kông quy định về hàng hóa bị cấm hoặc kiểm soát khi nhập khẩu hoặc xuất khẩu khỏi Đặc khu hành chính Hồng Kông. Nó liệt kê các loại hàng phổ biến như ma túy, vũ khí, động thực vật hoang dã và sữa bột, đồng thời cảnh báo hành khách có thể bị truy tố nếu mang theo mà không có giấy phép hợp lệ. Tài liệu nhấn mạnh việc tịch thu hàng và mức phạt tùy theo luật điều chỉnh cụ thể.",
+  "outline": [
+    {
+      "section_id": "hk-customs-s001",
+      "title": "Quy định chung về hàng bị cấm hoặc kiểm soát / Danh sách hàng hóa phổ biến bị cấm hoặc kiểm soát / Hậu quả pháp lý khi vi phạm / Mức phạt tùy theo luật điều chỉnh",
+      "anchor": "Importation / exportation of any prohibited / controlled items into or out of",
+      "page_start": 1,
+      "page_end": 1,
+      "chunk_start": 0,
+      "chunk_end": 0,
+      "first_chunk_id": "hk-customs-p01-c000-6c873b6c",
+      "last_chunk_id": "hk-customs-p01-c000-6c873b6c"
+    }
+  ]
+}

@@ -1,0 +1,230 @@
+{
+  "version": "1.0.0",
+  "model": "deepseek/deepseek-v4-flash",
+  "source_id": "mm-airport",
+  "source_sha256": "d26585b2699e61ba99f85132b0ffcb0b9d1bd8ffa7d57ee2fc08df99a4adeb53",
+  "chunks_sha256": "614523ab2a15c1e1d2e9e7f7384ae3c009de50a603d340bff7b49ac00b05ad80",
+  "summary": "Tài liệu hướng dẫn hành khách tại Sân bay Quốc tế Yangon, bao gồm thủ tục nhập cảnh, hải quan và kiểm dịch cho hành khách đến, cũng như quy trình khởi hành và hỗ trợ đặc biệt. Nội dung chi tiết về thị thực, miễn thị thực, hàng miễn thuế, hàng cấm và hạn chế, cùng quy định về kiểm dịch động thực vật. Cần lưu ý các điều kiện cụ thể cho từng loại thị thực và giới hạn hành lý.",
+  "outline": [
+    {
+      "section_id": "mm-airport-s001",
+      "title": "Hướng dẫn hành khách đến",
+      "anchor": "All passengers including Myanmar nationals are to have valid travel documents",
+      "page_start": 1,
+      "page_end": 1,
+      "chunk_start": 0,
+      "chunk_end": 0,
+      "first_chunk_id": "mm-airport-p01-c000-b6f6ba72",
+      "last_chunk_id": "mm-airport-p01-c000-b6f6ba72"
+    },
+    {
+      "section_id": "mm-airport-s002",
+      "title": "1. Nhập cảnh và thị thực / 1.1 Nhập cảnh",
+      "anchor": "Upon arrival at Yangon International Airport, passengers are to proceed to the immigration counters",
+      "page_start": 1,
+      "page_end": 1,
+      "chunk_start": 1,
+      "chunk_end": 1,
+      "first_chunk_id": "mm-airport-p01-c001-8b2d1722",
+      "last_chunk_id": "mm-airport-p01-c001-8b2d1722"
+    },
+    {
+      "section_id": "mm-airport-s003",
+      "title": "1.2 Thị thực / Thị thực tại cửa khẩu (Visa On Arrival) / Các nước được miễn thị thực",
+      "anchor": "Passport holder from the following countries are eligible to apply Visa On Arrival for Tourist Visa",
+      "page_start": 1,
+      "page_end": 1,
+      "chunk_start": 2,
+      "chunk_end": 2,
+      "first_chunk_id": "mm-airport-p01-c002-13fdbcb7",
+      "last_chunk_id": "mm-airport-p01-c002-13fdbcb7"
+    },
+    {
+      "section_id": "mm-airport-s004",
+      "title": "Miễn thị thực cho hộ chiếu ngoại giao/đặc biệt",
+      "anchor": "Visa Exemption For Diplomatic Passport/Special Passport Holders from following countries",
+      "page_start": 1,
+      "page_end": 1,
+      "chunk_start": 3,
+      "chunk_end": 3,
+      "first_chunk_id": "mm-airport-p01-c003-8d22d532",
+      "last_chunk_id": "mm-airport-p01-c003-8d22d532"
+    },
+    {
+      "section_id": "mm-airport-s005",
+      "title": "1.3 Thị thực điện tử (e-Visa)",
+      "anchor": "e-Visa is currently available for tourist and business Visas only",
+      "page_start": 1,
+      "page_end": 1,
+      "chunk_start": 4,
+      "chunk_end": 4,
+      "first_chunk_id": "mm-airport-p01-c004-1d67f13b",
+      "last_chunk_id": "mm-airport-p01-c004-1d67f13b"
+    },
+    {
+      "section_id": "mm-airport-s006",
+      "title": "1.4 Điều kiện thị thực tại cửa khẩu",
+      "anchor": "The Required Terms and Conditions for VISA ON ARRIVAL",
+      "page_start": 1,
+      "page_end": 1,
+      "chunk_start": 5,
+      "chunk_end": 6,
+      "first_chunk_id": "mm-airport-p01-c005-2bf139dc",
+      "last_chunk_id": "mm-airport-p01-c006-093685d8"
+    },
+    {
+      "section_id": "mm-airport-s007",
+      "title": "2. Hải quan và kiểm dịch / 2.1 Kiểm tra hải quan",
+      "anchor": "Passengers are required to go through custom screening after clearing immigration",
+      "page_start": 1,
+      "page_end": 1,
+      "chunk_start": 7,
+      "chunk_end": 7,
+      "first_chunk_id": "mm-airport-p01-c007-4282a90a",
+      "last_chunk_id": "mm-airport-p01-c007-4282a90a"
+    },
+    {
+      "section_id": "mm-airport-s008",
+      "title": "2.2 Hạn mức hải quan",
+      "anchor": "The custom allowances are as follows",
+      "page_start": 1,
+      "page_end": 1,
+      "chunk_start": 8,
+      "chunk_end": 8,
+      "first_chunk_id": "mm-airport-p01-c008-1e4d6e8c",
+      "last_chunk_id": "mm-airport-p01-c008-1e4d6e8c"
+    },
+    {
+      "section_id": "mm-airport-s009",
+      "title": "Hàng miễn thuế",
+      "anchor": "A variety of liquor not more than 2 litres",
+      "page_start": 1,
+      "page_end": 1,
+      "chunk_start": 9,
+      "chunk_end": 9,
+      "first_chunk_id": "mm-airport-p01-c009-b546a19d",
+      "last_chunk_id": "mm-airport-p01-c009-b546a19d"
+    },
+    {
+      "section_id": "mm-airport-s010",
+      "title": "Miễn thuế tạm nhập cho người nước ngoài làm việc cho tổ chức chính phủ và công ty đầu tư nước ngoài",
+      "anchor": "The following items brought in by foreigners working for governmental organisations",
+      "page_start": 1,
+      "page_end": 1,
+      "chunk_start": 10,
+      "chunk_end": 10,
+      "first_chunk_id": "mm-airport-p01-c010-77dd5980",
+      "last_chunk_id": "mm-airport-p01-c010-77dd5980"
+    },
+    {
+      "section_id": "mm-airport-s011",
+      "title": "2.3 Tiền tệ",
+      "anchor": "There is no restriction on the amount of cash that you may carry",
+      "page_start": 1,
+      "page_end": 1,
+      "chunk_start": 11,
+      "chunk_end": 11,
+      "first_chunk_id": "mm-airport-p01-c011-c56dacaf",
+      "last_chunk_id": "mm-airport-p01-c011-c56dacaf"
+    },
+    {
+      "section_id": "mm-airport-s012",
+      "title": "2.4 Hàng cấm",
+      "anchor": "The following goods are prohibited from being brought into Myanmar",
+      "page_start": 1,
+      "page_end": 1,
+      "chunk_start": 12,
+      "chunk_end": 12,
+      "first_chunk_id": "mm-airport-p01-c012-59f9d3a8",
+      "last_chunk_id": "mm-airport-p01-c012-59f9d3a8"
+    },
+    {
+      "section_id": "mm-airport-s013",
+      "title": "2.5 Hàng hạn chế",
+      "anchor": "The following goods are restricted from being brought into Myanmar",
+      "page_start": 1,
+      "page_end": 1,
+      "chunk_start": 13,
+      "chunk_end": 13,
+      "first_chunk_id": "mm-airport-p01-c013-5da78302",
+      "last_chunk_id": "mm-airport-p01-c013-5da78302"
+    },
+    {
+      "section_id": "mm-airport-s014",
+      "title": "3. Kiểm dịch / 3.1 Động vật",
+      "anchor": "Pets may accompany a passenger provided that they have a health certificate",
+      "page_start": 1,
+      "page_end": 1,
+      "chunk_start": 14,
+      "chunk_end": 14,
+      "first_chunk_id": "mm-airport-p01-c014-a09dfaf4",
+      "last_chunk_id": "mm-airport-p01-c014-a09dfaf4"
+    },
+    {
+      "section_id": "mm-airport-s015",
+      "title": "3.2 Thực vật",
+      "anchor": "It is prohibited to import host plants of pests and soil",
+      "page_start": 1,
+      "page_end": 1,
+      "chunk_start": 15,
+      "chunk_end": 15,
+      "first_chunk_id": "mm-airport-p01-c015-d3f40333",
+      "last_chunk_id": "mm-airport-p01-c015-d3f40333"
+    },
+    {
+      "section_id": "mm-airport-s016",
+      "title": "Hành khách khởi hành / 1. Hướng dẫn làm thủ tục",
+      "anchor": "Passengers are advised to reach the airport at least 2.5 hours prior to their flight departure",
+      "page_start": 1,
+      "page_end": 1,
+      "chunk_start": 16,
+      "chunk_end": 16,
+      "first_chunk_id": "mm-airport-p01-c016-2e877c0a",
+      "last_chunk_id": "mm-airport-p01-c016-2e877c0a"
+    },
+    {
+      "section_id": "mm-airport-s017",
+      "title": "2. An ninh",
+      "anchor": "All check-in baggage will be screened at the back end after passengers have checked-in",
+      "page_start": 1,
+      "page_end": 1,
+      "chunk_start": 17,
+      "chunk_end": 17,
+      "first_chunk_id": "mm-airport-p01-c017-e312a72d",
+      "last_chunk_id": "mm-airport-p01-c017-e312a72d"
+    },
+    {
+      "section_id": "mm-airport-s018",
+      "title": "3. Hướng dẫn hành lý xách tay / Chất lỏng, bình xịt và gel (LAGs)",
+      "anchor": "Passengers are prohibited from carrying dangerous objects on-board aircraft",
+      "page_start": 1,
+      "page_end": 1,
+      "chunk_start": 18,
+      "chunk_end": 20,
+      "first_chunk_id": "mm-airport-p01-c018-d6f67c38",
+      "last_chunk_id": "mm-airport-p01-c020-0e9be88f"
+    },
+    {
+      "section_id": "mm-airport-s019",
+      "title": "Hỗ trợ đặc biệt / 1. Dịch vụ xe lăn và hỗ trợ",
+      "anchor": "Wheelchairs are available through pre-arrangements with the airline that you are travelling with",
+      "page_start": 1,
+      "page_end": 1,
+      "chunk_start": 21,
+      "chunk_end": 21,
+      "first_chunk_id": "mm-airport-p01-c021-2c8a0a7a",
+      "last_chunk_id": "mm-airport-p01-c021-2c8a0a7a"
+    },
+    {
+      "section_id": "mm-airport-s020",
+      "title": "2. Dịch vụ y tế",
+      "anchor": "If you require urgent medical attention while you are at Yangon International Airport",
+      "page_start": 1,
+      "page_end": 1,
+      "chunk_start": 22,
+      "chunk_end": 22,
+      "first_chunk_id": "mm-airport-p01-c022-4dc3ec86",
+      "last_chunk_id": "mm-airport-p01-c022-4dc3ec86"
+    }
+  ]
+}

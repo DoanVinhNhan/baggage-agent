@@ -14,7 +14,9 @@ from flight_baggage_agent.application.ports.agent import AgentModel, Library, To
 from flight_baggage_agent.application.ports.language_model import ModelError
 from flight_baggage_agent.application.queries.agent_sources import (
     Citation,
+    SourceMemory,
     Sources,
+    compact_result,
     redact,
     segment,
 )
@@ -24,8 +26,10 @@ from flight_baggage_agent.application.queries.agent_tools import (
     Finish,
     GetBags,
     GetFlight,
+    Outline,
     Query,
     Read,
+    Summary,
     Update,
     Web,
     declaration,
@@ -34,12 +38,15 @@ from flight_baggage_agent.domain.models.base import unique_ids
 from flight_baggage_agent.domain.models.trip import Trip
 from flight_baggage_agent.domain.services.packing import Limits, Piece, assess
 
+DEFAULT_MAX_REQUESTS = 8
+
 
 @dataclass
 class Session:
     trip: Trip = field(default_factory=Trip)
     pieces: tuple[Piece, ...] = ()
     history: list[tuple[str, str]] = field(default_factory=list)
+    memory: SourceMemory = field(default_factory=SourceMemory, repr=False)
 
     def __post_init__(self):
         unique_ids(tuple(p.name for p in self.pieces), "name")
@@ -119,32 +126,37 @@ class Turn:
         self.calculated.append(result)
         return result
 
+    def flight_context(self):
+        return self.trip.model_dump(
+            mode="json",
+            exclude_none=True,
+            exclude_defaults=True,
+            exclude={
+                "segments": {
+                    "__all__": {
+                        "purchased_allowance": {"__all__": {"raw_value", "source", "method"}}
+                    }
+                }
+            },
+        )
+
     def execute(self, args):
         if isinstance(args, (Web, Query)):
-            if (
-                redact(args.query) != args.query
-                or not args.query.isprintable()
-                or any(x in args.query.lower() for x in ("://", "@", "site:", "www."))
+            terms = args.queries if isinstance(args, Query) else (args.query,)
+            if any(
+                redact(term) != term
+                or not term.isprintable()
+                or any(x in term.lower() for x in ("://", "@", "site:", "www."))
+                for term in terms
             ):
-                raise ValueError("Chỉ dùng từ khóa nghiệp vụ, không dùng định danh hoặc URL.")
+                raise ValueError("Không đưa thông tin định danh hoặc URL vào truy vấn.")
             if isinstance(args, Web):
                 return self.sources.online(args.query)
             return self.sources.search(args)
-        if isinstance(args, Read):
-            return self.sources.read(args.ref)
+        if isinstance(args, (Summary, Outline, Read)):
+            return self.sources.read(args)
         if isinstance(args, GetFlight):
-            return self.trip.model_dump(
-                mode="json",
-                exclude_none=True,
-                exclude_defaults=True,
-                exclude={
-                    "segments": {
-                        "__all__": {
-                            "purchased_allowance": {"__all__": {"raw_value", "source", "method"}}
-                        }
-                    }
-                },
-            )
+            return self.flight_context()
         if isinstance(args, GetBags):
             return {"pieces": list(self.bags.values())}
         if isinstance(args, Update):
@@ -153,8 +165,44 @@ class Turn:
             return self.calculate(args)
         raise ValueError("Công cụ chưa được hỗ trợ.")
 
+    def answer_context(self, recalled: list[dict], results: list[dict], compact: bool) -> dict:
+        """Rebuild evidence from successful results, never from the provider transcript."""
+        passages = {row["ref"]: row for row in recalled}
+        documents = []
+        for result in results:
+            for key in ("matches", "passages", "neighbours"):
+                for row in result.get(key, ()):
+                    if "text" in row:
+                        passages.setdefault(row["ref"], row)
+            # Summaries and headings are background, not citable passages.
+            notes = (result,) if result.get("navigation_only") else result.get("documents", ())
+            for doc in notes:
+                info = {k: doc[k] for k in ("title", "summary", "navigation_only") if k in doc}
+                info["refs"] = doc["refs"] if "refs" in doc else [doc["ref"]]
+                if doc.get("outline"):
+                    info["outline"] = [
+                        {k: v for k, v in entry.items() if k != "ref"} for entry in doc["outline"]
+                    ]
+                if info not in documents:
+                    documents.append(info)
+        rows = []
+        for ref, row in passages.items():
+            passage = {k: v for k, v in row.items() if k not in ("section_ref", "pages_ref")}
+            if self.sources.refs[ref].advisory:
+                passage["advisory"] = True
+            rows.append(passage)
+        context = {
+            "flight": self.flight_context(),
+            "bags": to_jsonable_python(list(self.bags.values())),
+            "calculations": to_jsonable_python(self.calculated),
+            "documents": documents,
+            "passages": rows,
+        }
+        context = {k: v for k, v in context.items() if v}
+        return compact_result(context) if compact else context
+
     def draft(self, prose: str, count: int) -> Answer:
-        # Preserve the model's prose. Only link references returned in this turn.
+        # Preserve the model's prose. Only link references visible in this chat.
         refs = re.findall(r"\[(S[1-9][0-9]*)\]", prose)
         return Answer(
             prose,
@@ -174,7 +222,7 @@ class Turn:
         ):
             raise ValueError("Chỉ dẫn [S…] đã nhận, không tự ghi đường dẫn.")
         if args.kind == "policy" and not refs:
-            raise ValueError("Kết luận về quy định cần có nguồn trong lượt này.")
+            raise ValueError("Kết luận về quy định cần có nguồn trong ngữ cảnh hiện tại.")
         if args.kind == "clarify" and prose.count("?") != 1:
             raise ValueError("Hãy hỏi một câu làm rõ.")
         if args.kind == "calculation" and not self.calculated:
@@ -209,14 +257,18 @@ class BaggageAgent:
         library: Library,
         *,
         top_k: int = 3,
-        max_requests: int = 4,
+        max_requests: int = DEFAULT_MAX_REQUESTS,
         web: WebSearch | None = None,
         trace=None,
         strict: bool = True,
+        compact_results: bool = False,
+        document_context: bool = True,
     ):
         if not 1 <= top_k <= 50 or max_requests < 1 or (strict and max_requests > 8):
             raise ValueError("Giới hạn gọi hoặc số đoạn không hợp lệ.")
         self.strict = strict
+        self.compact_results = compact_results
+        self.document_context = document_context
         self.trace = trace
         self.model = model
         self.library = library
@@ -228,56 +280,132 @@ class BaggageAgent:
         if not question.strip() or len(question) > 12000:
             raise ValueError("Câu hỏi cần từ 1 đến 12000 ký tự.")
         session = session or Session()
-        turn = Turn(session, Sources(self.library, session.trip, self.top_k, self.web))
+        sources = Sources(
+            self.library, session.trip, self.top_k, self.web,
+            document_context=self.document_context, memory=session.memory,
+        )
+        recalled = sources.restore()
+        turn = Turn(session, sources)
         skills = files("flight_baggage_agent.application.skills")
-        instructions = skills.joinpath("agent.md").read_text(encoding="utf-8")
+        common = skills.joinpath("agent.md").read_text(encoding="utf-8")
+        instructions = common + "\n" + skills.joinpath("research.md").read_text(encoding="utf-8")
         if self.strict:
             instructions += "\n" + skills.joinpath("finish.md").read_text(encoding="utf-8")
             ending = "dành lượt cuối cho finish."
         else:
-            ending = (
-                "trả lời trực tiếp bằng văn bản khi đã đủ thông tin. "
-                "Dẫn [S1] cho ý có nguồn. Nếu thiếu căn cứ, nêu rõ phần chưa biết."
-            )
+            ending = "trả lời bằng văn bản, dẫn [S1] ngay sau ý có nguồn."
         instructions += f"\nHôm nay {date.today()}. Tối đa {self.max_requests} lượt, {ending}"
-        functions = [
-            declaration(n)
-            for n in TOOLS
-            if (self.web or n != "search_web") and (self.strict or n != "finish")
-        ]
-        chat = self.model.start(instructions, functions)
+        synthesis = (
+            common + f"\nHôm nay {date.today()}. Trả lời ngay bằng văn bản từ dữ liệu hiện có. "
+            "Dẫn [S1] ngay sau ý có nguồn. Nếu thiếu căn cứ, nêu rõ phần chưa xác minh."
+        )
+        if not self.strict and self.max_requests == 1:
+            instructions = synthesis
+        segments = tuple(s.segment_id for s in session.trip.segments)
+        declarations = {
+            name: declaration(name, segments=segments)
+            for name in TOOLS
+            if (self.web or name != "search_web")
+            and (self.strict or name != "finish")
+            and (name != "get_flight_context" or turn.trip != Trip())
+        }
+
+        def available(name: str) -> bool:
+            return name in declarations and (name != "get_baggage" or bool(turn.bags))
+
+        def active_functions() -> list[dict]:
+            return [spec for name, spec in declarations.items() if available(name)]
+
+        functions = [] if not self.strict and self.max_requests == 1 else active_functions()
+
+        def prior_answer(answer: str) -> str:
+            # Inactive references must not look like usable evidence.
+            return re.sub(
+                r"\[(S\d+)\]", lambda m: m[0] if m[1] in sources.refs else "", redact(answer)
+            )
+
+        history = tuple((redact(q), prior_answer(a)) for q, a in session.history[-5:])
+        chat = self.model.start(instructions, functions, history=history)
         text = redact(question)
+
+        def research_input():
+            context = {"segments": list(segments), "bags": [b.name for b in session.pieces]}
+            if recalled:
+                context["passages"] = list(recalled)
+                if self.compact_results:
+                    context = compact_result(context)
+            if sources.archived:
+                context["archived_refs"] = list(sources.archived)
+            prompt = text
+            if any(context.values()):
+                prompt += "\n\nDữ liệu phiên: " + json.dumps(context, ensure_ascii=False)
+            return prompt, context
+
+        prompt, context = research_input()
         if self.trace:
             self.trace({"instructions": instructions, "functions": functions})
-        prompt = json.dumps(
-            {
-                "question": text,
-                "history": session.history[-5:],
-                "segments": [s.segment_id for s in session.trip.segments],
-                "bags": [b.name for b in session.pieces],
-            },
-            ensure_ascii=False,
-        )
 
         def commit(answer: Answer) -> Answer:
             session.pieces = tuple(turn.bags.values())
-            previous = re.sub(r"\[S\d+\]", "", redact(answer.text))
+            # Some draft responses include raw provider markup in their text.
+            previous = redact(answer.text.split("<｜DSML｜", 1)[0].rstrip())
+            previous = re.sub(
+                r"\[(S\d+)\]", lambda m: m[0] if m[1] in answer.citations else "", previous
+            )
             session.history = (session.history + [(text, previous)])[-5:]
+            session.memory = sources.snapshot(answer.citations)
             return answer
 
         results = []
+        research_results = []
         for count in range(1, self.max_requests + 1):
+            # An update can add the first piece or remove the last one within this turn.
             last = count == self.max_requests or len(turn.actions) >= 16
+            current = [] if last and not self.strict else active_functions()
+            if current != functions:
+                functions = current
+                chat.set_functions(functions)
+                if self.trace and (self.strict or not last):
+                    self.trace({"functions": functions})
             choice: ToolChoice = "required" if self.strict else ("none" if last else "auto")
+            if count > 1 and choice != "none" and (
+                len(recalled) != len(context.get("passages", ()))
+                or list(sources.archived) != context.get("archived_refs", [])
+            ):
+                prompt, context = research_input()
+                chat.replace_question(prompt)
+                if self.trace:
+                    self.trace({"refreshed_context": context})
+            question_input = prompt if count == 1 else None
+            if choice == "none":
+                if count > 1:
+                    chat.reset_context(synthesis, history)
+                    if self.trace:
+                        self.trace({"instructions": synthesis, "functions": []})
+                evidence = turn.answer_context(recalled, research_results, self.compact_results)
+                question_input = text
+                if evidence:
+                    question_input += "\n\nDữ liệu phiên: " + json.dumps(evidence, ensure_ascii=False)
+                visible = []
+            else:
+                visible = [compact_result(r) for r in results] if self.compact_results else results
             if self.trace:
                 self.trace(
                     {
                         "request": count,
                         "tool_choice": choice,
-                        "input": json.loads(prompt) if count == 1 else results,
+                        "input": (
+                            {"question": text, "history": history, **context}
+                            if count == 1 else results
+                        ),
+                        **(
+                            {"model_input": {"question": question_input, "history": history}}
+                            if choice == "none"
+                            else {"model_input": visible} if visible != results else {}
+                        ),
                     }
                 )
-            calls = chat.step(prompt if count == 1 else None, results, tool_choice=choice)
+            calls = chat.step(question_input, visible, tool_choice=choice)
             if isinstance(calls, str):
                 if self.strict or not calls.strip():
                     raise ModelError("Model chưa trả lời đúng định dạng.")
@@ -314,7 +442,7 @@ class BaggageAgent:
                 if not self.strict and (index >= 8 or len(turn.actions) >= 16):
                     results.append({"error": "Đã đủ số thao tác. Trả lời từ dữ liệu hiện có."})
                     continue
-                if call.name not in TOOLS or (call.name == "search_web" and not self.web):
+                if not available(call.name):
                     if self.strict:
                         raise ModelError("Model yêu cầu công cụ không khả dụng.")
                     results.append({"error": "Công cụ không khả dụng."})
@@ -332,6 +460,8 @@ class BaggageAgent:
                         and args.guidance
                         and args.guidance not in turn.loaded_guidance
                     ):
+                        # Keep guidance out of the stored calculation used for synthesis.
+                        data = data.copy()
                         data["guidance"] = (
                             files("flight_baggage_agent.application.skills")
                             .joinpath("guides", args.guidance + ".md")
@@ -341,6 +471,9 @@ class BaggageAgent:
                         turn.loaded_guidance.add(args.guidance)
                     results.append(to_jsonable_python(data))
                 except ValidationError as exc:
+                    if TOOLS[call.name] in (Read, Outline, Summary):
+                        results.append({"error": "Chỉ truyền ref đã nhận."})
+                        continue
                     results.append(
                         {
                             "error": "Kiểm tra lại tham số",
@@ -349,13 +482,11 @@ class BaggageAgent:
                     )
                 except ValueError as exc:
                     results.append({"error": str(exc)})
-            if count == self.max_requests - 1 or (not self.strict and len(turn.actions) >= 16):
+            if not self.strict:
+                research_results.extend(results)
+            elif count == self.max_requests - 1:
                 for response in results:
-                    response["next"] = (
-                        "Lượt cuối. Hãy gọi finish với dữ liệu đã có."
-                        if self.strict
-                        else "Trả lời ngay bằng văn bản dựa trên dữ liệu đã có."
-                    )
+                    response["next"] = "Lượt cuối. Hãy gọi finish với dữ liệu đã có."
         raise ModelError(
             f"Đã dừng ở giới hạn {self.max_requests} lượt. Chưa có câu trả lời hợp lệ."
         )

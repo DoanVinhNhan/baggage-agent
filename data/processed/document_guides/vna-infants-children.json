@@ -1,0 +1,142 @@
+{
+  "version": "1.0.0",
+  "model": "deepseek/deepseek-v4-flash",
+  "source_id": "vna-infants-children",
+  "source_sha256": "90ed8bdd72670f7f4491fb9670fe49fc8c3be284c0f7aa8f417f07e176165349",
+  "chunks_sha256": "fecef8913f1d04da4933fb6e2b6aa17d40517d579d698e818f51c5033952747c",
+  "summary": "Tài liệu hướng dẫn dịch vụ cho trẻ em trên các chuyến bay của Vietnam Airlines, bao gồm điều kiện người đi cùng, cách tính độ tuổi, mua vé, giấy tờ tùy thân và thủ tục tại sân bay. Nội dung phân biệt rõ quy định cho hành trình nội địa và quốc tế, cũng như các dịch vụ đi kèm như xe nôi, suất ăn đặc biệt và trẻ em đi một mình. Tài liệu không đề cập đến hạn mức hành lý ký gửi hay mức phí cụ thể, chỉ nêu các điều kiện và hướng dẫn chung.",
+  "outline": [
+    {
+      "section_id": "vna-infants-children-s001",
+      "title": "1. Dịch vụ cho trẻ em",
+      "anchor": "Mỗi hành trình cùng trẻ nhỏ hay những chuyến bay khi trẻ phải di chuyển một mình",
+      "page_start": 1,
+      "page_end": 1,
+      "chunk_start": 0,
+      "chunk_end": 0,
+      "first_chunk_id": "vna-infants-children-p01-c000-05ccc0e3",
+      "last_chunk_id": "vna-infants-children-p01-c000-05ccc0e3"
+    },
+    {
+      "section_id": "vna-infants-children-s002",
+      "title": "2. Tìm hiểu thông tin trước chuyến bay - Cách tính độ tuổi của trẻ",
+      "anchor": "Cách tính độ tuổi của trẻ",
+      "page_start": 1,
+      "page_end": 1,
+      "chunk_start": 1,
+      "chunk_end": 1,
+      "first_chunk_id": "vna-infants-children-p01-c001-675c4e79",
+      "last_chunk_id": "vna-infants-children-p01-c001-675c4e79"
+    },
+    {
+      "section_id": "vna-infants-children-s003",
+      "title": "3. Điều kiện cho người đi cùng trẻ em dưới 14 tuổi - Điều kiện chung",
+      "anchor": "Hành khách đi cùng trẻ em cần đáp ứng các điều kiện chung như sau",
+      "page_start": 1,
+      "page_end": 1,
+      "chunk_start": 2,
+      "chunk_end": 3,
+      "first_chunk_id": "vna-infants-children-p01-c002-30f4e953",
+      "last_chunk_id": "vna-infants-children-p01-c003-efefde3a"
+    },
+    {
+      "section_id": "vna-infants-children-s004",
+      "title": "4. Điều kiện áp dụng trên hành trình nội địa Việt Nam",
+      "anchor": "Người đi cùng trẻ em cần đáp ứng các điều kiện chung và không bắt buộc là cha/mẹ/người giám hộ",
+      "page_start": 1,
+      "page_end": 1,
+      "chunk_start": 4,
+      "chunk_end": 4,
+      "first_chunk_id": "vna-infants-children-p01-c004-6380109c",
+      "last_chunk_id": "vna-infants-children-p01-c004-6380109c"
+    },
+    {
+      "section_id": "vna-infants-children-s005",
+      "title": "5. Điều kiện áp dụng trên hành trình quốc tế",
+      "anchor": "Đối với trẻ có quốc tịch Việt Nam, hành khách đi cùng cần đáp ứng điều kiện chung nêu trên",
+      "page_start": 1,
+      "page_end": 1,
+      "chunk_start": 5,
+      "chunk_end": 5,
+      "first_chunk_id": "vna-infants-children-p01-c005-e2460d3d",
+      "last_chunk_id": "vna-infants-children-p01-c005-e2460d3d"
+    },
+    {
+      "section_id": "vna-infants-children-s006",
+      "title": "6. Mua vé và đặt dịch vụ cho trẻ em - Mua vé máy bay cho trẻ em",
+      "anchor": "Giá vé máy bay cho trẻ em",
+      "page_start": 1,
+      "page_end": 1,
+      "chunk_start": 6,
+      "chunk_end": 6,
+      "first_chunk_id": "vna-infants-children-p01-c006-8b82d41b",
+      "last_chunk_id": "vna-infants-children-p01-c006-8b82d41b"
+    },
+    {
+      "section_id": "vna-infants-children-s007",
+      "title": "7. Dịch vụ dành cho trẻ em",
+      "anchor": "Hành lý miễn cước cho trẻ dưới 2 tuổi",
+      "page_start": 1,
+      "page_end": 1,
+      "chunk_start": 7,
+      "chunk_end": 7,
+      "first_chunk_id": "vna-infants-children-p01-c007-490cc4ab",
+      "last_chunk_id": "vna-infants-children-p01-c007-490cc4ab"
+    },
+    {
+      "section_id": "vna-infants-children-s008",
+      "title": "8. Giấy tờ tùy thân",
+      "anchor": "Hành khách và trẻ em đi cùng cần chuẩn bị đầy đủ giấy tờ tùy thân trước chuyến bay",
+      "page_start": 1,
+      "page_end": 1,
+      "chunk_start": 8,
+      "chunk_end": 8,
+      "first_chunk_id": "vna-infants-children-p01-c008-efd974bb",
+      "last_chunk_id": "vna-infants-children-p01-c008-efd974bb"
+    },
+    {
+      "section_id": "vna-infants-children-s009",
+      "title": "9. Làm thủ tục tại sân bay",
+      "anchor": "Hành khách đi cùng trẻ em cần có mặt tại sân bay trước giờ khởi hành khoảng 2 giờ",
+      "page_start": 1,
+      "page_end": 1,
+      "chunk_start": 9,
+      "chunk_end": 9,
+      "first_chunk_id": "vna-infants-children-p01-c009-6739b10a",
+      "last_chunk_id": "vna-infants-children-p01-c009-6739b10a"
+    },
+    {
+      "section_id": "vna-infants-children-s010",
+      "title": "10. Các lưu ý dành cho trẻ nhỏ trên chuyến bay",
+      "anchor": "Bảo vệ sức khỏe cho trẻ",
+      "page_start": 1,
+      "page_end": 1,
+      "chunk_start": 10,
+      "chunk_end": 10,
+      "first_chunk_id": "vna-infants-children-p01-c010-d511b892",
+      "last_chunk_id": "vna-infants-children-p01-c010-d511b892"
+    },
+    {
+      "section_id": "vna-infants-children-s011",
+      "title": "11. Sản phẩm cho trẻ sơ sinh và giải trí trên chuyến bay",
+      "anchor": "Vietnam Airlines không cung cấp sẵn tã, sữa, bình sữa trên chuyến bay",
+      "page_start": 1,
+      "page_end": 1,
+      "chunk_start": 11,
+      "chunk_end": 11,
+      "first_chunk_id": "vna-infants-children-p01-c011-fabdbe97",
+      "last_chunk_id": "vna-infants-children-p01-c011-fabdbe97"
+    },
+    {
+      "section_id": "vna-infants-children-s012",
+      "title": "12. Thông tin liên quan",
+      "anchor": "Dịch vụ cho trẻ em",
+      "page_start": 1,
+      "page_end": 1,
+      "chunk_start": 12,
+      "chunk_end": 12,
+      "first_chunk_id": "vna-infants-children-p01-c012-fc2e6efc",
+      "last_chunk_id": "vna-infants-children-p01-c012-fc2e6efc"
+    }
+  ]
+}

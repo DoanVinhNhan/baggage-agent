@@ -1,0 +1,43 @@
+{
+  "version": "1.0.0",
+  "model": "deepseek/deepseek-v4-flash",
+  "source_id": "de-customs",
+  "source_sha256": "9c9c4f926e0e4c9e6f3875bcda55ed7a2ce0c83b14c487f2ddf34b7ae1408ce7",
+  "chunks_sha256": "a35eea125318ba86cc5ec930c14e134af5e129ee9d546422f9b674b109fdfe11",
+  "summary": "Tài liệu hướng dẫn thông quan của Hải quan Đức dành cho du khách, bao gồm các quy định về miễn thuế khi nhập cảnh từ các nước EU và ngoài EU. Nội dung đề cập đến hạn mức về thuốc lá, rượu, nhiên liệu, cà phê và hàng hóa khác, cùng điều kiện về mục đích sử dụng cá nhân. Cần lưu ý phân biệt giữa hành lý mang theo và gửi trước, cũng như các ngoại lệ cho khu vực đặc biệt.",
+  "outline": [
+    {
+      "section_id": "de-customs-s001",
+      "title": "Cảnh báo và thông tin liên hệ",
+      "anchor": "ZOLL",
+      "page_start": 1,
+      "page_end": 1,
+      "chunk_start": 0,
+      "chunk_end": 1,
+      "first_chunk_id": "de-customs-p01-c000-f424af0c",
+      "last_chunk_id": "de-customs-p01-c001-864a310e"
+    },
+    {
+      "section_id": "de-customs-s002",
+      "title": "Điều kiện miễn thuế chung / Hạn mức miễn thuế từ nước ngoài EU / Hạn mức miễn thuế từ các nước EU khác / Thuốc lá (từ nước ngoài EU) / Rượu (từ nước ngoài EU) / Thuốc lá (từ EU)",
+      "anchor": "Provided the above conditions are met,",
+      "page_start": 2,
+      "page_end": 2,
+      "chunk_start": 2,
+      "chunk_end": 2,
+      "first_chunk_id": "de-customs-p02-c002-bf7eb008",
+      "last_chunk_id": "de-customs-p02-c002-bf7eb008"
+    },
+    {
+      "section_id": "de-customs-s003",
+      "title": "Hàng hóa khác (từ nước ngoài EU) / Rượu (từ EU) / Nhiên liệu / Cà phê",
+      "anchor": "bers of your household, or as gifts. This means that you ■ goods up to a total value of € 300",
+      "page_start": 2,
+      "page_end": 2,
+      "chunk_start": 3,
+      "chunk_end": 4,
+      "first_chunk_id": "de-customs-p02-c003-5036111b",
+      "last_chunk_id": "de-customs-p02-c004-ac7e4b1f"
+    }
+  ]
+}

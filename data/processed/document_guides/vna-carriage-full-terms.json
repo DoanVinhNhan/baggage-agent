@@ -1,0 +1,230 @@
+{
+  "version": "1.0.0",
+  "model": "deepseek/deepseek-v4-flash",
+  "source_id": "vna-carriage-full-terms",
+  "source_sha256": "33b433f75eb6d42d6aa07d97537a802542f4cf126f9a6e78024ce451bc69cecc",
+  "chunks_sha256": "2c6e2d6f4f4ffe68c45b1026b0647776872803384a8219f6d23eea426c058365",
+  "summary": "Tài liệu là Điều lệ vận chuyển của Vietnam Airlines và Vietnam Air Service, bao quát các quy định về vận chuyển hành khách, hành lý, chuyến bay liên danh và các điều kiện hợp đồng. Phạm vi áp dụng bao gồm các chuyến bay do hãng khai thác, vận chuyển quốc tế và nội địa, với các ngoại lệ cho Mỹ và Canada. Cần tra cứu các điều khoản về định nghĩa, vé, hành lý, từ chối vận chuyển, trách nhiệm bồi thường và khiếu nại. Giới hạn quan trọng: tài liệu không phải là bảng giá hay hướng dẫn chi tiết từng dịch vụ, mà là khung pháp lý chung.",
+  "outline": [
+    {
+      "section_id": "vna-carriage-full-terms-s001",
+      "title": "Điều 1. Định nghĩa",
+      "anchor": "Trong Điều lệ vận chuyển này, các thuật ngữ",
+      "page_start": 1,
+      "page_end": 1,
+      "chunk_start": 1,
+      "chunk_end": 10,
+      "first_chunk_id": "vna-carriage-full-terms-p01-c001-9e11a04a",
+      "last_chunk_id": "vna-carriage-full-terms-p01-c010-09dc4242"
+    },
+    {
+      "section_id": "vna-carriage-full-terms-s002",
+      "title": "Điều 2. Phạm vi áp dụng",
+      "anchor": "Điều lệ vận chuyển này áp dụng cho tất cả",
+      "page_start": 1,
+      "page_end": 1,
+      "chunk_start": 11,
+      "chunk_end": 13,
+      "first_chunk_id": "vna-carriage-full-terms-p01-c011-edb70c1f",
+      "last_chunk_id": "vna-carriage-full-terms-p01-c013-663633a6"
+    },
+    {
+      "section_id": "vna-carriage-full-terms-s003",
+      "title": "Điều 3. Vé",
+      "anchor": "Vé là chứng từ vận chuyển hành khách bằng",
+      "page_start": 1,
+      "page_end": 1,
+      "chunk_start": 14,
+      "chunk_end": 26,
+      "first_chunk_id": "vna-carriage-full-terms-p01-c014-24191682",
+      "last_chunk_id": "vna-carriage-full-terms-p01-c026-c37cb164"
+    },
+    {
+      "section_id": "vna-carriage-full-terms-s004",
+      "title": "Điều 4. Điểm dừng",
+      "anchor": "Điểm dừng là điểm Hành khách có thể",
+      "page_start": 1,
+      "page_end": 1,
+      "chunk_start": 27,
+      "chunk_end": 27,
+      "first_chunk_id": "vna-carriage-full-terms-p01-c027-cb484135",
+      "last_chunk_id": "vna-carriage-full-terms-p01-c027-cb484135"
+    },
+    {
+      "section_id": "vna-carriage-full-terms-s005",
+      "title": "Điều 5. Giá dịch vụ, thuế, phí, lệ phí và phụ thu, phụ phí",
+      "anchor": "Là mức giá áp dụng cho việc vận chuyển",
+      "page_start": 1,
+      "page_end": 1,
+      "chunk_start": 28,
+      "chunk_end": 31,
+      "first_chunk_id": "vna-carriage-full-terms-p01-c028-86c18917",
+      "last_chunk_id": "vna-carriage-full-terms-p01-c031-56ee4980"
+    },
+    {
+      "section_id": "vna-carriage-full-terms-s006",
+      "title": "Điều 6. Đặt giữ chỗ",
+      "anchor": "Chúng tôi hoặc các Đại lý chỉ định đặt",
+      "page_start": 1,
+      "page_end": 1,
+      "chunk_start": 32,
+      "chunk_end": 38,
+      "first_chunk_id": "vna-carriage-full-terms-p01-c032-84f121f4",
+      "last_chunk_id": "vna-carriage-full-terms-p01-c038-a3030e01"
+    },
+    {
+      "section_id": "vna-carriage-full-terms-s007",
+      "title": "Điều 7. Thủ tục đi tàu bay",
+      "anchor": "Hành khách đi tàu bay phải có mặt",
+      "page_start": 1,
+      "page_end": 1,
+      "chunk_start": 39,
+      "chunk_end": 40,
+      "first_chunk_id": "vna-carriage-full-terms-p01-c039-26f0502d",
+      "last_chunk_id": "vna-carriage-full-terms-p01-c040-00edadac"
+    },
+    {
+      "section_id": "vna-carriage-full-terms-s008",
+      "title": "Điều 8. Từ chối và hạn chế vận chuyển",
+      "anchor": "Chúng tôi có quyền từ chối vận chuyển",
+      "page_start": 1,
+      "page_end": 1,
+      "chunk_start": 41,
+      "chunk_end": 46,
+      "first_chunk_id": "vna-carriage-full-terms-p01-c041-f9c602d1",
+      "last_chunk_id": "vna-carriage-full-terms-p01-c046-f503b2f1"
+    },
+    {
+      "section_id": "vna-carriage-full-terms-s009",
+      "title": "Điều 9. Hành lý",
+      "anchor": "Số lượng Hành lý miễn cước được mang",
+      "page_start": 1,
+      "page_end": 1,
+      "chunk_start": 47,
+      "chunk_end": 59,
+      "first_chunk_id": "vna-carriage-full-terms-p01-c047-571e4e7a",
+      "last_chunk_id": "vna-carriage-full-terms-p01-c059-0ec04764"
+    },
+    {
+      "section_id": "vna-carriage-full-terms-s010",
+      "title": "Điều 10. Lịch bay và thay đổi lịch bay",
+      "anchor": "Lịch trình bay và loại tàu bay được",
+      "page_start": 1,
+      "page_end": 1,
+      "chunk_start": 60,
+      "chunk_end": 63,
+      "first_chunk_id": "vna-carriage-full-terms-p01-c060-60e91ee6",
+      "last_chunk_id": "vna-carriage-full-terms-p01-c063-61d546fe"
+    },
+    {
+      "section_id": "vna-carriage-full-terms-s011",
+      "title": "Điều 11. Chi hoàn",
+      "anchor": "Chúng tôi sẽ chi hoàn toàn bộ hoặc",
+      "page_start": 1,
+      "page_end": 1,
+      "chunk_start": 64,
+      "chunk_end": 69,
+      "first_chunk_id": "vna-carriage-full-terms-p01-c064-5c12d461",
+      "last_chunk_id": "vna-carriage-full-terms-p01-c069-414884af"
+    },
+    {
+      "section_id": "vna-carriage-full-terms-s012",
+      "title": "Điều 12. Hành vi trên tàu bay",
+      "anchor": "Trên tàu bay nếu Hành khách thực hiện",
+      "page_start": 1,
+      "page_end": 1,
+      "chunk_start": 70,
+      "chunk_end": 72,
+      "first_chunk_id": "vna-carriage-full-terms-p01-c070-0e576b57",
+      "last_chunk_id": "vna-carriage-full-terms-p01-c072-a328819a"
+    },
+    {
+      "section_id": "vna-carriage-full-terms-s013",
+      "title": "Điều 13. Thu xếp các dịch vụ khác",
+      "anchor": "Chúng tôi không duy trì, khai thác hoặc",
+      "page_start": 1,
+      "page_end": 1,
+      "chunk_start": 73,
+      "chunk_end": 75,
+      "first_chunk_id": "vna-carriage-full-terms-p01-c073-aa7be559",
+      "last_chunk_id": "vna-carriage-full-terms-p01-c075-ff5eb578"
+    },
+    {
+      "section_id": "vna-carriage-full-terms-s014",
+      "title": "Điều 14. Thủ tục hành chính",
+      "anchor": "Hành khách phải nghiên cứu các quy định",
+      "page_start": 1,
+      "page_end": 1,
+      "chunk_start": 76,
+      "chunk_end": 81,
+      "first_chunk_id": "vna-carriage-full-terms-p01-c076-ccb01813",
+      "last_chunk_id": "vna-carriage-full-terms-p01-c081-021f8a84"
+    },
+    {
+      "section_id": "vna-carriage-full-terms-s015",
+      "title": "Điều 15. Vận chuyển kế tiếp",
+      "anchor": "Việc vận chuyển kế tiếp được áp dụng",
+      "page_start": 1,
+      "page_end": 1,
+      "chunk_start": 82,
+      "chunk_end": 82,
+      "first_chunk_id": "vna-carriage-full-terms-p01-c082-00eb0d43",
+      "last_chunk_id": "vna-carriage-full-terms-p01-c082-00eb0d43"
+    },
+    {
+      "section_id": "vna-carriage-full-terms-s016",
+      "title": "Điều 16. Trách nhiệm đối với thiệt hại",
+      "anchor": "Điều lệ vận chuyển và Luật áp dụng",
+      "page_start": 1,
+      "page_end": 1,
+      "chunk_start": 83,
+      "chunk_end": 93,
+      "first_chunk_id": "vna-carriage-full-terms-p01-c083-203d753d",
+      "last_chunk_id": "vna-carriage-full-terms-p01-c093-fafefbb5"
+    },
+    {
+      "section_id": "vna-carriage-full-terms-s017",
+      "title": "Điều 17. Khiếu nại và khởi kiện",
+      "anchor": "Việc Hành khách nhận Hành lý ký gửi",
+      "page_start": 1,
+      "page_end": 1,
+      "chunk_start": 94,
+      "chunk_end": 95,
+      "first_chunk_id": "vna-carriage-full-terms-p01-c094-b6f1a47b",
+      "last_chunk_id": "vna-carriage-full-terms-p01-c095-28c1b4be"
+    },
+    {
+      "section_id": "vna-carriage-full-terms-s018",
+      "title": "Điều 18. Hiệu lực và sửa đổi",
+      "anchor": "Điều lệ vận chuyển này và Quy định của",
+      "page_start": 1,
+      "page_end": 1,
+      "chunk_start": 96,
+      "chunk_end": 96,
+      "first_chunk_id": "vna-carriage-full-terms-p01-c096-07b3c622",
+      "last_chunk_id": "vna-carriage-full-terms-p01-c096-07b3c622"
+    },
+    {
+      "section_id": "vna-carriage-full-terms-s019",
+      "title": "Điều 19. Điều kiện khác",
+      "anchor": "Quyền và nghĩa vụ của Chúng tôi trong",
+      "page_start": 1,
+      "page_end": 1,
+      "chunk_start": 97,
+      "chunk_end": 97,
+      "first_chunk_id": "vna-carriage-full-terms-p01-c097-a52a1939",
+      "last_chunk_id": "vna-carriage-full-terms-p01-c097-a52a1939"
+    },
+    {
+      "section_id": "vna-carriage-full-terms-s020",
+      "title": "Điều 20. Tiêu đề, đề mục",
+      "anchor": "Các tiêu đề và đề mục của các Điều",
+      "page_start": 1,
+      "page_end": 1,
+      "chunk_start": 98,
+      "chunk_end": 99,
+      "first_chunk_id": "vna-carriage-full-terms-p01-c098-ed8b73ab",
+      "last_chunk_id": "vna-carriage-full-terms-p01-c099-3a8228b5"
+    }
+  ]
+}

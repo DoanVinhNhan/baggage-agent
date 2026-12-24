@@ -1,0 +1,54 @@
+{
+  "version": "1.0.0",
+  "model": "deepseek/deepseek-v4-flash",
+  "source_id": "gb-food",
+  "source_sha256": "7ab67e62ecd1f273654a0d305b0c577abc001ab5c77895fb9a6cf5356e06cc67",
+  "chunks_sha256": "34049d237466a9b5e82f6bd3d4a8c1e4aa4065d0f9be009353b7c349eaaf3b43",
+  "summary": "Tài liệu hướng dẫn quy định về việc mang thịt, sữa, cá và các sản phẩm động vật vào Vương quốc Anh. Nội dung phân biệt rõ quy tắc áp dụng cho hành khách đến từ EU và các nước ngoài EU, bao gồm các hạn chế và ngoại lệ cụ thể. Cần tra cứu các điều kiện chi tiết về số lượng, loại sản phẩm được phép mang theo cho mục đích cá nhân. Tài liệu không đề cập đến thủ tục hải quan hay các quy định về khai báo.",
+  "outline": [
+    {
+      "section_id": "gb-food-s001",
+      "title": "Giới thiệu về quy tắc mang thịt, sữa, cá và sản phẩm động vật",
+      "anchor": "The rules on bringing meat, dairy, fish and other animal products",
+      "page_start": 1,
+      "page_end": 1,
+      "chunk_start": 0,
+      "chunk_end": 0,
+      "first_chunk_id": "gb-food-p01-c000-e59bf6d2",
+      "last_chunk_id": "gb-food-p01-c000-e59bf6d2"
+    },
+    {
+      "section_id": "gb-food-s002",
+      "title": "Từ EU, Thụy Sĩ, Na Uy, Iceland, Liechtenstein, Quần đảo Faroe và Greenland",
+      "anchor": "You can bring in the following for personal use:",
+      "page_start": 1,
+      "page_end": 1,
+      "chunk_start": 1,
+      "chunk_end": 1,
+      "first_chunk_id": "gb-food-p01-c001-9da4bfbf",
+      "last_chunk_id": "gb-food-p01-c001-9da4bfbf"
+    },
+    {
+      "section_id": "gb-food-s003",
+      "title": "Hạn chế đối với thịt, sữa và sản phẩm động vật dùng cho người",
+      "anchor": "You cannot bring in any of the following:",
+      "page_start": 1,
+      "page_end": 1,
+      "chunk_start": 2,
+      "chunk_end": 2,
+      "first_chunk_id": "gb-food-p01-c002-7b4bd8e0",
+      "last_chunk_id": "gb-food-p01-c002-7b4bd8e0"
+    },
+    {
+      "section_id": "gb-food-s004",
+      "title": "Từ các nước ngoài EU",
+      "anchor": "If you’re bringing food from a country outside the EU",
+      "page_start": 1,
+      "page_end": 1,
+      "chunk_start": 3,
+      "chunk_end": 4,
+      "first_chunk_id": "gb-food-p01-c003-31a25968",
+      "last_chunk_id": "gb-food-p01-c004-176977f9"
+    }
+  ]
+}

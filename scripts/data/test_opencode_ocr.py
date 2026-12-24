@@ -23,9 +23,9 @@ from flight_baggage_agent.knowledge.metadata.schema import SourceCatalog  # noqa
 
 def main(argv: list[str] | None = None) -> int:
     parser = argparse.ArgumentParser(description="Kiểm thử nhanh OpenCode Free Vision OCR trên 1 trang PDF")
-    parser.add_argument("--pdf", default="human-doc/baggage-agent-plan.pdf")
+    parser.add_argument("--pdf")
     parser.add_argument("--page", type=int, default=7, help="Số trang (1-indexed)")
-    parser.add_argument("--source-id", default="proj-baggage-agent-plan")
+    parser.add_argument("--source-id", default="vn-bca-tt-14-2026-avsec")
     parser.add_argument("--model", default=None)
     args = parser.parse_args(argv)
 
@@ -35,7 +35,9 @@ def main(argv: list[str] | None = None) -> int:
     doc = catalog.by_id()[args.source_id]
     PrivacyGuard.ensure_allowed(doc)
 
-    pdf_path = REPO_ROOT / args.pdf
+    pdf_path = REPO_ROOT / doc.file_path
+    if args.pdf and (REPO_ROOT / args.pdf).resolve() != pdf_path.resolve():
+        parser.error("Đường dẫn PDF phải khớp với tài liệu trong danh mục hành lý.")
     with fitz.open(pdf_path) as fitz_doc:
         if args.page < 1 or args.page > len(fitz_doc):
             raise ValueError(f"Trang {args.page} nằm ngoài phạm vi 1..{len(fitz_doc)}")

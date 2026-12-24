@@ -1,0 +1,230 @@
+{
+  "version": "1.0.0",
+  "model": "deepseek/deepseek-v4-flash",
+  "source_id": "ru-airport",
+  "source_sha256": "21db122a60d16c4b1b2e8fab72fb5370a254f9cbda84262c949c7c7d5155c271",
+  "chunks_sha256": "eaed37ed58da4c9b98469740c60970cead01651616fa1dbc3226bb41623f8b12",
+  "summary": "Tài liệu là sổ tay hành khách sân bay Sheremetyevo, bao quát thông tin tổng quan về sân bay, danh sách hãng hàng không, cách di chuyển, thủ tục đăng ký và kiểm tra an ninh, quy định về hành lý và kiểm soát nhập cảnh. Cần tra cứu các mục chính như hành lý, nhập cảnh, kiểm tra an ninh, miễn trừ và ngoại lệ. Tài liệu không đưa ra quy định cụ thể cho hành khách mà chỉ cung cấp thông tin tham khảo.",
+  "outline": [
+    {
+      "section_id": "ru-airport-s001",
+      "title": "Tổng quan sân bay Sheremetyevo",
+      "anchor": "Уважаемые пассажиры и гости аэропорта Шереметьево, рады приветствовать",
+      "page_start": 1,
+      "page_end": 1,
+      "chunk_start": 0,
+      "chunk_end": 1,
+      "first_chunk_id": "ru-airport-p01-c000-6d675a8c",
+      "last_chunk_id": "ru-airport-p01-c001-d5f64d71"
+    },
+    {
+      "section_id": "ru-airport-s002",
+      "title": "Danh sách hãng hàng không",
+      "anchor": "АВИАКОМПАНИИ",
+      "page_start": 2,
+      "page_end": 3,
+      "chunk_start": 2,
+      "chunk_end": 7,
+      "first_chunk_id": "ru-airport-p02-c002-64e14354",
+      "last_chunk_id": "ru-airport-p03-c007-681ad973"
+    },
+    {
+      "section_id": "ru-airport-s003",
+      "title": "Cách di chuyển đến sân bay",
+      "anchor": "КАК ДОБРАТЬСЯ",
+      "page_start": 4,
+      "page_end": 7,
+      "chunk_start": 8,
+      "chunk_end": 14,
+      "first_chunk_id": "ru-airport-p04-c008-6a6771a4",
+      "last_chunk_id": "ru-airport-p07-c014-21c52354"
+    },
+    {
+      "section_id": "ru-airport-s004",
+      "title": "Di chuyển giữa các nhà ga / Đăng ký và gửi hành lý",
+      "anchor": "Перемещение между терминалами",
+      "page_start": 8,
+      "page_end": 8,
+      "chunk_start": 15,
+      "chunk_end": 15,
+      "first_chunk_id": "ru-airport-p08-c015-d08d395f",
+      "last_chunk_id": "ru-airport-p08-c015-d08d395f"
+    },
+    {
+      "section_id": "ru-airport-s005",
+      "title": "Kiểm tra an ninh",
+      "anchor": "Досмотр на входе в перевозочный сектор",
+      "page_start": 8,
+      "page_end": 9,
+      "chunk_start": 16,
+      "chunk_end": 17,
+      "first_chunk_id": "ru-airport-p08-c016-e9bcdbc5",
+      "last_chunk_id": "ru-airport-p09-c017-e043928b"
+    },
+    {
+      "section_id": "ru-airport-s006",
+      "title": "Quy định hành lý xách tay",
+      "anchor": "Запрещено провозить в ручной клади:",
+      "page_start": 9,
+      "page_end": 9,
+      "chunk_start": 18,
+      "chunk_end": 20,
+      "first_chunk_id": "ru-airport-p09-c018-c1f87685",
+      "last_chunk_id": "ru-airport-p09-c020-1cd2ca3c"
+    },
+    {
+      "section_id": "ru-airport-s007",
+      "title": "Quy tắc vận chuyển pin lithium",
+      "anchor": "Правила перевозки литиевых аккумуляторов",
+      "page_start": 10,
+      "page_end": 10,
+      "chunk_start": 21,
+      "chunk_end": 22,
+      "first_chunk_id": "ru-airport-p10-c021-7a96058c",
+      "last_chunk_id": "ru-airport-p10-c022-35b17aa8"
+    },
+    {
+      "section_id": "ru-airport-s008",
+      "title": "Kiểm soát hải quan / Kiểm soát biên giới / Hành khách mang theo động vật",
+      "anchor": "ГОСУДАРСТВЕННЫЕ КОНТРОЛЬНЫЕ ОРГАНЫ В ШЕРЕМЕТЬЕВО",
+      "page_start": 11,
+      "page_end": 12,
+      "chunk_start": 23,
+      "chunk_end": 25,
+      "first_chunk_id": "ru-airport-p11-c023-4dad818c",
+      "last_chunk_id": "ru-airport-p12-c025-03518d3b"
+    },
+    {
+      "section_id": "ru-airport-s009",
+      "title": "Đến sân bay",
+      "anchor": "ПРИЛЕТ",
+      "page_start": 12,
+      "page_end": 13,
+      "chunk_start": 26,
+      "chunk_end": 27,
+      "first_chunk_id": "ru-airport-p12-c026-2264a786",
+      "last_chunk_id": "ru-airport-p13-c027-2b477654"
+    },
+    {
+      "section_id": "ru-airport-s010",
+      "title": "Quá cảnh/Trung chuyển",
+      "anchor": "ПЕРЕСАДКА ( ТРАНСФЕР/ТРАНЗИТ)",
+      "page_start": 13,
+      "page_end": 13,
+      "chunk_start": 28,
+      "chunk_end": 28,
+      "first_chunk_id": "ru-airport-p13-c028-da464106",
+      "last_chunk_id": "ru-airport-p13-c028-da464106"
+    },
+    {
+      "section_id": "ru-airport-s011",
+      "title": "Rời sân bay / Mua sắm khi đến",
+      "anchor": "Как уехать из аэропорта",
+      "page_start": 14,
+      "page_end": 14,
+      "chunk_start": 29,
+      "chunk_end": 30,
+      "first_chunk_id": "ru-airport-p14-c029-6bf0d933",
+      "last_chunk_id": "ru-airport-p14-c030-ac981a7d"
+    },
+    {
+      "section_id": "ru-airport-s012",
+      "title": "Ăn uống",
+      "anchor": "ЕДА И НАПИТКИ",
+      "page_start": 15,
+      "page_end": 15,
+      "chunk_start": 31,
+      "chunk_end": 32,
+      "first_chunk_id": "ru-airport-p15-c031-22dad0c3",
+      "last_chunk_id": "ru-airport-p15-c032-f09cec9a"
+    },
+    {
+      "section_id": "ru-airport-s013",
+      "title": "Dịch vụ sân bay",
+      "anchor": "Услуги в аэропорту",
+      "page_start": 16,
+      "page_end": 17,
+      "chunk_start": 33,
+      "chunk_end": 36,
+      "first_chunk_id": "ru-airport-p16-c033-1ecd0991",
+      "last_chunk_id": "ru-airport-p17-c036-9b147cce"
+    },
+    {
+      "section_id": "ru-airport-s014",
+      "title": "Phòng VIP và phòng chờ",
+      "anchor": "ВИП и бизнес-залы",
+      "page_start": 18,
+      "page_end": 19,
+      "chunk_start": 37,
+      "chunk_end": 40,
+      "first_chunk_id": "ru-airport-p18-c037-816d732b",
+      "last_chunk_id": "ru-airport-p19-c040-bb9a80d1"
+    },
+    {
+      "section_id": "ru-airport-s015",
+      "title": "Dành cho tín đồ / Phòng gửi đồ",
+      "anchor": "ВЕРУЮЩИМ",
+      "page_start": 20,
+      "page_end": 20,
+      "chunk_start": 41,
+      "chunk_end": 41,
+      "first_chunk_id": "ru-airport-p20-c041-c1663655",
+      "last_chunk_id": "ru-airport-p20-c041-c1663655"
+    },
+    {
+      "section_id": "ru-airport-s016",
+      "title": "Phòng mẹ và bé",
+      "anchor": "Комната матери и ребенка",
+      "page_start": 21,
+      "page_end": 21,
+      "chunk_start": 42,
+      "chunk_end": 42,
+      "first_chunk_id": "ru-airport-p21-c042-2d12a32f",
+      "last_chunk_id": "ru-airport-p21-c042-2d12a32f"
+    },
+    {
+      "section_id": "ru-airport-s017",
+      "title": "Hành khách khuyết tật",
+      "anchor": "Пассажирам с ограниченными возможностями",
+      "page_start": 21,
+      "page_end": 21,
+      "chunk_start": 43,
+      "chunk_end": 43,
+      "first_chunk_id": "ru-airport-p21-c043-50c55797",
+      "last_chunk_id": "ru-airport-p21-c043-50c55797"
+    },
+    {
+      "section_id": "ru-airport-s018",
+      "title": "Wi-Fi / Khách sạn",
+      "anchor": "WI-FI",
+      "page_start": 22,
+      "page_end": 22,
+      "chunk_start": 44,
+      "chunk_end": 45,
+      "first_chunk_id": "ru-airport-p22-c044-5f026268",
+      "last_chunk_id": "ru-airport-p22-c045-e8ad6874"
+    },
+    {
+      "section_id": "ru-airport-s019",
+      "title": "Bưu điện / Đại lý du lịch / Đóng gói hành lý",
+      "anchor": "Почта",
+      "page_start": 23,
+      "page_end": 23,
+      "chunk_start": 46,
+      "chunk_end": 47,
+      "first_chunk_id": "ru-airport-p23-c046-75715765",
+      "last_chunk_id": "ru-airport-p23-c047-5ad900fc"
+    },
+    {
+      "section_id": "ru-airport-s020",
+      "title": "Quầy thông tin / Dịch vụ taxi bất hợp pháp / Hút thuốc / Liên hệ",
+      "anchor": "Стойки информации",
+      "page_start": 24,
+      "page_end": 24,
+      "chunk_start": 48,
+      "chunk_end": 49,
+      "first_chunk_id": "ru-airport-p24-c048-022597dc",
+      "last_chunk_id": "ru-airport-p24-c049-dbbd9c37"
+    }
+  ]
+}

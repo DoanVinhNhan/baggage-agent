@@ -1,9 +1,10 @@
 """Small, typed tool boundaries. Only the final prose is displayed to the passenger."""
 
 from datetime import date
-from typing import Literal
+from typing import Annotated, Literal
 
-from pydantic import Field
+from pydantic import Field, model_validator
+from pydantic.json_schema import SkipJsonSchema
 
 from flight_baggage_agent.domain.models.base import DomainModel, Text
 from flight_baggage_agent.domain.models.intent import BaggageType
@@ -12,24 +13,59 @@ from flight_baggage_agent.domain.services.packing import Limits, Piece, Sides, S
 
 
 class Query(DomainModel):
-    """Tìm quy định bằng cụm từ ngắn. Gọi nhiều lần cùng lượt nếu cần. Dùng mã hãng khai thác IATA, mã nước hai chữ và ngày YYYY-MM-DD khi đã biết."""
+    """Mỗi truy vấn phải là một câu hoàn chỉnh, có nghĩa độc lập. Truy vấn đầu tiên diễn đạt đầy đủ vấn đề hành khách cần kiểm chứng. Có thể dùng nhiều truy vấn với từ đồng nghĩa, tên nhóm hoặc loại vật phẩm hay các khía cạnh khác của vấn đề. Tối đa 8 truy vấn mới cho mỗi câu hỏi. Chỉ lọc theo dữ kiện đã biết. Mã hãng và mã nước gồm hai ký tự."""
 
-    query: Text = Field(max_length=260)
-    baggage_type: BaggageType
+    queries: tuple[Annotated[Text, Field(max_length=260)], ...] = Field(min_length=1, max_length=8)
+    baggage_type: BaggageType | None = None
     segment_id: Text | None = None
     carrier: CarrierCode | None = None
     flight_date: date | None = None
     country: CountryCode | None = None
     scope: Literal["all", "airline", "regulation", "customs"] = "all"
-    guidance: Literal["item-safety", "dangerous-goods", "international-travel"] | None = Field(
-        None, description="Chỉ chọn khi cần hướng dẫn chuyên môn."
-    )
+
+    # These options are internal. The agent searches all levels by default.
+    level: SkipJsonSchema[Literal["auto", "document", "section", "chunk"]] = "auto"
+    guidance: SkipJsonSchema[
+        Literal["item-safety", "dangerous-goods", "international-travel"] | None
+    ] = None
+
+    @model_validator(mode="before")
+    @classmethod
+    def accept_legacy_query(cls, data):
+        # Old recordings contain a single query. Only advertise queries to the model.
+        if isinstance(data, dict) and "query" in data and "queries" not in data:
+            data = data.copy()
+            data["queries"] = [data.pop("query")]
+        return data
+
+
+class Summary(DomainModel):
+    """Xem tóm tắt của tài liệu theo ref."""
+
+    ref: Text
+
+
+class Outline(DomainModel):
+    """Xem mục lục quanh đoạn đã tìm. Mở đề mục bằng read_document với ref của mục."""
+
+    ref: Text
+    offset: SkipJsonSchema[int | None] = Field(default=None, ge=0, strict=True)
 
 
 class Read(DomainModel):
-    """Đọc tiếp hai đoạn liền kề cùng tài liệu với mã nguồn đã tìm được."""
+    """Đọc nguyên văn quanh đoạn, theo đề mục, theo trang hoặc đọc tiếp bằng mã đã nhận."""
 
     ref: Text
+    section_id: SkipJsonSchema[Text | None] = None
+    page_radius: SkipJsonSchema[int | None] = Field(default=None, ge=0, le=3, strict=True)
+    chunk_radius: SkipJsonSchema[int | None] = Field(default=None, ge=0, le=5, strict=True)
+    offset: SkipJsonSchema[int] = Field(default=0, ge=0, strict=True)
+
+    @model_validator(mode="after")
+    def one_range(self):
+        if sum(x is not None for x in (self.section_id, self.page_radius, self.chunk_radius)) > 1:
+            raise ValueError("Chỉ chọn một cách đọc.")
+        return self
 
 
 class Web(DomainModel):
@@ -63,9 +99,7 @@ class Calculate(Limits):
     baggage_type: BaggageType
     segment_id: Text | None = None
     bags: tuple[Piece, ...] | None = Field(None, max_length=30)
-    guidance: Literal["baggage-assessment", "baggage-repacking"] | None = Field(
-        None, description="Chỉ chọn khi cần hướng dẫn chuyên môn."
-    )
+    guidance: SkipJsonSchema[Literal["baggage-assessment", "baggage-repacking"] | None] = None
 
 
 class Finish(DomainModel):
@@ -78,6 +112,8 @@ class Finish(DomainModel):
 
 TOOLS = {
     "search_knowledge": Query,
+    "read_summary": Summary,
+    "read_outline": Outline,
     "read_document": Read,
     "get_flight_context": GetFlight,
     "get_baggage": GetBags,
@@ -88,10 +124,16 @@ TOOLS = {
 }
 
 
-def declaration(name: str) -> dict:
+def declaration(name: str, *, segments: tuple[str, ...] = ()) -> dict:
     """Inline the short acyclic argument types. Keep validation constraints local."""
     tool = TOOLS[name]
     schema = tool.model_json_schema()
+    if "segment_id" in schema["properties"]:
+        if len(segments) > 1:
+            schema["properties"]["segment_id"] = {"type": "string", "enum": list(segments)}
+            schema["required"].append("segment_id")
+        else:
+            del schema["properties"]["segment_id"]
 
     def compact(s):
         if "$ref" in s:
@@ -109,7 +151,10 @@ def declaration(name: str) -> dict:
                 "description": "Ba chiều tính bằng cm.",
             }
         result = {k: s[k] for k in ("type", "required", "enum", "format") if k in s}
+        if "description" in s and "properties" not in s:
+            result["description"] = s["description"]
         if "properties" in s:
+            result["additionalProperties"] = False
             result["properties"] = {k: compact(v) for k, v in s["properties"].items()}
         if "items" in s:
             result["items"] = compact(s["items"])

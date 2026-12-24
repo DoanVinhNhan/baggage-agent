@@ -83,9 +83,8 @@ def test_independent_questions_and_trace(runner, monkeypatch, tmp_path):
         assert url.endswith("/chat/completions")
         history = kwargs["json"]["messages"]
         if len(history) == 2:
-            first = json.loads(history[1]["content"])
-            assert first["history"] == first["bags"] == first["segments"] == []
-            sent.append(first["question"])
+            assert [m["role"] for m in history] == ["system", "user"]
+            sent.append(history[1]["content"])
             return reply(search=True)
         assert len(history) == 4 and json.loads(history[-1]["content"])["matches"][0]["text"]
         return reply()
@@ -93,6 +92,7 @@ def test_independent_questions_and_trace(runner, monkeypatch, tmp_path):
     monkeypatch.setattr(httpx, "post", post)
     assert runner() == 0
     (folder,) = tmp_path.iterdir()
+    assert json.loads((folder / "manifest.json").read_text())["config"]["max_requests"] == 8
     cases = (folder / "questions.txt").read_text().splitlines()
     assert len(cases) == len(set(cases)) == len(sent) == 30
     assert sent[0] == cases[0] and "78 × 49 × 31" in sent[-1]
@@ -197,3 +197,47 @@ def test_nonfatal_error_continues_without_guessing_cost(runner, monkeypatch, tmp
     failed, ok = lines(folder / "results.jsonl")
     assert failed["reported_cost_usd"] is None and "503" in failed["error"]
     assert ok["status"] == "ok"
+
+
+def test_openrouter_embedding_bench_separates_cost_and_navigation(runner, monkeypatch, tmp_path):
+    def post(url, **kwargs):
+        if url.endswith("/embeddings"):
+            assert kwargs["json"]["model"] == "baai/bge-m3"
+            return httpx.Response(
+                200,
+                json={
+                    "model": "BAAI/bge-m3",
+                    "data": [{"index": 0, "embedding": [1.0] * 1024}],
+                    "usage": {"cost": 0.000001, "prompt_tokens": 6},
+                },
+            )
+        assert url.endswith("/chat/completions")
+        return reply(search=len(kwargs["json"]["messages"]) == 2)
+
+    monkeypatch.setattr(httpx, "post", post)
+    assert runner("--backend", "openrouter", "--limit", "1") == 0
+    (folder,) = tmp_path.iterdir()
+    (row,) = lines(folder / "results.jsonl")
+    assert row["embedding_requests"] == 1 and row["embedding_cost_usd"] == 0.000001
+    assert row["modes"] == ["hybrid"]
+    assert row["retrievals"][0]["query"]["level"] == "auto"
+    assert row["retrievals"][0]["hits"][0]["level_scores"]
+    trace = (folder / "01/openrouter/try-001/trace.jsonl").read_text()
+    assert "router-test-secret" not in trace and "[1.0, 1.0, 1.0" not in trace
+
+
+def test_compact_bench_records_full_and_visible_inputs(runner, monkeypatch, tmp_path):
+    post = Mock(side_effect=[reply(True), reply()])
+    monkeypatch.setattr(httpx, "post", post)
+    assert runner("--limit", "1", "--compact-results", "--no-document-context") == 0
+    (folder,) = tmp_path.iterdir()
+    config = json.loads((folder / "manifest.json").read_text())["config"]
+    assert config["compact_results"] and not config["document_context"]
+    records = lines(folder / "01/bm25/try-001/trace.jsonl")
+    second = next(r for r in records if r.get("request") == 2)
+    sent = json.loads(post.call_args.kwargs["json"]["messages"][-1]["content"])
+    assert "documents" not in sent and "chunk_id" not in sent["matches"][0]
+    assert second["model_input"] == [sent] and second["input"][0]["matches"][0]["chunk_id"]
+    assert runner("--resume", folder) == 0
+    assert runner("--resume", folder, "--no-compact-results") == 2
+    assert post.call_count == 2

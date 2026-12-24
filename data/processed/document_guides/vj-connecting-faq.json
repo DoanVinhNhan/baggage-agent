@@ -1,0 +1,164 @@
+{
+  "version": "1.0.0",
+  "model": "deepseek/deepseek-v4-flash",
+  "source_id": "vj-connecting-faq",
+  "source_sha256": "90c367b56f2da01171f1174baa51eef020469429b7a0f94a73ef478ede3b7f41",
+  "chunks_sha256": "5d3ca4864f741a97fad0e8772764226aa4d7c26ae677c5488be2e6b0edb61a93",
+  "summary": "Tài liệu giải đáp thắc mắc về hành trình nối chuyến do Vietjet Air khai thác, bao gồm quy định về thời gian nối chuyến tối thiểu, xử lý hành lý ký gửi và thủ tục tại sân bay trung chuyển. Phạm vi áp dụng cho các hành trình quốc tế và nội địa Việt Nam, với các tình huống cụ thể như nối chuyến quốc tế-quốc tế, quốc tế-nội địa và ngược lại. Cần tra cứu các điều kiện về giấy tờ nhập cảnh, thời gian nối chuyến và quy trình nhận lại hành lý. Giới hạn quan trọng: thời gian nối chuyến không quá 24 tiếng và hành khách phải xuất trình đầy đủ vé cho nhân viên tại điểm khởi hành đầu tiên.",
+  "outline": [
+    {
+      "section_id": "vj-connecting-faq-s001",
+      "title": "1. Hành trình nối chuyến là gì?",
+      "anchor": "Hành trình nối chuyến bao gồm hai chuyến bay có số hiệu khác nhau",
+      "page_start": 1,
+      "page_end": 1,
+      "chunk_start": 1,
+      "chunk_end": 1,
+      "first_chunk_id": "vj-connecting-faq-p01-c001-e8216f2d",
+      "last_chunk_id": "vj-connecting-faq-p01-c001-e8216f2d"
+    },
+    {
+      "section_id": "vj-connecting-faq-s002",
+      "title": "2. Thời gian tối thiểu cho hành trình nối chuyến",
+      "anchor": "Thời gian nối chuyến tối thiểu cho hành trình Quốc tế - Quốc tế là 90 phút",
+      "page_start": 1,
+      "page_end": 1,
+      "chunk_start": 2,
+      "chunk_end": 2,
+      "first_chunk_id": "vj-connecting-faq-p01-c002-eaeb7b48",
+      "last_chunk_id": "vj-connecting-faq-p01-c002-eaeb7b48"
+    },
+    {
+      "section_id": "vj-connecting-faq-s003",
+      "title": "3. Hành lý đối với hành trình nối chuyến quốc tế - nội địa Việt Nam",
+      "anchor": "Đối với hành trình nối chuyến giữa chuyến bay quốc tế và chuyến bay nội địa Việt Nam",
+      "page_start": 1,
+      "page_end": 1,
+      "chunk_start": 3,
+      "chunk_end": 3,
+      "first_chunk_id": "vj-connecting-faq-p01-c003-d929e183",
+      "last_chunk_id": "vj-connecting-faq-p01-c003-d929e183"
+    },
+    {
+      "section_id": "vj-connecting-faq-s004",
+      "title": "4. Thủ tục tại sân bay trung chuyển cho hành trình quốc tế - nội địa",
+      "anchor": "Đối với hành trình nối chuyến giữa chuyến bay quốc tế và chuyến bay nội địa Việt Nam, hành khách sẽ được làm thủ tục",
+      "page_start": 1,
+      "page_end": 1,
+      "chunk_start": 4,
+      "chunk_end": 4,
+      "first_chunk_id": "vj-connecting-faq-p01-c004-bc5b2f8a",
+      "last_chunk_id": "vj-connecting-faq-p01-c004-bc5b2f8a"
+    },
+    {
+      "section_id": "vj-connecting-faq-s005",
+      "title": "5. Hành lý đối với hành trình nối chuyến nội địa - quốc tế",
+      "anchor": "Đối với hành trình nối chuyến giữa nội địa Việt Nam và quốc tế, hành khách sẽ phải làm thủ tục hàng không cho từng chặng",
+      "page_start": 1,
+      "page_end": 1,
+      "chunk_start": 5,
+      "chunk_end": 5,
+      "first_chunk_id": "vj-connecting-faq-p01-c005-3cfa67e7",
+      "last_chunk_id": "vj-connecting-faq-p01-c005-3cfa67e7"
+    },
+    {
+      "section_id": "vj-connecting-faq-s006",
+      "title": "6. Nhập cảnh tại sân bay trung chuyển khi thời gian chờ nối chuyến dài",
+      "anchor": "Trường hợp khách muốn nhập cảnh tại sân bay trung chuyển: hành khách phải có đầy đủ giấy tờ, visa",
+      "page_start": 1,
+      "page_end": 1,
+      "chunk_start": 6,
+      "chunk_end": 6,
+      "first_chunk_id": "vj-connecting-faq-p01-c006-e058631c",
+      "last_chunk_id": "vj-connecting-faq-p01-c006-e058631c"
+    },
+    {
+      "section_id": "vj-connecting-faq-s007",
+      "title": "7. Thủ tục khi mua hai vé riêng lẻ cùng hãng",
+      "anchor": "Trong trường hợp này nếu Quý khách muốn được làm thủ tục và gửi hành lý (nếu có) đến Bangkok",
+      "page_start": 1,
+      "page_end": 1,
+      "chunk_start": 7,
+      "chunk_end": 7,
+      "first_chunk_id": "vj-connecting-faq-p01-c007-8337741b",
+      "last_chunk_id": "vj-connecting-faq-p01-c007-8337741b"
+    },
+    {
+      "section_id": "vj-connecting-faq-s008",
+      "title": "8. Giấy tờ cần xuất trình tại điểm khởi hành đầu tiên",
+      "anchor": "Khi làm thủ tục hàng không tại sân bay khời hành (Melbourne) Quý khách được yêu cầu xuất trình đầy đủ giấy tờ du lịch",
+      "page_start": 1,
+      "page_end": 1,
+      "chunk_start": 8,
+      "chunk_end": 8,
+      "first_chunk_id": "vj-connecting-faq-p01-c008-68fa396a",
+      "last_chunk_id": "vj-connecting-faq-p01-c008-68fa396a"
+    },
+    {
+      "section_id": "vj-connecting-faq-s009",
+      "title": "9. Thủ tục tại sân bay trung chuyển khi thời gian nối chuyến trong vòng 24 tiếng (quốc tế - quốc tế)",
+      "anchor": "Thông thường tại Melbourne, hành khách sẽ được làm thủ tục và gửi hành lý (nếu có) đến điểm cuối của hành trình là Narita",
+      "page_start": 1,
+      "page_end": 1,
+      "chunk_start": 9,
+      "chunk_end": 9,
+      "first_chunk_id": "vj-connecting-faq-p01-c009-598479c2",
+      "last_chunk_id": "vj-connecting-faq-p01-c009-598479c2"
+    },
+    {
+      "section_id": "vj-connecting-faq-s010",
+      "title": "10. Thủ tục tại sân bay trung chuyển khi thời gian nối chuyến quá 24 tiếng (quốc tế - quốc tế)",
+      "anchor": "Đối với hành trình có thời gian nối chuyến quá 24 tiếng, tại điểm khởi hành (Melbourne) hành khách sẽ được làm thủ tục và gửi hành lý (nếu có) đến điểm trung chuyển",
+      "page_start": 1,
+      "page_end": 1,
+      "chunk_start": 10,
+      "chunk_end": 10,
+      "first_chunk_id": "vj-connecting-faq-p01-c010-b142af6b",
+      "last_chunk_id": "vj-connecting-faq-p01-c010-b142af6b"
+    },
+    {
+      "section_id": "vj-connecting-faq-s011",
+      "title": "11. Gói hành lý cho hành trình nối chuyến",
+      "anchor": "Trường hợp hành khách có hành trình nối chuyến và mua gói hành lý, gói hành lý này sẽ được áp dụng cho toàn bộ hành trình",
+      "page_start": 1,
+      "page_end": 1,
+      "chunk_start": 11,
+      "chunk_end": 11,
+      "first_chunk_id": "vj-connecting-faq-p01-c011-4a79b5e7",
+      "last_chunk_id": "vj-connecting-faq-p01-c011-4a79b5e7"
+    },
+    {
+      "section_id": "vj-connecting-faq-s012",
+      "title": "12. Khu vực thủ tục và phòng chờ tại Melbourne",
+      "anchor": "Tại Melbourne, khu vực làm thủ tục của Vietjet tại ga đi quốc tế, nằm ở nhà ga số 2( Tầng 1)",
+      "page_start": 1,
+      "page_end": 1,
+      "chunk_start": 12,
+      "chunk_end": 12,
+      "first_chunk_id": "vj-connecting-faq-p01-c012-73584089",
+      "last_chunk_id": "vj-connecting-faq-p01-c012-73584089"
+    },
+    {
+      "section_id": "vj-connecting-faq-s013",
+      "title": "13. Khu vực thủ tục và phòng chờ tại Sydney",
+      "anchor": "Tại Sydney, khu vực làm thủ tục của Vietjet tại ga đi Quốc tế, nằm ở Nhà ga số 1 (Tầng 1)",
+      "page_start": 1,
+      "page_end": 1,
+      "chunk_start": 13,
+      "chunk_end": 13,
+      "first_chunk_id": "vj-connecting-faq-p01-c013-396d040d",
+      "last_chunk_id": "vj-connecting-faq-p01-c013-396d040d"
+    },
+    {
+      "section_id": "vj-connecting-faq-s014",
+      "title": "14. Dịch vụ check-in online tại Melbourne và Sydney",
+      "anchor": "Có, tại cả Melbourne và Sydney, hành khách có thể làm thủ tục trực tuyến qua website chính thức của Vietjet",
+      "page_start": 1,
+      "page_end": 1,
+      "chunk_start": 14,
+      "chunk_end": 14,
+      "first_chunk_id": "vj-connecting-faq-p01-c014-58359a2e",
+      "last_chunk_id": "vj-connecting-faq-p01-c014-58359a2e"
+    }
+  ]
+}

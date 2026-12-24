@@ -1,0 +1,98 @@
+{
+  "version": "1.0.0",
+  "model": "deepseek/deepseek-v4-flash",
+  "source_id": "sg-food",
+  "source_sha256": "71b624d16ba18d37de6659b6b26095e0dd483b2364198948c155e12c400969d8",
+  "chunks_sha256": "deb277b74971bc382f5eda84a55d504aae8137a16b8201a52a53d685c2b6ea92",
+  "summary": "Tài liệu của Cơ quan Quản lý Thực phẩm Singapore (SFA) hướng dẫn hành khách mang thực phẩm về nước để tiêu dùng cá nhân, bao gồm danh sách sản phẩm được phép, nguồn gốc phê duyệt và hạn mức số lượng. Phạm vi bao quát các nhóm thịt, cá, trái cây, rau củ, trứng và thực phẩm chế biến, với các điều kiện cụ thể cho từng loại. Cần tra cứu trang web này trước khi mua thực phẩm, vì danh sách có thể thay đổi. Giới hạn quan trọng là quy định hiện tại vẫn áp dụng cho đến khi Đạo luật An toàn và An ninh Thực phẩm (FSSA) được triển khai đầy đủ.",
+  "outline": [
+    {
+      "section_id": "sg-food-s001",
+      "title": "Danh sách thực phẩm và sản phẩm thực phẩm được phép",
+      "anchor": "All travellers can bring back food products from their overseas travels",
+      "page_start": 1,
+      "page_end": 1,
+      "chunk_start": 0,
+      "chunk_end": 0,
+      "first_chunk_id": "sg-food-p01-c000-b3cbfcee",
+      "last_chunk_id": "sg-food-p01-c000-b3cbfcee"
+    },
+    {
+      "section_id": "sg-food-s002",
+      "title": "Quy tắc và hạn mức chung",
+      "anchor": "SFA adopts a science-based approach to assess the food safety risks",
+      "page_start": 1,
+      "page_end": 1,
+      "chunk_start": 1,
+      "chunk_end": 1,
+      "first_chunk_id": "sg-food-p01-c001-2ab58fe1",
+      "last_chunk_id": "sg-food-p01-c001-2ab58fe1"
+    },
+    {
+      "section_id": "sg-food-s003",
+      "title": "Thịt",
+      "anchor": "The table below shows the types of meat products",
+      "page_start": 1,
+      "page_end": 1,
+      "chunk_start": 2,
+      "chunk_end": 3,
+      "first_chunk_id": "sg-food-p01-c002-c61c378d",
+      "last_chunk_id": "sg-food-p01-c003-affffe77"
+    },
+    {
+      "section_id": "sg-food-s004",
+      "title": "Cá và hải sản",
+      "anchor": "The table below shows the types of fish and seafood products",
+      "page_start": 1,
+      "page_end": 1,
+      "chunk_start": 4,
+      "chunk_end": 4,
+      "first_chunk_id": "sg-food-p01-c004-f3f9a20a",
+      "last_chunk_id": "sg-food-p01-c004-f3f9a20a"
+    },
+    {
+      "section_id": "sg-food-s005",
+      "title": "Trái cây và rau củ",
+      "anchor": "Travellers can bring in all fruits and vegetables from any country/region",
+      "page_start": 1,
+      "page_end": 1,
+      "chunk_start": 5,
+      "chunk_end": 5,
+      "first_chunk_id": "sg-food-p01-c005-65a4d934",
+      "last_chunk_id": "sg-food-p01-c005-65a4d934"
+    },
+    {
+      "section_id": "sg-food-s006",
+      "title": "Trứng",
+      "anchor": "The table below shows the types of eggs",
+      "page_start": 1,
+      "page_end": 1,
+      "chunk_start": 6,
+      "chunk_end": 6,
+      "first_chunk_id": "sg-food-p01-c006-e52c943d",
+      "last_chunk_id": "sg-food-p01-c006-e52c943d"
+    },
+    {
+      "section_id": "sg-food-s007",
+      "title": "Thực phẩm chế biến",
+      "anchor": "The table below shows the processed food products and the limit allowed",
+      "page_start": 1,
+      "page_end": 1,
+      "chunk_start": 7,
+      "chunk_end": 7,
+      "first_chunk_id": "sg-food-p01-c007-6b7515fb",
+      "last_chunk_id": "sg-food-p01-c007-6b7515fb"
+    },
+    {
+      "section_id": "sg-food-s008",
+      "title": "Lưu ý và hướng dẫn thêm",
+      "anchor": "Check out the General Rule to Bring Food into Singapore",
+      "page_start": 1,
+      "page_end": 1,
+      "chunk_start": 8,
+      "chunk_end": 9,
+      "first_chunk_id": "sg-food-p01-c008-8751961e",
+      "last_chunk_id": "sg-food-p01-c009-e396a9de"
+    }
+  ]
+}

@@ -398,3 +398,14 @@ def test_incremental_gemini_embedding_reuses_unchanged_vectors(tmp_path: Path) -
     assert mat_fp16.shape == (2, 768)
     assert np.allclose(mat_fp16[0].astype(np.float32), 0.25, atol=1e-3)
     assert np.allclose(mat_fp16[1].astype(np.float32), 0.75, atol=1e-3)
+
+
+def test_short_tail_and_combining_diacritics_do_not_merge_adjacent_articles():
+    text = "**Điều 12. Tiêu đề**\n12.4. Cuối.\n**Điều 13. Mới**\n13.1. Đầu."
+    assert detect_headings(text) == ["Điều 12. Tiêu đề", "Điều 13. Mới"]
+    assert detect_headings("Article 7.5, see above\nArticle 8. Baggage") == ["Article 8. Baggage"]
+    doc = _make_doc("vn-law-test")
+    left, right = HeadingTableChunker().chunk_document(doc, [ExtractedPage(doc.source_id, 1, text)])
+    assert "12.4." in left.text and "13.1." not in left.text
+    assert "13.1." in right.text and "12.4." not in right.text
+    assert right.locator.section_title == "Điều 13. Mới"

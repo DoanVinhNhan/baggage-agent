@@ -1,6 +1,6 @@
 # Agent kiểm tra hành lý
 
-Một LLM đọc câu hỏi gốc, tự chọn công cụ, đọc các kết quả rồi viết câu trả lời hoàn chỉnh bằng tiếng Việt. Ứng dụng giữ ngữ cảnh cho đến khi kết thúc lượt. Mỗi câu hỏi có thể cần nhiều lần gọi cùng một model.
+Một LLM đọc câu hỏi gốc, tự chọn công cụ, đọc các kết quả rồi viết câu trả lời hoàn chỉnh bằng tiếng Việt. Khi dùng cùng một phiên, Agent có thể đọc lại các đoạn gốc từ những lượt trước. Mỗi câu hỏi có thể cần nhiều lần gọi cùng một model.
 
 ## Hỏi một câu
 
@@ -22,7 +22,7 @@ uv run python scripts/dev/inspect_retrieval.py --answer --top-k 3 \
   --text 'Tôi muốn xách tay máy ảnh và hai pin rời, cần kiểm tra những gì?'
 ```
 
-Đổi `LLM_MODEL` theo mã model trên OpenRouter. Nếu bỏ trống, Agent dùng [DeepSeek V4 Flash](https://openrouter.ai/deepseek/deepseek-v4-flash). Model cần hỗ trợ [gọi công cụ](https://openrouter.ai/docs/guides/features/tool-calling). Trong chế độ thử, Agent dùng `tool_choice=auto` và chuyển sang `none` ở lượt cuối để nhận văn bản. Chế độ `--strict` dùng `required`. Adapter tắt chế độ suy luận của DeepSeek V4 để tương thích với [yêu cầu gọi công cụ bắt buộc](https://api-docs.deepseek.com/api/create-chat-completion). Ứng dụng không tự gửi lại yêu cầu lỗi hoặc đổi model.
+Đổi `LLM_MODEL` theo mã model trên OpenRouter. Nếu bỏ trống, Agent dùng [DeepSeek V4 Flash](https://openrouter.ai/deepseek/deepseek-v4-flash). Model cần hỗ trợ [gọi công cụ](https://openrouter.ai/docs/guides/features/tool-calling). Trong chế độ thử, DeepSeek V4 Flash dùng reasoning mức `high` khi còn quyền gọi công cụ (`tool_choice=auto`). Nếu model trả lời sớm, lượt đó vẫn dùng mức `high`. Khi đến lượt tổng hợp bắt buộc, Agent tắt reasoning cho model này và yêu cầu trả lời bằng văn bản. Chế độ `--strict` dùng `required`. Adapter tắt chế độ suy luận của DeepSeek V4 để tương thích với [yêu cầu gọi công cụ bắt buộc](https://api-docs.deepseek.com/api/create-chat-completion). Ứng dụng không tự gửi lại yêu cầu lỗi hoặc đổi model.
 
 Thêm `--trace` với dữ liệu thử để xem số lượt gọi, token và `cost_usd` của từng câu hỏi. Đây là tổng [chi phí OpenRouter báo](https://openrouter.ai/docs/cookbook/administration/usage-accounting) qua các lượt sinh của câu đó. Nếu thiếu chi phí ở bất kỳ lượt nào, giá trị là `null`. Chi phí dịch vụ tìm web và embedding bên ngoài được tính riêng.
 
@@ -34,7 +34,20 @@ Thêm `--trace` với dữ liệu thử để xem số lượt gọi, token và 
 
 `--backend bm25` tìm tại máy và là mặc định khi dùng OpenRouter. `--backend gemini` kết hợp BM25 với embedding Gemini và là mặc định khi dùng Agent qua Gemini. Khi chọn cách tra cứu này, cần `GEMINI_API_KEY` kể cả khi model trả lời chạy trên OpenRouter. Mỗi truy vấn chưa có trong bộ nhớ đệm có thể cần một lượt embedding riêng. `--top-k` tính riêng cho từng truy vấn.
 
-## Giữ hành lý giữa các câu hỏi
+Mỗi truy vấn phải là một câu hoàn chỉnh, đủ nghĩa khi đọc riêng. Nêu rõ đối tượng, hành động và điều kiện cần kiểm chứng. Có thể dùng từ đồng nghĩa hoặc tên loại vật phẩm trong các câu khác nhau. Agent nhận danh sách mã đoạn theo từng truy vấn. Các câu trùng nhau với cùng bộ lọc chỉ tính một lần trong ngân sách tám truy vấn mỗi câu hỏi.
+
+### Đối chiếu cách trình bày kết quả
+
+Dùng hai tùy chọn độc lập với `inspect_retrieval.py`, `bench.sh` hoặc chế độ `agent` của `compare_answers.py`.
+
+| Tùy chọn | Mặc định | Tác dụng |
+| --- | --- | --- |
+| `--compact-results` hoặc `--no-compact-results` | Tắt | Rút gọn thông tin kỹ thuật gửi model. Giữ nguyên văn, phạm vi áp dụng, cảnh báo và mã đọc tiếp. |
+| `--document-context` hoặc `--no-document-context` | Bật | Kèm tóm tắt một lần cho mỗi tài liệu trong lượt hỏi và đề mục hiện tại cùng các mục liền kề nếu có. |
+
+Để so sánh hai cách trình bày, giữ nguyên cờ ngữ cảnh và thay đổi cờ rút gọn. Trong trace, `input` giữ đủ dữ liệu để đối chiếu và `model_input` ghi bản gửi model khi đã rút gọn. Bench lưu cả hai lựa chọn trong `manifest.json`.
+
+## Giữ hội thoại, hành lý và tài liệu giữa các câu hỏi
 
 ```bash
 uv run python scripts/dev/inspect_retrieval.py --chat --backend bm25 \
@@ -47,29 +60,41 @@ Ví dụ dùng hạn mức giả định trong tệp hành trình thử.
 
 > Tôi vừa chuyển 2 kg từ A sang B. Cập nhật và tính lại giúp tôi.
 
-Phiên giữ danh sách kiện và năm lượt hội thoại gần nhất trong bộ nhớ. Dùng `/reset` để xóa lịch sử và hành lý, giữ hành trình ban đầu. Dùng `/exit` để thoát. Nếu không có `--flight`, Agent chỉ có thông tin người dùng kể trong hội thoại. Tệp dùng cấu trúc `Trip` của dự án. Hiện chưa có kết nối đến hệ thống đặt vé. Tệp mẫu dùng `purchased_allowance` cho số kiện và hạn mức ký gửi. Hãng bán vé và hãng khai thác được lưu riêng.
+Trong chế độ `--chat`, phiên giữ danh sách kiện, năm lượt hội thoại gần nhất và các mã tra cứu tài liệu trong bộ nhớ. Chạy lệnh mới sẽ mở phiên mới. Mỗi lượt được gửi theo đúng vai hành khách và trợ lý. Dùng `/reset` để xóa lịch sử, mã tài liệu và hành lý, giữ hành trình ban đầu. Dùng `/exit` để thoát. Nếu không có `--flight`, Agent chỉ có thông tin người dùng kể trong hội thoại. Tệp dùng cấu trúc `Trip` của dự án. Hiện chưa có kết nối đến hệ thống đặt vé. Tệp mẫu dùng `purchased_allowance` cho số kiện và hạn mức ký gửi. Hãng bán vé và hãng khai thác được lưu riêng.
 
 ## Các công cụ và giới hạn
 
 | Công cụ | Dữ liệu và hành vi |
 | --- | --- |
-| `search_knowledge` | Tra cụm từ do Agent chọn theo từng loại hành lý. Ràng buộc theo hãng khai thác, chặng, ngày và quốc gia nếu đã biết. Gắn mã S cho đoạn được phép chia sẻ. |
-| `read_document` | Đọc các đoạn liền trước và sau trong cùng tài liệu. Giữ phạm vi của truy vấn gốc. |
-| `get_flight_context` | Đọc hành trình từ hồ sơ ứng dụng cung cấp. |
-| `get_baggage`, `update_baggage` | Đọc, thêm, sửa hoặc xóa theo tên kiện duy nhất trong phiên. Đổi đồ bên trong mà chưa có số cân mới sẽ xóa số cân cũ. |
+| `search_knowledge` | Nhận danh sách `queries` gồm 1–8 câu hoàn chỉnh, tìm trên cả ba cấp và gộp các đoạn trùng nhau. Lọc theo dữ kiện đã biết và chọn chặng khi có nhiều chặng. |
+| `read_summary`, `read_outline` | Xem tóm tắt hoặc mục lục để định hướng. |
+| `read_document` | Đọc đoạn lân cận, đề mục hoặc trang theo mã đã nhận. Giữ phạm vi của truy vấn gốc. |
+| `get_flight_context` | Chỉ hiện khi hồ sơ chuyến bay có hãng, loại hành trình hoặc ít nhất một chặng. |
+| `get_baggage` | Đọc các kiện đã lưu. Chỉ hiện khi phiên còn ít nhất một kiện. |
+| `update_baggage` | Thêm, sửa hoặc xóa theo tên kiện duy nhất trong phiên. Đổi đồ bên trong mà chưa có số cân mới sẽ xóa số cân cũ. |
 | `calculate_baggage` | So số kiện, tổng và từng kiện, tổng ba chiều hoặc các chiều từ lớn đến nhỏ khi có đủ thông tin. Tính mức chuyển tối thiểu theo khối lượng nếu có thể chia đồ. Không giả định vật cụ thể nào chuyển được. |
 | `search_web` | Chỉ bật bằng `--web` cùng `BRAVE_SEARCH_API_KEY`. Gửi từ khóa đến [Brave Search](https://api-dashboard.search.brave.com/documentation/services/web-search), chỉ giữ trích đoạn trên các tên miền chính thức trong danh sách cho phép. Tối đa một lần mỗi câu, có thể phát sinh chi phí riêng. |
-| `finish` | Chỉ có khi bật `--strict`. Gửi lời văn hoàn chỉnh hoặc một câu hỏi làm rõ. Ứng dụng kiểm tra mã dẫn nguồn của lượt hiện tại và gắn thông tin tài liệu. |
+| `finish` | Chỉ có khi bật `--strict`. Gửi lời văn hoàn chỉnh hoặc một câu hỏi làm rõ. Ứng dụng kiểm tra mã dẫn nguồn đang có trong ngữ cảnh và gắn thông tin tài liệu. |
 
-Năm [hướng dẫn nghiệp vụ](../../src/flight_baggage_agent/application/skills/guides/) được nạp theo lựa chọn của model cùng kết quả tra cứu hoặc tính toán. Mỗi hướng dẫn chỉ xuất hiện một lần trong lượt. Chỉ dẫn chung nằm ở [agent.md](../../src/flight_baggage_agent/application/skills/agent.md).
+Mỗi câu hỏi có ngân sách 8 truy vấn mới. Công cụ thực hiện theo thứ tự nhận, dùng lại kết quả cũ khi cả câu và bộ lọc trùng nhau. Nếu hết lượt, công cụ vẫn trả các kết quả đã có và liệt kê các câu chưa chạy trong `skipped_queries`.
 
-Một yêu cầu được phép dùng tối đa bốn lượt sinh theo mặc định. Với `inspect_retrieval.py`, có thể thay đổi bằng `--max-requests` với số nguyên dương. Chế độ `--strict` cho phép tối đa 8 lượt. Ở chế độ thử, model có thể trả lời sớm. Nếu đến lượt cuối, Agent yêu cầu trả lời bằng văn bản từ dữ liệu hiện có. Đặt `--max-requests 1` ở chế độ thử sẽ bỏ qua tra cứu công cụ. Bộ điều phối giới hạn tám truy vấn trong kho, 16 thao tác kể cả kết thúc, 40 đoạn và 60.000 ký tự trích đoạn. Nhiều công cụ có thể dùng chung một lượt sinh. Ứng dụng thực thi chúng theo thứ tự nhận được. Nếu hết ngân sách hoặc API báo lỗi, các thay đổi tạm của câu đó không được ghi vào phiên.
+Khi khách trả lời câu hỏi làm rõ, ứng dụng mở lại các đoạn gốc trong kho theo mã đã lưu và kiểm tra phiên bản, quyền chia sẻ, phạm vi và hiệu lực. Mỗi đoạn chỉ xuất hiện nguyên văn một lần trong mỗi đầu vào. Nếu công cụ tìm lại đoạn đã có, nó trả mã `S` cũ kèm `already_shown`. Khi mọi đoạn tìm được hoặc đọc lại đều đã có trong ngữ cảnh, công cụ thông báo số đoạn khác nhau và cho biết không có nội dung mới. Agent vẫn có thể tra cứu tiếp. Đọc lại theo mã không dùng lượt tìm kiếm, nhưng nội dung vẫn tính vào số token đầu vào.
+
+Ứng dụng xét năm lượt gần nhất, ưu tiên lượt mới, rồi đến đoạn được trích dẫn hoặc mở trực tiếp trong mỗi lượt. Tối đa 32 đoạn cũ và 45.000 ký tự được đưa vào lượt mới để dành chỗ tra cứu thêm. Việc tự động đưa lại một đoạn vào ngữ cảnh không kéo dài thời gian lưu. Kết quả web không được đưa lại. Khi dữ liệu `Trip` thay đổi, ứng dụng bỏ lựa chọn tài liệu cũ. Nếu hành khách chỉ đổi thông tin trong lời nhắn, Agent phải đối chiếu lại phạm vi áp dụng theo lời nhắn mới.
+
+Các công cụ đọc cùng nhận `ref`. Chỉ mã `S` của đoạn gốc dùng được trong trích dẫn. Xem [cách tra cứu và đọc tài liệu](../huy-data/document-guides.md), [nguyên tắc hội thoại](../../src/flight_baggage_agent/application/skills/agent.md) và [nguyên tắc nghiên cứu](../../src/flight_baggage_agent/application/skills/research.md).
+
+Mỗi tin nhắn của hành khách có tối đa 8 lượt gọi model theo mặc định, gồm cả lượt trả lời. Với `inspect_retrieval.py` và `bench.py`, có thể thay đổi bằng `--max-requests` với số nguyên dương. Chế độ `--strict` cho phép tối đa 8 lượt. Ở chế độ thử, model có thể trả lời sớm. Nếu đến lượt cuối, Agent yêu cầu trả lời bằng văn bản từ dữ liệu hiện có. Đặt `--max-requests 1` ở chế độ thử sẽ bỏ qua tra cứu công cụ. Bộ điều phối giới hạn tám truy vấn trong kho, 16 thao tác kể cả kết thúc, 40 đoạn và 60.000 ký tự trích đoạn. Nhiều công cụ có thể dùng chung một lượt sinh. Ứng dụng thực thi chúng theo thứ tự nhận được. Nếu hết ngân sách hoặc API báo lỗi, các thay đổi tạm của câu đó không được ghi vào phiên.
+
+Ở lượt tổng hợp bắt buộc trong chế độ thử, cả OpenRouter và Gemini đều nhận lại nguyên tắc hội thoại và kiểm chứng nguồn, tối đa năm lượt hỏi đáp gần nhất, câu hỏi hiện tại và dữ liệu phiên. Mỗi đoạn gốc đã đọc còn trong ngữ cảnh xuất hiện một lần, kèm mã trích dẫn và cảnh báo nếu có. Agent giữ kết quả tính còn hiệu lực, tóm tắt và mục lục đã đọc, đồng thời bỏ hướng dẫn nghiên cứu, khai báo và lịch sử gọi công cụ.
 
 ## Đọc kết quả và chẩn đoán
 
+Trong nhật ký `--trace`, xem `instructions` và `model_input` của lượt tổng hợp để đối chiếu chỉ dẫn, hội thoại và dữ liệu gửi model. Trường `input` vẫn lưu kết quả của bước trước để chẩn đoán khi có nhiều lượt.
+
 Dùng `--trace` để xem chỉ dẫn, mô tả công cụ, câu hỏi, tham số, kết quả từng bước và thống kê yêu cầu ở luồng lỗi chuẩn. Không lưu mặc định. Dữ liệu có thể chứa nội dung câu hỏi, hành lý và trích đoạn. Chỉ dùng dữ liệu thử. Tránh dùng thông tin định danh, vé thật, mã đặt chỗ và tệp trace trong Git. Một số dạng định danh được che tự động nhưng bộ lọc không nhận biết mọi dữ liệu cá nhân.
 
-Chỉ các tài liệu được phép chia sẻ và phù hợp bộ lọc mới vào ngữ cảnh. Khi bật `--strict`, mã dẫn nguồn phải trỏ đến đoạn đã trả về trong lượt hiện tại. Kết quả web và tài liệu chờ xác minh chỉ mang tính tham khảo. Người kiểm thử vẫn cần đọc điều khoản để xác nhận lời giải thích phù hợp, nhất là khi có ngoại lệ hoặc xung đột. Kiểm tra danh sách vật dựa trên dữ liệu đã chuyển vào phép tính và tên vật model báo đã xét. Hệ thống chưa chứng minh được rằng model đã nhận diện đủ mọi vật trong câu tự do.
+Chỉ các tài liệu được phép chia sẻ và phù hợp bộ lọc mới vào ngữ cảnh. Khi bật `--strict`, mã dẫn nguồn phải trỏ đến đoạn gốc có trong đầu vào hiện tại, kể cả đoạn được mở lại từ phiên. Kết quả web và tài liệu chờ xác minh chỉ mang tính tham khảo. Người kiểm thử vẫn cần đọc điều khoản để xác nhận lời giải thích phù hợp, nhất là khi có ngoại lệ hoặc xung đột. Kiểm tra danh sách vật dựa trên dữ liệu đã chuyển vào phép tính và tên vật model báo đã xét. Hệ thống chưa chứng minh được rằng model đã nhận diện đủ mọi vật trong câu tự do.
 
 ## Đối chiếu bốn phương án
 
@@ -110,7 +135,7 @@ Từ thư mục gốc, chạy `./scripts/dev/bench.sh --dry-run` để kiểm tr
 ./scripts/dev/bench.sh
 ```
 
-Mặc định, Agent chạy ở chế độ thử nghiệm, tìm tối đa ba đoạn cho mỗi truy vấn BM25 và gọi model tối đa bốn lần mỗi câu. Dùng `--limit 1` để chỉ chạy câu đầu. Mỗi lần chạy mới tạo một thư mục riêng trong `tmp/bench/`. Đừng đặt dữ liệu hành khách thật vào bộ câu hỏi vì thư mục kết quả lưu nguyên văn tệp đầu vào.
+Mặc định, Agent chạy ở chế độ thử nghiệm, tìm tối đa ba đoạn cho mỗi truy vấn BM25 và gọi model tối đa 8 lần mỗi câu. Dùng `--limit 1` để chỉ chạy câu đầu. Mỗi lần chạy mới tạo một thư mục riêng trong `tmp/bench/`. Đừng đặt dữ liệu hành khách thật vào bộ câu hỏi vì thư mục kết quả lưu nguyên văn tệp đầu vào.
 
 Muốn so sánh, chọn `--backend both`. Cùng một model trả lời từng câu hai lần, một lần với BM25 và một lần với BM25 kết hợp embedding Gemini. Tổng cộng có 60 phiên. Chọn `--backend gemini` để chỉ chạy phương án kết hợp. Cả hai lựa chọn đều cần thêm `GEMINI_API_KEY` nếu dùng OpenRouter. Model tự chọn truy vấn ở từng phiên, nên hai lần có thể dùng từ khóa khác nhau. Kiểm tra cả truy vấn và mục `bm25_fallback` trước khi so sánh kết quả.
 

@@ -1,0 +1,32 @@
+{
+  "version": "1.0.0",
+  "model": "deepseek/deepseek-v4-flash",
+  "source_id": "vna-conditions-of-carriage",
+  "source_sha256": "e0bbe9b788376a3704ecacd009f35b170bd509c5b6ed2b3d2edd4a8c3004026f",
+  "chunks_sha256": "8f7442bbc488714ad838351fb3fb13660b7d425101ef72d88ab5d50e0469385b",
+  "summary": "Tài liệu này là Điều lệ vận chuyển hành khách và hành lý của Vietnam Airlines, bao gồm các điều kiện áp dụng cho chuyến bay do hãng và các công ty liên quan khai thác. Nội dung chính tập trung vào quy định vận chuyển, nhưng cũng đề cập đến các điều khoản bảo mật, đặt vé và sử dụng dịch vụ trực tuyến. Cần phân biệt các trang dẫn liên kết đến điều kiện chi tiết với văn bản điều lệ chính. Tài liệu không đưa ra hạn mức, số liệu hay mức phí cụ thể.",
+  "outline": [
+    {
+      "section_id": "vna-conditions-of-carriage-s001",
+      "title": "Điều Lệ Vận Chuyển",
+      "anchor": "Nhằm mang tới một trải nghiệm bay an toàn và thuận lợi",
+      "page_start": 1,
+      "page_end": 1,
+      "chunk_start": 0,
+      "chunk_end": 0,
+      "first_chunk_id": "vna-conditions-of-carriage-p01-c000-c46fd0ab",
+      "last_chunk_id": "vna-conditions-of-carriage-p01-c000-c46fd0ab"
+    },
+    {
+      "section_id": "vna-conditions-of-carriage-s002",
+      "title": "Thông tin liên quan",
+      "anchor": "Bảo Mật Thông Tin Các Điều Kiện & Điều Khoản",
+      "page_start": 1,
+      "page_end": 1,
+      "chunk_start": 1,
+      "chunk_end": 2,
+      "first_chunk_id": "vna-conditions-of-carriage-p01-c001-59dc406d",
+      "last_chunk_id": "vna-conditions-of-carriage-p01-c002-82669d02"
+    }
+  ]
+}

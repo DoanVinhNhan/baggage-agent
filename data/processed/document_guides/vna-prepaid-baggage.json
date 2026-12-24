@@ -1,0 +1,43 @@
+{
+  "version": "1.0.0",
+  "model": "deepseek/deepseek-v4-flash",
+  "source_id": "vna-prepaid-baggage",
+  "source_sha256": "b5f77fca873706e9943817c4a0106a233971c6eb5390207e57086b9d058ab572",
+  "chunks_sha256": "cf860b9308dfdf973aad88231c959cd4ec0d37c12944924be9b1a102fbe4209a",
+  "summary": "Tài liệu hướng dẫn mua thêm hành lý ký gửi trả trước của Vietnam Airlines qua website/app, bao gồm các cách mua, thời hạn mua, quy định về hủy, hoàn, chuyển nhượng và thay đổi. Tài liệu phân biệt rõ các điều kiện chi tiết cho từng trường hợp, đặc biệt là ngoại lệ cho hành trình từ Hàn Quốc. Cần tra cứu các mục về câu hỏi thường gặp và liên hệ hỗ trợ.",
+  "outline": [
+    {
+      "section_id": "vna-prepaid-baggage-s001",
+      "title": "Hướng dẫn mua thêm hành lý ký gửi qua website/app",
+      "anchor": "Nếu hành lý ký gửi của Quý khách vượt quá tiêu chuẩn",
+      "page_start": 1,
+      "page_end": 1,
+      "chunk_start": 0,
+      "chunk_end": 0,
+      "first_chunk_id": "vna-prepaid-baggage-p01-c000-d493e292",
+      "last_chunk_id": "vna-prepaid-baggage-p01-c000-d493e292"
+    },
+    {
+      "section_id": "vna-prepaid-baggage-s002",
+      "title": "Câu hỏi thường gặp",
+      "anchor": "Khi cần mang thêm hành lý ngoài tiêu chuẩn hành lý miễn cước",
+      "page_start": 1,
+      "page_end": 1,
+      "chunk_start": 1,
+      "chunk_end": 2,
+      "first_chunk_id": "vna-prepaid-baggage-p01-c001-87797a39",
+      "last_chunk_id": "vna-prepaid-baggage-p01-c002-5f783ffa"
+    },
+    {
+      "section_id": "vna-prepaid-baggage-s003",
+      "title": "Liên hệ với chúng tôi",
+      "anchor": "Trò chuyện với NEO",
+      "page_start": 1,
+      "page_end": 1,
+      "chunk_start": 3,
+      "chunk_end": 4,
+      "first_chunk_id": "vna-prepaid-baggage-p01-c003-a702962c",
+      "last_chunk_id": "vna-prepaid-baggage-p01-c004-cd4d405a"
+    }
+  ]
+}

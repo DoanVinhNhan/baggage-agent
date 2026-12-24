@@ -1,0 +1,65 @@
+{
+  "version": "1.0.0",
+  "model": "deepseek/deepseek-v4-flash",
+  "source_id": "us-food",
+  "source_sha256": "cede808b03b928f4779302a2d46242a15242e7d71789482d4c9c041e2e943ae0",
+  "chunks_sha256": "21a52cc4a258c4e05d22983ac44c45ba3a1fa7d40be8f209d1f7c29d2e88e460",
+  "summary": "Tài liệu hướng dẫn hành khách nhập cảnh Hoa Kỳ về việc khai báo nông sản và sản phẩm động thực vật với CBP. Nội dung bao quát các loại mặt hàng được phép hoặc không được phép mang vào, cùng thông tin liên hệ của USDA để được hỗ trợ cụ thể. Điểm cần tra cứu là danh sách các nhóm sản phẩm và quy trình khai báo. Giới hạn quan trọng: tài liệu không liệt kê chi tiết điều kiện nhập khẩu cho từng mặt hàng mà chỉ dẫn đến các cơ quan chuyên trách.",
+  "outline": [
+    {
+      "section_id": "us-food-s001",
+      "title": "Yêu cầu khai báo nông sản và sản phẩm động thực vật",
+      "anchor": "Travelers entering the United States must declare all agricultural",
+      "page_start": 1,
+      "page_end": 1,
+      "chunk_start": 0,
+      "chunk_end": 0,
+      "first_chunk_id": "us-food-p01-c000-dff7a965",
+      "last_chunk_id": "us-food-p01-c000-dff7a965"
+    },
+    {
+      "section_id": "us-food-s002",
+      "title": "Hướng dẫn chung về những gì được và không được mang vào Hoa Kỳ",
+      "anchor": "If there is something special you want to bring with you",
+      "page_start": 1,
+      "page_end": 1,
+      "chunk_start": 1,
+      "chunk_end": 1,
+      "first_chunk_id": "us-food-p01-c001-57aae9bb",
+      "last_chunk_id": "us-food-p01-c001-57aae9bb"
+    },
+    {
+      "section_id": "us-food-s003",
+      "title": "Danh mục mặt hàng: Thịt, gia cầm, hải sản; Hoa quả, rau củ; Cây, bộ phận cây, hoa cắt cành, hạt giống",
+      "anchor": "Meat, Poultry, and Seafood",
+      "page_start": 1,
+      "page_end": 1,
+      "chunk_start": 2,
+      "chunk_end": 2,
+      "first_chunk_id": "us-food-p01-c002-31663b5e",
+      "last_chunk_id": "us-food-p01-c002-31663b5e"
+    },
+    {
+      "section_id": "us-food-s004",
+      "title": "Danh mục mặt hàng: Cà phê, trà, mật ong, hạt, gia vị; Đất, than bùn, cát, đất sét, đá, sỏi; Sản phẩm từ sữa và trứng; Quà lưu niệm",
+      "anchor": "Coffee, Tea, Honey, Nuts, and Spices",
+      "page_start": 1,
+      "page_end": 1,
+      "chunk_start": 3,
+      "chunk_end": 3,
+      "first_chunk_id": "us-food-p01-c003-a6893259",
+      "last_chunk_id": "us-food-p01-c003-a6893259"
+    },
+    {
+      "section_id": "us-food-s005",
+      "title": "Danh mục mặt hàng: Nhạc cụ; Thú cưng / Thông tin liên hệ: Cây và sản phẩm thực vật / Thông tin liên hệ: Sản phẩm động vật",
+      "anchor": "Musical Instruments",
+      "page_start": 1,
+      "page_end": 1,
+      "chunk_start": 4,
+      "chunk_end": 4,
+      "first_chunk_id": "us-food-p01-c004-216f083f",
+      "last_chunk_id": "us-food-p01-c004-216f083f"
+    }
+  ]
+}

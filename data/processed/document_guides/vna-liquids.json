@@ -1,0 +1,43 @@
+{
+  "version": "1.0.0",
+  "model": "deepseek/deepseek-v4-flash",
+  "source_id": "vna-liquids",
+  "source_sha256": "214330f7864b8592b8e922e01fc1a2a2d3dfe2fa4b774d2e083357c0d308223d",
+  "chunks_sha256": "0bb34429e669837c223192f0da03378bd5f9209bb0986665539ee94f233e0ad9",
+  "summary": "Tài liệu của Vietnam Airlines quy định về vận chuyển chất lỏng, gel và thuốc dạng lỏng trên các chuyến bay quốc tế và nội địa. Nội dung bao gồm điều kiện mang trong hành lý xách tay và ký gửi, các trường hợp ngoại trừ như thuốc có đơn, sữa và thức ăn cho trẻ em. Cần phân biệt quy định chi tiết cho chuyến bay quốc tế với quy định không giới hạn dung tích cho chuyến bay nội địa.",
+  "outline": [
+    {
+      "section_id": "vna-liquids-s001",
+      "title": "Chất lỏng – Đối với chuyến bay quốc tế",
+      "anchor": "Quy định về việc vận chuyển chất lỏng, dung dịch đặc sánh",
+      "page_start": 1,
+      "page_end": 1,
+      "chunk_start": 0,
+      "chunk_end": 0,
+      "first_chunk_id": "vna-liquids-p01-c000-669ec90e",
+      "last_chunk_id": "vna-liquids-p01-c000-669ec90e"
+    },
+    {
+      "section_id": "vna-liquids-s002",
+      "title": "Trường hợp ngoại trừ",
+      "anchor": "Các vật phẩm dưới đây được mang theo hành lý xách tay/ký gửi",
+      "page_start": 1,
+      "page_end": 1,
+      "chunk_start": 1,
+      "chunk_end": 1,
+      "first_chunk_id": "vna-liquids-p01-c001-a6ded0a0",
+      "last_chunk_id": "vna-liquids-p01-c001-a6ded0a0"
+    },
+    {
+      "section_id": "vna-liquids-s003",
+      "title": "Đối với chuyến bay nội địa",
+      "anchor": "Trên các chuyến bay nội địa, Vietnam Airlines không giới hạn dung tích",
+      "page_start": 1,
+      "page_end": 1,
+      "chunk_start": 2,
+      "chunk_end": 3,
+      "first_chunk_id": "vna-liquids-p01-c002-fb68d1a6",
+      "last_chunk_id": "vna-liquids-p01-c003-46188dcc"
+    }
+  ]
+}

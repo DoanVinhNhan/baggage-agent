@@ -1,0 +1,65 @@
+{
+  "version": "1.0.0",
+  "model": "deepseek/deepseek-v4-flash",
+  "source_id": "fr-food",
+  "source_sha256": "86999236dcf09851da206add3dbf0935f5f22734a10d62bd2b88efc898d3ed56",
+  "chunks_sha256": "91b96418a964e9a3dd88a4e425b6b50c8d563ccd24cc1a0c63894dd5ac04bd97",
+  "summary": "Tài liệu của Hải quan Pháp hướng dẫn hành khách về quy định mang thực phẩm khi đi du lịch, phân biệt rõ giữa đi lại trong EU và từ nước ngoài (bên thứ ba). Nội dung bao quát các loại thực phẩm có nguồn gốc động vật, thực vật được phép hoặc bị cấm mang vào EU, kèm hạn mức số lượng và yêu cầu giấy tờ như chứng nhận kiểm dịch thực vật. Cần lưu ý rằng việc vi phạm sẽ dẫn đến tịch thu và tiêu hủy hàng hóa, và hành khách phải khai báo sản phẩm động vật với hải quan.",
+  "outline": [
+    {
+      "section_id": "fr-food-s001",
+      "title": "Giới thiệu chung về quy định vận chuyển thực phẩm",
+      "anchor": "Traveling abroad: what food can you carry in your suitcase?",
+      "page_start": 1,
+      "page_end": 1,
+      "chunk_start": 1,
+      "chunk_end": 1,
+      "first_chunk_id": "fr-food-p01-c001-9b4ca044",
+      "last_chunk_id": "fr-food-p01-c001-9b4ca044"
+    },
+    {
+      "section_id": "fr-food-s002",
+      "title": "Cây và sản phẩm thực vật được phép mang vào EU",
+      "anchor": "Which plants and plant products are authorized for entry into the European Union?",
+      "page_start": 1,
+      "page_end": 1,
+      "chunk_start": 2,
+      "chunk_end": 2,
+      "first_chunk_id": "fr-food-p01-c002-8a8f3a7a",
+      "last_chunk_id": "fr-food-p01-c002-8a8f3a7a"
+    },
+    {
+      "section_id": "fr-food-s003",
+      "title": "Thực phẩm nguồn gốc động vật bị cấm và được phép mang vào EU",
+      "anchor": "Which foods of animal origin are banned and which are authorized for entry into the EU?",
+      "page_start": 1,
+      "page_end": 1,
+      "chunk_start": 3,
+      "chunk_end": 4,
+      "first_chunk_id": "fr-food-p01-c003-d0de39c5",
+      "last_chunk_id": "fr-food-p01-c004-a3e68302"
+    },
+    {
+      "section_id": "fr-food-s004",
+      "title": "Trường hợp đặc biệt từ Andorra, Iceland, Na Uy, San Marino, Thụy Sĩ, Liechtenstein hoặc Bắc Ireland",
+      "anchor": "Special situations of travelers from Andorra, Iceland, Norway, San Marino, Switzerland, Liechtenstein or Northern Ireland",
+      "page_start": 1,
+      "page_end": 1,
+      "chunk_start": 5,
+      "chunk_end": 5,
+      "first_chunk_id": "fr-food-p01-c005-a4617d59",
+      "last_chunk_id": "fr-food-p01-c005-a4617d59"
+    },
+    {
+      "section_id": "fr-food-s005",
+      "title": "Quy định áp dụng cho cây và sản phẩm thực vật",
+      "anchor": "Regulations applicable to plants and plant products",
+      "page_start": 1,
+      "page_end": 1,
+      "chunk_start": 6,
+      "chunk_end": 8,
+      "first_chunk_id": "fr-food-p01-c006-05c8801a",
+      "last_chunk_id": "fr-food-p01-c008-9dc8b959"
+    }
+  ]
+}

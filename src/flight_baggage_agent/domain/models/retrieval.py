@@ -17,8 +17,9 @@ DocumentCategory = Literal[
 
 class SearchQuery(DomainModel):
     query_id: Text
+    level: Literal["auto", "document", "section", "chunk"] = "chunk"
     query_text: Text
-    baggage_type: BaggageType
+    baggage_type: BaggageType | None
     carrier: CarrierCode | None = None
     country: CountryCode | None = None
     flight_date: date | None = None
@@ -29,6 +30,11 @@ class SearchQuery(DomainModel):
         "airport_customs",
     )
     top_k: int = Field(default=5, ge=1, le=50, strict=True)
+
+    def accepts_baggage(self, scope: str) -> bool:
+        return scope == "both" or (
+            scope in ("cabin", "checked") and self.baggage_type in (None, scope)
+        )
 
     @model_validator(mode="after")
     def validate_filters(self) -> Self:
@@ -61,7 +67,9 @@ class RetrievalPlan(DomainModel):
         for need in self.needs:
             need.check_target(context.item_ids, context.baggage_ids, context.segment_ids)
             for query in need.all_queries:
-                if context.intent and query.baggage_type != context.intent.baggage_type:
+                if query.baggage_type is None or (
+                    context.intent and query.baggage_type != context.intent.baggage_type
+                ):
                     raise ValueError("search scope conflicts with intent")
             if need.broader_query:
                 excluded = {"query_id", "query_text"}

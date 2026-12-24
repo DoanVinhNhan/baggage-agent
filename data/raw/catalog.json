@@ -1,186 +1,7 @@
 {
-  "catalog_version": "0.1.0",
-  "updated_at": "2026-12-16",
+  "catalog_version": "0.1.1",
+  "updated_at": "2026-12-23",
   "documents": [
-    {
-      "source_id": "proj-baggage-agent-plan",
-      "title": "Kế hoạch xây dựng Agent kiểm tra hành lý hàng không",
-      "publisher": "Nhóm dự án Flight Baggage Agent (Team 2)",
-      "doc_category": "project_specification",
-      "authority_tier": 5,
-      "scope": {
-        "countries": [
-          "VN"
-        ],
-        "airports": [],
-        "carriers": [
-          "VN",
-          "VJ"
-        ],
-        "baggage_scope": "both",
-        "route_types": [
-          "domestic",
-          "international",
-          "transit"
-        ]
-      },
-      "collected_date": "2026-12-08",
-      "effective_from": "2026-11-10",
-      "effective_to": null,
-      "effective_status": "active",
-      "superseded_by": null,
-      "document_number": null,
-      "last_verified_at": "2026-12-16",
-      "review_interval_days": 180,
-      "amends": [],
-      "repeals": [],
-      "version": "1.0.0",
-      "language": "vi",
-      "original_source_id": null,
-      "file_path": "human-doc/baggage-agent-plan.pdf",
-      "official_url": null,
-      "sha256": "6204c965ee937f6bf765d7204841df2b111fe1c9982ca8c8bc6c76cace23a987",
-      "page_count": 14,
-      "usage_rights": "public",
-      "verification_status": "verified",
-      "notes": "Tài liệu kế hoạch nền mô tả 4 chức năng cốt lõi, schema nội bộ, 12 danh mục vật phẩm ban đầu và kiến trúc 5 lớp."
-    },
-    {
-      "source_id": "infra-agent-team-auth-guide",
-      "title": "Hướng dẫn tích hợp Auth cho Các nhóm Agent",
-      "publisher": "MI4304 Shared Infrastructure Team",
-      "doc_category": "technical_integration",
-      "authority_tier": 5,
-      "scope": {
-        "countries": [],
-        "airports": [],
-        "carriers": [],
-        "baggage_scope": "not_applicable",
-        "route_types": []
-      },
-      "collected_date": "2026-12-08",
-      "effective_from": "2026-12-01",
-      "effective_to": null,
-      "effective_status": "active",
-      "superseded_by": null,
-      "document_number": null,
-      "last_verified_at": "2026-12-16",
-      "review_interval_days": 180,
-      "amends": [],
-      "repeals": [],
-      "version": "2026-12-01",
-      "language": "vi",
-      "original_source_id": null,
-      "file_path": "human-doc/agent-team-auth-guide.pdf",
-      "official_url": null,
-      "sha256": "2268523a144fbe6db6f51d4337e0820fb7e19ca91fcdaded51df96c7488e342e",
-      "page_count": 5,
-      "usage_rights": "internal_non_secret",
-      "verification_status": "verified",
-      "notes": "Nguồn ưu tiên cao nhất cho tích hợp đăng ký Agent Card, xin JWT từ Identity và gọi Broker (send/receive/ack) qua HTTPS."
-    },
-    {
-      "source_id": "infra-auth-contract-guide",
-      "title": "Hướng dẫn tích hợp Auth cho Team Infra",
-      "publisher": "MI4304 Shared Infrastructure Team",
-      "doc_category": "technical_integration",
-      "authority_tier": 5,
-      "scope": {
-        "countries": [],
-        "airports": [],
-        "carriers": [],
-        "baggage_scope": "not_applicable",
-        "route_types": []
-      },
-      "collected_date": "2026-12-08",
-      "effective_from": "2026-12-01",
-      "effective_to": null,
-      "effective_status": "active",
-      "superseded_by": null,
-      "document_number": null,
-      "last_verified_at": "2026-12-16",
-      "review_interval_days": 180,
-      "amends": [],
-      "repeals": [],
-      "version": "2026-12-01",
-      "language": "vi",
-      "original_source_id": null,
-      "file_path": "human-doc/infra-auth-guide.pdf",
-      "official_url": null,
-      "sha256": "2ce76921f390c10b25ecffc18143aa8b20f4e32496a5b2ea24a72512c0223ebb",
-      "page_count": 5,
-      "usage_rights": "internal_non_secret",
-      "verification_status": "verified",
-      "notes": "Hợp đồng Identity, JWT validation, Broker Auth và quy tắc observability."
-    },
-    {
-      "source_id": "infra-agent-registry-guide",
-      "title": "Hướng dẫn kết nối Agent Registry v1.7",
-      "publisher": "MI4304 Team 1 (Registry)",
-      "doc_category": "technical_integration",
-      "authority_tier": 5,
-      "scope": {
-        "countries": [],
-        "airports": [],
-        "carriers": [],
-        "baggage_scope": "not_applicable",
-        "route_types": []
-      },
-      "collected_date": "2026-12-08",
-      "effective_from": "2026-11-25",
-      "effective_to": null,
-      "effective_status": "active",
-      "superseded_by": null,
-      "document_number": null,
-      "last_verified_at": "2026-12-16",
-      "review_interval_days": 180,
-      "amends": [],
-      "repeals": [],
-      "version": "1.7.0",
-      "language": "vi",
-      "original_source_id": null,
-      "file_path": "human-doc/agent-registry-guide.pdf",
-      "official_url": null,
-      "sha256": "6713f11a9fedec41f6ceaf02e58f902623c161e442cc39bfc768885373940d08",
-      "page_count": 5,
-      "usage_rights": "internal_non_secret",
-      "verification_status": "verified",
-      "notes": "Quy định Agent Card, ownership credential, Registry Companion heartbeat và discovery."
-    },
-    {
-      "source_id": "infra-broker-guide-legacy",
-      "title": "Hướng dẫn kết nối Broker (bản trước Auth)",
-      "publisher": "MI4304 Team 2 (Broker)",
-      "doc_category": "technical_integration",
-      "authority_tier": 5,
-      "scope": {
-        "countries": [],
-        "airports": [],
-        "carriers": [],
-        "baggage_scope": "not_applicable",
-        "route_types": []
-      },
-      "collected_date": "2026-12-08",
-      "effective_from": "2026-11-23",
-      "effective_to": "2026-12-01",
-      "effective_status": "superseded",
-      "superseded_by": "infra-agent-team-auth-guide",
-      "document_number": null,
-      "last_verified_at": "2026-12-08",
-      "review_interval_days": 180,
-      "amends": [],
-      "repeals": [],
-      "version": "2026-11-23",
-      "language": "vi",
-      "original_source_id": null,
-      "file_path": "human-doc/broker-guide.pdf",
-      "official_url": null,
-      "sha256": "73764a5e40a9a2c56bebef687aa706e5588644ac119818bb2e96a6c81256e207",
-      "page_count": 4,
-      "usage_rights": "internal_non_secret",
-      "verification_status": "verified",
-      "notes": "Tài liệu tham khảo mô hình Broker Pull ban đầu; cấu hình URL HTTP cũ đã bị thay thế bởi bộ tài liệu Auth ngày 2026-12-01."
-    },
     {
       "source_id": "iata-lithium-battery-guidance",
       "title": "IATA Lithium Battery Guidance Document (Public Guidance)",
@@ -258,11 +79,11 @@
       "original_source_id": null,
       "file_path": "data/raw/airlines/vna/vna-carry-on-baggage.html",
       "official_url": "https://www.vietnamairlines.com/vn/vi/travel-information/baggage/baggage-allowance-hand-baggage",
-      "sha256": "6707220143285e000ac09947d8f5b2eafd71eb86be40924c1377dbad68649b60",
+      "sha256": "fc1de707b98aa1e570e5251029b00636b13c097507995e9cea4aee436e402428",
       "page_count": 1,
       "usage_rights": "public",
       "verification_status": "preliminary",
-      "notes": null
+      "notes": "Giữ nguyên tệp HTML tại 4848b56. Mã cũ trong danh mục khác bản Git. Nội dung trích xuất khớp hoàn toàn với pages.jsonl."
     },
     {
       "source_id": "vna-checked-baggage",
@@ -301,11 +122,11 @@
       "original_source_id": null,
       "file_path": "data/raw/airlines/vna/vna-checked-baggage.html",
       "official_url": "https://www.vietnamairlines.com/vn/vi/travel-information/baggage/baggage-allowance-checked-baggage",
-      "sha256": "cdd9be0b332cbd6921de3d788c27c04f28d800b72383d6a376a5ee881bdaecfa",
+      "sha256": "f7144688ae30b9575cc7fdce6dc6d3234b8d0c2127f55c2ec12e951a2bcc28a0",
       "page_count": 1,
       "usage_rights": "public",
       "verification_status": "preliminary",
-      "notes": null
+      "notes": "Giữ nguyên tệp HTML tại 4848b56. Mã cũ trong danh mục khác bản Git. Nội dung trích xuất khớp hoàn toàn với pages.jsonl."
     },
     {
       "source_id": "vna-restricted-baggage",
@@ -344,11 +165,11 @@
       "original_source_id": null,
       "file_path": "data/raw/airlines/vna/vna-restricted-baggage.html",
       "official_url": "https://www.vietnamairlines.com/vn/vi/travel-information/baggage/restricted-baggage",
-      "sha256": "6d1dc9504798809bf0a335a44a8a7a9a71aa19228623d63bc936f3ba4926d7b9",
+      "sha256": "8e23e265c037f65a44671602a50a3a9f4f5787570b30ac40a7d77bacc8157535",
       "page_count": 1,
       "usage_rights": "public",
       "verification_status": "preliminary",
-      "notes": null
+      "notes": "Giữ nguyên tệp HTML tại 4848b56. Mã cũ trong danh mục khác bản Git. Nội dung trích xuất khớp hoàn toàn với pages.jsonl."
     },
     {
       "source_id": "vna-special-baggage",
@@ -387,11 +208,11 @@
       "original_source_id": null,
       "file_path": "data/raw/airlines/vna/vna-special-baggage.html",
       "official_url": "https://www.vietnamairlines.com/vn/vi/travel-information/baggage/special-baggage",
-      "sha256": "d5f868bf571ba78d8071fb796f88cc15fee898cb0269e3a8a79c81ca5de49704",
+      "sha256": "6470be01f665a5e85c0880545ea0eb188472ac1562ac066e1ad9a742e961ad1a",
       "page_count": 1,
       "usage_rights": "public",
       "verification_status": "preliminary",
-      "notes": null
+      "notes": "Giữ nguyên tệp HTML tại 4848b56. Mã cũ trong danh mục khác bản Git. Nội dung trích xuất khớp hoàn toàn với pages.jsonl."
     },
     {
       "source_id": "vna-conditions-of-carriage",
@@ -430,11 +251,11 @@
       "original_source_id": null,
       "file_path": "data/raw/airlines/vna/vna-conditions-of-carriage.html",
       "official_url": "https://www.vietnamairlines.com/vn/vi/legal/conditions-of-carriage",
-      "sha256": "c9ff620ce99146b3df276db38449c43e1817a47e9d9e86b34c879624fa821d94",
+      "sha256": "e0bbe9b788376a3704ecacd009f35b170bd509c5b6ed2b3d2edd4a8c3004026f",
       "page_count": 1,
       "usage_rights": "public",
       "verification_status": "preliminary",
-      "notes": null
+      "notes": "Giữ nguyên tệp HTML tại 4848b56. Mã cũ trong danh mục khác bản Git. Nội dung trích xuất khớp hoàn toàn với pages.jsonl."
     },
     {
       "source_id": "vn-bxd-tt-48-2026-transport",
@@ -553,11 +374,11 @@
       "original_source_id": null,
       "file_path": "data/raw/vn-law/vn-caav-qd-1541.html",
       "official_url": "https://caa.gov.vn/",
-      "sha256": "f43f232559f94cb8980c4dae52f168f8f0a47fd40a009f31f0d11a8cb4cd585e",
+      "sha256": "acedacde64d55539728c1cfb4c1482a6574440340582f17ea2011075a3527d0a",
       "page_count": 1,
       "usage_rights": "public",
       "verification_status": "preliminary",
-      "notes": "Bản HTML gốc (165 KB, 5 bảng) từ 1541_QD-CHK_488295.doc của Cục HKVN, giữ nguyên nội dung không sửa đổi."
+      "notes": "Bản HTML gốc (165 KB, 5 bảng) từ 1541_QD-CHK_488295.doc của Cục HKVN, giữ nguyên nội dung không sửa đổi. Giữ nguyên tệp HTML tại 4848b56. Mã cũ trong danh mục khác bản Git. Nội dung trích xuất khớp hoàn toàn với pages.jsonl."
     },
     {
       "source_id": "vn-customs-nd-134-duty-free",
@@ -593,11 +414,11 @@
       "original_source_id": null,
       "file_path": "data/raw/vn-customs/vn-customs-nd-134-duty-free.html",
       "official_url": "https://vanban.chinhphu.vn/default.aspx?pageid=27160&docid=186252",
-      "sha256": "70aa95cd7a84a56914622bf46fd75eac8b60408bee67dae68b16df475d28aeba",
+      "sha256": "47e450b98a4f3d169a7e63abd3a2ea7a470f872a8e08b5fd1c03cb0eb9fefc53",
       "page_count": 1,
       "usage_rights": "public",
       "verification_status": "preliminary",
-      "notes": "Bản trích lục đã rà soát đủ 40 Điều từ 134_2016_ND-CP_323602.doc: giữ phần đầu + Điều 1, 6 (hành lý miễn thuế), 7 (tài sản di chuyển), 8 (quà biếu), 29, 31 (hồ sơ thủ tục), 38 (hiệu lực)."
+      "notes": "Bản trích lục đã rà soát đủ 40 Điều từ 134_2016_ND-CP_323602.doc: giữ phần đầu + Điều 1, 6 (hành lý miễn thuế), 7 (tài sản di chuyển), 8 (quà biếu), 29, 31 (hồ sơ thủ tục), 38 (hiệu lực). Giữ nguyên tệp HTML tại 4848b56. Mã cũ trong danh mục khác bản Git. Nội dung trích xuất khớp hoàn toàn với pages.jsonl."
     },
     {
       "source_id": "vn-bca-tt-14-2026-avsec",
@@ -728,6 +549,3120 @@
       "usage_rights": "public",
       "verification_status": "preliminary",
       "notes": "Save-as-PDF từ trang tiếng Anh vietjetair.com/en/pages/baggage-service-1608369253127 (10 trang ảnh, OCR qua OpenCode Free VLM)."
+    },
+    {
+      "source_id": "vna-food-and-drinks",
+      "title": "Thực phẩm, đồ uống và hàng có mùi",
+      "publisher": "Vietnam Airlines",
+      "doc_category": "airline_policy",
+      "authority_tier": 2,
+      "scope": {
+        "countries": [
+          "VN",
+          "INTL"
+        ],
+        "airports": [],
+        "carriers": [
+          "VN"
+        ],
+        "baggage_scope": "both",
+        "route_types": [
+          "domestic",
+          "international",
+          "transit"
+        ]
+      },
+      "collected_date": "2026-12-23",
+      "review_interval_days": 30,
+      "version": "snapshot-2026-12-23",
+      "language": "vi",
+      "file_path": "data/raw/collection/policy/vna/vna-food-and-drinks.html",
+      "official_url": "https://www.vietnamairlines.com/lk/vi/travel-information/baggage/restricted-baggage/food-and-drinks",
+      "sha256": "4c87019c153d9dcbe871152080fdd31aa4266b2cfbe4e5739915b86ef42000d4",
+      "page_count": 1,
+      "usage_rights": "public",
+      "verification_status": "preliminary",
+      "notes": "Vietnam Airlines khai thác chặng liên quan. Kiểm tra tuyến, ngoại lệ, loại hành lý và thời gian áp dụng. Phần thực phẩm, đóng gói nước mắm và các ngoại lệ theo tàu bay. Tách việc mang lên khoang với việc dùng trên chuyến bay. Đã loại thẻ định vị vna-geo khỏi bản thu mới. Giữ nguyên nội dung nghiệp vụ."
+    },
+    {
+      "source_id": "vna-medicine-cosmetics-aerosols",
+      "title": "Mỹ phẩm, thuốc và bình xịt",
+      "publisher": "Vietnam Airlines",
+      "doc_category": "airline_policy",
+      "authority_tier": 2,
+      "scope": {
+        "countries": [
+          "VN",
+          "INTL"
+        ],
+        "airports": [],
+        "carriers": [
+          "VN"
+        ],
+        "baggage_scope": "both",
+        "route_types": [
+          "domestic",
+          "international",
+          "transit"
+        ]
+      },
+      "collected_date": "2026-12-23",
+      "review_interval_days": 30,
+      "version": "snapshot-2026-12-23",
+      "language": "vi",
+      "file_path": "data/raw/collection/policy/vna/vna-medicine-cosmetics-aerosols.html",
+      "official_url": "https://www.vietnamairlines.com/vn/vi/travel-information/baggage/restricted-baggage/medical-drugs-make-up-aerosol",
+      "sha256": "90f16885eeeefd634fb90874a71864f304e4f8e51006b2676dd599de0bafa8f4",
+      "page_count": 1,
+      "usage_rights": "public",
+      "verification_status": "preliminary",
+      "notes": "Vietnam Airlines khai thác chặng liên quan. Kiểm tra tuyến, ngoại lệ, loại hành lý và thời gian áp dụng. Phân biệt bình xịt vệ sinh cá nhân với sản phẩm gia dụng hoặc thể thao. Cần kiểm tra riêng sơn xịt. Đã loại thẻ định vị vna-geo khỏi bản thu mới. Giữ nguyên nội dung nghiệp vụ."
+    },
+    {
+      "source_id": "vna-liquids",
+      "title": "Chất lỏng, gel và thuốc dạng lỏng",
+      "publisher": "Vietnam Airlines",
+      "doc_category": "airline_policy",
+      "authority_tier": 2,
+      "scope": {
+        "countries": [
+          "VN",
+          "INTL"
+        ],
+        "airports": [],
+        "carriers": [
+          "VN"
+        ],
+        "baggage_scope": "both",
+        "route_types": [
+          "domestic",
+          "international",
+          "transit"
+        ]
+      },
+      "collected_date": "2026-12-23",
+      "review_interval_days": 30,
+      "version": "snapshot-2026-12-23",
+      "language": "vi",
+      "file_path": "data/raw/collection/policy/vna/vna-liquids.html",
+      "official_url": "https://www.vietnamairlines.com/au/vi/travel-information/baggage/restricted-baggage/Liquids",
+      "sha256": "214330f7864b8592b8e922e01fc1a2a2d3dfe2fa4b774d2e083357c0d308223d",
+      "page_count": 1,
+      "usage_rights": "public",
+      "verification_status": "preliminary",
+      "notes": "Vietnam Airlines khai thác chặng liên quan. Kiểm tra tuyến, ngoại lệ, loại hành lý và thời gian áp dụng. Đọc riêng phần quốc tế, nội địa và ngoại lệ. Không dùng cho cửa soi chiếu tại Doha. Đã loại thẻ định vị vna-geo khỏi bản thu mới. Giữ nguyên nội dung nghiệp vụ."
+    },
+    {
+      "source_id": "vna-dry-ice",
+      "title": "Đá khô bảo quản hàng dễ hỏng",
+      "publisher": "Vietnam Airlines",
+      "doc_category": "airline_policy",
+      "authority_tier": 2,
+      "scope": {
+        "countries": [
+          "VN",
+          "INTL"
+        ],
+        "airports": [],
+        "carriers": [
+          "VN"
+        ],
+        "baggage_scope": "both",
+        "route_types": [
+          "domestic",
+          "international",
+          "transit"
+        ]
+      },
+      "collected_date": "2026-12-23",
+      "review_interval_days": 30,
+      "version": "snapshot-2026-12-23",
+      "language": "vi",
+      "file_path": "data/raw/collection/policy/vna/vna-dry-ice.html",
+      "official_url": "https://www.vietnamairlines.com/vn/vi/travel-information/baggage/restricted-baggage/dry-ice-sticky-substances",
+      "sha256": "8253ef38fd9e8a7d9238ae0a66d71737f3abd3ca1e4bd8c896fe5eb143de86c6",
+      "page_count": 1,
+      "usage_rights": "public",
+      "verification_status": "preliminary",
+      "notes": "Vietnam Airlines khai thác chặng liên quan. Kiểm tra tuyến, ngoại lệ, loại hành lý và thời gian áp dụng. Đối chiếu khối lượng, chấp thuận của hãng, thoát khí và ghi nhãn. Không dùng thay điều kiện nhập thực phẩm. Đã loại thẻ định vị vna-geo khỏi bản thu mới. Giữ nguyên nội dung nghiệp vụ."
+    },
+    {
+      "source_id": "vn-han-baggage-guide",
+      "title": "Hướng dẫn hành lý tại Nội Bài",
+      "publisher": "Cảng HKQT Nội Bài",
+      "doc_category": "airport_customs",
+      "authority_tier": 4,
+      "scope": {
+        "countries": [
+          "VN"
+        ],
+        "airports": [
+          "HAN"
+        ],
+        "carriers": [],
+        "baggage_scope": "both",
+        "route_types": [
+          "domestic",
+          "international",
+          "transit"
+        ]
+      },
+      "collected_date": "2026-12-23",
+      "review_interval_days": 30,
+      "version": "snapshot-2026-12-23",
+      "language": "vi",
+      "file_path": "data/raw/collection/policy/vn-border/vn-han-baggage-guide.html",
+      "official_url": "https://noibaiairport.vn/vi/guide/baggage",
+      "sha256": "2a9cce989f9c31198bd9a908f9cd2b0e8217d98f98f84559318afd8da6621f2a",
+      "page_count": 1,
+      "usage_rights": "public",
+      "verification_status": "preliminary",
+      "notes": "Chỉ khi làm thủ tục hoặc soi chiếu tại Nội Bài. Hướng dẫn tại sân bay, cần đối chiếu văn bản điều chỉnh. Mỹ phẩm, bình xịt và vật phẩm có điều kiện tại HAN. Nối với điều khoản an ninh tương ứng."
+    },
+    {
+      "source_id": "vna-lithium-batteries",
+      "title": "Pin lithium",
+      "publisher": "Vietnam Airlines",
+      "doc_category": "airline_policy",
+      "authority_tier": 2,
+      "scope": {
+        "countries": [
+          "VN",
+          "INTL"
+        ],
+        "airports": [],
+        "carriers": [
+          "VN"
+        ],
+        "baggage_scope": "both",
+        "route_types": [
+          "domestic",
+          "international",
+          "transit"
+        ]
+      },
+      "collected_date": "2026-12-23",
+      "review_interval_days": 30,
+      "version": "snapshot-2026-12-23",
+      "language": "vi",
+      "file_path": "data/raw/collection/policy/vna/vna-lithium-batteries.html",
+      "official_url": "https://www.vietnamairlines.com/hk/vi/travel-information/baggage/restricted-baggage/pin-lithium",
+      "sha256": "4ec25fe124fc3e1ae431ff2f4603a0d60aff29cf6fd9718dab8e00e0b1321382",
+      "page_count": 1,
+      "usage_rights": "public",
+      "verification_status": "preliminary",
+      "notes": "Vietnam Airlines khai thác chặng liên quan. Kiểm tra tuyến, ngoại lệ, loại hành lý và thời gian áp dụng. Giữ tiêu đề cột theo loại pin và vị trí vận chuyển. So ngày áp dụng với quy định riêng cho sạc dự phòng. Đã loại thẻ định vị vna-geo khỏi bản thu mới. Giữ nguyên nội dung nghiệp vụ."
+    },
+    {
+      "source_id": "vna-portable-electronic-devices",
+      "title": "Thiết bị điện tử cầm tay",
+      "publisher": "Vietnam Airlines",
+      "doc_category": "airline_policy",
+      "authority_tier": 2,
+      "scope": {
+        "countries": [
+          "VN",
+          "INTL"
+        ],
+        "airports": [],
+        "carriers": [
+          "VN"
+        ],
+        "baggage_scope": "both",
+        "route_types": [
+          "domestic",
+          "international",
+          "transit"
+        ]
+      },
+      "collected_date": "2026-12-23",
+      "review_interval_days": 30,
+      "version": "snapshot-2026-12-23",
+      "language": "vi",
+      "file_path": "data/raw/collection/policy/vna/vna-portable-electronic-devices.html",
+      "official_url": "https://www.vietnamairlines.com/vn/vi/travel-information/baggage/restricted-baggage/portable-electronic-devices",
+      "sha256": "695f13874e66005e9a1b0e924ae25becf999621593c523e600dc0bac0bcec85c",
+      "page_count": 1,
+      "usage_rights": "public",
+      "verification_status": "preliminary",
+      "notes": "Vietnam Airlines khai thác chặng liên quan. Kiểm tra tuyến, ngoại lệ, loại hành lý và thời gian áp dụng. Thiết bị có pin gắn trong, pin rời và thiết bị y tế. Phân biệt mang theo và cấp nguồn khi đang bay. Đã loại thẻ định vị vna-geo khỏi bản thu mới. Giữ nguyên nội dung nghiệp vụ."
+    },
+    {
+      "source_id": "vna-smart-luggage",
+      "title": "Vali thông minh",
+      "publisher": "Vietnam Airlines",
+      "doc_category": "airline_policy",
+      "authority_tier": 2,
+      "scope": {
+        "countries": [
+          "VN",
+          "INTL"
+        ],
+        "airports": [],
+        "carriers": [
+          "VN"
+        ],
+        "baggage_scope": "both",
+        "route_types": [
+          "domestic",
+          "international",
+          "transit"
+        ]
+      },
+      "collected_date": "2026-12-23",
+      "review_interval_days": 30,
+      "version": "snapshot-2026-12-23",
+      "language": "vi",
+      "file_path": "data/raw/collection/policy/vna/vna-smart-luggage.html",
+      "official_url": "https://www.vietnamairlines.com/sg/vi/travel-information/baggage/restricted-baggage/smart-luggage",
+      "sha256": "f0f74519df3d3941c2e0e22d9d2890eb6f9c2170609087fb45857eedb6878087",
+      "page_count": 1,
+      "usage_rights": "public",
+      "verification_status": "preliminary",
+      "notes": "Vietnam Airlines khai thác chặng liên quan. Kiểm tra tuyến, ngoại lệ, loại hành lý và thời gian áp dụng. Đọc theo khả năng tháo pin, hóa học và năng lượng pin. Kiểm tra cả hai nhánh khi thử dữ kiện ở sát ngưỡng. Đã loại thẻ định vị vna-geo khỏi bản thu mới. Giữ nguyên nội dung nghiệp vụ."
+    },
+    {
+      "source_id": "vj-power-banks",
+      "title": "Sạc dự phòng trên chuyến bay Vietjet",
+      "publisher": "Vietjet Air",
+      "doc_category": "airline_policy",
+      "authority_tier": 2,
+      "scope": {
+        "countries": [
+          "VN",
+          "INTL"
+        ],
+        "airports": [],
+        "carriers": [
+          "VJ"
+        ],
+        "baggage_scope": "both",
+        "route_types": [
+          "domestic",
+          "international",
+          "transit"
+        ]
+      },
+      "collected_date": "2026-12-23",
+      "review_interval_days": 30,
+      "version": "snapshot-2026-12-23",
+      "language": "vi",
+      "file_path": "data/raw/collection/policy/vietjet/vj-power-banks.html",
+      "official_url": "https://seo.vietjetair.com/vi/pages/quy-dinh-an-toan-voi-pin-sac-du-phong-khi-bay-cung-vietjet-1784606319161",
+      "sha256": "d352b71561a765227cdd598b82e0c996f13b21a6d201402656e075a02bf8b4a0",
+      "page_count": 1,
+      "usage_rights": "public",
+      "verification_status": "preliminary",
+      "notes": "Chính sách Vietjet Air cho chặng và dịch vụ tương ứng. Xác định điều kiện vé, phạm vi chuyến nối và trường hợp ngoại lệ. Hướng dẫn riêng của hãng và liên hệ với Chỉ thị 3557/CT-CHK. Không mở rộng sang mọi loại pin."
+    },
+    {
+      "source_id": "vna-medical-requirements",
+      "title": "Thiết bị y tế cá nhân và xác nhận sức khỏe",
+      "publisher": "Vietnam Airlines",
+      "doc_category": "airline_policy",
+      "authority_tier": 2,
+      "scope": {
+        "countries": [
+          "VN",
+          "INTL"
+        ],
+        "airports": [],
+        "carriers": [
+          "VN"
+        ],
+        "baggage_scope": "both",
+        "route_types": [
+          "domestic",
+          "international",
+          "transit"
+        ]
+      },
+      "collected_date": "2026-12-23",
+      "review_interval_days": 30,
+      "version": "snapshot-2026-12-23",
+      "language": "vi",
+      "file_path": "data/raw/collection/policy/vna/vna-medical-requirements.html",
+      "official_url": "https://www.vietnamairlines.com/vn/vi/travel-information/special-services/passengers-with-medical-requirements",
+      "sha256": "1f7a70526fccedc2e6d0771f204227f2f57f8390502e8b1d1d364f58a8d7b0a1",
+      "page_count": 1,
+      "usage_rights": "public",
+      "verification_status": "preliminary",
+      "notes": "Vietnam Airlines khai thác chặng liên quan. Kiểm tra tuyến, ngoại lệ, loại hành lý và thời gian áp dụng. Có bơm kim tiêm, thiết bị hỗ trợ thở và máy bơm áp lực khí dương tính. Không đủ để kết luận về sử dụng CPAP khi ngủ hoặc mọi cửa soi chiếu. Đã loại thẻ định vị vna-geo khỏi bản thu mới. Giữ nguyên nội dung nghiệp vụ."
+    },
+    {
+      "source_id": "vna-wheelchairs",
+      "title": "Xe lăn và thiết bị hỗ trợ di chuyển",
+      "publisher": "Vietnam Airlines",
+      "doc_category": "airline_policy",
+      "authority_tier": 2,
+      "scope": {
+        "countries": [
+          "VN",
+          "INTL"
+        ],
+        "airports": [],
+        "carriers": [
+          "VN"
+        ],
+        "baggage_scope": "both",
+        "route_types": [
+          "domestic",
+          "international",
+          "transit"
+        ]
+      },
+      "collected_date": "2026-12-23",
+      "review_interval_days": 30,
+      "version": "snapshot-2026-12-23",
+      "language": "vi",
+      "file_path": "data/raw/collection/policy/vna/vna-wheelchairs.html",
+      "official_url": "https://www.vietnamairlines.com/vn/vi/travel-information/baggage/restricted-baggage/wheelchairs",
+      "sha256": "d323e23a994c7675a3f8df1167f594a5cab9cd5d39e05f147dd16dd08b885247",
+      "page_count": 1,
+      "usage_rights": "public",
+      "verification_status": "preliminary",
+      "notes": "Vietnam Airlines khai thác chặng liên quan. Kiểm tra tuyến, ngoại lệ, loại hành lý và thời gian áp dụng. Tách nguồn điện của xe lăn, khả năng tháo rời, bảo vệ pin và cách liên hệ hãng. Đã loại thẻ định vị vna-geo khỏi bản thu mới. Giữ nguyên nội dung nghiệp vụ."
+    },
+    {
+      "source_id": "vna-reduced-mobility",
+      "title": "Dịch vụ cho hành khách hạn chế khả năng di chuyển",
+      "publisher": "Vietnam Airlines",
+      "doc_category": "airline_policy",
+      "authority_tier": 2,
+      "scope": {
+        "countries": [
+          "VN",
+          "INTL"
+        ],
+        "airports": [],
+        "carriers": [
+          "VN"
+        ],
+        "baggage_scope": "both",
+        "route_types": [
+          "domestic",
+          "international",
+          "transit"
+        ]
+      },
+      "collected_date": "2026-12-23",
+      "review_interval_days": 30,
+      "version": "snapshot-2026-12-23",
+      "language": "vi",
+      "file_path": "data/raw/collection/policy/vna/vna-reduced-mobility.html",
+      "official_url": "https://www.vietnamairlines.com/au/vi/travel-information/special-services/passengers-with-disabilities",
+      "sha256": "d08d35836fa70b0a9e927e6ef5a7eedb33cccf4ac7c0fd61fd64503973159edd",
+      "page_count": 1,
+      "usage_rights": "public",
+      "verification_status": "preliminary",
+      "notes": "Vietnam Airlines khai thác chặng liên quan. Kiểm tra tuyến, ngoại lệ, loại hành lý và thời gian áp dụng. Đọc đúng phần chuyến đi hoặc đến Mỹ và phần cho các chuyến khác. Phân biệt xe lăn cá nhân và dịch vụ hỗ trợ. Đã loại thẻ định vị vna-geo khỏi bản thu mới. Giữ nguyên nội dung nghiệp vụ."
+    },
+    {
+      "source_id": "vna-additional-cabin-items",
+      "title": "Vật dụng cá nhân được mang thêm",
+      "publisher": "Vietnam Airlines",
+      "doc_category": "airline_policy",
+      "authority_tier": 2,
+      "scope": {
+        "countries": [
+          "VN",
+          "INTL"
+        ],
+        "airports": [],
+        "carriers": [
+          "VN"
+        ],
+        "baggage_scope": "cabin",
+        "route_types": [
+          "domestic",
+          "international",
+          "transit"
+        ]
+      },
+      "collected_date": "2026-12-23",
+      "review_interval_days": 30,
+      "version": "snapshot-2026-12-23",
+      "language": "vi",
+      "file_path": "data/raw/collection/policy/vna/vna-additional-cabin-items.html",
+      "official_url": "https://www.vietnamairlines.com/vn/vi/travel-information/baggage/baggage-allowance/addition-items-can-take-onboard-pop-up",
+      "sha256": "dea81994ffbe0de5bb1c4095ff4337ca751077e586d7ffdd685c485f2d554c76",
+      "page_count": 1,
+      "usage_rights": "public",
+      "verification_status": "preliminary",
+      "notes": "Vietnam Airlines khai thác chặng liên quan. Kiểm tra tuyến, ngoại lệ, loại hành lý và thời gian áp dụng. Gậy chống, nạng, thiết bị y tế, xe đẩy gấp. Đọc cả chú thích về khả năng chất xếp. Đã loại thẻ định vị vna-geo khỏi bản thu mới. Giữ nguyên nội dung nghiệp vụ."
+    },
+    {
+      "source_id": "vna-cabin-seat-baggage",
+      "title": "Nhạc cụ và hành lý đặt trên ghế",
+      "publisher": "Vietnam Airlines",
+      "doc_category": "airline_policy",
+      "authority_tier": 2,
+      "scope": {
+        "countries": [
+          "VN",
+          "INTL"
+        ],
+        "airports": [],
+        "carriers": [
+          "VN"
+        ],
+        "baggage_scope": "cabin",
+        "route_types": [
+          "domestic",
+          "international",
+          "transit"
+        ]
+      },
+      "collected_date": "2026-12-23",
+      "review_interval_days": 30,
+      "version": "snapshot-2026-12-23",
+      "language": "vi",
+      "file_path": "data/raw/collection/policy/vna/vna-cabin-seat-baggage.html",
+      "official_url": "https://www.vietnamairlines.com/se/vi/travel-information/baggage/special-baggage/cabin-baggage",
+      "sha256": "a6309c59c555c0fa65cf3fda6e8af0b3c4fe356dbf66a76fa79888baa0687ee3",
+      "page_count": 1,
+      "usage_rights": "public",
+      "verification_status": "preliminary",
+      "notes": "Vietnam Airlines khai thác chặng liên quan. Kiểm tra tuyến, ngoại lệ, loại hành lý và thời gian áp dụng. Các mục kích thước theo tàu bay, mua ghế, phí, đặt dịch vụ và đóng gói. Không suy ra mọi cây đàn đều phải mua ghế. Đã loại thẻ định vị vna-geo khỏi bản thu mới. Giữ nguyên nội dung nghiệp vụ."
+    },
+    {
+      "source_id": "vna-sports-equipment",
+      "title": "Dụng cụ thể thao",
+      "publisher": "Vietnam Airlines",
+      "doc_category": "airline_policy",
+      "authority_tier": 2,
+      "scope": {
+        "countries": [
+          "VN",
+          "INTL"
+        ],
+        "airports": [],
+        "carriers": [
+          "VN"
+        ],
+        "baggage_scope": "both",
+        "route_types": [
+          "domestic",
+          "international",
+          "transit"
+        ]
+      },
+      "collected_date": "2026-12-23",
+      "review_interval_days": 30,
+      "version": "snapshot-2026-12-23",
+      "language": "vi",
+      "file_path": "data/raw/collection/policy/vna/vna-sports-equipment.html",
+      "official_url": "https://www.vietnamairlines.com/gb/vi/travel-information/baggage/special-baggage/sports-equipments",
+      "sha256": "c4c56eb3acd7949a268945393007e296d06e40d506224cf20c2146bfa997d8fa",
+      "page_count": 1,
+      "usage_rights": "public",
+      "verification_status": "preliminary",
+      "notes": "Vietnam Airlines khai thác chặng liên quan. Kiểm tra tuyến, ngoại lệ, loại hành lý và thời gian áp dụng. Danh sách môn và điều kiện đặt dịch vụ. Không suy từ golf sang vợt cầu lông hoặc đồ chơi bóng chày. Đã loại thẻ định vị vna-geo khỏi bản thu mới. Giữ nguyên nội dung nghiệp vụ."
+    },
+    {
+      "source_id": "vna-infants-children",
+      "title": "Trẻ em, xe nôi và xe đẩy",
+      "publisher": "Vietnam Airlines",
+      "doc_category": "airline_policy",
+      "authority_tier": 2,
+      "scope": {
+        "countries": [
+          "VN",
+          "INTL"
+        ],
+        "airports": [],
+        "carriers": [
+          "VN"
+        ],
+        "baggage_scope": "both",
+        "route_types": [
+          "domestic",
+          "international",
+          "transit"
+        ]
+      },
+      "collected_date": "2026-12-23",
+      "review_interval_days": 30,
+      "version": "snapshot-2026-12-23",
+      "language": "vi",
+      "file_path": "data/raw/collection/policy/vna/vna-infants-children.html",
+      "official_url": "https://www.vietnamairlines.com/vn/vi/travel-information/special-services/infants-children",
+      "sha256": "90ed8bdd72670f7f4491fb9670fe49fc8c3be284c0f7aa8f417f07e176165349",
+      "page_count": 1,
+      "usage_rights": "public",
+      "verification_status": "preliminary",
+      "notes": "Vietnam Airlines khai thác chặng liên quan. Kiểm tra tuyến, ngoại lệ, loại hành lý và thời gian áp dụng. Xem phần xe đẩy gấp và quy định trẻ chưa có ghế riêng. Không áp cho khách bay VJ. Đã loại thẻ định vị vna-geo khỏi bản thu mới. Giữ nguyên nội dung nghiệp vụ."
+    },
+    {
+      "source_id": "vj-baggage-rules-vi",
+      "title": "Quy định hành lý tiếng Việt",
+      "publisher": "Vietjet Air",
+      "doc_category": "airline_policy",
+      "authority_tier": 2,
+      "scope": {
+        "countries": [
+          "VN",
+          "INTL"
+        ],
+        "airports": [],
+        "carriers": [
+          "VJ"
+        ],
+        "baggage_scope": "both",
+        "route_types": [
+          "domestic",
+          "international",
+          "transit"
+        ]
+      },
+      "collected_date": "2026-12-23",
+      "review_interval_days": 30,
+      "version": "snapshot-2026-12-23",
+      "language": "vi",
+      "file_path": "data/raw/collection/policy/vietjet/vj-baggage-rules-vi.html",
+      "official_url": "https://seo.vietjetair.com/vi/pages/quy-dinh-hanh-ly-1578483259803",
+      "sha256": "6501a4a7f4582eb2209ca178820fbbd591e05bbfc4f6f66f0d10febad39b7ef0",
+      "page_count": 1,
+      "usage_rights": "public",
+      "verification_status": "preliminary",
+      "notes": "Chính sách Vietjet Air cho chặng và dịch vụ tương ứng. Xác định điều kiện vé, phạm vi chuyến nối và trường hợp ngoại lệ. Phần I về kiện phụ, phần II về xe đẩy, thực phẩm đông lạnh, nhạc cụ và hành lý quá cỡ. So trùng bản PDF hiện có, giữ từng điều khoản riêng."
+    },
+    {
+      "source_id": "vna-airport-excess-fees",
+      "title": "Phí hành lý tại sân bay",
+      "publisher": "Vietnam Airlines",
+      "doc_category": "airline_policy",
+      "authority_tier": 3,
+      "scope": {
+        "countries": [
+          "VN",
+          "INTL"
+        ],
+        "airports": [],
+        "carriers": [
+          "VN"
+        ],
+        "baggage_scope": "checked",
+        "route_types": [
+          "domestic",
+          "international",
+          "transit"
+        ]
+      },
+      "collected_date": "2026-12-23",
+      "review_interval_days": 30,
+      "version": "snapshot-2026-12-23",
+      "language": "vi",
+      "file_path": "data/raw/collection/policy/vna/vna-airport-excess-fees.html",
+      "official_url": "https://www.vietnamairlines.com/in/vi/travel-information/baggage/excess-baggage/excess-baggage-fee-at-airport",
+      "sha256": "fbd867be48ea173184ef44fd49d8f4c83c575c67109565880a4aa2d069f4d6f1",
+      "page_count": 1,
+      "usage_rights": "public",
+      "verification_status": "preliminary",
+      "notes": "Phải khớp quy định vé, chặng, thời điểm mua và ngày bay. Hãng khai thác chưa đủ để suy ra giá. Tách kiện mua thêm, quá trọng lượng và quá kích thước. Lưu kèm tuyến, ngày mua, ngày bay, đơn vị tiền và cột thuế phí. Đã loại thẻ định vị vna-geo khỏi bản thu mới. Giữ nguyên nội dung nghiệp vụ."
+    },
+    {
+      "source_id": "vna-prepaid-baggage",
+      "title": "Mua thêm hành lý ký gửi",
+      "publisher": "Vietnam Airlines",
+      "doc_category": "airline_policy",
+      "authority_tier": 3,
+      "scope": {
+        "countries": [
+          "VN",
+          "INTL"
+        ],
+        "airports": [],
+        "carriers": [
+          "VN"
+        ],
+        "baggage_scope": "checked",
+        "route_types": [
+          "domestic",
+          "international",
+          "transit"
+        ]
+      },
+      "collected_date": "2026-12-23",
+      "review_interval_days": 30,
+      "version": "snapshot-2026-12-23",
+      "language": "vi",
+      "file_path": "data/raw/collection/policy/vna/vna-prepaid-baggage.html",
+      "official_url": "https://www.vietnamairlines.com/vn/vi/help-desk/common-topics/Baggage/how-to-buy-prepaid-baggage",
+      "sha256": "b5f77fca873706e9943817c4a0106a233971c6eb5390207e57086b9d058ab572",
+      "page_count": 1,
+      "usage_rights": "public",
+      "verification_status": "preliminary",
+      "notes": "Phải khớp quy định vé, chặng, thời điểm mua và ngày bay. Hãng khai thác chưa đủ để suy ra giá. Hướng dẫn thao tác trên web và ứng dụng. Kiểm tra điều kiện theo vé và giờ bay trước khi tư vấn. Đã loại thẻ định vị vna-geo khỏi bản thu mới. Giữ nguyên nội dung nghiệp vụ."
+    },
+    {
+      "source_id": "vna-checked-size-faq",
+      "title": "Trọng lượng, kích thước từng kiện",
+      "publisher": "Vietnam Airlines",
+      "doc_category": "airline_policy",
+      "authority_tier": 4,
+      "scope": {
+        "countries": [
+          "VN",
+          "INTL"
+        ],
+        "airports": [],
+        "carriers": [
+          "VN"
+        ],
+        "baggage_scope": "checked",
+        "route_types": [
+          "domestic",
+          "international",
+          "transit"
+        ]
+      },
+      "collected_date": "2026-12-23",
+      "review_interval_days": 30,
+      "version": "snapshot-2026-12-23",
+      "language": "vi",
+      "file_path": "data/raw/collection/policy/vna/vna-checked-size-faq.html",
+      "official_url": "https://www.vietnamairlines.com/go/vi/help-desk/common-topics/Baggage/checked-baggage-regulations",
+      "sha256": "b1bd974176db158684c114fdba9ef8ea646ff72a207e77719df068dc9b4b26bd",
+      "page_count": 1,
+      "usage_rights": "public",
+      "verification_status": "preliminary",
+      "notes": "Vietnam Airlines khai thác chặng liên quan. Kiểm tra tuyến, ngoại lệ, loại hành lý và thời gian áp dụng. Tra theo từng kiện và tiêu chuẩn ghi trên vé. Không dùng để suy ra quyền cộng gộp giữa người hoặc chặng. Đã loại thẻ định vị vna-geo khỏi bản thu mới. Giữ nguyên nội dung nghiệp vụ."
+    },
+    {
+      "source_id": "vj-baggage-faq",
+      "title": "Câu hỏi thường gặp về hành lý",
+      "publisher": "Vietjet Air",
+      "doc_category": "airline_policy",
+      "authority_tier": 4,
+      "scope": {
+        "countries": [
+          "VN",
+          "INTL"
+        ],
+        "airports": [],
+        "carriers": [
+          "VJ"
+        ],
+        "baggage_scope": "both",
+        "route_types": [
+          "domestic",
+          "international",
+          "transit"
+        ]
+      },
+      "collected_date": "2026-12-23",
+      "review_interval_days": 30,
+      "version": "snapshot-2026-12-23",
+      "language": "vi",
+      "file_path": "data/raw/collection/policy/vietjet/vj-baggage-faq.html",
+      "official_url": "https://seo.vietjetair.com/vi/faq/hanh-ly-16558311732950",
+      "sha256": "7866346b3d2213fd0857251a9bb11fdfe88d21d081035108da680709e2ddcd97",
+      "page_count": 1,
+      "usage_rights": "public",
+      "verification_status": "preliminary",
+      "notes": "Chính sách Vietjet Air cho chặng và dịch vụ tương ứng. Xác định điều kiện vé, phạm vi chuyến nối và trường hợp ngoại lệ. Dùng để đối chiếu với trang chính khi nội dung khác nhau. Chưa tìm thấy câu xác nhận gộp ký giữa hai người."
+    },
+    {
+      "source_id": "vj-connecting-flights",
+      "title": "Nối chuyến và gửi hành lý đến điểm cuối",
+      "publisher": "Vietjet Air",
+      "doc_category": "airline_policy",
+      "authority_tier": 2,
+      "scope": {
+        "countries": [
+          "VN",
+          "INTL"
+        ],
+        "airports": [],
+        "carriers": [
+          "VJ"
+        ],
+        "baggage_scope": "both",
+        "route_types": [
+          "domestic",
+          "international",
+          "transit"
+        ]
+      },
+      "collected_date": "2026-12-23",
+      "review_interval_days": 30,
+      "version": "snapshot-2026-12-23",
+      "language": "vi",
+      "file_path": "data/raw/collection/policy/vietjet/vj-connecting-flights.html",
+      "official_url": "https://seo.vietjetair.com/vi/pages/thong-tin-noi-chuyen-1578483387074",
+      "sha256": "a12934ecc746100694d7d6e0bdb9fdc93d670a5ab5443f6f49373142f2b2eea9",
+      "page_count": 1,
+      "usage_rights": "public",
+      "verification_status": "preliminary",
+      "notes": "Chính sách Vietjet Air cho chặng và dịch vụ tương ứng. Xác định điều kiện vé, phạm vi chuyến nối và trường hợp ngoại lệ. Đọc riêng phần A, B, C theo chiều bay. Cần biết hai vé rời đã được chấp nhận làm thủ tục liên chặng hay chưa."
+    },
+    {
+      "source_id": "vj-connecting-faq",
+      "title": "Tình huống nối chuyến và nhận lại hành lý",
+      "publisher": "Vietjet Air",
+      "doc_category": "airline_policy",
+      "authority_tier": 4,
+      "scope": {
+        "countries": [
+          "VN",
+          "INTL"
+        ],
+        "airports": [],
+        "carriers": [
+          "VJ"
+        ],
+        "baggage_scope": "both",
+        "route_types": [
+          "domestic",
+          "international",
+          "transit"
+        ]
+      },
+      "collected_date": "2026-12-23",
+      "review_interval_days": 30,
+      "version": "snapshot-2026-12-23",
+      "language": "vi",
+      "file_path": "data/raw/collection/policy/vietjet/vj-connecting-faq.html",
+      "official_url": "https://seo.vietjetair.com/vi/faq/faqs---noi-chuyen-16798927661990",
+      "sha256": "90c367b56f2da01171f1174baa51eef020469429b7a0f94a73ef478ede3b7f41",
+      "page_count": 1,
+      "usage_rights": "public",
+      "verification_status": "preliminary",
+      "notes": "Chính sách Vietjet Air cho chặng và dịch vụ tương ứng. Xác định điều kiện vé, phạm vi chuyến nối và trường hợp ngoại lệ. Nối đúng cặp câu hỏi và trả lời, giữ sân bay, chiều bay và chặng ví dụ."
+    },
+    {
+      "source_id": "vna-connecting-baggage",
+      "title": "Hỗ trợ hành lý nối chuyến",
+      "publisher": "Vietnam Airlines",
+      "doc_category": "airline_policy",
+      "authority_tier": 2,
+      "scope": {
+        "countries": [
+          "VN",
+          "INTL"
+        ],
+        "airports": [],
+        "carriers": [
+          "VN"
+        ],
+        "baggage_scope": "checked",
+        "route_types": [
+          "domestic",
+          "international",
+          "transit"
+        ]
+      },
+      "collected_date": "2026-12-23",
+      "review_interval_days": 30,
+      "version": "snapshot-2026-12-23",
+      "language": "vi",
+      "file_path": "data/raw/collection/policy/vna/vna-connecting-baggage.html",
+      "official_url": "https://www.vietnamairlines.com/be/vi/help-desk/common-topics/Baggage/support-baggage-for-connecting-flights",
+      "sha256": "7fcf3fa88c1bc19c6f79190217c1c5c851cbd22fe719c921de4650b3f5c85687",
+      "page_count": 1,
+      "usage_rights": "public",
+      "verification_status": "preliminary",
+      "notes": "Vietnam Airlines khai thác chặng liên quan. Kiểm tra tuyến, ngoại lệ, loại hành lý và thời gian áp dụng. Phân biệt lấy hành lý để soi chiếu với tự ký gửi lại. Giữ sân bay, thời gian và chiều chuyển tiếp. Đã loại thẻ định vị vna-geo khỏi bản thu mới. Giữ nguyên nội dung nghiệp vụ."
+    },
+    {
+      "source_id": "vj-codeshare",
+      "title": "Chuyến bay liên danh và liên hãng",
+      "publisher": "Vietjet Air",
+      "doc_category": "airline_policy",
+      "authority_tier": 2,
+      "scope": {
+        "countries": [
+          "VN",
+          "INTL"
+        ],
+        "airports": [],
+        "carriers": [
+          "VJ"
+        ],
+        "baggage_scope": "both",
+        "route_types": [
+          "domestic",
+          "international",
+          "transit"
+        ]
+      },
+      "collected_date": "2026-12-23",
+      "review_interval_days": 30,
+      "version": "snapshot-2026-12-23",
+      "language": "en",
+      "file_path": "data/raw/collection/policy/vietjet/vj-codeshare.html",
+      "official_url": "https://seo.vietjetair.com/en/pages/guide-to-codeshare-flights-1780305662063",
+      "sha256": "f768c5f863dd7e11f15ba56dc85ad2e539d138f5f8b3926b12ee80759d450f57",
+      "page_count": 1,
+      "usage_rights": "public",
+      "verification_status": "preliminary",
+      "notes": "Chỉ các thỏa thuận liên danh nêu trong tài liệu Vietjet. Tách hãng khai thác, hãng bán vé và hạn mức ghi trên vé. Xem mục hành lý và làm thủ tục liên chặng, phân biệt hạn mức vé và quy định cabin. Có ngoại lệ theo thị trường."
+    },
+    {
+      "source_id": "eu-air-luggage-guide",
+      "title": "Chất lỏng và hàng miễn thuế tại EU",
+      "publisher": "Your Europe",
+      "doc_category": "airport_customs",
+      "authority_tier": 4,
+      "scope": {
+        "countries": [
+          "DE",
+          "DK",
+          "FR",
+          "IT",
+          "NL",
+          "CZ",
+          "PL",
+          "SK"
+        ],
+        "airports": [],
+        "carriers": [],
+        "baggage_scope": "both",
+        "route_types": [
+          "international",
+          "transit"
+        ]
+      },
+      "collected_date": "2026-12-23",
+      "review_interval_days": 30,
+      "version": "snapshot-2026-12-23",
+      "language": "en",
+      "file_path": "data/raw/collection/policy/eu/eu-air-luggage-guide.html",
+      "official_url": "https://europa.eu/youreurope/citizens/travel/carry/luggage-restrictions/indexamp_en.htm",
+      "sha256": "12270d84dcbee08b4031ef507b612cbf549c4360b614387e8a8fbc5236158a1c",
+      "page_count": 1,
+      "usage_rights": "public",
+      "verification_status": "preliminary",
+      "notes": "Chỉ điểm soi chiếu thuộc phạm vi EU. Không dùng để quyết định tại DOH. Chỉ xử lý phần thuộc EU của hành trình Paris – Doha – Hà Nội. Chưa có căn cứ từ cửa soi chiếu Doha."
+    },
+    {
+      "source_id": "jp-maff-passenger-quarantine-vi",
+      "title": "Kiểm dịch hành khách bằng tiếng Việt",
+      "publisher": "MAFF Nhật Bản",
+      "doc_category": "airport_customs",
+      "authority_tier": 4,
+      "scope": {
+        "countries": [
+          "JP"
+        ],
+        "airports": [],
+        "carriers": [],
+        "baggage_scope": "both",
+        "route_types": [
+          "international"
+        ]
+      },
+      "collected_date": "2026-12-23",
+      "review_interval_days": 30,
+      "version": "snapshot-2026-12-23",
+      "language": "vi",
+      "file_path": "data/raw/collection/policy/jp/jp-maff-passenger-quarantine-vi.html",
+      "official_url": "https://www.maff.go.jp/pps/j/pqaqinfo_vn.html",
+      "sha256": "5b2dc8c3e86db37e9fdce848f14c741807b43f642388b155a482ebf14e3a3e81",
+      "page_count": 1,
+      "usage_rights": "public",
+      "verification_status": "preliminary",
+      "notes": "Nhập sản phẩm thuộc diện kiểm dịch vào Nhật. Phải khớp loại hàng, xuất xứ, bộ phận và cách chế biến. Không dùng cho phí của hãng. Mục trái cây và rau củ, lưu ý và kiểm tra khi đến Nhật. Cần tra loài và nơi xuất xứ nếu xét một trường hợp cụ thể."
+    },
+    {
+      "source_id": "jp-maff-plant-import",
+      "title": "Điều kiện nhập thực vật vào Nhật",
+      "publisher": "MAFF Nhật Bản",
+      "doc_category": "airport_customs",
+      "authority_tier": 4,
+      "scope": {
+        "countries": [
+          "JP"
+        ],
+        "airports": [],
+        "carriers": [],
+        "baggage_scope": "both",
+        "route_types": [
+          "international"
+        ]
+      },
+      "collected_date": "2026-12-23",
+      "review_interval_days": 30,
+      "version": "snapshot-2026-12-23",
+      "language": "en",
+      "file_path": "data/raw/collection/policy/jp/jp-maff-plant-import.html",
+      "official_url": "https://www.maff.go.jp/pps/j/introduction/english.html",
+      "sha256": "b4c15e4e90cd26d36cf631e9ec75ac2a2c1dd3c8c0011d6bc1c79993c4f7e450",
+      "page_count": 1,
+      "usage_rights": "public",
+      "verification_status": "preliminary",
+      "notes": "Nhập sản phẩm thuộc diện kiểm dịch vào Nhật. Phải khớp loại hàng, xuất xứ, bộ phận và cách chế biến. Không dùng cho phí của hãng. Quy trình kiểm dịch, phân loại hàng cấm, hạn chế và giấy chứng nhận. Đi kèm cơ sở tra theo xuất xứ."
+    },
+    {
+      "source_id": "jp-customs-traveller-allowances",
+      "title": "Định mức miễn thuế khi nhập cảnh Nhật",
+      "publisher": "Hải quan Nhật Bản",
+      "doc_category": "airport_customs",
+      "authority_tier": 4,
+      "scope": {
+        "countries": [
+          "JP"
+        ],
+        "airports": [],
+        "carriers": [],
+        "baggage_scope": "both",
+        "route_types": [
+          "international"
+        ]
+      },
+      "collected_date": "2026-12-23",
+      "review_interval_days": 30,
+      "version": "snapshot-2026-12-23",
+      "language": "en",
+      "file_path": "data/raw/collection/policy/jp/jp-customs-traveller-allowances.html",
+      "official_url": "https://www.customs.go.jp/english/c-answer_e/keitaibetsuso/7105_e.htm",
+      "sha256": "eb4aeaadc2aeee313703ccedd8ceaf79f66baab5d13c1757147e35a60121510d",
+      "page_count": 1,
+      "usage_rights": "public",
+      "verification_status": "preliminary",
+      "notes": "Miễn thuế khi nhập cảnh Nhật. Kiểm tra đối tượng. Không suy ra quyền mang đồ qua cửa soi chiếu. Đồ uống có cồn cho người nhập cảnh Nhật. Không suy thành giới hạn vận chuyển trên máy bay."
+    },
+    {
+      "source_id": "jp-maff-annex-2",
+      "title": "Phụ lục về thực vật cấm nhập",
+      "publisher": "MAFF Nhật Bản",
+      "doc_category": "airport_customs",
+      "authority_tier": 4,
+      "scope": {
+        "countries": [
+          "JP"
+        ],
+        "airports": [],
+        "carriers": [],
+        "baggage_scope": "both",
+        "route_types": [
+          "international"
+        ]
+      },
+      "collected_date": "2026-12-23",
+      "review_interval_days": 30,
+      "version": "snapshot-2026-12-23",
+      "language": "en",
+      "file_path": "data/raw/collection/policy/jp/jp-maff-annex-2.html",
+      "official_url": "https://www.maff.go.jp/pps/j/law/houki/shorei/E_Annexed_Table2.html",
+      "sha256": "1e9f5926de4a711a67221b6e29eaafa2cd414d87cb879afbdf77b792671d6a23",
+      "page_count": 1,
+      "usage_rights": "public",
+      "verification_status": "preliminary",
+      "notes": "Nhập sản phẩm thuộc diện kiểm dịch vào Nhật. Phải khớp loại hàng, xuất xứ, bộ phận và cách chế biến. Không dùng cho phí của hãng. Đọc đồng thời cột quốc gia, bộ phận thực vật và các ngoại lệ, rà soát bản cập nhật."
+    },
+    {
+      "source_id": "au-abf-traveller-goods",
+      "title": "Danh sách mặt hàng phổ biến khi đến Úc",
+      "publisher": "Australian Border Force",
+      "doc_category": "airport_customs",
+      "authority_tier": 4,
+      "scope": {
+        "countries": [
+          "AU"
+        ],
+        "airports": [],
+        "carriers": [],
+        "baggage_scope": "both",
+        "route_types": [
+          "international"
+        ]
+      },
+      "collected_date": "2026-12-23",
+      "review_interval_days": 30,
+      "version": "snapshot-2026-12-23",
+      "language": "en",
+      "file_path": "data/raw/collection/policy/au/au-abf-traveller-goods.html",
+      "official_url": "https://www.abf.gov.au/entering-and-leaving-australia/can-you-bring-it-in/overview",
+      "sha256": "080c8d5e0ec09fff7bd1595675a22ff62f2f30e787f2a194affbf31aec923749",
+      "page_count": 1,
+      "usage_rights": "public",
+      "verification_status": "preliminary",
+      "notes": "Hành khách nhập cảnh Úc. Phân biệt khai báo, kiểm dịch và điều kiện cho nhập theo mặt hàng. Cổng tra cứu không phải kết quả tra từng loại hàng. Mục Fresh fruit có táo. Giữ nhãn quyết định cùng tên mặt hàng, tránh xóa phần card-footer."
+    },
+    {
+      "source_id": "au-abf-passenger-food",
+      "title": "Khai báo thực phẩm khi đến Úc",
+      "publisher": "Australian Border Force",
+      "doc_category": "airport_customs",
+      "authority_tier": 4,
+      "scope": {
+        "countries": [
+          "AU"
+        ],
+        "airports": [],
+        "carriers": [],
+        "baggage_scope": "both",
+        "route_types": [
+          "international"
+        ]
+      },
+      "collected_date": "2026-12-23",
+      "review_interval_days": 30,
+      "version": "snapshot-2026-12-23",
+      "language": "en",
+      "file_path": "data/raw/collection/policy/au/au-abf-passenger-food.html",
+      "official_url": "https://www.abf.gov.au/entering-and-leaving-australia/can-you-bring-it-in/categories/food",
+      "sha256": "994957ae7e93b3b388f20e0f78fa3a0b0ee38dbdd0334fac05ec1f02c4cec87a",
+      "page_count": 1,
+      "usage_rights": "public",
+      "verification_status": "preliminary",
+      "notes": "Hành khách nhập cảnh Úc. Phân biệt khai báo, kiểm dịch và điều kiện cho nhập theo mặt hàng. Cổng tra cứu không phải kết quả tra từng loại hàng. Phần Food nói trực tiếp về khai báo khi đi máy bay. Tách nghĩa vụ khai báo khỏi kết quả cho nhập."
+    },
+    {
+      "source_id": "au-abf-passenger-card",
+      "title": "Phiếu thông tin hành khách đến Úc",
+      "publisher": "Australian Border Force",
+      "doc_category": "airport_customs",
+      "authority_tier": 4,
+      "scope": {
+        "countries": [
+          "AU"
+        ],
+        "airports": [],
+        "carriers": [],
+        "baggage_scope": "both",
+        "route_types": [
+          "international"
+        ]
+      },
+      "collected_date": "2026-12-23",
+      "review_interval_days": 30,
+      "version": "snapshot-2026-12-23",
+      "language": "en",
+      "file_path": "data/raw/collection/policy/au/au-abf-passenger-card.html",
+      "official_url": "https://www.abf.gov.au/crossing/Pages/incoming-passenger-card.aspx",
+      "sha256": "3875e84c576d993e8212aefef8b5e58001d34bc9a0dcdc17cfff7dbb08517b53",
+      "page_count": 1,
+      "usage_rights": "public",
+      "verification_status": "preliminary",
+      "notes": "Hành khách nhập cảnh Úc. Phân biệt khai báo, kiểm dịch và điều kiện cho nhập theo mặt hàng. Cổng tra cứu không phải kết quả tra từng loại hàng. Xem thủ tục khai báo và các bản theo ngôn ngữ. Không suy ra danh sách hàng được phép từ biểu mẫu."
+    },
+    {
+      "source_id": "au-passenger-card-vi",
+      "title": "Phiếu nhập cảnh Úc mẫu tiếng Việt",
+      "publisher": "Australian Border Force",
+      "doc_category": "airport_customs",
+      "authority_tier": 4,
+      "scope": {
+        "countries": [
+          "AU"
+        ],
+        "airports": [],
+        "carriers": [],
+        "baggage_scope": "both",
+        "route_types": [
+          "international"
+        ]
+      },
+      "collected_date": "2026-12-23",
+      "review_interval_days": 30,
+      "version": "snapshot-2026-12-23",
+      "language": "vi",
+      "file_path": "data/raw/collection/policy/au/au-passenger-card-vi.pdf",
+      "official_url": "https://www.abf.gov.au/entering-leaving-australia/files/ipc-sample-vietnamese.pdf",
+      "sha256": "c9850caf597ebcf0d13ec148f023c17bbb37abb8b7a19a9013197f9ed94c40f5",
+      "page_count": 2,
+      "usage_rights": "public",
+      "verification_status": "preliminary",
+      "notes": "Hành khách nhập cảnh Úc. Phân biệt khai báo, kiểm dịch và điều kiện cho nhập theo mặt hàng. Cổng tra cứu không phải kết quả tra từng loại hàng. Đối chiếu mục khai báo thực vật và thực phẩm. Đây là mẫu hướng dẫn, tránh thu thập biểu mẫu đã điền."
+    },
+    {
+      "source_id": "kr-icn-seafood-quarantine",
+      "title": "Kiểm dịch thủy sản mang theo người",
+      "publisher": "Sân bay Incheon",
+      "doc_category": "airport_customs",
+      "authority_tier": 4,
+      "scope": {
+        "countries": [
+          "KR"
+        ],
+        "airports": [
+          "ICN"
+        ],
+        "carriers": [],
+        "baggage_scope": "both",
+        "route_types": [
+          "international"
+        ]
+      },
+      "collected_date": "2026-12-23",
+      "review_interval_days": 30,
+      "version": "snapshot-2026-12-23",
+      "language": "en",
+      "file_path": "data/raw/collection/policy/kr/kr-icn-seafood-quarantine.html",
+      "official_url": "https://www.airport.kr/ap_en/1444/subview.do",
+      "sha256": "4f79833fc8dc4e4b07de47a18aac64d397e5ba3ddbc65ae28eb2865727a5fca6",
+      "page_count": 1,
+      "usage_rights": "public",
+      "verification_status": "preliminary",
+      "notes": "Đúng điểm nhập cảnh Incheon và đúng thủy sản. Không tự suy sân bay theo tên thành phố. Áp dụng cho ICN, cần biết loài và tình trạng bảo quản. Đi Seoul chưa đủ để mặc định sân bay ICN."
+    },
+    {
+      "source_id": "sg-hsa-personal-medication-form",
+      "title": "Hồ sơ thuốc cá nhân vào Singapore",
+      "publisher": "HSA Singapore",
+      "doc_category": "airport_customs",
+      "authority_tier": 4,
+      "scope": {
+        "countries": [
+          "SG"
+        ],
+        "airports": [],
+        "carriers": [],
+        "baggage_scope": "both",
+        "route_types": [
+          "international"
+        ]
+      },
+      "collected_date": "2026-12-23",
+      "review_interval_days": 30,
+      "version": "snapshot-2026-12-23",
+      "language": "en",
+      "file_path": "data/raw/collection/policy/sg/sg-hsa-personal-medication-form.pdf",
+      "official_url": "https://file.go.gov.sg/document-guide-for-bringing-in-personal-medications.pdf",
+      "sha256": "cbb1694071d1abc84765438c04b0f7f7d4ecf58175c01999dc0889d4285a01f2",
+      "page_count": 6,
+      "usage_rights": "public",
+      "verification_status": "preliminary",
+      "notes": "Đối chiếu văn bản hiện hành và phạm vi nhập cảnh. Hướng dẫn chuẩn bị hồ sơ thuốc cá nhân vào Singapore. Không thay quy định nhập thiết bị hoặc quy định cabin."
+    },
+    {
+      "source_id": "vna-medical-faq",
+      "title": "Thiết bị y tế cá nhân và xác nhận sức khỏe",
+      "publisher": "Vietnam Airlines",
+      "doc_category": "airline_policy",
+      "authority_tier": 4,
+      "scope": {
+        "countries": [
+          "VN",
+          "INTL"
+        ],
+        "airports": [],
+        "carriers": [
+          "VN"
+        ],
+        "baggage_scope": "both",
+        "route_types": [
+          "domestic",
+          "international",
+          "transit"
+        ]
+      },
+      "collected_date": "2026-12-23",
+      "review_interval_days": 30,
+      "version": "snapshot-2026-12-23",
+      "language": "vi",
+      "file_path": "data/raw/collection/policy/vna/vna-medical-faq.html",
+      "official_url": "https://www.vietnamairlines.com/ch/vi/help-desk/common-topics/additional-services-and-special-services/how-to-register-service-for-pax-with-medical-requirements",
+      "sha256": "21643097a1ae7bd66cf12770282ca172b23812854af5c42ee1dc8a8252968dcf",
+      "page_count": 1,
+      "usage_rights": "public",
+      "verification_status": "preliminary",
+      "notes": "Kiểm tra hãng khai thác, hành trình, hạng vé và thời điểm áp dụng. Câu hỏi thường gặp nêu bơm kim tiêm và máy áp lực dương. Đối chiếu hướng dẫn sử dụng trên tàu bay và nguồn điện. Chờ rà soát hiệu lực và quyền sử dụng. Đã loại thẻ định vị vna-geo khỏi bản thu mới. Giữ nguyên nội dung nghiệp vụ."
+    },
+    {
+      "source_id": "vj-med",
+      "title": "Dịch vụ hỗ trợ đặc biệt, xe lăn và y tế",
+      "publisher": "Vietjet Air",
+      "doc_category": "airline_policy",
+      "authority_tier": 2,
+      "scope": {
+        "countries": [
+          "VN",
+          "INTL"
+        ],
+        "airports": [],
+        "carriers": [
+          "VJ"
+        ],
+        "baggage_scope": "both",
+        "route_types": [
+          "domestic",
+          "international",
+          "transit"
+        ]
+      },
+      "collected_date": "2026-12-23",
+      "review_interval_days": 30,
+      "version": "snapshot-2026-12-23",
+      "language": "vi",
+      "file_path": "data/raw/collection/policy/vietjet/vj-med.html",
+      "official_url": "https://seo.vietjetair.com/vi/pages/dich-vu-dac-biet-1601999003316",
+      "sha256": "66d5f1ec399f31be84c619d975b186180a86b3aedaa5355b3ea97bc962afbd75",
+      "page_count": 1,
+      "usage_rights": "public",
+      "verification_status": "preliminary",
+      "notes": "Kiểm tra hãng khai thác, hành trình, hạng vé và thời điểm áp dụng. Kiểm tra từng dịch vụ được cung cấp và điều kiện đặt trước. Chờ rà soát hiệu lực và quyền sử dụng."
+    },
+    {
+      "source_id": "vj-terms",
+      "title": "Điều lệ vận chuyển Vietjet, hành lý đặc biệt và nhạc cụ",
+      "publisher": "Vietjet Air",
+      "doc_category": "airline_policy",
+      "authority_tier": 2,
+      "scope": {
+        "countries": [
+          "VN",
+          "INTL"
+        ],
+        "airports": [],
+        "carriers": [
+          "VJ"
+        ],
+        "baggage_scope": "both",
+        "route_types": [
+          "domestic",
+          "international",
+          "transit"
+        ]
+      },
+      "collected_date": "2026-12-23",
+      "review_interval_days": 30,
+      "version": "snapshot-2026-12-23",
+      "language": "vi",
+      "file_path": "data/raw/collection/policy/vietjet/vj-terms.html",
+      "official_url": "https://seo.vietjetair.com/vi/pages/dieu-le-van-chuyen-vietjet-1618221808366",
+      "sha256": "1a26118961d862c30e5a936c50abb67701977e068cb82033c5917d67ed1e1d24",
+      "page_count": 1,
+      "usage_rights": "public",
+      "verification_status": "preliminary",
+      "notes": "Kiểm tra hãng khai thác, hành trình, hạng vé và thời điểm áp dụng. Đối chiếu điều lệ phiên bản vé, điều kiện mua thêm ghế và vận chuyển dụng cụ thể thao. Chờ rà soát hiệu lực và quyền sử dụng."
+    },
+    {
+      "source_id": "vj-fee",
+      "title": "Biểu phí và phụ thu hành lý",
+      "publisher": "Vietjet Air",
+      "doc_category": "airline_policy",
+      "authority_tier": 3,
+      "scope": {
+        "countries": [
+          "VN",
+          "INTL"
+        ],
+        "airports": [],
+        "carriers": [
+          "VJ"
+        ],
+        "baggage_scope": "both",
+        "route_types": [
+          "domestic",
+          "international",
+          "transit"
+        ]
+      },
+      "collected_date": "2026-12-23",
+      "review_interval_days": 30,
+      "version": "snapshot-2026-12-23",
+      "language": "vi",
+      "file_path": "data/raw/collection/policy/vietjet/vj-fee.html",
+      "official_url": "https://seo.vietjetair.com/vi/pages/phi-va-le-phi-1578483039924",
+      "sha256": "bac644695d4da48e4057d1107745973429e575329f20c664217a5ee10096ed7c",
+      "page_count": 1,
+      "usage_rights": "public",
+      "verification_status": "preliminary",
+      "notes": "Kiểm tra hãng khai thác, hành trình, hạng vé và thời điểm áp dụng. Phân biệt tuyến, đơn vị tiền, thời điểm mua và điểm thu phí. Chờ rà soát hiệu lực và quyền sử dụng."
+    },
+    {
+      "source_id": "vj-fare",
+      "title": "Điều kiện hạng vé và quyền lợi hành lý",
+      "publisher": "Vietjet Air",
+      "doc_category": "airline_policy",
+      "authority_tier": 3,
+      "scope": {
+        "countries": [
+          "VN",
+          "INTL"
+        ],
+        "airports": [],
+        "carriers": [
+          "VJ"
+        ],
+        "baggage_scope": "both",
+        "route_types": [
+          "domestic",
+          "international",
+          "transit"
+        ]
+      },
+      "collected_date": "2026-12-23",
+      "review_interval_days": 30,
+      "version": "snapshot-2026-12-23",
+      "language": "vi",
+      "file_path": "data/raw/collection/policy/vietjet/vj-fare.html",
+      "official_url": "https://seo.vietjetair.com/vi/pages/dieu-kien-ve-1641466500765",
+      "sha256": "980db47c274095ea8ecee67a716219f6b85db874d301dc5439a7fe36cc958e69",
+      "page_count": 1,
+      "usage_rights": "public",
+      "verification_status": "preliminary",
+      "notes": "Kiểm tra hãng khai thác, hành trình, hạng vé và thời điểm áp dụng. Đọc đúng cột loại vé, đường bay và thời điểm xuất vé. Chờ rà soát hiệu lực và quyền sử dụng."
+    },
+    {
+      "source_id": "vna-cabin-faq",
+      "title": "Hỏi đáp về tiêu chuẩn hành lý xách tay",
+      "publisher": "Vietnam Airlines",
+      "doc_category": "airline_policy",
+      "authority_tier": 4,
+      "scope": {
+        "countries": [
+          "VN",
+          "INTL"
+        ],
+        "airports": [],
+        "carriers": [
+          "VN"
+        ],
+        "baggage_scope": "cabin",
+        "route_types": [
+          "domestic",
+          "international",
+          "transit"
+        ]
+      },
+      "collected_date": "2026-12-23",
+      "review_interval_days": 30,
+      "version": "snapshot-2026-12-23",
+      "language": "vi",
+      "file_path": "data/raw/collection/policy/vna/vna-cabin-faq.html",
+      "official_url": "https://www.vietnamairlines.com/vn/vi/help-desk/common-topics/Baggage/hand-baggage-regulations",
+      "sha256": "5ee205904a97ba8863fd7da9615806f3f1258d2f1cc2c0c0ee09bac916f2ea34",
+      "page_count": 1,
+      "usage_rights": "public",
+      "verification_status": "preliminary",
+      "notes": "Kiểm tra hãng khai thác, hành trình, hạng vé và thời điểm áp dụng. Đối chiếu tuổi, hạng vé, kích thước, phụ kiện và chuyến thực tế. Chờ rà soát hiệu lực và quyền sử dụng. Đã loại thẻ định vị vna-geo khỏi bản thu mới. Giữ nguyên nội dung nghiệp vụ."
+    },
+    {
+      "source_id": "vna-carriage-full-terms",
+      "title": "Điều lệ vận chuyển, chuyến liên danh và hành lý",
+      "publisher": "Vietnam Airlines",
+      "doc_category": "airline_policy",
+      "authority_tier": 2,
+      "scope": {
+        "countries": [
+          "VN",
+          "INTL"
+        ],
+        "airports": [],
+        "carriers": [
+          "VN"
+        ],
+        "baggage_scope": "both",
+        "route_types": [
+          "domestic",
+          "international",
+          "transit"
+        ]
+      },
+      "collected_date": "2026-12-23",
+      "review_interval_days": 30,
+      "version": "snapshot-2026-12-23",
+      "language": "vi",
+      "file_path": "data/raw/collection/policy/vna/vna-carriage-full-terms.html",
+      "official_url": "https://www.vietnamairlines.com/in/vi/legal/conditions-of-carriage/carriage-conditions-of-VNA-Vasco",
+      "sha256": "33b433f75eb6d42d6aa07d97537a802542f4cf126f9a6e78024ce451bc69cecc",
+      "page_count": 1,
+      "usage_rights": "public",
+      "verification_status": "preliminary",
+      "notes": "Kiểm tra hãng khai thác, hành trình, hạng vé và thời điểm áp dụng. Xem mục 2.4 và điều 9, kiểm tra hãng khai thác từng chặng và quy định hàng dễ hỏng. Chờ rà soát hiệu lực và quyền sử dụng. Đã loại thẻ định vị vna-geo khỏi bản thu mới. Giữ nguyên nội dung nghiệp vụ."
+    },
+    {
+      "source_id": "vn-animal-quarantine-67",
+      "title": "67/VBHN-BNNMT, kiểm dịch động vật và sản phẩm trên cạn",
+      "publisher": "Bộ Nông nghiệp và Môi trường",
+      "doc_category": "national_law_security",
+      "authority_tier": 4,
+      "scope": {
+        "countries": [
+          "VN"
+        ],
+        "airports": [],
+        "carriers": [],
+        "baggage_scope": "both",
+        "route_types": [
+          "international"
+        ]
+      },
+      "collected_date": "2026-12-23",
+      "review_interval_days": 30,
+      "version": "67/VBHN-BNNMT",
+      "language": "vi",
+      "file_path": "data/raw/collection/policy/vn-border/vn-animal-quarantine-67.pdf",
+      "official_url": "https://cccnty.snnmt.gialai.gov.vn/wp-content/uploads/2026/06/67-VBHN-BNNMT-Van-ban-hop-nhat-Thong-tu-quy-dinh-ve-kiem-dich-dong-vat-san-pham-dong-vat-tren-can.pdf",
+      "sha256": "1cd650e40f7b854634a68fb67b67931cb6e6bec594442414fb830ed1170317a0",
+      "page_count": 129,
+      "usage_rights": "public",
+      "verification_status": "preliminary",
+      "notes": "Đối chiếu ngày áp dụng, điều kiện và phạm vi quy định tại Việt Nam. Tìm điều khoản hành lý mang theo người, loại động vật và nước xuất xứ. Chờ rà soát hiệu lực và quyền sử dụng."
+    },
+    {
+      "source_id": "kr-plant",
+      "title": "Kiểm dịch thực vật và động vật tại Incheon",
+      "publisher": "Incheon International Airport",
+      "doc_category": "airport_customs",
+      "authority_tier": 4,
+      "scope": {
+        "countries": [
+          "KR"
+        ],
+        "airports": [
+          "ICN"
+        ],
+        "carriers": [],
+        "baggage_scope": "both",
+        "route_types": [
+          "international"
+        ]
+      },
+      "collected_date": "2026-12-23",
+      "review_interval_days": 30,
+      "version": "snapshot-2026-12-23",
+      "language": "en",
+      "file_path": "data/raw/collection/policy/kr/kr-plant.html",
+      "official_url": "https://www.airport.kr/ap_en/1443/subview.do",
+      "sha256": "191b5a4903b70a15920d04ccdf99f2a2a1af82377618aa6a5f0a99a9b49b7b1a",
+      "page_count": 1,
+      "usage_rights": "public",
+      "verification_status": "preliminary",
+      "notes": "Đối chiếu đúng điểm đến, điểm kiểm tra và đối tượng áp dụng. Quy trình tại ICN. Chờ rà soát hiệu lực và quyền sử dụng."
+    },
+    {
+      "source_id": "kr-declare",
+      "title": "Khai báo hải quan tại Incheon",
+      "publisher": "Incheon International Airport",
+      "doc_category": "airport_customs",
+      "authority_tier": 4,
+      "scope": {
+        "countries": [
+          "KR"
+        ],
+        "airports": [
+          "ICN"
+        ],
+        "carriers": [],
+        "baggage_scope": "both",
+        "route_types": [
+          "international"
+        ]
+      },
+      "collected_date": "2026-12-23",
+      "review_interval_days": 30,
+      "version": "snapshot-2026-12-23",
+      "language": "en",
+      "file_path": "data/raw/collection/policy/kr/kr-declare.html",
+      "official_url": "https://www.airport.kr/ap_en/1445/subview.do",
+      "sha256": "cbe7368530c50224655ca5a21305ab5ca999ad7a65c9a15e2edb116dc6c73624",
+      "page_count": 1,
+      "usage_rights": "public",
+      "verification_status": "preliminary",
+      "notes": "Đối chiếu đúng điểm đến, điểm kiểm tra và đối tượng áp dụng. Quy trình nhập cảnh tại ICN. Chờ rà soát hiệu lực và quyền sử dụng."
+    },
+    {
+      "source_id": "cn-customs",
+      "title": "Trung Quốc, thông quan hành lý nhập cảnh",
+      "publisher": "Chính quyền Thượng Hải",
+      "doc_category": "airport_customs",
+      "authority_tier": 4,
+      "scope": {
+        "countries": [
+          "CN"
+        ],
+        "airports": [],
+        "carriers": [],
+        "baggage_scope": "both",
+        "route_types": [
+          "international"
+        ]
+      },
+      "collected_date": "2026-12-23",
+      "review_interval_days": 30,
+      "version": "snapshot-2026-12-23",
+      "language": "en",
+      "file_path": "data/raw/collection/policy/cn/cn-customs.html",
+      "official_url": "https://english.shanghai.gov.cn/en-Individuals-ImmigrationandVisas-Customsclearance/20260813/8582012c04ad46be9f2fec3e99479278.html",
+      "sha256": "c3af5d051dd06b536b3e394aed54dd6a09b6c393b8fa78380d76da05eaa0a6d9",
+      "page_count": 1,
+      "usage_rights": "public",
+      "verification_status": "preliminary",
+      "notes": "Đối chiếu đúng điểm đến, điểm kiểm tra và đối tượng áp dụng. Chỉ dùng phần quy định toàn quốc, quy trình địa phương cần đối chiếu sân bay. Chờ rà soát hiệu lực và quyền sử dụng."
+    },
+    {
+      "source_id": "cn-declare",
+      "title": "Thông báo 43/2025 về khai báo hành lý xuất nhập cảnh",
+      "publisher": "Tổng cục Hải quan Trung Quốc",
+      "doc_category": "airport_customs",
+      "authority_tier": 4,
+      "scope": {
+        "countries": [
+          "CN"
+        ],
+        "airports": [],
+        "carriers": [],
+        "baggage_scope": "both",
+        "route_types": [
+          "international"
+        ]
+      },
+      "collected_date": "2026-12-23",
+      "review_interval_days": 30,
+      "version": "snapshot-2026-12-23",
+      "language": "zh",
+      "file_path": "data/raw/collection/policy/cn/cn-declare.html",
+      "official_url": "https://app.www.gov.cn/govdata/gov/202504/05/526129/article.html",
+      "sha256": "6cf835dfae11388373caf3ab1734ba5610611bc72cc8789848d51c56dc38eea8",
+      "page_count": 1,
+      "usage_rights": "public",
+      "verification_status": "preliminary",
+      "notes": "Đối chiếu đúng điểm đến, điểm kiểm tra và đối tượng áp dụng. Trung Quốc đại lục. Tách Hồng Kông và Ma Cao. Chờ rà soát hiệu lực và quyền sử dụng."
+    },
+    {
+      "source_id": "th-med",
+      "title": "Thái Lan, thuốc, mỹ phẩm và thực phẩm mang theo",
+      "publisher": "Thai FDA",
+      "doc_category": "airport_customs",
+      "authority_tier": 4,
+      "scope": {
+        "countries": [
+          "TH"
+        ],
+        "airports": [],
+        "carriers": [],
+        "baggage_scope": "both",
+        "route_types": [
+          "international"
+        ]
+      },
+      "collected_date": "2026-12-23",
+      "review_interval_days": 30,
+      "version": "snapshot-2026-12-23",
+      "language": "en",
+      "file_path": "data/raw/collection/policy/th/th-med.html",
+      "official_url": "https://en.fda.moph.go.th/guideline-of-importation-for-personal-use/bringing-of-health-products-into-the-kingdom-of-thailand-01/",
+      "sha256": "40b1233a1df2b415d1f124ce80ea7409566020bd70c663314bc29dc221e4d6e2",
+      "page_count": 1,
+      "usage_rights": "public",
+      "verification_status": "preliminary",
+      "notes": "Đối chiếu đúng điểm đến, điểm kiểm tra và đối tượng áp dụng. Phân loại sản phẩm và kiểm tra mục đích dùng cá nhân. Chờ rà soát hiệu lực và quyền sử dụng."
+    },
+    {
+      "source_id": "th-fda",
+      "title": "Thái Lan, hỏi đáp về thuốc dùng cá nhân",
+      "publisher": "Thai FDA",
+      "doc_category": "airport_customs",
+      "authority_tier": 4,
+      "scope": {
+        "countries": [
+          "TH"
+        ],
+        "airports": [],
+        "carriers": [],
+        "baggage_scope": "both",
+        "route_types": [
+          "international"
+        ]
+      },
+      "collected_date": "2026-12-23",
+      "review_interval_days": 30,
+      "version": "snapshot-2026-12-23",
+      "language": "en",
+      "file_path": "data/raw/collection/policy/th/th-fda.html",
+      "official_url": "https://en.fda.moph.go.th/our-services-new/our-services-frequently-asked-questions/",
+      "sha256": "b77ac64f1c70a04f77be6a4a18eb50009ba6b16063e8871227644bd96d3fd77a",
+      "page_count": 1,
+      "usage_rights": "public",
+      "verification_status": "preliminary",
+      "notes": "Đối chiếu đúng điểm đến, điểm kiểm tra và đối tượng áp dụng. Tra hoạt chất và nhu cầu xin phép trước chuyến đi. Chờ rà soát hiệu lực và quyền sử dụng."
+    },
+    {
+      "source_id": "th-cnx",
+      "title": "Chiang Mai, thủ tục đến và luồng khai báo",
+      "publisher": "Airports of Thailand",
+      "doc_category": "airport_customs",
+      "authority_tier": 4,
+      "scope": {
+        "countries": [
+          "TH"
+        ],
+        "airports": [
+          "CNX"
+        ],
+        "carriers": [],
+        "baggage_scope": "both",
+        "route_types": [
+          "international"
+        ]
+      },
+      "collected_date": "2026-12-23",
+      "review_interval_days": 30,
+      "version": "snapshot-2026-12-23",
+      "language": "en",
+      "file_path": "data/raw/collection/policy/th/th-cnx.html",
+      "official_url": "https://chiangmai.airportthai.co.th/service/airport-guide/detail/ArrivalProcedure_CNX",
+      "sha256": "119709b388e63b1469fa3ab7756e888ca5e4586e59b8baf57d1c3306ec6b0e65",
+      "page_count": 1,
+      "usage_rights": "public",
+      "verification_status": "preliminary",
+      "notes": "Đối chiếu đúng điểm đến, điểm kiểm tra và đối tượng áp dụng. Chỉ dùng quy trình sân bay CNX. Chờ rà soát hiệu lực và quyền sử dụng."
+    },
+    {
+      "source_id": "th-arrival",
+      "title": "Suvarnabhumi, thủ tục nhập cảnh và hải quan",
+      "publisher": "Airports of Thailand",
+      "doc_category": "airport_customs",
+      "authority_tier": 4,
+      "scope": {
+        "countries": [
+          "TH"
+        ],
+        "airports": [
+          "BKK"
+        ],
+        "carriers": [],
+        "baggage_scope": "both",
+        "route_types": [
+          "international"
+        ]
+      },
+      "collected_date": "2026-12-23",
+      "review_interval_days": 30,
+      "version": "snapshot-2026-12-23",
+      "language": "th",
+      "file_path": "data/raw/collection/policy/th/th-arrival.html",
+      "official_url": "https://suvarnabhumi.airportthai.co.th/service/airport-guide/detail/Arrival_MTB",
+      "sha256": "39c27dcebadccfea3f95ab1853912b8c0d00732ba4994112a5235d32e502aaa4",
+      "page_count": 1,
+      "usage_rights": "public",
+      "verification_status": "preliminary",
+      "notes": "Đối chiếu đúng điểm đến, điểm kiểm tra và đối tượng áp dụng. Bước 5 của quy trình đến tại BKK. Chờ rà soát hiệu lực và quyền sử dụng."
+    },
+    {
+      "source_id": "tw-plants",
+      "title": "Đài Loan, kiểm dịch động thực vật",
+      "publisher": "Hải quan Đài Bắc",
+      "doc_category": "airport_customs",
+      "authority_tier": 4,
+      "scope": {
+        "countries": [
+          "TW"
+        ],
+        "airports": [],
+        "carriers": [],
+        "baggage_scope": "both",
+        "route_types": [
+          "international"
+        ]
+      },
+      "collected_date": "2026-12-23",
+      "review_interval_days": 30,
+      "version": "snapshot-2026-12-23",
+      "language": "en",
+      "file_path": "data/raw/collection/policy/tw/tw-plants.html",
+      "official_url": "https://web.customs.gov.tw/etaipei/singlehtml/1367?cntId=cus12_86121_1367",
+      "sha256": "863fa6383fe53ee8933669acce5af7d65afd876c80d78986fdf1cc052240e014",
+      "page_count": 1,
+      "usage_rights": "public",
+      "verification_status": "preliminary",
+      "notes": "Đối chiếu đúng điểm đến, điểm kiểm tra và đối tượng áp dụng. Xác minh loại sản phẩm và nơi xuất phát. Chờ rà soát hiệu lực và quyền sử dụng."
+    },
+    {
+      "source_id": "tw-customs",
+      "title": "Đài Loan, tài sản cá nhân phải khai khi đến",
+      "publisher": "Hải quan Cơ Long",
+      "doc_category": "airport_customs",
+      "authority_tier": 4,
+      "scope": {
+        "countries": [
+          "TW"
+        ],
+        "airports": [],
+        "carriers": [],
+        "baggage_scope": "both",
+        "route_types": [
+          "international"
+        ]
+      },
+      "collected_date": "2026-12-23",
+      "review_interval_days": 30,
+      "version": "snapshot-2026-12-23",
+      "language": "en",
+      "file_path": "data/raw/collection/policy/tw/tw-customs.html",
+      "official_url": "https://web.customs.gov.tw/ekeelung/singlehtml/6c16ac26ae8e4ab8a9f79ff892cdb916?cntId=c6997183ba834b7d9175a0668355d580",
+      "sha256": "4c09db63dd90efbd53381f90580298671160c7fd08accac50c823aad67aa3400",
+      "page_count": 1,
+      "usage_rights": "public",
+      "verification_status": "preliminary",
+      "notes": "Đối chiếu đúng điểm đến, điểm kiểm tra và đối tượng áp dụng. Chỉ dùng phần chung cho khách nhập cảnh, loại quy trình riêng của cảng biển. Chờ rà soát hiệu lực và quyền sử dụng."
+    },
+    {
+      "source_id": "sg-guide",
+      "title": "Singapore, phân luồng và khai báo hành lý",
+      "publisher": "ICA Singapore",
+      "doc_category": "airport_customs",
+      "authority_tier": 4,
+      "scope": {
+        "countries": [
+          "SG"
+        ],
+        "airports": [],
+        "carriers": [],
+        "baggage_scope": "both",
+        "route_types": [
+          "international"
+        ]
+      },
+      "collected_date": "2026-12-23",
+      "review_interval_days": 30,
+      "version": "snapshot-2026-12-23",
+      "language": "en",
+      "file_path": "data/raw/collection/policy/sg/sg-guide.html",
+      "official_url": "https://www.ica.gov.sg/information-and-e-services/entry-and-departure/immigration-and-clearance/baggage-clearance-guidelines",
+      "sha256": "f19ca66031a0768997395b7e1351c8ec387fcf3d66d8ccb933efd7bc1cc033b1",
+      "page_count": 1,
+      "usage_rights": "public",
+      "verification_status": "preliminary",
+      "notes": "Đối chiếu đúng điểm đến, điểm kiểm tra và đối tượng áp dụng. Chỉ dùng khi làm thủ tục nhập cảnh. Chờ rà soát hiệu lực và quyền sử dụng."
+    },
+    {
+      "source_id": "sg-controlled-items",
+      "title": "Singapore, hàng cấm, kiểm soát và chịu thuế",
+      "publisher": "ICA Singapore",
+      "doc_category": "airport_customs",
+      "authority_tier": 4,
+      "scope": {
+        "countries": [
+          "SG"
+        ],
+        "airports": [],
+        "carriers": [],
+        "baggage_scope": "both",
+        "route_types": [
+          "international"
+        ]
+      },
+      "collected_date": "2026-12-23",
+      "review_interval_days": 30,
+      "version": "snapshot-2026-12-23",
+      "language": "en",
+      "file_path": "data/raw/collection/policy/sg/sg-controlled-items.html",
+      "official_url": "https://www.ica.gov.sg/information-and-e-services/entry-and-departure/immigration-and-clearance/baggage-clearance-guidelines/prohibited-controlled-dutiable-goods",
+      "sha256": "4f08a0444a271278ec817c8578ddfd1cfcd1433c39ff9a4235c950d23c54835b",
+      "page_count": 1,
+      "usage_rights": "public",
+      "verification_status": "preliminary",
+      "notes": "Đối chiếu đúng điểm đến, điểm kiểm tra và đối tượng áp dụng. Đối chiếu cơ quan chuyên ngành của từng vật phẩm. Chờ rà soát hiệu lực và quyền sử dụng."
+    },
+    {
+      "source_id": "sg-food",
+      "title": "Singapore, danh mục thực phẩm mang theo cá nhân",
+      "publisher": "Singapore Food Agency",
+      "doc_category": "airport_customs",
+      "authority_tier": 4,
+      "scope": {
+        "countries": [
+          "SG"
+        ],
+        "airports": [],
+        "carriers": [],
+        "baggage_scope": "both",
+        "route_types": [
+          "international"
+        ]
+      },
+      "collected_date": "2026-12-23",
+      "review_interval_days": 30,
+      "version": "snapshot-2026-12-23",
+      "language": "en",
+      "file_path": "data/raw/collection/policy/sg/sg-food.html",
+      "official_url": "https://www.sfa.gov.sg/bringing-food-for-private-consumption-from-overseas/list-of-food---food-products-allowed",
+      "sha256": "71b624d16ba18d37de6659b6b26095e0dd483b2364198948c155e12c400969d8",
+      "page_count": 1,
+      "usage_rights": "public",
+      "verification_status": "preliminary",
+      "notes": "Đối chiếu đúng điểm đến, điểm kiểm tra và đối tượng áp dụng. Đối chiếu nhóm thực phẩm, xuất xứ và lượng. Chờ rà soát hiệu lực và quyền sử dụng."
+    },
+    {
+      "source_id": "my-customs",
+      "title": "Malaysia, hướng dẫn hành khách nhập cảnh",
+      "publisher": "Hải quan Malaysia",
+      "doc_category": "airport_customs",
+      "authority_tier": 4,
+      "scope": {
+        "countries": [
+          "MY"
+        ],
+        "airports": [],
+        "carriers": [],
+        "baggage_scope": "both",
+        "route_types": [
+          "international"
+        ]
+      },
+      "collected_date": "2026-12-23",
+      "review_interval_days": 30,
+      "version": "snapshot-2026-12-23",
+      "language": "en",
+      "file_path": "data/raw/collection/policy/my/my-customs.html",
+      "official_url": "https://www.customs.gov.my/en/individu/pengembara/travelers-guide",
+      "sha256": "1eda9b05d3ec4dc6a223021fcae5d247d94c9a64d618533652fad2a9c2547c13",
+      "page_count": 1,
+      "usage_rights": "public",
+      "verification_status": "preliminary",
+      "notes": "Đối chiếu đúng điểm đến, điểm kiểm tra và đối tượng áp dụng. Tách miễn thuế và hàng cần giấy phép. Chờ rà soát hiệu lực và quyền sử dụng."
+    },
+    {
+      "source_id": "jp-customs",
+      "title": "Nhật Bản, thủ tục thông quan hành lý",
+      "publisher": "Japan Customs",
+      "doc_category": "airport_customs",
+      "authority_tier": 4,
+      "scope": {
+        "countries": [
+          "JP"
+        ],
+        "airports": [],
+        "carriers": [],
+        "baggage_scope": "both",
+        "route_types": [
+          "international"
+        ]
+      },
+      "collected_date": "2026-12-23",
+      "review_interval_days": 30,
+      "version": "snapshot-2026-12-23",
+      "language": "en",
+      "file_path": "data/raw/collection/policy/jp/jp-customs.html",
+      "official_url": "https://www.customs.go.jp/english/summary/passenger.htm",
+      "sha256": "baec320db0147621aac6485acdecef5a271d04d99f36d98cb033d74e8a864f2e",
+      "page_count": 1,
+      "usage_rights": "public",
+      "verification_status": "preliminary",
+      "notes": "Đối chiếu đúng điểm đến, điểm kiểm tra và đối tượng áp dụng. Kết hợp MAFF cho sản phẩm thực vật. Chờ rà soát hiệu lực và quyền sử dụng."
+    },
+    {
+      "source_id": "hk-customs",
+      "title": "Hồng Kông, hàng bị cấm hoặc kiểm soát",
+      "publisher": "Hải quan Hồng Kông",
+      "doc_category": "airport_customs",
+      "authority_tier": 4,
+      "scope": {
+        "countries": [
+          "HK"
+        ],
+        "airports": [],
+        "carriers": [],
+        "baggage_scope": "both",
+        "route_types": [
+          "international"
+        ]
+      },
+      "collected_date": "2026-12-23",
+      "review_interval_days": 30,
+      "version": "snapshot-2026-12-23",
+      "language": "en",
+      "file_path": "data/raw/collection/policy/hk/hk-customs.html",
+      "official_url": "https://www.customs.gov.hk/en/service-enforcement-information/passenger-clearance/prohibited-controlled-items/index.html",
+      "sha256": "b05e7291af854abe4a3e5b6b0a0d9c5e6f4ec1bd30b3beb19b424bcfa59a47c3",
+      "page_count": 1,
+      "usage_rights": "public",
+      "verification_status": "preliminary",
+      "notes": "Đối chiếu đúng điểm đến, điểm kiểm tra và đối tượng áp dụng. Xác minh các giấy phép riêng theo mặt hàng. Chờ rà soát hiệu lực và quyền sử dụng."
+    },
+    {
+      "source_id": "hk-faq",
+      "title": "Hồng Kông, hỏi đáp hành khách",
+      "publisher": "Hải quan Hồng Kông",
+      "doc_category": "airport_customs",
+      "authority_tier": 4,
+      "scope": {
+        "countries": [
+          "HK"
+        ],
+        "airports": [],
+        "carriers": [],
+        "baggage_scope": "both",
+        "route_types": [
+          "international"
+        ]
+      },
+      "collected_date": "2026-12-23",
+      "review_interval_days": 30,
+      "version": "snapshot-2026-12-23",
+      "language": "en",
+      "file_path": "data/raw/collection/policy/hk/hk-faq.html",
+      "official_url": "https://www.customs.gov.hk/en/service-enforcement-information/passenger-clearance/faqs/index.html?print=1",
+      "sha256": "ea6ea46fe752bc9c12c3a16807cdb8d9e5020a399326e6252c8f5ae52d94dedc",
+      "page_count": 1,
+      "usage_rights": "public",
+      "verification_status": "preliminary",
+      "notes": "Đối chiếu đúng điểm đến, điểm kiểm tra và đối tượng áp dụng. Tách hành khách nhập cảnh và quá cảnh. Chờ rà soát hiệu lực và quyền sử dụng."
+    },
+    {
+      "source_id": "kh-guide",
+      "title": "Campuchia, sổ tay thủ tục hải quan",
+      "publisher": "Hải quan Campuchia",
+      "doc_category": "airport_customs",
+      "authority_tier": 4,
+      "scope": {
+        "countries": [
+          "KH"
+        ],
+        "airports": [],
+        "carriers": [],
+        "baggage_scope": "both",
+        "route_types": [
+          "international"
+        ]
+      },
+      "collected_date": "2026-12-23",
+      "review_interval_days": 30,
+      "version": "snapshot-2026-12-23",
+      "language": "en",
+      "file_path": "data/raw/collection/policy/kh/kh-guide.pdf",
+      "official_url": "https://tools.customs.gov.kh/documents/reader/17709/17373560374410226/Manual%20on%20Customs%20Procedures%20in%20Cambodia%20%28English%29",
+      "sha256": "5b1b295fbc4635783f10472f3326d0fec7847377e4c2a5762a87381993858753",
+      "page_count": 122,
+      "usage_rights": "public",
+      "verification_status": "preliminary",
+      "notes": "Đối chiếu đúng điểm đến, điểm kiểm tra và đối tượng áp dụng. Tra mục hành lý hành khách, loại quy trình hàng hóa thương mại. Chờ rà soát hiệu lực và quyền sử dụng."
+    },
+    {
+      "source_id": "ph-meat",
+      "title": "Philippines, thịt và sản phẩm từ thịt",
+      "publisher": "Bureau of Animal Industry Philippines",
+      "doc_category": "airport_customs",
+      "authority_tier": 4,
+      "scope": {
+        "countries": [
+          "PH"
+        ],
+        "airports": [],
+        "carriers": [],
+        "baggage_scope": "both",
+        "route_types": [
+          "international"
+        ]
+      },
+      "collected_date": "2026-12-23",
+      "review_interval_days": 30,
+      "version": "snapshot-2026-12-23",
+      "language": "en",
+      "file_path": "data/raw/collection/policy/ph/ph-meat.html",
+      "official_url": "https://www.bai.gov.ph/Stakeholders/MeatProductsImport",
+      "sha256": "e400d37fffd68215946c198c24cc54683a1a440190dc709be8d59a5326433899",
+      "page_count": 1,
+      "usage_rights": "public",
+      "verification_status": "preliminary",
+      "notes": "Đối chiếu đúng điểm đến, điểm kiểm tra và đối tượng áp dụng. Kiểm tra tình hình dịch và nước xuất xứ. Chờ rà soát hiệu lực và quyền sử dụng."
+    },
+    {
+      "source_id": "ph-entry",
+      "title": "Philippines, khai hải quan qua eTravel",
+      "publisher": "Đại sứ quán Philippines tại Đức",
+      "doc_category": "airport_customs",
+      "authority_tier": 4,
+      "scope": {
+        "countries": [
+          "PH"
+        ],
+        "airports": [],
+        "carriers": [],
+        "baggage_scope": "both",
+        "route_types": [
+          "international"
+        ]
+      },
+      "collected_date": "2026-12-23",
+      "review_interval_days": 30,
+      "version": "snapshot-2026-12-23",
+      "language": "en",
+      "file_path": "data/raw/collection/policy/ph/ph-entry.html",
+      "official_url": "https://philippine-embassy.de/2024/05/03/implementation-of-the-e-travel-customs-system/",
+      "sha256": "ddefe0f15800aa8ac4c422d376a748f2ca3a8b91907d92994e7a8a1ca8d7cc0f",
+      "page_count": 1,
+      "usage_rights": "public",
+      "verification_status": "preliminary",
+      "notes": "Đối chiếu đúng điểm đến, điểm kiểm tra và đối tượng áp dụng. Tra quy trình khai báo và đối tượng áp dụng. Chờ rà soát hiệu lực và quyền sử dụng."
+    },
+    {
+      "source_id": "ph-products",
+      "title": "Philippines, sản phẩm quản lý chuyên ngành cho cá nhân",
+      "publisher": "Đại sứ quán Philippines tại Đức",
+      "doc_category": "airport_customs",
+      "authority_tier": 4,
+      "scope": {
+        "countries": [
+          "PH"
+        ],
+        "airports": [],
+        "carriers": [],
+        "baggage_scope": "both",
+        "route_types": [
+          "international"
+        ]
+      },
+      "collected_date": "2026-12-23",
+      "review_interval_days": 30,
+      "version": "snapshot-2026-12-23",
+      "language": "en",
+      "file_path": "data/raw/collection/policy/ph/ph-products.html",
+      "official_url": "https://philippine-embassy.de/bringing-regulated-products-for-personal-use-into-the-philippines/",
+      "sha256": "735096adba9bdda3931d8324616db69970eabc7bc0c069fe76fff0b3d531d50b",
+      "page_count": 1,
+      "usage_rights": "public",
+      "verification_status": "preliminary",
+      "notes": "Đối chiếu đúng điểm đến, điểm kiểm tra và đối tượng áp dụng. Đối chiếu hạn lượng và hướng dẫn của FDA. Chờ rà soát hiệu lực và quyền sử dụng."
+    },
+    {
+      "source_id": "in-customs",
+      "title": "Ấn Độ, cẩm nang hải quan hành khách năm 2026",
+      "publisher": "CBIC Ấn Độ",
+      "doc_category": "airport_customs",
+      "authority_tier": 4,
+      "scope": {
+        "countries": [
+          "IN"
+        ],
+        "airports": [],
+        "carriers": [],
+        "baggage_scope": "both",
+        "route_types": [
+          "international"
+        ]
+      },
+      "collected_date": "2026-12-23",
+      "review_interval_days": 30,
+      "version": "snapshot-2026-12-23",
+      "language": "en",
+      "file_path": "data/raw/collection/policy/in/in-customs.pdf",
+      "official_url": "https://www.cbic.gov.in/resources/htdocs-cbec/travellerguide_atithi.pdf",
+      "sha256": "941f326c354d89786d7b2e313f356df79cf833e613b68e0a462d7c7897bfdcea",
+      "page_count": 65,
+      "usage_rights": "public",
+      "verification_status": "preliminary",
+      "notes": "Đối chiếu đúng điểm đến, điểm kiểm tra và đối tượng áp dụng. Kiểm tra đối tượng hành khách, nơi cư trú và loại hàng. Chờ rà soát hiệu lực và quyền sử dụng."
+    },
+    {
+      "source_id": "id-customs",
+      "title": "Indonesia, hàng mang theo người",
+      "publisher": "Hải quan Indonesia",
+      "doc_category": "airport_customs",
+      "authority_tier": 4,
+      "scope": {
+        "countries": [
+          "ID"
+        ],
+        "airports": [],
+        "carriers": [],
+        "baggage_scope": "both",
+        "route_types": [
+          "international"
+        ]
+      },
+      "collected_date": "2026-12-23",
+      "review_interval_days": 30,
+      "version": "snapshot-2026-12-23",
+      "language": "id",
+      "file_path": "data/raw/collection/policy/id/id-customs.html",
+      "official_url": "https://www.beacukai.go.id/barang-penumpang",
+      "sha256": "d446eeaa82f14bbba102082be3bcd980a2a95936a4f484c0524f3a931d6b8208",
+      "page_count": 1,
+      "usage_rights": "public",
+      "verification_status": "preliminary",
+      "notes": "Đối chiếu đúng điểm đến, điểm kiểm tra và đối tượng áp dụng. Phân biệt đồ dùng cá nhân và hàng thương mại. Chờ rà soát hiệu lực và quyền sử dụng. Giữ nguyên bản HTML, có ký tự ngoài UTF-8."
+    },
+    {
+      "source_id": "ae-limits",
+      "title": "Abu Dhabi, hàng hạn chế và hàng cấm",
+      "publisher": "Abu Dhabi Customs",
+      "doc_category": "airport_customs",
+      "authority_tier": 4,
+      "scope": {
+        "countries": [
+          "AE"
+        ],
+        "airports": [
+          "AUH"
+        ],
+        "carriers": [],
+        "baggage_scope": "both",
+        "route_types": [
+          "international"
+        ]
+      },
+      "collected_date": "2026-12-23",
+      "review_interval_days": 30,
+      "version": "snapshot-2026-12-23",
+      "language": "en",
+      "file_path": "data/raw/collection/policy/ae/ae-limits.html",
+      "official_url": "https://www.adcustoms.gov.ae/en/Policies-and-Regulations/Restricted-Banned-Commodities",
+      "sha256": "9cd7bc799caa9c62ebf57be5ffbd3446f6ad869065863339559ee52f986eb474",
+      "page_count": 1,
+      "usage_rights": "public",
+      "verification_status": "preliminary",
+      "notes": "Đối chiếu đúng điểm đến, điểm kiểm tra và đối tượng áp dụng. Chỉ áp dụng ở Abu Dhabi. Chờ rà soát hiệu lực và quyền sử dụng."
+    },
+    {
+      "source_id": "la-customs",
+      "title": "Lào, hành lý và định mức của hành khách",
+      "publisher": "Lao Trade Portal",
+      "doc_category": "airport_customs",
+      "authority_tier": 4,
+      "scope": {
+        "countries": [
+          "LA"
+        ],
+        "airports": [],
+        "carriers": [],
+        "baggage_scope": "both",
+        "route_types": [
+          "international"
+        ]
+      },
+      "collected_date": "2026-12-23",
+      "review_interval_days": 30,
+      "version": "snapshot-2026-12-23",
+      "language": "en",
+      "file_path": "data/raw/collection/policy/la/la-customs.html",
+      "official_url": "https://laotradeportal.gov.la/en-gb/site/display/61",
+      "sha256": "c6c149af5805cbc36f2fea2b6c50e1adde819836c077440440657b8dd593371f",
+      "page_count": 1,
+      "usage_rights": "public",
+      "verification_status": "preliminary",
+      "notes": "Đối chiếu đúng điểm đến, điểm kiểm tra và đối tượng áp dụng. Đối chiếu loại hành khách và hàng hóa. Chờ rà soát hiệu lực và quyền sử dụng."
+    },
+    {
+      "source_id": "qa-customs",
+      "title": "Qatar, định mức miễn thuế cho hành khách nhập cảnh",
+      "publisher": "Hải quan Qatar",
+      "doc_category": "airport_customs",
+      "authority_tier": 4,
+      "scope": {
+        "countries": [
+          "QA"
+        ],
+        "airports": [],
+        "carriers": [],
+        "baggage_scope": "both",
+        "route_types": [
+          "international"
+        ]
+      },
+      "collected_date": "2026-12-23",
+      "review_interval_days": 30,
+      "version": "snapshot-2026-12-23",
+      "language": "en",
+      "file_path": "data/raw/collection/policy/qa/qa-customs.html",
+      "official_url": "https://www.customs.gov.qa/English/PassengersIndividualsPortal/Pages/TravelersDeclaration.aspx",
+      "sha256": "2ba4b907950a32004c0968ba1fdf4cbb440064653c3aee4146bb1460d1786690",
+      "page_count": 1,
+      "usage_rights": "public",
+      "verification_status": "preliminary",
+      "notes": "Đối chiếu đúng điểm đến, điểm kiểm tra và đối tượng áp dụng. Chỉ áp dụng khi nhập cảnh, không xử lý soi chiếu nối chuyến. Chờ rà soát hiệu lực và quyền sử dụng."
+    },
+    {
+      "source_id": "mo-personal-goods",
+      "title": "Ma Cao, danh mục hàng dùng cá nhân",
+      "publisher": "Hải quan Ma Cao",
+      "doc_category": "airport_customs",
+      "authority_tier": 4,
+      "scope": {
+        "countries": [
+          "MO"
+        ],
+        "airports": [],
+        "carriers": [],
+        "baggage_scope": "both",
+        "route_types": [
+          "international"
+        ]
+      },
+      "collected_date": "2026-12-23",
+      "review_interval_days": 30,
+      "version": "snapshot-2026-12-23",
+      "language": "zh",
+      "file_path": "data/raw/collection/policy/mo/mo-personal-goods.txt",
+      "official_url": "https://eservice.customs.gov.mo/cn/notice_passengers_item3.html",
+      "sha256": "beb8cda840f90413bf1d4b8eee48351564e4b6fcab9835ae2e20e27087d4b5c9",
+      "page_count": 1,
+      "usage_rights": "public",
+      "verification_status": "preliminary",
+      "notes": "Đối chiếu đúng điểm đến, điểm kiểm tra và đối tượng áp dụng. Bản chữ hiển thị. Kiểm tra tuyến cửa khẩu, không áp dụng chính sách riêng của Hoành Cầm. Chờ rà soát hiệu lực và quyền sử dụng."
+    },
+    {
+      "source_id": "tr-baggage",
+      "title": "Thổ Nhĩ Kỳ, hàng hóa và miễn thuế của hành khách",
+      "publisher": "Bộ Thương mại Thổ Nhĩ Kỳ",
+      "doc_category": "airport_customs",
+      "authority_tier": 4,
+      "scope": {
+        "countries": [
+          "TR"
+        ],
+        "airports": [],
+        "carriers": [],
+        "baggage_scope": "both",
+        "route_types": [
+          "international"
+        ]
+      },
+      "collected_date": "2026-12-23",
+      "review_interval_days": 30,
+      "version": "snapshot-2026-12-23",
+      "language": "en",
+      "file_path": "data/raw/collection/policy/tr/tr-baggage.html",
+      "official_url": "https://www.ticaret.gov.tr/gumruk-islemleri/sikca-sorulan-sorular/english/passenger-transactions",
+      "sha256": "0ec4d1c202e449eeec842188e1ae5b6f53b976300bbfd857493d7e3d5e045848",
+      "page_count": 1,
+      "usage_rights": "public",
+      "verification_status": "preliminary",
+      "notes": "Đối chiếu đúng điểm đến, điểm kiểm tra và đối tượng áp dụng. Rà đối tượng và hướng nhập cảnh. Chờ rà soát hiệu lực và quyền sử dụng."
+    },
+    {
+      "source_id": "kz-goods",
+      "title": "Kazakhstan, hàng dùng cá nhân",
+      "publisher": "Chính phủ Kazakhstan",
+      "doc_category": "airport_customs",
+      "authority_tier": 4,
+      "scope": {
+        "countries": [
+          "KZ"
+        ],
+        "airports": [],
+        "carriers": [],
+        "baggage_scope": "both",
+        "route_types": [
+          "international"
+        ]
+      },
+      "collected_date": "2026-12-23",
+      "review_interval_days": 30,
+      "version": "snapshot-2026-12-23",
+      "language": "en",
+      "file_path": "data/raw/collection/policy/kz/kz-goods.html",
+      "official_url": "https://www.gov.kz/org/kgd-vko/press/article/details/237238?lang=en",
+      "sha256": "759f4508e4cccc0b5fe91d98e992edb3d8ed86b23b69598aaef6ccb99cc1044a",
+      "page_count": 1,
+      "usage_rights": "public",
+      "verification_status": "preliminary",
+      "notes": "Đối chiếu đúng điểm đến, điểm kiểm tra và đối tượng áp dụng. Đối chiếu phụ lục EAEU cho vận chuyển đường hàng không. Chờ rà soát hiệu lực và quyền sử dụng."
+    },
+    {
+      "source_id": "kz-allowance",
+      "title": "Kazakhstan, khai báo hàng dùng cá nhân",
+      "publisher": "Chính phủ Kazakhstan",
+      "doc_category": "airport_customs",
+      "authority_tier": 4,
+      "scope": {
+        "countries": [
+          "KZ"
+        ],
+        "airports": [],
+        "carriers": [],
+        "baggage_scope": "both",
+        "route_types": [
+          "international"
+        ]
+      },
+      "collected_date": "2026-12-23",
+      "review_interval_days": 30,
+      "version": "snapshot-2026-12-23",
+      "language": "en",
+      "file_path": "data/raw/collection/policy/kz/kz-allowance.html",
+      "official_url": "https://www.gov.kz/org/kgd-astana/press/news/details/1342461?lang=en",
+      "sha256": "628b81d97d5f4000d7e61c9a18f6670eca45a984dd58855721dd4bf7a3fbe088",
+      "page_count": 1,
+      "usage_rights": "public",
+      "verification_status": "preliminary",
+      "notes": "Đối chiếu đúng điểm đến, điểm kiểm tra và đối tượng áp dụng. Kiểm tra loại hàng và ngưỡng phải khai. Chờ rà soát hiệu lực và quyền sử dụng."
+    },
+    {
+      "source_id": "mm-airport",
+      "title": "Yangon, thủ tục đến và hải quan",
+      "publisher": "Yangon International Airport",
+      "doc_category": "airport_customs",
+      "authority_tier": 4,
+      "scope": {
+        "countries": [
+          "MM"
+        ],
+        "airports": [
+          "RGN"
+        ],
+        "carriers": [],
+        "baggage_scope": "both",
+        "route_types": [
+          "international"
+        ]
+      },
+      "collected_date": "2026-12-23",
+      "review_interval_days": 30,
+      "version": "snapshot-2026-12-23",
+      "language": "en",
+      "file_path": "data/raw/collection/policy/mm/mm-airport.html",
+      "official_url": "https://yangonairport.aero/passenger-guide/",
+      "sha256": "d26585b2699e61ba99f85132b0ffcb0b9d1bd8ffa7d57ee2fc08df99a4adeb53",
+      "page_count": 1,
+      "usage_rights": "public",
+      "verification_status": "preliminary",
+      "notes": "Đối chiếu đúng điểm đến, điểm kiểm tra và đối tượng áp dụng. Chỉ cho quy trình tại RGN. Chờ rà soát hiệu lực và quyền sử dụng."
+    },
+    {
+      "source_id": "uz-guide",
+      "title": "Uzbekistan, tờ khai điện tử của hành khách",
+      "publisher": "my.gov.uz",
+      "doc_category": "airport_customs",
+      "authority_tier": 4,
+      "scope": {
+        "countries": [
+          "UZ"
+        ],
+        "airports": [],
+        "carriers": [],
+        "baggage_scope": "both",
+        "route_types": [
+          "international"
+        ]
+      },
+      "collected_date": "2026-12-23",
+      "review_interval_days": 30,
+      "version": "snapshot-2026-12-23",
+      "language": "en",
+      "file_path": "data/raw/collection/policy/uz/uz-guide.html",
+      "official_url": "https://my.gov.uz/en/news/5cdd1fdf-5078-4c05-8ea9-ae6d6c0c8107",
+      "sha256": "f6a56f646361abfd238707565657a8853cf30be5c4a3b981f4ebc23ec95b518e",
+      "page_count": 1,
+      "usage_rights": "public",
+      "verification_status": "preliminary",
+      "notes": "Đối chiếu đúng điểm đến, điểm kiểm tra và đối tượng áp dụng. Hướng dẫn thủ tục. Chưa đủ để xác định hạn mức. Chờ rà soát hiệu lực và quyền sử dụng."
+    },
+    {
+      "source_id": "lk-customs",
+      "title": "Sri Lanka, hướng dẫn hành lý hành khách",
+      "publisher": "Sri Lanka Customs",
+      "doc_category": "airport_customs",
+      "authority_tier": 4,
+      "scope": {
+        "countries": [
+          "LK"
+        ],
+        "airports": [],
+        "carriers": [],
+        "baggage_scope": "both",
+        "route_types": [
+          "international"
+        ]
+      },
+      "collected_date": "2026-12-23",
+      "review_interval_days": 30,
+      "version": "snapshot-2026-12-23",
+      "language": "en",
+      "file_path": "data/raw/collection/policy/lk/lk-customs.html",
+      "official_url": "https://www.customs.gov.lk/personal/travellers/",
+      "sha256": "958139c470c4a480e4090d140ff3c5512f69e08834433e47089a4abe5a649fc5",
+      "page_count": 1,
+      "usage_rights": "public",
+      "verification_status": "preliminary",
+      "notes": "Đối chiếu đúng điểm đến, điểm kiểm tra và đối tượng áp dụng. Kiểm tra đối tượng hành khách. Chờ rà soát hiệu lực và quyền sử dụng."
+    },
+    {
+      "source_id": "bn-customs",
+      "title": "Brunei, miễn thuế hành khách",
+      "publisher": "Hải quan Brunei",
+      "doc_category": "airport_customs",
+      "authority_tier": 4,
+      "scope": {
+        "countries": [
+          "BN"
+        ],
+        "airports": [],
+        "carriers": [],
+        "baggage_scope": "both",
+        "route_types": [
+          "international"
+        ]
+      },
+      "collected_date": "2026-12-23",
+      "review_interval_days": 30,
+      "version": "snapshot-2026-12-23",
+      "language": "en",
+      "file_path": "data/raw/collection/policy/bn/bn-customs.html",
+      "official_url": "https://www.customs.gov.bn/ref-rced-passenger-concession/",
+      "sha256": "4c45431ce7c78e82911d23d11ca4ecb9785c8250b78b6f7591bab7ba120eb870",
+      "page_count": 1,
+      "usage_rights": "public",
+      "verification_status": "preliminary",
+      "notes": "Đối chiếu đúng điểm đến, điểm kiểm tra và đối tượng áp dụng. Chỉ tra phạm vi miễn thuế. Chờ rà soát hiệu lực và quyền sử dụng."
+    },
+    {
+      "source_id": "tm-customs",
+      "title": "Turkmenistan, thủ tục hải quan hành khách",
+      "publisher": "Hải quan Turkmenistan",
+      "doc_category": "airport_customs",
+      "authority_tier": 4,
+      "scope": {
+        "countries": [
+          "TM"
+        ],
+        "airports": [],
+        "carriers": [],
+        "baggage_scope": "both",
+        "route_types": [
+          "international"
+        ]
+      },
+      "collected_date": "2026-12-23",
+      "review_interval_days": 30,
+      "version": "snapshot-2026-12-23",
+      "language": "en",
+      "file_path": "data/raw/collection/policy/tm/tm-customs.html",
+      "official_url": "https://www.customs.gov.tm/en/customs-info/for-individuals",
+      "sha256": "0ae5fe708dcaec77e2840dd8eb285d51a187c5f7d5f4e3839933a99db4680d9e",
+      "page_count": 1,
+      "usage_rights": "public",
+      "verification_status": "preliminary",
+      "notes": "Đối chiếu đúng điểm đến, điểm kiểm tra và đối tượng áp dụng. Rà giới hạn theo loại hàng. Chờ rà soát hiệu lực và quyền sử dụng."
+    },
+    {
+      "source_id": "il-guide-text",
+      "title": "Israel, hướng dẫn hải quan cho khách du lịch",
+      "publisher": "Israel Tax Authority",
+      "doc_category": "airport_customs",
+      "authority_tier": 4,
+      "scope": {
+        "countries": [
+          "IL"
+        ],
+        "airports": [],
+        "carriers": [],
+        "baggage_scope": "both",
+        "route_types": [
+          "international"
+        ]
+      },
+      "collected_date": "2026-12-23",
+      "review_interval_days": 30,
+      "version": "snapshot-2026-12-23",
+      "language": "en",
+      "file_path": "data/raw/collection/policy/il/il-guide-text.txt",
+      "official_url": "https://www.gov.il/en/pages/guide-tourist-customs?chapterIndex=3",
+      "sha256": "bb1e67aaf9ee32bb56d6606bbeba4797f65a638122f2a0add83b5ee5f7d41165",
+      "page_count": 1,
+      "usage_rights": "public",
+      "verification_status": "preliminary",
+      "notes": "Đối chiếu đúng điểm đến, điểm kiểm tra và đối tượng áp dụng. Bản chữ hiển thị của chương về luồng xanh. Kiểm tra đúng tư cách cư trú. Chờ rà soát hiệu lực và quyền sử dụng."
+    },
+    {
+      "source_id": "eaeu-allowance",
+      "title": "EAEU, phụ lục 1 quyết định 107 về hàng dùng cá nhân",
+      "publisher": "Ủy ban Kinh tế Á Âu",
+      "doc_category": "airport_customs",
+      "authority_tier": 4,
+      "scope": {
+        "countries": [
+          "RU",
+          "KZ",
+          "BY"
+        ],
+        "airports": [],
+        "carriers": [],
+        "baggage_scope": "both",
+        "route_types": [
+          "international"
+        ]
+      },
+      "collected_date": "2026-12-23",
+      "review_interval_days": 30,
+      "version": "snapshot-2026-12-23",
+      "language": "ru",
+      "file_path": "data/raw/collection/policy/eaeu/eaeu-allowance.pdf",
+      "official_url": "https://eec.eaeunion.org/upload/medialibrary/f10/20q0ib40qipuw2rqxux3giq629afbkij/Prilozhenie-1_107.pdf",
+      "sha256": "a81f3b1c68bca6e52fd2bb74aa7fd384f769775cc3496a0717292a5ade9fa0a6",
+      "page_count": 3,
+      "usage_rights": "public",
+      "verification_status": "preliminary",
+      "notes": "Đối chiếu đúng điểm đến, điểm kiểm tra và đối tượng áp dụng. Đọc đúng dòng đường hàng không, kiểm tra bản sửa đổi và ngoại lệ từng nước. Chờ rà soát hiệu lực và quyền sử dụng."
+    },
+    {
+      "source_id": "ru-airport",
+      "title": "Sheremetyevo, sổ tay hành khách",
+      "publisher": "Sân bay Sheremetyevo",
+      "doc_category": "airport_customs",
+      "authority_tier": 4,
+      "scope": {
+        "countries": [
+          "RU"
+        ],
+        "airports": [
+          "SVO"
+        ],
+        "carriers": [],
+        "baggage_scope": "both",
+        "route_types": [
+          "international"
+        ]
+      },
+      "collected_date": "2026-12-23",
+      "review_interval_days": 30,
+      "version": "snapshot-2026-12-23",
+      "language": "ru",
+      "file_path": "data/raw/collection/policy/ru/ru-airport.pdf",
+      "official_url": "https://www.svo.aero/bitrix/upload/sprint.editor/b2b/b2b5c4ee5d5b65675170cb094e9f6d04.pdf",
+      "sha256": "21db122a60d16c4b1b2e8fab72fb5370a254f9cbda84262c949c7c7d5155c271",
+      "page_count": 24,
+      "usage_rights": "public",
+      "verification_status": "preliminary",
+      "notes": "Đối chiếu đúng điểm đến, điểm kiểm tra và đối tượng áp dụng. Chỉ phần hải quan tại SVO. Chờ rà soát hiệu lực và quyền sử dụng."
+    },
+    {
+      "source_id": "eu-food",
+      "title": "EU, thực phẩm và sản phẩm động thực vật",
+      "publisher": "Liên minh châu Âu",
+      "doc_category": "airport_customs",
+      "authority_tier": 4,
+      "scope": {
+        "countries": [
+          "DE",
+          "DK",
+          "FR",
+          "IT",
+          "NL",
+          "CZ",
+          "PL",
+          "SK"
+        ],
+        "airports": [],
+        "carriers": [],
+        "baggage_scope": "both",
+        "route_types": [
+          "international"
+        ]
+      },
+      "collected_date": "2026-12-23",
+      "review_interval_days": 30,
+      "version": "snapshot-2026-12-23",
+      "language": "en",
+      "file_path": "data/raw/collection/policy/eu/eu-food.html",
+      "official_url": "https://europa.eu/youreurope/citizens/travel/carry/meat-dairy-animal/",
+      "sha256": "fa6badb2c2d98d262b042a6fb2c4dac9579451de2d0da371102b2a64f5937e78",
+      "page_count": 1,
+      "usage_rights": "public",
+      "verification_status": "preliminary",
+      "notes": "Đối chiếu đúng điểm đến, điểm kiểm tra và đối tượng áp dụng. Khách đến từ ngoài EU. Kiểm tra xuất xứ và ngoại lệ quốc gia. Chờ rà soát hiệu lực và quyền sử dụng."
+    },
+    {
+      "source_id": "eu-duty",
+      "title": "EU, rượu và thuốc lá trong hành lý",
+      "publisher": "Liên minh châu Âu",
+      "doc_category": "airport_customs",
+      "authority_tier": 4,
+      "scope": {
+        "countries": [
+          "DE",
+          "DK",
+          "FR",
+          "IT",
+          "NL",
+          "CZ",
+          "PL",
+          "SK"
+        ],
+        "airports": [],
+        "carriers": [],
+        "baggage_scope": "both",
+        "route_types": [
+          "international"
+        ]
+      },
+      "collected_date": "2026-12-23",
+      "review_interval_days": 30,
+      "version": "snapshot-2026-12-23",
+      "language": "en",
+      "file_path": "data/raw/collection/policy/eu/eu-duty.html",
+      "official_url": "https://europa.eu/youreurope/citizens/travel/carry/alcohol-tobacco-cash/index_en.htm",
+      "sha256": "07330c0bae16aa197eb4151c12f2b6145304e1e1f42de5bc05c11af80d816716",
+      "page_count": 1,
+      "usage_rights": "public",
+      "verification_status": "preliminary",
+      "notes": "Đối chiếu đúng điểm đến, điểm kiểm tra và đối tượng áp dụng. Chọn mục vào EU từ nước thứ ba và kiểm tra tuổi. Chờ rà soát hiệu lực và quyền sử dụng."
+    },
+    {
+      "source_id": "eu-plant",
+      "title": "EU, thực vật trong hành lý cá nhân",
+      "publisher": "Ủy ban châu Âu",
+      "doc_category": "airport_customs",
+      "authority_tier": 4,
+      "scope": {
+        "countries": [
+          "DE",
+          "DK",
+          "FR",
+          "IT",
+          "NL",
+          "CZ",
+          "PL",
+          "SK"
+        ],
+        "airports": [],
+        "carriers": [],
+        "baggage_scope": "both",
+        "route_types": [
+          "international"
+        ]
+      },
+      "collected_date": "2026-12-23",
+      "review_interval_days": 30,
+      "version": "snapshot-2026-12-23",
+      "language": "en",
+      "file_path": "data/raw/collection/policy/eu/eu-plant.html",
+      "official_url": "https://food.ec.europa.eu/plants/plant-health-and-biosecurity/trade-plants-plant-products-non-eu-countries_en",
+      "sha256": "3304e43c2ca540081cf25582b6e75f2b7c8b3e423c54820a2da964517308ec0a",
+      "page_count": 1,
+      "usage_rights": "public",
+      "verification_status": "preliminary",
+      "notes": "Đối chiếu đúng điểm đến, điểm kiểm tra và đối tượng áp dụng. Tra phần hành lý hành khách và ngoại lệ giấy chứng nhận. Chờ rà soát hiệu lực và quyền sử dụng."
+    },
+    {
+      "source_id": "eu-sec",
+      "title": "EU, soi chiếu và chất lỏng của hành khách",
+      "publisher": "Ủy ban châu Âu",
+      "doc_category": "airport_customs",
+      "authority_tier": 4,
+      "scope": {
+        "countries": [
+          "DE",
+          "DK",
+          "FR",
+          "IT",
+          "NL",
+          "CZ",
+          "PL",
+          "SK"
+        ],
+        "airports": [],
+        "carriers": [],
+        "baggage_scope": "both",
+        "route_types": [
+          "international",
+          "transit"
+        ]
+      },
+      "collected_date": "2026-12-23",
+      "review_interval_days": 30,
+      "version": "snapshot-2026-12-23",
+      "language": "en",
+      "file_path": "data/raw/collection/policy/eu/eu-sec.html",
+      "official_url": "https://transport.ec.europa.eu/transport-modes/air/aviation-security/information-air-travellers_en",
+      "sha256": "012ced75830f4f28e6942358c678f78b0b56ba4dbda84cd08141da7e27f9813f",
+      "page_count": 1,
+      "usage_rights": "public",
+      "verification_status": "preliminary",
+      "notes": "Đối chiếu đúng điểm đến, điểm kiểm tra và đối tượng áp dụng. Chỉ tại điểm soi chiếu thuộc EU. Chờ rà soát hiệu lực và quyền sử dụng."
+    },
+    {
+      "source_id": "de-customs",
+      "title": "Đức, hướng dẫn thông quan khi đi du lịch",
+      "publisher": "Hải quan Đức",
+      "doc_category": "airport_customs",
+      "authority_tier": 4,
+      "scope": {
+        "countries": [
+          "DE"
+        ],
+        "airports": [],
+        "carriers": [],
+        "baggage_scope": "both",
+        "route_types": [
+          "international"
+        ]
+      },
+      "collected_date": "2026-12-23",
+      "review_interval_days": 30,
+      "version": "snapshot-2026-12-23",
+      "language": "en",
+      "file_path": "data/raw/collection/policy/de/de-customs.pdf",
+      "official_url": "https://www.zoll.de/SharedDocs/Downloads/DE/Publikation/Broschuere/Reise-Post/faltblatt_reisen_fast_ohne_grenzen_en.pdf?__blob=publicationFile&v=8",
+      "sha256": "9c9c4f926e0e4c9e6f3875bcda55ed7a2ce0c83b14c487f2ddf34b7ae1408ce7",
+      "page_count": 2,
+      "usage_rights": "public",
+      "verification_status": "preliminary",
+      "notes": "Đối chiếu đúng điểm đến, điểm kiểm tra và đối tượng áp dụng. Đối chiếu nơi xuất phát ngoài EU. Chờ rà soát hiệu lực và quyền sử dụng."
+    },
+    {
+      "source_id": "fr-food",
+      "title": "Pháp, thực phẩm mang theo khi đi du lịch",
+      "publisher": "Hải quan Pháp",
+      "doc_category": "airport_customs",
+      "authority_tier": 4,
+      "scope": {
+        "countries": [
+          "FR"
+        ],
+        "airports": [],
+        "carriers": [],
+        "baggage_scope": "both",
+        "route_types": [
+          "international"
+        ]
+      },
+      "collected_date": "2026-12-23",
+      "review_interval_days": 30,
+      "version": "snapshot-2026-12-23",
+      "language": "en",
+      "file_path": "data/raw/collection/policy/fr/fr-food.html",
+      "official_url": "https://www.douane.gouv.fr/en/actualites/traveling-abroad-what-food-can-you-carry-your-suitcase",
+      "sha256": "86999236dcf09851da206add3dbf0935f5f22734a10d62bd2b88efc898d3ed56",
+      "page_count": 1,
+      "usage_rights": "public",
+      "verification_status": "preliminary",
+      "notes": "Đối chiếu đúng điểm đến, điểm kiểm tra và đối tượng áp dụng. Chọn mục đến từ ngoài EU. Chờ rà soát hiệu lực và quyền sử dụng."
+    },
+    {
+      "source_id": "dk-customs",
+      "title": "Đan Mạch, nhập cảnh từ ngoài EU",
+      "publisher": "Hải quan Đan Mạch",
+      "doc_category": "airport_customs",
+      "authority_tier": 4,
+      "scope": {
+        "countries": [
+          "DK"
+        ],
+        "airports": [],
+        "carriers": [],
+        "baggage_scope": "both",
+        "route_types": [
+          "international"
+        ]
+      },
+      "collected_date": "2026-12-23",
+      "review_interval_days": 30,
+      "version": "snapshot-2026-12-23",
+      "language": "en",
+      "file_path": "data/raw/collection/policy/dk/dk-customs.html",
+      "official_url": "https://toldst.dk/en-us/individuals/travel/travelling-outside-the-eu",
+      "sha256": "8cb2dc8043799eb5af83bde419ac698e491119f8118bca9456c87ac9724fcdf8",
+      "page_count": 1,
+      "usage_rights": "public",
+      "verification_status": "preliminary",
+      "notes": "Đối chiếu đúng điểm đến, điểm kiểm tra và đối tượng áp dụng. Áp dụng cho Đan Mạch, không mở rộng đến lãnh thổ tự trị. Chờ rà soát hiệu lực và quyền sử dụng."
+    },
+    {
+      "source_id": "nl-food",
+      "title": "Hà Lan, thực phẩm và sản phẩm động vật",
+      "publisher": "Hải quan Hà Lan",
+      "doc_category": "airport_customs",
+      "authority_tier": 4,
+      "scope": {
+        "countries": [
+          "NL"
+        ],
+        "airports": [],
+        "carriers": [],
+        "baggage_scope": "both",
+        "route_types": [
+          "international"
+        ]
+      },
+      "collected_date": "2026-12-23",
+      "review_interval_days": 30,
+      "version": "snapshot-2026-12-23",
+      "language": "en",
+      "file_path": "data/raw/collection/policy/nl/nl-food.html",
+      "official_url": "https://www.douane.nl/en/themes/travel-and-holiday/restricted-prohibited-to-import-or-export/animal-products-and-foodstuffs/",
+      "sha256": "96b4176a2ad138cbcd5543d92ca3b791d6f11e09f9d62fe52457dd885aafc477",
+      "page_count": 1,
+      "usage_rights": "public",
+      "verification_status": "preliminary",
+      "notes": "Đối chiếu đúng điểm đến, điểm kiểm tra và đối tượng áp dụng. Phân biệt hàng cá nhân đến từ ngoài EU. Chờ rà soát hiệu lực và quyền sử dụng."
+    },
+    {
+      "source_id": "it-charter",
+      "title": "Ý, cẩm nang hải quan hành khách tháng 8/2026",
+      "publisher": "Hải quan Ý",
+      "doc_category": "airport_customs",
+      "authority_tier": 4,
+      "scope": {
+        "countries": [
+          "IT"
+        ],
+        "airports": [],
+        "carriers": [],
+        "baggage_scope": "both",
+        "route_types": [
+          "international"
+        ]
+      },
+      "collected_date": "2026-12-23",
+      "review_interval_days": 30,
+      "version": "snapshot-2026-12-23",
+      "language": "en",
+      "file_path": "data/raw/collection/policy/it/it-charter.pdf",
+      "official_url": "https://www.adm.gov.it/portale/documents/20182/909438/traveller+s+custom+charter+-+august+2026.pdf/c33a02da-2b92-01cb-96cb-0249d521da6b?t=1787291623757",
+      "sha256": "09d6eaee51675fa15a365e69a082f22c014d056b265b28248f5ff9445dc480f5",
+      "page_count": 50,
+      "usage_rights": "public",
+      "verification_status": "preliminary",
+      "notes": "Đối chiếu đúng điểm đến, điểm kiểm tra và đối tượng áp dụng. Đọc phần từ ngoài EU. Chờ rà soát hiệu lực và quyền sử dụng."
+    },
+    {
+      "source_id": "gb-food",
+      "title": "Great Britain, thịt, sữa và sản phẩm động vật",
+      "publisher": "Chính phủ Anh",
+      "doc_category": "airport_customs",
+      "authority_tier": 4,
+      "scope": {
+        "countries": [
+          "GB"
+        ],
+        "airports": [],
+        "carriers": [],
+        "baggage_scope": "both",
+        "route_types": [
+          "international"
+        ]
+      },
+      "collected_date": "2026-12-23",
+      "review_interval_days": 30,
+      "version": "snapshot-2026-12-23",
+      "language": "en",
+      "file_path": "data/raw/collection/policy/gb/gb-food.html",
+      "official_url": "https://www.gov.uk/bringing-food-into-great-britain/meat-dairy-fish-animal-products",
+      "sha256": "7ab67e62ecd1f273654a0d305b0c577abc001ab5c77895fb9a6cf5356e06cc67",
+      "page_count": 1,
+      "usage_rights": "public",
+      "verification_status": "preliminary",
+      "notes": "Đối chiếu đúng điểm đến, điểm kiểm tra và đối tượng áp dụng. Chỉ áp dụng Great Britain, loại Bắc Ireland. Chờ rà soát hiệu lực và quyền sử dụng."
+    },
+    {
+      "source_id": "gb-duty",
+      "title": "Great Britain, hàng cá nhân và miễn thuế",
+      "publisher": "Chính phủ Anh",
+      "doc_category": "airport_customs",
+      "authority_tier": 4,
+      "scope": {
+        "countries": [
+          "GB"
+        ],
+        "airports": [],
+        "carriers": [],
+        "baggage_scope": "both",
+        "route_types": [
+          "international"
+        ]
+      },
+      "collected_date": "2026-12-23",
+      "review_interval_days": 30,
+      "version": "snapshot-2026-12-23",
+      "language": "en",
+      "file_path": "data/raw/collection/policy/gb/gb-duty.html",
+      "official_url": "https://www.gov.uk/bringing-goods-into-uk-personal-use/arriving-in-Great-Britain",
+      "sha256": "8cc2b541d5eab8ae9c56a3a0b4d02ac384d3165893d115933b3da5b3ce39eaf7",
+      "page_count": 1,
+      "usage_rights": "public",
+      "verification_status": "preliminary",
+      "notes": "Đối chiếu đúng điểm đến, điểm kiểm tra và đối tượng áp dụng. Chọn quy định Great Britain. Chờ rà soát hiệu lực và quyền sử dụng."
+    },
+    {
+      "source_id": "us-food",
+      "title": "Hoa Kỳ, khai báo nông sản khi nhập cảnh",
+      "publisher": "USDA APHIS",
+      "doc_category": "airport_customs",
+      "authority_tier": 4,
+      "scope": {
+        "countries": [
+          "US"
+        ],
+        "airports": [],
+        "carriers": [],
+        "baggage_scope": "both",
+        "route_types": [
+          "international"
+        ]
+      },
+      "collected_date": "2026-12-23",
+      "review_interval_days": 30,
+      "version": "snapshot-2026-12-23",
+      "language": "en",
+      "file_path": "data/raw/collection/policy/us/us-food.html",
+      "official_url": "https://www.aphis.usda.gov/traveling-with-ag-products/another-country",
+      "sha256": "cede808b03b928f4779302a2d46242a15242e7d71789482d4c9c041e2e943ae0",
+      "page_count": 1,
+      "usage_rights": "public",
+      "verification_status": "preliminary",
+      "notes": "Đối chiếu đúng điểm đến, điểm kiểm tra và đối tượng áp dụng. Kiểm tra nhóm mặt hàng và xuất xứ. Chờ rà soát hiệu lực và quyền sử dụng."
+    },
+    {
+      "source_id": "us-fruit",
+      "title": "Hoa Kỳ, trái cây và rau trong hành lý hành khách",
+      "publisher": "USDA APHIS",
+      "doc_category": "airport_customs",
+      "authority_tier": 4,
+      "scope": {
+        "countries": [
+          "US"
+        ],
+        "airports": [],
+        "carriers": [],
+        "baggage_scope": "both",
+        "route_types": [
+          "international"
+        ]
+      },
+      "collected_date": "2026-12-23",
+      "review_interval_days": 30,
+      "version": "snapshot-2026-12-23",
+      "language": "en",
+      "file_path": "data/raw/collection/policy/us/us-fruit.html",
+      "official_url": "https://www.aphis.usda.gov/web/traveling-with-ag-products/fruits-vegetables",
+      "sha256": "b006eb4ea02cf28614b322a2cf7c46a04cbc836e47090836ab83f30e06ca6194",
+      "page_count": 1,
+      "usage_rights": "public",
+      "verification_status": "preliminary",
+      "notes": "Đối chiếu đúng điểm đến, điểm kiểm tra và đối tượng áp dụng. Tra từng loại và tình trạng tươi hoặc đã chế biến. Chờ rà soát hiệu lực và quyền sử dụng."
+    },
+    {
+      "source_id": "mn-goods",
+      "title": "Mông Cổ, hàng kiểm soát qua biên giới",
+      "publisher": "Chính phủ Mông Cổ",
+      "doc_category": "airport_customs",
+      "authority_tier": 4,
+      "scope": {
+        "countries": [
+          "MN"
+        ],
+        "airports": [],
+        "carriers": [],
+        "baggage_scope": "both",
+        "route_types": [
+          "international"
+        ]
+      },
+      "collected_date": "2026-12-23",
+      "review_interval_days": 30,
+      "version": "snapshot-2026-12-23",
+      "language": "mn",
+      "file_path": "data/raw/collection/policy/mn/mn-goods.html",
+      "official_url": "https://www.gov.mn/news/n/2e6a",
+      "sha256": "a8d90385bbf08026541d0990eafb2c8cac43420c0fe56738cdd99e637709129b",
+      "page_count": 1,
+      "usage_rights": "public",
+      "verification_status": "preliminary",
+      "notes": "Đối chiếu đúng điểm đến, điểm kiểm tra và đối tượng áp dụng. Kiểm tra đúng chiều nhập cảnh. Chờ rà soát hiệu lực và quyền sử dụng."
+    },
+    {
+      "source_id": "mn-law",
+      "title": "Mông Cổ, quy trình hải quan đối với đồ cá nhân",
+      "publisher": "Hải quan Mông Cổ",
+      "doc_category": "airport_customs",
+      "authority_tier": 4,
+      "scope": {
+        "countries": [
+          "MN"
+        ],
+        "airports": [],
+        "carriers": [],
+        "baggage_scope": "both",
+        "route_types": [
+          "international"
+        ]
+      },
+      "collected_date": "2026-12-23",
+      "review_interval_days": 30,
+      "version": "snapshot-2026-12-23",
+      "language": "mn",
+      "file_path": "data/raw/collection/policy/mn/mn-law.html",
+      "official_url": "https://legalinfo.mn/mn/detail?lawId=210201",
+      "sha256": "72ddda4f0aab31379f1ae69634a2f0835fce922e62d698a3cb871c15ed51947c",
+      "page_count": 1,
+      "usage_rights": "public",
+      "verification_status": "preliminary",
+      "notes": "Đối chiếu đúng điểm đến, điểm kiểm tra và đối tượng áp dụng. Đối chiếu văn bản hợp nhất và sửa đổi. Chờ rà soát hiệu lực và quyền sử dụng."
+    },
+    {
+      "source_id": "kr-kto",
+      "title": "Hàn Quốc, khai báo hải quan khi nhập cảnh",
+      "publisher": "Tổng cục Du lịch Hàn Quốc",
+      "doc_category": "airport_customs",
+      "authority_tier": 4,
+      "scope": {
+        "countries": [
+          "KR"
+        ],
+        "airports": [],
+        "carriers": [],
+        "baggage_scope": "both",
+        "route_types": [
+          "international"
+        ]
+      },
+      "collected_date": "2026-12-23",
+      "review_interval_days": 30,
+      "version": "snapshot-2026-12-23",
+      "language": "en",
+      "file_path": "data/raw/collection/policy/kr/kr-kto.html",
+      "official_url": "https://english.visitkorea.or.kr/svc/contents/infoHtmlView.do?menuSn=177&vcontsId=140627",
+      "sha256": "109cf1d53e6ecc82ac34844547773eebe65b050b2b1dec5ed0d36acfca3797e9",
+      "page_count": 1,
+      "usage_rights": "public",
+      "verification_status": "preliminary",
+      "notes": "Đối chiếu đúng điểm đến, điểm kiểm tra và đối tượng áp dụng. Dùng phần khai báo chung. Kiểm tra phạm vi từng sân bay nếu thực hiện trên thiết bị di động. Chờ rà soát hiệu lực và quyền sử dụng."
+    },
+    {
+      "source_id": "kr-ktoq",
+      "title": "Hàn Quốc, động vật và thực vật phải khai báo",
+      "publisher": "Tổng cục Du lịch Hàn Quốc",
+      "doc_category": "airport_customs",
+      "authority_tier": 4,
+      "scope": {
+        "countries": [
+          "KR"
+        ],
+        "airports": [],
+        "carriers": [],
+        "baggage_scope": "both",
+        "route_types": [
+          "international"
+        ]
+      },
+      "collected_date": "2026-12-23",
+      "review_interval_days": 30,
+      "version": "snapshot-2026-12-23",
+      "language": "en",
+      "file_path": "data/raw/collection/policy/kr/kr-ktoq.html",
+      "official_url": "https://english.visitkorea.or.kr/svc/contents/infoHtmlView.do?vcontsId=140629",
+      "sha256": "0526fe18f8b90c9edd63e6fd0db2a87571c0e7cb2aeb7211455f9179ad851371",
+      "page_count": 1,
+      "usage_rights": "public",
+      "verification_status": "preliminary",
+      "notes": "Đối chiếu đúng điểm đến, điểm kiểm tra và đối tượng áp dụng. Hướng dẫn cập nhật 28/09/2026. Đối chiếu cơ quan kiểm dịch và xuất xứ theo loài. Chờ rà soát hiệu lực và quyền sử dụng."
+    },
+    {
+      "source_id": "ae-medicine-service",
+      "title": "UAE, hồ sơ mang thuốc kiểm soát cho nhu cầu cá nhân",
+      "publisher": "Emirates Drug Establishment",
+      "doc_category": "airport_customs",
+      "authority_tier": 4,
+      "scope": {
+        "countries": [
+          "AE"
+        ],
+        "airports": [],
+        "carriers": [],
+        "baggage_scope": "both",
+        "route_types": [
+          "international"
+        ]
+      },
+      "collected_date": "2026-12-23",
+      "review_interval_days": 30,
+      "version": "snapshot-2026-12-23",
+      "language": "en",
+      "file_path": "data/raw/collection/policy/ae/ae-medicine-service.html",
+      "official_url": "https://www.ede.gov.ae/en/w/issue-of-permit-to-import-medicines-for-personal-use",
+      "sha256": "dbf4972f1ad25085b69c6de35c9fbc620a4e49fc7d5b36e17b463d8f50abbc46",
+      "page_count": 1,
+      "usage_rights": "public",
+      "verification_status": "preliminary",
+      "notes": "Đối chiếu đúng điểm đến, điểm kiểm tra và đối tượng áp dụng. Chọn phần dành cho khách đến UAE, phân biệt xin phép điện tử và giấy tờ phải mang theo. Chờ rà soát hiệu lực và quyền sử dụng."
     }
   ]
 }

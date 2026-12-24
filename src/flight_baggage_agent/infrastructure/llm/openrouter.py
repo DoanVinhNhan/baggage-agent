@@ -52,9 +52,11 @@ class OpenRouterModel:
             model=os.getenv("LLM_MODEL") or DEFAULT_MODEL,
         )
 
-    def start(self, instructions: str, functions: list[dict]) -> "OpenRouterChat":
+    def start(
+        self, instructions: str, functions: list[dict], *, history: tuple[tuple[str, str], ...] = ()
+    ) -> "OpenRouterChat":
         self.turn_cost_usd = 0.0
-        return OpenRouterChat(self, instructions, functions)
+        return OpenRouterChat(self, instructions, functions, history)
 
     def _record_usage(self, usage: dict) -> None:
         tokens = usage.get("total_tokens")
@@ -71,12 +73,15 @@ class OpenRouterModel:
         payload = {
             "model": self.model,
             "messages": messages,
-            "tools": tools,
-            "tool_choice": tool_choice,
             "provider": {"require_parameters": True},
         }
-        # DeepSeek V4 rejects forced tool calls in thinking mode.
-        if self.model.startswith("deepseek/deepseek-v4-"):
+        if tool_choice != "none":
+            payload.update(tools=tools, tool_choice=tool_choice)
+        # Reserve reasoning for Flash research. The final text step and forced
+        # tool calls stay non-thinking (DeepSeek V4 rejects forced tools otherwise).
+        if self.model.partition(":")[0] == "deepseek/deepseek-v4-flash" and tool_choice == "auto":
+            payload["reasoning"] = {"effort": "high"}
+        elif self.model.startswith("deepseek/deepseek-v4-"):
             payload["reasoning"] = {"enabled": False}
         self.requests_sent += 1
         try:
@@ -143,10 +148,24 @@ def _parse_calls(message: dict) -> list[Call]:
 
 
 class OpenRouterChat:
-    def __init__(self, model: OpenRouterModel, instructions: str, functions: list[dict]):
+    def __init__(self, model: OpenRouterModel, instructions: str, functions: list[dict], history=()):
         self.model = model
-        self.history = [{"role": "system", "content": instructions}]
+        self.reset_context(instructions, history)
+        self.set_functions(functions)
+
+    def reset_context(self, instructions: str, history: tuple[tuple[str, str], ...]) -> None:
         self.calls: list[Call] = []
+        self.history = [{"role": "system", "content": instructions}]
+        for question, answer in history:
+            self.history.append({"role": "user", "content": question})
+            self.history.append({"role": "assistant", "content": answer})
+
+        self.question_index = len(self.history)
+
+    def replace_question(self, question: str) -> None:
+        self.history[self.question_index] = {"role": "user", "content": question}
+
+    def set_functions(self, functions: list[dict]) -> None:
         self.tools = [
             {
                 "type": "function",
@@ -177,13 +196,16 @@ class OpenRouterChat:
                 )
         reply = self.model.request(list(self.history), self.tools, tool_choice=tool_choice)
         text = reply.get("content")
-        if (
-            tool_choice != "required"
-            and isinstance(text, str)
-            and text.strip()
-            and (tool_choice == "none" or not reply.get("tool_calls"))
-        ):
-            return text
+        if tool_choice != "required" and (tool_choice == "none" or not reply.get("tool_calls")):
+            if isinstance(text, str) and text.strip():
+                # DeepSeek can serialize a tool call as text even with no tools declared.
+                prose, marker, _ = text.partition("<｜DSML｜")
+                if prose.strip():
+                    return prose.rstrip() if marker else prose
+                if not reply.get("tool_calls"):
+                    raise ModelError("OpenRouter chỉ trả về cú pháp gọi công cụ.")
+            if not reply.get("tool_calls"):
+                raise ModelError("OpenRouter không trả về văn bản trả lời.")
         self.calls = _parse_calls(reply)
         # Preserve opaque provider state for follow-up calls, never expose it to the agent.
         context = "reasoning_details" if reply.get("reasoning_details") else "reasoning"

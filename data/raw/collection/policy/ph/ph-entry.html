@@ -1,0 +1,549 @@
+<!DOCTYPE html>
+<html lang="en-US">
+<head >
+<meta charset="UTF-8" />
+<title>IMPLEMENTATION OF THE E-TRAVEL CUSTOMS SYSTEM</title>		<meta name="robots" content="noodp,noydir" />
+		<meta name="viewport" content="width=device-width, initial-scale=1" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0"/><link rel='dns-prefetch' href='//ws.sharethis.com' />
+<link rel='dns-prefetch' href='//netdna.bootstrapcdn.com' />
+<link rel='dns-prefetch' href='//s.w.org' />
+<link rel="alternate" type="application/rss+xml" title="The Philippine Embassy in Berlin &raquo; Feed" href="https://philippine-embassy.de/feed/" />
+<link rel="alternate" type="application/rss+xml" title="The Philippine Embassy in Berlin &raquo; Comments Feed" href="https://philippine-embassy.de/comments/feed/" />
+<link rel="canonical" href="https://philippine-embassy.de/2024/05/03/implementation-of-the-e-travel-customs-system/" />
+		<script type="text/javascript">
+			window._wpemojiSettings = {"baseUrl":"https:\/\/s.w.org\/images\/core\/emoji\/2.4\/72x72\/","ext":".png","svgUrl":"https:\/\/s.w.org\/images\/core\/emoji\/2.4\/svg\/","svgExt":".svg","source":{"concatemoji":"https:\/\/philippine-embassy.de\/wp-includes\/js\/wp-emoji-release.min.js?ver=4.9.3"}};
+			!function(a,b,c){function d(a,b){var c=String.fromCharCode;l.clearRect(0,0,k.width,k.height),l.fillText(c.apply(this,a),0,0);var d=k.toDataURL();l.clearRect(0,0,k.width,k.height),l.fillText(c.apply(this,b),0,0);var e=k.toDataURL();return d===e}function e(a){var b;if(!l||!l.fillText)return!1;switch(l.textBaseline="top",l.font="600 32px Arial",a){case"flag":return!(b=d([55356,56826,55356,56819],[55356,56826,8203,55356,56819]))&&(b=d([55356,57332,56128,56423,56128,56418,56128,56421,56128,56430,56128,56423,56128,56447],[55356,57332,8203,56128,56423,8203,56128,56418,8203,56128,56421,8203,56128,56430,8203,56128,56423,8203,56128,56447]),!b);case"emoji":return b=d([55357,56692,8205,9792,65039],[55357,56692,8203,9792,65039]),!b}return!1}function f(a){var c=b.createElement("script");c.src=a,c.defer=c.type="text/javascript",b.getElementsByTagName("head")[0].appendChild(c)}var g,h,i,j,k=b.createElement("canvas"),l=k.getContext&&k.getContext("2d");for(j=Array("flag","emoji"),c.supports={everything:!0,everythingExceptFlag:!0},i=0;i<j.length;i++)c.supports[j[i]]=e(j[i]),c.supports.everything=c.supports.everything&&c.supports[j[i]],"flag"!==j[i]&&(c.supports.everythingExceptFlag=c.supports.everythingExceptFlag&&c.supports[j[i]]);c.supports.everythingExceptFlag=c.supports.everythingExceptFlag&&!c.supports.flag,c.DOMReady=!1,c.readyCallback=function(){c.DOMReady=!0},c.supports.everything||(h=function(){c.readyCallback()},b.addEventListener?(b.addEventListener("DOMContentLoaded",h,!1),a.addEventListener("load",h,!1)):(a.attachEvent("onload",h),b.attachEvent("onreadystatechange",function(){"complete"===b.readyState&&c.readyCallback()})),g=c.source||{},g.concatemoji?f(g.concatemoji):g.wpemoji&&g.twemoji&&(f(g.twemoji),f(g.wpemoji)))}(window,document,window._wpemojiSettings);
+		</script>
+		<style type="text/css">
+img.wp-smiley,
+img.emoji {
+	display: inline !important;
+	border: none !important;
+	box-shadow: none !important;
+	height: 1em !important;
+	width: 1em !important;
+	margin: 0 .07em !important;
+	vertical-align: -0.1em !important;
+	background: none !important;
+	padding: 0 !important;
+}
+</style>
+<link rel='stylesheet' id='google-language-translator-css'  href='https://philippine-embassy.de/wp-content/plugins/google-language-translator/css/style.css?ver=4.9.3' type='text/css' media='all' />
+<link rel='stylesheet' id='custom-theme-for-the-embassy-of-the-philippines-in-berlin-by-moonsteam-design-css'  href='https://philippine-embassy.de/wp-content/themes/md_philippines/style.css?ver=2.4.2' type='text/css' media='all' />
+<link rel='stylesheet' id='cpsh-shortcodes-css'  href='https://philippine-embassy.de/wp-content/plugins/column-shortcodes/assets/css/shortcodes.css?ver=1.0.1' type='text/css' media='all' />
+<link rel='stylesheet' id='ewd-uasp-jquery-datepicker-css-css'  href='https://philippine-embassy.de/wp-content/plugins/order-tracking/css/jquery-ui.min.css?ver=4.9.3' type='text/css' media='all' />
+<link rel='stylesheet' id='ewd-otp-style-css'  href='https://philippine-embassy.de/wp-content/plugins/order-tracking/css/otp-styles.css?ver=2.11.9' type='text/css' media='all' />
+<link rel='stylesheet' id='yahoo-pure-buttons-css'  href='https://philippine-embassy.de/wp-content/plugins/order-tracking/css/pure-buttons.css?ver=2.11.9' type='text/css' media='all' />
+<link rel='stylesheet' id='yahoo-pure-forms-css'  href='https://philippine-embassy.de/wp-content/plugins/order-tracking/css/pure-forms.css?ver=2.11.9' type='text/css' media='all' />
+<link rel='stylesheet' id='yahoo-pure-forms-nr-css'  href='https://philippine-embassy.de/wp-content/plugins/order-tracking/css/pure-forms-nr.css?ver=2.11.9' type='text/css' media='all' />
+<link rel='stylesheet' id='yahoo-pure-grids-css'  href='https://philippine-embassy.de/wp-content/plugins/order-tracking/css/pure-grids.css?ver=2.11.9' type='text/css' media='all' />
+<link rel='stylesheet' id='yahoo-pure-grids-nr-css'  href='https://philippine-embassy.de/wp-content/plugins/order-tracking/css/pure-grids-nr.css?ver=2.11.9' type='text/css' media='all' />
+<link rel='stylesheet' id='dashicons-css'  href='https://philippine-embassy.de/wp-includes/css/dashicons.min.css?ver=4.9.3' type='text/css' media='all' />
+<link rel='stylesheet' id='shortcode-css-css'  href='https://philippine-embassy.de/wp-content/themes/md_philippines/include/shortcodes/shortcode.css?ver=1.4' type='text/css' media='all' />
+<link rel='stylesheet' id='font-awesome-css'  href='//netdna.bootstrapcdn.com/font-awesome/4.0.3/css/font-awesome.css?ver=4.9.3' type='text/css' media='all' />
+<link rel='stylesheet' id='simple-social-icons-font-css'  href='https://philippine-embassy.de/wp-content/plugins/simple-social-icons/css/style.css?ver=1.0.12' type='text/css' media='all' />
+<link rel='stylesheet' id='forget-about-shortcode-buttons-css'  href='https://philippine-embassy.de/wp-content/plugins/forget-about-shortcode-buttons/public/css/button-styles.css?ver=2.1.2' type='text/css' media='all' />
+<!--n2css--><script type='text/javascript' src='https://philippine-embassy.de/wp-includes/js/jquery/jquery.js?ver=1.12.4'></script>
+<script type='text/javascript' src='https://philippine-embassy.de/wp-includes/js/jquery/jquery-migrate.min.js?ver=1.4.1'></script>
+<script type='text/javascript' src='https://philippine-embassy.de/wp-content/plugins/google-language-translator/js/flags.js?ver=4.9.3'></script>
+<script type='text/javascript'>
+/* <![CDATA[ */
+var otp_js_labelling = {"retrieving_results":"Retrieving results..."};
+/* ]]> */
+</script>
+<script type='text/javascript' src='https://philippine-embassy.de/wp-content/plugins/order-tracking/js/ewd-otp-js.js?ver=2.11.9'></script>
+<script id='st_insights_js'type='text/javascript' src='https://ws.sharethis.com/button/st_insights.js?publisher=4d48b7c5-0ae3-43d4-bfbe-3ff8c17a8ae6&#038;product=simpleshare'></script>
+<!--[if lt IE 9]>
+<script type='text/javascript' src='https://philippine-embassy.de/wp-content/themes/genesis/lib/js/html5shiv.min.js?ver=3.7.3'></script>
+<![endif]-->
+<script type='text/javascript' src='https://philippine-embassy.de/wp-content/themes/md_philippines/js/responsive-menu.js?ver=1.0.0'></script>
+<link rel='https://api.w.org/' href='https://philippine-embassy.de/wp-json/' />
+<link rel="EditURI" type="application/rsd+xml" title="RSD" href="https://philippine-embassy.de/xmlrpc.php?rsd" />
+<link rel="alternate" type="application/json+oembed" href="https://philippine-embassy.de/wp-json/oembed/1.0/embed?url=https%3A%2F%2Fphilippine-embassy.de%2F2024%2F05%2F03%2Fimplementation-of-the-e-travel-customs-system%2F" />
+<link rel="alternate" type="text/xml+oembed" href="https://philippine-embassy.de/wp-json/oembed/1.0/embed?url=https%3A%2F%2Fphilippine-embassy.de%2F2024%2F05%2F03%2Fimplementation-of-the-e-travel-customs-system%2F&#038;format=xml" />
+<style type="text/css">#glt-translate-trigger {
+	border-top-left-radius: 0;
+	border-top-right-radius: 0;
+	background: #ccc;
+	color: #000;
+	font-size: 13px;
+	font-weight: 300;
+	text-shadow: none;
+}
+#flags { margin: 0; }
+select.goog-te-combo { width: 100% !important; }
+#google_language_translator { display: none; }
+.widget_glt_widget { width: 20%; }.goog-te-gadget { margin-top:2px !important; }p.hello { font-size:12px; color:#666; }#google_language_translator { clear:both; }#flags { width:165px; }#flags a { display:inline-block; margin-right:2px; }</style><meta name="generator" content="Site Kit by Google 1.7.1" /><script>(function(d, s, id){
+                 var js, fjs = d.getElementsByTagName(s)[0];
+                 if (d.getElementById(id)) {return;}
+                 js = d.createElement(s); js.id = id;
+                 js.src = "//connect.facebook.net/en_US/sdk.js#xfbml=1&version=v2.6";
+                 fjs.parentNode.insertBefore(js, fjs);
+               }(document, 'script', 'facebook-jssdk'));</script><style type="text/css">	.ssba {
+									padding: 0px;
+									
+									
+									
+								}
+								.ssba img
+								{
+									width: 40px !important;
+									padding: 4px;
+									border:  0;
+									box-shadow: none !important;
+									display: inline !important;
+									vertical-align: middle;
+								}
+								.ssba, .ssba a
+								{
+									text-decoration:none;
+									border:0;
+									background: none;
+									
+									font-size: 	16px;
+									
+									font-weight: normal;
+								}
+								</style><style type="text/css" media="screen"> .simple-social-icons ul li a, .simple-social-icons ul li a:hover { background-color: #999999 !important; border-radius: 0px; color: #ffffff !important; border: 0px #ffffff solid !important; font-size: 18px; padding: 9px; }  .simple-social-icons ul li a:hover { background-color: #666666 !important; border-color: #ffffff !important; color: #ffffff !important; }</style><!-- All in one Favicon 4.5 --><link rel="icon" href="https://philippine-embassy.de/wp-content/uploads/2024/08/emb_favicon_32.png" type="image/png"/>
+<style type="text/css" media="screen">body{position:relative}#dynamic-to-top{display:none;overflow:hidden;width:auto;z-index:90;position:fixed;bottom:20px;right:20px;top:auto;left:auto;font-family:sans-serif;font-size:1em;color:#fff;text-decoration:none;text-shadow:0 1px 0 #333;font-weight:bold;padding:12px 11px;border:1px solid #fcd116;background:#fcd116;-webkit-background-origin:border;-moz-background-origin:border;-icab-background-origin:border;-khtml-background-origin:border;-o-background-origin:border;background-origin:border;-webkit-background-clip:padding-box;-moz-background-clip:padding-box;-icab-background-clip:padding-box;-khtml-background-clip:padding-box;-o-background-clip:padding-box;background-clip:padding-box;-webkit-border-radius:30px;-moz-border-radius:30px;-icab-border-radius:30px;-khtml-border-radius:30px;border-radius:30px}#dynamic-to-top:hover{background:#57dc58;background:#fcd116 -webkit-gradient( linear, 0% 0%, 0% 100%, from( rgba( 255, 255, 255, .2 ) ), to( rgba( 0, 0, 0, 0 ) ) );background:#fcd116 -webkit-linear-gradient( top, rgba( 255, 255, 255, .2 ), rgba( 0, 0, 0, 0 ) );background:#fcd116 -khtml-linear-gradient( top, rgba( 255, 255, 255, .2 ), rgba( 0, 0, 0, 0 ) );background:#fcd116 -moz-linear-gradient( top, rgba( 255, 255, 255, .2 ), rgba( 0, 0, 0, 0 ) );background:#fcd116 -o-linear-gradient( top, rgba( 255, 255, 255, .2 ), rgba( 0, 0, 0, 0 ) );background:#fcd116 -ms-linear-gradient( top, rgba( 255, 255, 255, .2 ), rgba( 0, 0, 0, 0 ) );background:#fcd116 -icab-linear-gradient( top, rgba( 255, 255, 255, .2 ), rgba( 0, 0, 0, 0 ) );background:#fcd116 linear-gradient( top, rgba( 255, 255, 255, .2 ), rgba( 0, 0, 0, 0 ) );cursor:pointer}#dynamic-to-top:active{background:#fcd116;background:#fcd116 -webkit-gradient( linear, 0% 0%, 0% 100%, from( rgba( 0, 0, 0, .3 ) ), to( rgba( 0, 0, 0, 0 ) ) );background:#fcd116 -webkit-linear-gradient( top, rgba( 0, 0, 0, .1 ), rgba( 0, 0, 0, 0 ) );background:#fcd116 -moz-linear-gradient( top, rgba( 0, 0, 0, .1 ), rgba( 0, 0, 0, 0 ) );background:#fcd116 -khtml-linear-gradient( top, rgba( 0, 0, 0, .1 ), rgba( 0, 0, 0, 0 ) );background:#fcd116 -o-linear-gradient( top, rgba( 0, 0, 0, .1 ), rgba( 0, 0, 0, 0 ) );background:#fcd116 -ms-linear-gradient( top, rgba( 0, 0, 0, .1 ), rgba( 0, 0, 0, 0 ) );background:#fcd116 -icab-linear-gradient( top, rgba( 0, 0, 0, .1 ), rgba( 0, 0, 0, 0 ) );background:#fcd116 linear-gradient( top, rgba( 0, 0, 0, .1 ), rgba( 0, 0, 0, 0 ) )}#dynamic-to-top,#dynamic-to-top:active,#dynamic-to-top:focus,#dynamic-to-top:hover{outline:none}#dynamic-to-top span{display:block;overflow:hidden;width:14px;height:12px;background:url( https://philippine-embassy.de/wp-content/plugins/dynamic-to-top/css/images/up.png )no-repeat center center}</style><link rel="icon" href="https://philippine-embassy.de/wp-content/uploads/2024/08/cropped-EN-Colored-32x32.png" sizes="32x32" />
+<link rel="icon" href="https://philippine-embassy.de/wp-content/uploads/2024/08/cropped-EN-Colored-192x192.png" sizes="192x192" />
+<link rel="apple-touch-icon-precomposed" href="https://philippine-embassy.de/wp-content/uploads/2024/08/cropped-EN-Colored-180x180.png" />
+<meta name="msapplication-TileImage" content="https://philippine-embassy.de/wp-content/uploads/2024/08/cropped-EN-Colored-270x270.png" />
+		<style type="text/css" id="wp-custom-css">
+			.page .entry-title, .page-title{display:none;}		</style>
+	</head>
+<body class="post-template-default single single-post postid-11783 single-format-standard header-image content-sidebar" itemscope itemtype="http://schema.org/WebPage"><div class="site-container"><header class="site-header" itemscope itemtype="http://schema.org/WPHeader"><div class="wrap"><div class="title-area"><h1 class="site-title" itemprop="headline"><a href="https://philippine-embassy.de/">The Philippine Embassy in Berlin</a></h1></div><div class="widget-area header-widget-area"><section id="simple-social-icons-3" class="widget simple-social-icons"><div class="widget-wrap"><ul class="alignright"><li class="social-facebook"><a href="https://www.facebook.com/PHinGermany" >&#xe606;</a></li><li class="social-instagram"><a href="https://www.instagram.com/PHinGermany" >&#xe600;</a></li><li class="social-linkedin"><a href="https://www.linkedin.com/company/philippine-embassy-in-germany/" >&#xe603;</a></li></ul></div></section>
+<section id="search-4" class="widget widget_search"><div class="widget-wrap"><form class="search-form" itemprop="potentialAction" itemscope itemtype="http://schema.org/SearchAction" method="get" action="https://philippine-embassy.de/" role="search"><meta itemprop="target" content="https://philippine-embassy.de/?s={s}"/><input itemprop="query-input" type="search" name="s" placeholder="Search the site" /><input type="submit" value="&#xf002;"  /></form></div></section>
+</div></div></header><nav class="nav-primary" itemscope itemtype="http://schema.org/SiteNavigationElement"><div class="wrap"><ul id="menu-main-menu" class="menu genesis-nav-menu menu-primary"><li id="menu-item-1478" class="menu-item menu-item-type-post_type menu-item-object-page menu-item-home menu-item-1478"><a href="https://philippine-embassy.de/" itemprop="url"><span itemprop="name">Home</span></a></li>
+<li id="menu-item-720" class="menu-item menu-item-type-custom menu-item-object-custom menu-item-has-children menu-item-720"><a href="#" itemprop="url"><span itemprop="name">The Embassy</span></a>
+<ul class="sub-menu">
+	<li id="menu-item-9908" class="menu-item menu-item-type-post_type menu-item-object-page menu-item-9908"><a href="https://philippine-embassy.de/secretary-of-foreign-affairs/" itemprop="url"><span itemprop="name">About the Secretary of Foreign Affairs</span></a></li>
+	<li id="menu-item-1481" class="menu-item menu-item-type-post_type menu-item-object-page menu-item-1481"><a href="https://philippine-embassy.de/embassy-team/" itemprop="url"><span itemprop="name">The Embassy Team</span></a></li>
+	<li id="menu-item-11492" class="menu-item menu-item-type-post_type menu-item-object-page menu-item-11492"><a href="https://philippine-embassy.de/philippine-german-relations/" itemprop="url"><span itemprop="name">Philippine-German Relations</span></a></li>
+	<li id="menu-item-4811" class="menu-item menu-item-type-post_type menu-item-object-post menu-item-4811"><a href="https://philippine-embassy.de/2019/02/22/consulate-general-in-frankfurt-now-ready-to-serve-you/" itemprop="url"><span itemprop="name">Philippine Consulate General in Frankfurt</span></a></li>
+	<li id="menu-item-1889" class="menu-item menu-item-type-post_type menu-item-object-page menu-item-1889"><a href="https://philippine-embassy.de/philippine-consulates-ad-honorem/" itemprop="url"><span itemprop="name">Philippine Consulates in Germany</span></a></li>
+	<li id="menu-item-10114" class="menu-item menu-item-type-post_type menu-item-object-page menu-item-10114"><a href="https://philippine-embassy.de/holidays/" itemprop="url"><span itemprop="name">Holidays</span></a></li>
+	<li id="menu-item-12591" class="menu-item menu-item-type-post_type menu-item-object-page menu-item-12591"><a href="https://philippine-embassy.de/job-opportunities/" itemprop="url"><span itemprop="name">Job Opportunities</span></a></li>
+	<li id="menu-item-12475" class="menu-item menu-item-type-post_type menu-item-object-page menu-item-has-children menu-item-12475"><a href="https://philippine-embassy.de/bids-and-awards-committee/" itemprop="url"><span itemprop="name">Bids and Awards Committee</span></a>
+	<ul class="sub-menu">
+		<li id="menu-item-12662" class="menu-item menu-item-type-post_type menu-item-object-page menu-item-12662"><a href="https://philippine-embassy.de/invitation-to-bid-2/" itemprop="url"><span itemprop="name">Invitation to Bid</span></a></li>
+	</ul>
+</li>
+</ul>
+</li>
+<li id="menu-item-1456" class="menu-item menu-item-type-custom menu-item-object-custom menu-item-has-children menu-item-1456"><a href="#" itemprop="url"><span itemprop="name">Consular Services</span></a>
+<ul class="sub-menu">
+	<li id="menu-item-12518" class="menu-item menu-item-type-custom menu-item-object-custom menu-item-has-children menu-item-12518"><a href="#" itemprop="url"><span itemprop="name">Online Appointments</span></a>
+	<ul class="sub-menu">
+		<li id="menu-item-9401" class="menu-item menu-item-type-post_type menu-item-object-page menu-item-9401"><a href="https://philippine-embassy.de/appointment-passport-application-only/" itemprop="url"><span itemprop="name">Passport Applications</span></a></li>
+		<li id="menu-item-12523" class="menu-item menu-item-type-post_type menu-item-object-page menu-item-12523"><a href="https://philippine-embassy.de/revised-procedures-for-consular-services/" itemprop="url"><span itemprop="name">Other Consular Services</span></a></li>
+		<li id="menu-item-9664" class="menu-item menu-item-type-post_type menu-item-object-page menu-item-9664"><a href="https://philippine-embassy.de/walk-in-policy/" itemprop="url"><span itemprop="name">Walk-in Policy</span></a></li>
+	</ul>
+</li>
+	<li id="menu-item-736" class="menu-item menu-item-type-post_type menu-item-object-page menu-item-has-children menu-item-736"><a href="https://philippine-embassy.de/passports/" itemprop="url"><span itemprop="name">Passports</span></a>
+	<ul class="sub-menu">
+		<li id="menu-item-10534" class="menu-item menu-item-type-post_type menu-item-object-page menu-item-10534"><a href="https://philippine-embassy.de/new-and-renewal-adults/" itemprop="url"><span itemprop="name">New/Renewal (Adults)</span></a></li>
+		<li id="menu-item-10536" class="menu-item menu-item-type-post_type menu-item-object-page menu-item-10536"><a href="https://philippine-embassy.de/new-renewal-minors/" itemprop="url"><span itemprop="name">New/Renewal (Minors)</span></a></li>
+		<li id="menu-item-10523" class="menu-item menu-item-type-post_type menu-item-object-page menu-item-10523"><a href="https://philippine-embassy.de/applying-for-a-travel-document/" itemprop="url"><span itemprop="name">Travel Documents</span></a></li>
+		<li id="menu-item-1125" class="menu-item menu-item-type-post_type menu-item-object-page menu-item-1125"><a href="https://philippine-embassy.de/frequently-asked-questions-faq/" itemprop="url"><span itemprop="name">FAQs on Passports</span></a></li>
+	</ul>
+</li>
+	<li id="menu-item-737" class="menu-item menu-item-type-post_type menu-item-object-page menu-item-has-children menu-item-737"><a href="https://philippine-embassy.de/visas/" itemprop="url"><span itemprop="name">Visas</span></a>
+	<ul class="sub-menu">
+		<li id="menu-item-10706" class="menu-item menu-item-type-post_type menu-item-object-page menu-item-10706"><a href="https://philippine-embassy.de/visa-application-and-requirements/" itemprop="url"><span itemprop="name">Applying for a Visa</span></a></li>
+		<li id="menu-item-10661" class="menu-item menu-item-type-post_type menu-item-object-page menu-item-10661"><a href="https://philippine-embassy.de/visa-categories/" itemprop="url"><span itemprop="name">Visa Categories</span></a></li>
+		<li id="menu-item-10634" class="menu-item menu-item-type-post_type menu-item-object-page menu-item-10634"><a href="https://philippine-embassy.de/visa-free-entry/" itemprop="url"><span itemprop="name">Visa-Free Entry</span></a></li>
+		<li id="menu-item-10611" class="menu-item menu-item-type-post_type menu-item-object-page menu-item-10611"><a href="https://philippine-embassy.de/balikbayan-privilege/" itemprop="url"><span itemprop="name">Balikbayan Privilege</span></a></li>
+		<li id="menu-item-11163" class="menu-item menu-item-type-post_type menu-item-object-page menu-item-11163"><a href="https://philippine-embassy.de/general-information-on-the-entry-of-foreigners/" itemprop="url"><span itemprop="name">General Information on Entry of Foreigners</span></a></li>
+		<li id="menu-item-10579" class="menu-item menu-item-type-post_type menu-item-object-page menu-item-10579"><a href="https://philippine-embassy.de/foreign-medical-mission-to-the-philippines/" itemprop="url"><span itemprop="name">Foreign Surgical and Medical Mission (FSMM) to the Philippines</span></a></li>
+	</ul>
+</li>
+	<li id="menu-item-744" class="menu-item menu-item-type-post_type menu-item-object-page menu-item-has-children menu-item-744"><a href="https://philippine-embassy.de/civil-registry/" itemprop="url"><span itemprop="name">Civil Registry</span></a>
+	<ul class="sub-menu">
+		<li id="menu-item-10373" class="menu-item menu-item-type-post_type menu-item-object-page menu-item-10373"><a href="https://philippine-embassy.de/report-of-birth/" itemprop="url"><span itemprop="name">Report of Birth</span></a></li>
+		<li id="menu-item-10380" class="menu-item menu-item-type-post_type menu-item-object-page menu-item-10380"><a href="https://philippine-embassy.de/report-of-marriage/" itemprop="url"><span itemprop="name">Report of Marriage</span></a></li>
+		<li id="menu-item-10388" class="menu-item menu-item-type-post_type menu-item-object-page menu-item-10388"><a href="https://philippine-embassy.de/report-of-death/" itemprop="url"><span itemprop="name">Report of Death</span></a></li>
+		<li id="menu-item-11013" class="menu-item menu-item-type-post_type menu-item-object-page menu-item-11013"><a href="https://philippine-embassy.de/shipment-of-remains-urns-to-the-philippines/" itemprop="url"><span itemprop="name">Shipment of Remains/Urns to the Philippines</span></a></li>
+		<li id="menu-item-10516" class="menu-item menu-item-type-post_type menu-item-object-page menu-item-10516"><a href="https://philippine-embassy.de/other-civil-registry-documents/" itemprop="url"><span itemprop="name">Downloadable Forms</span></a></li>
+	</ul>
+</li>
+	<li id="menu-item-743" class="menu-item menu-item-type-post_type menu-item-object-page menu-item-has-children menu-item-743"><a href="https://philippine-embassy.de/authentication-notarization/" itemprop="url"><span itemprop="name">Authentication &#038; Notarization</span></a>
+	<ul class="sub-menu">
+		<li id="menu-item-10303" class="menu-item menu-item-type-post_type menu-item-object-page menu-item-10303"><a href="https://philippine-embassy.de/affidavit-of-support-and-guarantee/" itemprop="url"><span itemprop="name">Affidavit of Support and Guarantee</span></a></li>
+		<li id="menu-item-10401" class="menu-item menu-item-type-post_type menu-item-object-page menu-item-10401"><a href="https://philippine-embassy.de/solemnization-of-marriage/" itemprop="url"><span itemprop="name">Solemnization of Marriage</span></a></li>
+		<li id="menu-item-10889" class="menu-item menu-item-type-post_type menu-item-object-page menu-item-10889"><a href="https://philippine-embassy.de/legal-capacity-to-contract-marriage-lccm/" itemprop="url"><span itemprop="name">Legal Capacity to Contract Marriage (LCCM)</span></a></li>
+		<li id="menu-item-10304" class="menu-item menu-item-type-post_type menu-item-object-page menu-item-10304"><a href="https://philippine-embassy.de/nbi-clearance/" itemprop="url"><span itemprop="name">NBI Clearance</span></a></li>
+		<li id="menu-item-11058" class="menu-item menu-item-type-custom menu-item-object-custom menu-item-has-children menu-item-11058"><a href="#" itemprop="url"><span itemprop="name">Unaccompanied Travel of Minor Children</span></a>
+		<ul class="sub-menu">
+			<li id="menu-item-10603" class="menu-item menu-item-type-post_type menu-item-object-page menu-item-10603"><a href="https://philippine-embassy.de/unaccompanied-travel-of-foreign-children/" itemprop="url"><span itemprop="name">Unaccompanied Travel of Foreign Children and Waiver of Exclusion Ground (WEG)</span></a></li>
+			<li id="menu-item-10604" class="menu-item menu-item-type-post_type menu-item-object-page menu-item-10604"><a href="https://philippine-embassy.de/dswd-travel-clearance-for-filipino-minors/" itemprop="url"><span itemprop="name">Unaccompanied Travel of Filipino Minor Children and DSWD Travel Clearance</span></a></li>
+		</ul>
+</li>
+		<li id="menu-item-10308" class="menu-item menu-item-type-post_type menu-item-object-page menu-item-10308"><a href="https://philippine-embassy.de/downloadable-forms/" itemprop="url"><span itemprop="name">Downloadable Forms</span></a></li>
+	</ul>
+</li>
+	<li id="menu-item-742" class="menu-item menu-item-type-post_type menu-item-object-page menu-item-has-children menu-item-742"><a href="https://philippine-embassy.de/filipino-citizenship/" itemprop="url"><span itemprop="name">Citizenship (Renunciation, Reacquisition, Retention)</span></a>
+	<ul class="sub-menu">
+		<li id="menu-item-11588" class="menu-item menu-item-type-post_type menu-item-object-page menu-item-11588"><a href="https://philippine-embassy.de/reacquisition-retention-of-philippine-citizenship/" itemprop="url"><span itemprop="name">Reacquisition/Retention of Philippine Citizenship</span></a></li>
+		<li id="menu-item-11594" class="menu-item menu-item-type-post_type menu-item-object-page menu-item-11594"><a href="https://philippine-embassy.de/dual-citizenship/" itemprop="url"><span itemprop="name">Dual Citizenship</span></a></li>
+		<li id="menu-item-11581" class="menu-item menu-item-type-post_type menu-item-object-page menu-item-11581"><a href="https://philippine-embassy.de/renunciation-of-citizenship/" itemprop="url"><span itemprop="name">Renunciation of Philippine Citizenship</span></a></li>
+		<li id="menu-item-11571" class="menu-item menu-item-type-post_type menu-item-object-page menu-item-11571"><a href="https://philippine-embassy.de/faqs-on-citizenship/" itemprop="url"><span itemprop="name">FAQs on Citizenship</span></a></li>
+	</ul>
+</li>
+	<li id="menu-item-10290" class="menu-item menu-item-type-post_type menu-item-object-page menu-item-10290"><a href="https://philippine-embassy.de/schedule-of-consular-service-fees/" itemprop="url"><span itemprop="name">Consular Fees</span></a></li>
+</ul>
+</li>
+<li id="menu-item-10318" class="menu-item menu-item-type-custom menu-item-object-custom menu-item-has-children menu-item-10318"><a href="#" itemprop="url"><span itemprop="name">Other Services</span></a>
+<ul class="sub-menu">
+	<li id="menu-item-10353" class="menu-item menu-item-type-post_type menu-item-object-page menu-item-10353"><a href="https://philippine-embassy.de/assistance-to-nationals-atn/" itemprop="url"><span itemprop="name">Assistance-to-Nationals (ATN)</span></a></li>
+	<li id="menu-item-10321" class="menu-item menu-item-type-custom menu-item-object-custom menu-item-has-children menu-item-10321"><a href="#" itemprop="url"><span itemprop="name">Overseas Voting</span></a>
+	<ul class="sub-menu">
+		<li id="menu-item-13112" class="menu-item menu-item-type-post_type menu-item-object-post menu-item-13112"><a href="https://philippine-embassy.de/2026/07/06/rerb-hearing/" itemprop="url"><span itemprop="name">RERB Hearing</span></a></li>
+		<li id="menu-item-12667" class="menu-item menu-item-type-post_type menu-item-object-page menu-item-12667"><a href="https://philippine-embassy.de/overseas-voting/" itemprop="url"><span itemprop="name">OV Registration for 2028 National Elections</span></a></li>
+		<li id="menu-item-12004" class="menu-item menu-item-type-post_type menu-item-object-page menu-item-12004"><a href="https://philippine-embassy.de/digital-ids-for-ov/" itemprop="url"><span itemprop="name">Digital Voter&#8217;s ID</span></a></li>
+	</ul>
+</li>
+	<li id="menu-item-10341" class="menu-item menu-item-type-custom menu-item-object-custom menu-item-has-children menu-item-10341"><a href="#" itemprop="url"><span itemprop="name">Labour</span></a>
+	<ul class="sub-menu">
+		<li id="menu-item-4113" class="menu-item menu-item-type-post_type menu-item-object-page menu-item-4113"><a href="https://philippine-embassy.de/employment-contracts/" itemprop="url"><span itemprop="name">Employment Contracts</span></a></li>
+		<li id="menu-item-10348" class="menu-item menu-item-type-post_type menu-item-object-page menu-item-10348"><a href="https://philippine-embassy.de/overseas-employment-certificate-oec/" itemprop="url"><span itemprop="name">Overseas Employment Certificate (OEC)</span></a></li>
+	</ul>
+</li>
+	<li id="menu-item-10338" class="menu-item menu-item-type-custom menu-item-object-custom menu-item-has-children menu-item-10338"><a href="#" itemprop="url"><span itemprop="name">Cultural</span></a>
+	<ul class="sub-menu">
+		<li id="menu-item-10335" class="menu-item menu-item-type-custom menu-item-object-custom menu-item-has-children menu-item-10335"><a href="#" itemprop="url"><span itemprop="name">Filipino Community</span></a>
+		<ul class="sub-menu">
+			<li id="menu-item-10012" class="menu-item menu-item-type-custom menu-item-object-custom menu-item-10012"><a href="https://docs.google.com/forms/d/e/1FAIpQLSeUReeBFNzcdEexcXeo-HfMfgrCusKH-uQD3QPgUKs7PIlmUg/viewform?pli=1" itemprop="url"><span itemprop="name">Filipinos in Deutschland Registry (FinDEr)</span></a></li>
+			<li id="menu-item-5152" class="menu-item menu-item-type-post_type menu-item-object-page menu-item-5152"><a href="https://philippine-embassy.de/directory-of-filipino-community-organizations-in-germany/" itemprop="url"><span itemprop="name">Directory of Filipino Community Organizations in Germany</span></a></li>
+		</ul>
+</li>
+	</ul>
+</li>
+	<li id="menu-item-10409" class="menu-item menu-item-type-custom menu-item-object-custom menu-item-has-children menu-item-10409"><a href="#" itemprop="url"><span itemprop="name">Trade and Importation</span></a>
+	<ul class="sub-menu">
+		<li id="menu-item-10466" class="menu-item menu-item-type-post_type menu-item-object-page menu-item-10466"><a href="https://philippine-embassy.de/bringing-currency-into-the-philippines/" itemprop="url"><span itemprop="name">Bringing Currency into the Philippines</span></a></li>
+		<li id="menu-item-10431" class="menu-item menu-item-type-post_type menu-item-object-page menu-item-10431"><a href="https://philippine-embassy.de/bringing-regulated-products-for-personal-use-into-the-philippines/" itemprop="url"><span itemprop="name">Importation of Regulated Products for Personal Use</span></a></li>
+		<li id="menu-item-10430" class="menu-item menu-item-type-post_type menu-item-object-page menu-item-10430"><a href="https://philippine-embassy.de/bringing-live-pets-animals-and-plants-to-the-philippines/" itemprop="url"><span itemprop="name">Transport of Live Pets/Animals to the Philippines</span></a></li>
+		<li id="menu-item-10923" class="menu-item menu-item-type-post_type menu-item-object-page menu-item-10923"><a href="https://philippine-embassy.de/importation-of-plants-planting-materials-and-plant-products/" itemprop="url"><span itemprop="name">Importation of Plants, Planting Materials, and Plant Products</span></a></li>
+		<li id="menu-item-10441" class="menu-item menu-item-type-post_type menu-item-object-page menu-item-10441"><a href="https://philippine-embassy.de/foreign-investment-act-of-1991-r-a-no-7042/" itemprop="url"><span itemprop="name">Foreign Investment Act of 1991 (RA 7042, as amended by RA 11647)</span></a></li>
+	</ul>
+</li>
+</ul>
+</li>
+<li id="menu-item-9338" class="menu-item menu-item-type-taxonomy menu-item-object-category menu-item-9338"><a href="https://philippine-embassy.de/category/press-releases/" itemprop="url"><span itemprop="name">Press Releases</span></a></li>
+<li id="menu-item-9336" class="menu-item menu-item-type-custom menu-item-object-custom menu-item-has-children menu-item-9336"><a href="#" itemprop="url"><span itemprop="name">Advisories</span></a>
+<ul class="sub-menu">
+	<li id="menu-item-6089" class="menu-item menu-item-type-taxonomy menu-item-object-category current-post-ancestor current-menu-parent current-post-parent menu-item-6089"><a href="https://philippine-embassy.de/category/public-advisories/" itemprop="url"><span itemprop="name">Embassy Advisories</span></a></li>
+	<li id="menu-item-9337" class="menu-item menu-item-type-taxonomy menu-item-object-category menu-item-9337"><a href="https://philippine-embassy.de/category/polo-owwa-advisories/" itemprop="url"><span itemprop="name">MWO Advisories</span></a></li>
+</ul>
+</li>
+</ul></div></nav><div class="site-inner"><div class="wrap"><div class="content-sidebar-wrap"><main class="content"><article class="post-11783 post type-post status-publish format-standard category-public-advisories category-consular entry" itemscope itemtype="http://schema.org/CreativeWork"><header class="entry-header"><h1 class="entry-title" itemprop="headline">IMPLEMENTATION OF THE E-TRAVEL CUSTOMS SYSTEM</h1> 
+<p class="entry-meta"><time class="entry-time" itemprop="datePublished" datetime="2024-05-03T10:17:45+00:00">May 3, 2024</time> </p></header><div class="entry-content" itemprop="text"><p style="font-weight: 400;">The Bureau of Customs (BOC) has rolled-out the eTravel Customs System, in the following international airports:</p>
+<ul>
+<li>Ninoy Aquino International Airport</li>
+<li>Puerto Princesa International Airport</li>
+<li>Kalibo International Airport</li>
+<li>Caticlan International Airport</li>
+<li>Mactan-Cebu International Airport</li>
+<li>Bohol International Airport</li>
+<li>Francisco Bangoy International Airport</li>
+<li>Clark International Airport</li>
+<li>Laoag International Airport</li>
+</ul>
+<p style="font-weight: 400;">Beginning 10 May 2024, the paper customs declaration form previously implemented will be replaced by the eTravel QR code as part of eTravel System, a digital single data collection platform for border control and health surveillance.</p>
+<p><a href="http://philippine-embassy.de/wp-content/uploads/2024/08/Etravel.png"><img class="size-full wp-image-11784 aligncenter" src="http://philippine-embassy.de/wp-content/uploads/2024/08/Etravel.png" alt="" width="938" height="620" srcset="https://philippine-embassy.de/wp-content/uploads/2024/08/Etravel.png 938w, https://philippine-embassy.de/wp-content/uploads/2024/08/Etravel-300x198.png 300w, https://philippine-embassy.de/wp-content/uploads/2024/08/Etravel-768x508.png 768w" sizes="(max-width: 938px) 100vw, 938px" /></a></p>
+<p style="font-weight: 400;">Arriving and departing passengers must fill-out the <strong>e-Arrival form with the electronic Customs Baggage Declaration Form (e-CBDF) and electronic Currencies Declaration Form (e-CDF) </strong>through the e-Travel website at <a href="https://etravel.gov.ph/"><strong>https://etravel.gov.ph</strong></a> or by <strong>downloading the e-GovPH application</strong> <strong>within 72 hours </strong>prior to arrival or departure from the Philippines.</p>
+<p style="font-weight: 400;">Registration to the eTravel portal is always <strong>FREE OF CHARGE </strong>and must only be done through the official website <a href="https://www.etravel.gov.ph/"><strong>https://www.etravel.gov.ph</strong></a> or the app.</p>
+<p style="font-weight: 400;">For further information on the eTravel system, please refer to the <a href="https://etravel.gov.ph/frequently-asked-questions">FAQs here</a>.</p>
+<p style="font-weight: 400;">For guidance, please refer to the rules on customs declaration and cross-border transfer of currencies below.</p>
+<hr />
+<h3 style="font-weight: 400;"><strong>​​General Declaration</strong></h3>
+<ol style="font-weight: 400;">
+<li>Philippine Currency and/or any Philippine Monetary Instrument in excess of PhP 50,000.00; (i.e. Check, Bank, Draft, etc);</li>
+<li>Foreign Currency and/or Foreign Monetary Instrument in excess of USD 10,000.00 or its equivalent;</li>
+<li>Gambling Paraphernalia;</li>
+<li>Cosmetics, skin care products, food supplements and medicines in excess of quantities for personal use;</li>
+<li>Dangerous drugs such as morphine, marijuana, opium, poppies or synthetic drugs;</li>
+<li>Firearms, ammunitions and explosives;</li>
+<li>Alcohol and/or tobacco products in commercial quantities;</li>
+<li>Foodstuff(s), fruit(s), vegetable(s), live animal(s) (i.e. meat, eggs etc.), marine and aquatic products(s), plant(s) and/or the product(s) and their by-product(s);</li>
+<li>Mobile phones, hand-held radios and similar gadgets in excess of quantities for personal use, and radio communication equipments;</li>
+<li>Cremains (human ashes), human organs or tissues;</li>
+<li>Jewelry, gold, precious metals, or gems</li>
+<li>Other goods, not mentioned above.</li>
+</ol>
+<h3 style="font-weight: 400;"><strong>Baggage Declaration</strong></h3>
+<ul>
+<li>All persons and baggage are subject to search at any time. (Section 222 and 223 of CMTA).</li>
+<li>All goods, when imported from any foreign country, including those previously exported from the Philippines, shall be subject to duties and taxes (Section 104 of CMTA), except when specifically exempted.</li>
+<li>All Travelers bringing in goods with a value of Ten Thousand Pesos (PhP10,000.00) or below (Section 423 of CMTA), shall not pay duties and taxes.</li>
+<li>All Filipino Citizens are entitled to a duty and tax exemption for personal effects and household goods sent or brought in up to three times (3x), the value of which must not exceed One Hundred Fifty Thousand Pesos (PhP 150,000.00) within a calendar year. Provided, the goods are not in commercial quantities or intended for barter, sale or hire.</li>
+<li>Each Traveler is entitled to duty and Value Added Tax free importation of two (2) reams of cigarettes or 50 sticks of cigars or 250 grams of pipe tobacco, and two (2) bottles of liquor with total value of Ten Thousand Pesos (PHP10,000.00) or less.</li>
+<li>Failure to declare any dutiable goods will subject the Traveler to payment of duties and taxes plus a surcharge of Thirty Percent (30%) based on the total landed cost of goods. (Section 1404 of CMTA)</li>
+<li>The following goods are PROHIBITED:</li>
+</ul>
+<ol style="font-weight: 400;">
+<li style="list-style-type: none;">
+<ol>
+<li>Written or printed goods, negatives or cinematographic films, photographs, engravings, lithographs, objects, paintings, drawings or other representation of an obscene or immoral character;</li>
+<li>Materials advocating or inciting treason, rebellion, insurrection, sedition against the Government of the Philippines;</li>
+<li>Abortion paraphernalia;</li>
+<li>Adulterated or misbranded food or drugs;</li>
+<li>Counterfeit goods, (i.e. bags, shoes, etc.); and</li>
+<li>Goods manufactured in whole or in part of gold, silver or other precious metals or alloys and the stamp, brand or mark does not indicate the actual fineness of quality of the metals or alloys</li>
+</ol>
+</li>
+</ol>
+<h3 style="font-weight: 400;"><strong>Currency Declaration</strong></h3>
+<p style="font-weight: 400;">Any person bringing into or taking out of the Philippines local and foreign currencies or monetary instruments is required to declare the whole amount using the Currencies</p>
+<p style="font-weight: 400;">Declaration Form in the following instances only:</p>
+<ol style="list-style-type: upper-alpha;">
+<li style="font-weight: 400;">Legal tender Philippine notes and coins, checks, money order and other bills of exchange drawn in pesos against banks operating in the Philippines in excess of the PHP50,000 limit; and/or</li>
+<li style="font-weight: 400;">Foreign currency as well as other foreign currency-denominated bearer monetary instruments in excess of the USD 10,000 threshold or its equivalent in other foreign currency. A prior written authorization from the Bangko Sentral ng Pilipinas (BSP) is required for cross-border transfer of legal tender Philippine notes, coins, checks, money orders, and tender Philippine notes, coins, checks, money orders, and other bills of exchange in an amount exceeding the PHP50,000.00 pesos limit. The BSP, however, allows cross-border transfer of local currency in excess of the PHP50,000.00 limit only for the following purposes: testing/calibration/ configuration of money counting/sorting machines; numismatics (collection of currency); and currency awareness.</li>
+</ol>
+<p style="font-weight: 400;"><strong>NON-DECLARATION OR FALSE DECLARATION SHALL BE SUBJECT TO SANCTIONS SUCH AS CONFISCATION OF THE CURRENCY AND POSSIBLE CRIMINAL PROSECUTION, </strong>pursuant to Republic Act No. 10863 or the Customs Modernization and Tariff Act in relation to BSP&#8217;s regulations on physical cross-border transfer of currencies and other monetary instruments.</p>
+<p style="font-weight: 400;"><strong>WARNING</strong>: Offenses that may result in the forfeiture of the goods and/or imposition of penalties and criminal prosecution of the Traveler or Airline Crew.</p>
+<ol style="font-weight: 400;">
+<li>Bringing in of PROHIBITED or RESTRICTED GOODS under Section 118 and 119 of the CMTA;</li>
+<li>Bringing in of REGULATED GOODS in excess of the allowable limits without the necessary import permit under Section 117 of the CMTA;</li>
+<li>Assault, resistance or disobedience to a Customs Officer under Article 151 of the Revised Penal Code of the Philippines; and</li>
+<li>Making any false or misleading statements to a Customs Officer.</li>
+</ol>
+<!-- Simple Share Buttons Adder (6.3.3) simplesharebuttons.com --><div class="ssba ssba-wrap"><div style="text-align:left">Please share:<a data-site="" class="ssba_facebook_share" href="http://www.facebook.com/sharer.php?u=https://philippine-embassy.de/2024/05/03/implementation-of-the-e-travel-customs-system/"  target="_blank" ><img src="https://philippine-embassy.de/wp-content/plugins/simple-share-buttons-adder/buttons/somacro/facebook.png" title="Facebook" class="ssba ssba-img" alt="Share on Facebook" /></a><a data-site="" class="ssba_twitter_share" href="http://twitter.com/share?url=https://philippine-embassy.de/2024/05/03/implementation-of-the-e-travel-customs-system/&amp;text=IMPLEMENTATION+OF+THE+E-TRAVEL+CUSTOMS+SYSTEM+"  target="_blank" ><img src="https://philippine-embassy.de/wp-content/plugins/simple-share-buttons-adder/buttons/somacro/twitter.png" title="Twitter" class="ssba ssba-img" alt="Tweet about this on Twitter" /></a><a data-site="" class="ssba_google_share" href="https://plus.google.com/share?url=https://philippine-embassy.de/2024/05/03/implementation-of-the-e-travel-customs-system/"  target="_blank" ><img src="https://philippine-embassy.de/wp-content/plugins/simple-share-buttons-adder/buttons/somacro/google.png" title="Google+" class="ssba ssba-img" alt="Share on Google+" /></a><a data-site="email" class="ssba_email_share" href="mailto:?subject=IMPLEMENTATION OF THE E-TRAVEL CUSTOMS SYSTEM&amp;body=%20https://philippine-embassy.de/2024/05/03/implementation-of-the-e-travel-customs-system/"><img src="https://philippine-embassy.de/wp-content/plugins/simple-share-buttons-adder/buttons/somacro/email.png" title="Email" class="ssba ssba-img" alt="Email this to someone" /></a></div></div></div><footer class="entry-footer"><p class="entry-meta">Posted by <span class="entry-author" itemprop="author" itemscope itemtype="http://schema.org/Person"><a href="https://philippine-embassy.de/author/consularberlinpe/" class="entry-author-link" itemprop="url" rel="author"><span class="entry-author-name" itemprop="name">Philippine Embassy Consular Section</span></a></span> <br /><span class="entry-categories">Filed Under: <a href="https://philippine-embassy.de/category/public-advisories/" rel="category tag">Advisories</a>, <a href="https://philippine-embassy.de/category/consular/" rel="category tag">Consular</a></span> </p><div id="prev-next">
+<div class="naviwrap">
+<div class="prev-link"><h5 class="postnav">&laquo; <a href="https://philippine-embassy.de/2024/02/16/pr-isbn-05-2024-investment-opportunities-in-the-philippines-for-german-companies-discussed-in-event-by-the-german-asia-pacific-business-association/" rel="prev">PR-ISBN-05-2024 Investment opportunities in the Philippines for German companies discussed in event by the German Asia-Pacific Business Association</a></h5></div>
+<div class="next-link"><h5 class="postnav"><a href="https://philippine-embassy.de/2024/07/12/forum-on-german-and-philippine-nationality-laws-hosted-by-the-philippine-embassy-in-berlin/" rel="next">Forum on German and Philippine Nationality Laws Hosted by the Philippine Embassy in Berlin</a> &raquo;</h5></div>
+<div class="clear"></div>
+</div>
+</div>
+
+</footer></article></main><aside class="sidebar sidebar-primary widget-area" role="complementary" aria-label="Primary Sidebar" itemscope itemtype="http://schema.org/WPSideBar"><section id="archives-4" class="widget widget_archive"><div class="widget-wrap"><h4 class="widget-title widgettitle">Archives</h4>
+		<label class="screen-reader-text" for="archives-dropdown-4">Archives</label>
+		<select id="archives-dropdown-4" name="archive-dropdown" onchange='document.location.href=this.options[this.selectedIndex].value;'>
+			
+			<option value="">Select Month</option>
+				<option value='https://philippine-embassy.de/2026/11/'> November 2026 </option>
+	<option value='https://philippine-embassy.de/2026/10/'> October 2026 </option>
+	<option value='https://philippine-embassy.de/2026/09/'> September 2026 </option>
+	<option value='https://philippine-embassy.de/2026/07/'> July 2026 </option>
+	<option value='https://philippine-embassy.de/2026/06/'> June 2026 </option>
+	<option value='https://philippine-embassy.de/2026/05/'> May 2026 </option>
+	<option value='https://philippine-embassy.de/2026/04/'> April 2026 </option>
+	<option value='https://philippine-embassy.de/2026/03/'> March 2026 </option>
+	<option value='https://philippine-embassy.de/2026/02/'> February 2026 </option>
+	<option value='https://philippine-embassy.de/2026/01/'> January 2026 </option>
+	<option value='https://philippine-embassy.de/2025/11/'> November 2025 </option>
+	<option value='https://philippine-embassy.de/2025/09/'> September 2025 </option>
+	<option value='https://philippine-embassy.de/2025/07/'> July 2025 </option>
+	<option value='https://philippine-embassy.de/2025/06/'> June 2025 </option>
+	<option value='https://philippine-embassy.de/2025/05/'> May 2025 </option>
+	<option value='https://philippine-embassy.de/2025/04/'> April 2025 </option>
+	<option value='https://philippine-embassy.de/2025/03/'> March 2025 </option>
+	<option value='https://philippine-embassy.de/2025/02/'> February 2025 </option>
+	<option value='https://philippine-embassy.de/2025/01/'> January 2025 </option>
+	<option value='https://philippine-embassy.de/2024/09/'> September 2024 </option>
+	<option value='https://philippine-embassy.de/2024/08/'> August 2024 </option>
+	<option value='https://philippine-embassy.de/2024/07/'> July 2024 </option>
+	<option value='https://philippine-embassy.de/2024/05/'> May 2024 </option>
+	<option value='https://philippine-embassy.de/2024/02/'> February 2024 </option>
+	<option value='https://philippine-embassy.de/2024/01/'> January 2024 </option>
+	<option value='https://philippine-embassy.de/2023/11/'> November 2023 </option>
+	<option value='https://philippine-embassy.de/2023/09/'> September 2023 </option>
+	<option value='https://philippine-embassy.de/2023/07/'> July 2023 </option>
+	<option value='https://philippine-embassy.de/2023/06/'> June 2023 </option>
+	<option value='https://philippine-embassy.de/2023/05/'> May 2023 </option>
+	<option value='https://philippine-embassy.de/2023/03/'> March 2023 </option>
+	<option value='https://philippine-embassy.de/2023/02/'> February 2023 </option>
+	<option value='https://philippine-embassy.de/2023/01/'> January 2023 </option>
+	<option value='https://philippine-embassy.de/2022/12/'> December 2022 </option>
+	<option value='https://philippine-embassy.de/2022/11/'> November 2022 </option>
+	<option value='https://philippine-embassy.de/2022/09/'> September 2022 </option>
+	<option value='https://philippine-embassy.de/2022/07/'> July 2022 </option>
+	<option value='https://philippine-embassy.de/2022/06/'> June 2022 </option>
+	<option value='https://philippine-embassy.de/2022/05/'> May 2022 </option>
+	<option value='https://philippine-embassy.de/2022/04/'> April 2022 </option>
+	<option value='https://philippine-embassy.de/2022/03/'> March 2022 </option>
+	<option value='https://philippine-embassy.de/2022/02/'> February 2022 </option>
+	<option value='https://philippine-embassy.de/2022/01/'> January 2022 </option>
+	<option value='https://philippine-embassy.de/2021/12/'> December 2021 </option>
+	<option value='https://philippine-embassy.de/2021/11/'> November 2021 </option>
+	<option value='https://philippine-embassy.de/2021/09/'> September 2021 </option>
+	<option value='https://philippine-embassy.de/2021/08/'> August 2021 </option>
+	<option value='https://philippine-embassy.de/2021/07/'> July 2021 </option>
+	<option value='https://philippine-embassy.de/2021/06/'> June 2021 </option>
+	<option value='https://philippine-embassy.de/2021/05/'> May 2021 </option>
+	<option value='https://philippine-embassy.de/2021/04/'> April 2021 </option>
+	<option value='https://philippine-embassy.de/2021/03/'> March 2021 </option>
+	<option value='https://philippine-embassy.de/2021/02/'> February 2021 </option>
+	<option value='https://philippine-embassy.de/2021/01/'> January 2021 </option>
+	<option value='https://philippine-embassy.de/2020/12/'> December 2020 </option>
+	<option value='https://philippine-embassy.de/2020/11/'> November 2020 </option>
+	<option value='https://philippine-embassy.de/2020/10/'> October 2020 </option>
+	<option value='https://philippine-embassy.de/2020/09/'> September 2020 </option>
+	<option value='https://philippine-embassy.de/2020/08/'> August 2020 </option>
+	<option value='https://philippine-embassy.de/2020/07/'> July 2020 </option>
+	<option value='https://philippine-embassy.de/2020/06/'> June 2020 </option>
+	<option value='https://philippine-embassy.de/2020/05/'> May 2020 </option>
+	<option value='https://philippine-embassy.de/2020/04/'> April 2020 </option>
+	<option value='https://philippine-embassy.de/2020/03/'> March 2020 </option>
+	<option value='https://philippine-embassy.de/2020/02/'> February 2020 </option>
+	<option value='https://philippine-embassy.de/2020/01/'> January 2020 </option>
+	<option value='https://philippine-embassy.de/2019/12/'> December 2019 </option>
+	<option value='https://philippine-embassy.de/2019/11/'> November 2019 </option>
+	<option value='https://philippine-embassy.de/2019/10/'> October 2019 </option>
+	<option value='https://philippine-embassy.de/2019/09/'> September 2019 </option>
+	<option value='https://philippine-embassy.de/2019/08/'> August 2019 </option>
+	<option value='https://philippine-embassy.de/2019/07/'> July 2019 </option>
+	<option value='https://philippine-embassy.de/2019/06/'> June 2019 </option>
+	<option value='https://philippine-embassy.de/2019/05/'> May 2019 </option>
+	<option value='https://philippine-embassy.de/2019/03/'> March 2019 </option>
+	<option value='https://philippine-embassy.de/2019/02/'> February 2019 </option>
+	<option value='https://philippine-embassy.de/2018/12/'> December 2018 </option>
+	<option value='https://philippine-embassy.de/2018/11/'> November 2018 </option>
+	<option value='https://philippine-embassy.de/2018/10/'> October 2018 </option>
+	<option value='https://philippine-embassy.de/2018/09/'> September 2018 </option>
+	<option value='https://philippine-embassy.de/2018/08/'> August 2018 </option>
+	<option value='https://philippine-embassy.de/2018/07/'> July 2018 </option>
+	<option value='https://philippine-embassy.de/2018/06/'> June 2018 </option>
+	<option value='https://philippine-embassy.de/2018/05/'> May 2018 </option>
+	<option value='https://philippine-embassy.de/2018/04/'> April 2018 </option>
+	<option value='https://philippine-embassy.de/2018/03/'> March 2018 </option>
+	<option value='https://philippine-embassy.de/2018/02/'> February 2018 </option>
+	<option value='https://philippine-embassy.de/2018/01/'> January 2018 </option>
+	<option value='https://philippine-embassy.de/2017/12/'> December 2017 </option>
+	<option value='https://philippine-embassy.de/2017/11/'> November 2017 </option>
+	<option value='https://philippine-embassy.de/2017/10/'> October 2017 </option>
+	<option value='https://philippine-embassy.de/2017/09/'> September 2017 </option>
+	<option value='https://philippine-embassy.de/2017/08/'> August 2017 </option>
+	<option value='https://philippine-embassy.de/2017/07/'> July 2017 </option>
+	<option value='https://philippine-embassy.de/2017/06/'> June 2017 </option>
+	<option value='https://philippine-embassy.de/2017/05/'> May 2017 </option>
+	<option value='https://philippine-embassy.de/2017/04/'> April 2017 </option>
+	<option value='https://philippine-embassy.de/2017/03/'> March 2017 </option>
+	<option value='https://philippine-embassy.de/2017/02/'> February 2017 </option>
+	<option value='https://philippine-embassy.de/2017/01/'> January 2017 </option>
+	<option value='https://philippine-embassy.de/2016/12/'> December 2016 </option>
+	<option value='https://philippine-embassy.de/2016/11/'> November 2016 </option>
+	<option value='https://philippine-embassy.de/2016/10/'> October 2016 </option>
+	<option value='https://philippine-embassy.de/2016/09/'> September 2016 </option>
+	<option value='https://philippine-embassy.de/2016/08/'> August 2016 </option>
+	<option value='https://philippine-embassy.de/2016/07/'> July 2016 </option>
+	<option value='https://philippine-embassy.de/2016/06/'> June 2016 </option>
+	<option value='https://philippine-embassy.de/2016/05/'> May 2016 </option>
+	<option value='https://philippine-embassy.de/2016/04/'> April 2016 </option>
+	<option value='https://philippine-embassy.de/2016/03/'> March 2016 </option>
+	<option value='https://philippine-embassy.de/2016/02/'> February 2016 </option>
+	<option value='https://philippine-embassy.de/2016/01/'> January 2016 </option>
+	<option value='https://philippine-embassy.de/2015/12/'> December 2015 </option>
+	<option value='https://philippine-embassy.de/2015/11/'> November 2015 </option>
+	<option value='https://philippine-embassy.de/2015/10/'> October 2015 </option>
+	<option value='https://philippine-embassy.de/2015/09/'> September 2015 </option>
+	<option value='https://philippine-embassy.de/2015/08/'> August 2015 </option>
+	<option value='https://philippine-embassy.de/2015/07/'> July 2015 </option>
+	<option value='https://philippine-embassy.de/2015/06/'> June 2015 </option>
+	<option value='https://philippine-embassy.de/2015/05/'> May 2015 </option>
+	<option value='https://philippine-embassy.de/2015/04/'> April 2015 </option>
+	<option value='https://philippine-embassy.de/2015/03/'> March 2015 </option>
+	<option value='https://philippine-embassy.de/2015/02/'> February 2015 </option>
+	<option value='https://philippine-embassy.de/2014/12/'> December 2014 </option>
+	<option value='https://philippine-embassy.de/2014/11/'> November 2014 </option>
+	<option value='https://philippine-embassy.de/2014/10/'> October 2014 </option>
+	<option value='https://philippine-embassy.de/2014/09/'> September 2014 </option>
+	<option value='https://philippine-embassy.de/2014/07/'> July 2014 </option>
+	<option value='https://philippine-embassy.de/2014/06/'> June 2014 </option>
+	<option value='https://philippine-embassy.de/2014/05/'> May 2014 </option>
+	<option value='https://philippine-embassy.de/2014/04/'> April 2014 </option>
+	<option value='https://philippine-embassy.de/2014/03/'> March 2014 </option>
+	<option value='https://philippine-embassy.de/2014/02/'> February 2014 </option>
+	<option value='https://philippine-embassy.de/2014/01/'> January 2014 </option>
+	<option value='https://philippine-embassy.de/2013/11/'> November 2013 </option>
+	<option value='https://philippine-embassy.de/2013/10/'> October 2013 </option>
+	<option value='https://philippine-embassy.de/2013/09/'> September 2013 </option>
+	<option value='https://philippine-embassy.de/2013/08/'> August 2013 </option>
+	<option value='https://philippine-embassy.de/2013/07/'> July 2013 </option>
+	<option value='https://philippine-embassy.de/2013/06/'> June 2013 </option>
+	<option value='https://philippine-embassy.de/2013/05/'> May 2013 </option>
+	<option value='https://philippine-embassy.de/2013/04/'> April 2013 </option>
+	<option value='https://philippine-embassy.de/2013/03/'> March 2013 </option>
+	<option value='https://philippine-embassy.de/2013/02/'> February 2013 </option>
+	<option value='https://philippine-embassy.de/2012/12/'> December 2012 </option>
+	<option value='https://philippine-embassy.de/2012/11/'> November 2012 </option>
+	<option value='https://philippine-embassy.de/2012/10/'> October 2012 </option>
+	<option value='https://philippine-embassy.de/2012/09/'> September 2012 </option>
+	<option value='https://philippine-embassy.de/2012/07/'> July 2012 </option>
+	<option value='https://philippine-embassy.de/2012/06/'> June 2012 </option>
+
+		</select>
+		</div></section>
+</aside></div></div></div><div class="footer-widgets"><div class="wrap"><div class="footer-widgets-1 widget-area"><section id="simple-social-icons-1" class="widget simple-social-icons"><div class="widget-wrap"><h4 class="widget-title widgettitle">CONNECT WITH US</h4>
+<ul class="aligncenter"><li class="social-facebook"><a href="https://www.facebook.com/PHinGermany" target="_blank">&#xe606;</a></li><li class="social-instagram"><a href="https://www.instagram.com/phingermany/" target="_blank">&#xe600;</a></li><li class="social-linkedin"><a href="https://www.linkedin.com/company/philippine-embassy-in-germany/" target="_blank">&#xe603;</a></li><li class="social-youtube"><a href="https://www.youtube.com/channel/UCJi1AYXR9Uqv5HXeJZgFNVg" target="_blank">&#xe60f;</a></li></ul></div></section>
+<section id="text-1" class="widget widget_text"><div class="widget-wrap"><h4 class="widget-title widgettitle">CONTACT US</h4>
+			<div class="textwidget"><p>Luisenstrasse 16, 10117 Berlin<br />
+Phone: +49 (0) 30 864 95 00<br />
+info@philippine-embassy.de<br />(<em><strong>General Inquiries only</strong>)<br />For Consular-related Queries please send directly to the respective email addresses below</em>)</p>
+<p><strong>Assistance to Nationals (ATN) / Emergency Hotline:</strong> +49 (0) 173 421 7750<br />
+(Please help us keep the line free for those with real emergencies. Do not call this number for regular inquiries.)</p>
+<p><strong>Consular Hotline: </strong>+49 (0) 173 521 5703 (For queries on Consular Services)</p>
+<p>Email Addresses:</p>
+<p><strong>Passport</strong><br />
+(<em>passport@philippine-embassy.de</em>);</p>
+<p><strong>Authentication, Notarial, and Legalization</strong></br>(<em>authentication@philippine-embassy.de</em>);</p>
+<p><strong>Visa</strong><br /><em>(visa@philippine-embassy.de);</em></p>
+<p><strong>Civil Registry</strong><br /><em>(civilregistry@philippine-embassy.de);</em></p>
+<p><strong>Citizenship</strong><br /><em>(</em>Renunciation; Re-acquisition/Retention) <em>(citizenship@philippine-embassy.de);</em></p>
+<p>Other Consular queries<br /><em>(consular@philippine-embassy.de)</em></p>
+<p><strong>Opening Hours</strong><strong><br />
+</strong>Consular Section<br />
+Mon &#8211; Fri &#8211; Fri 09:00H &#8211; 16:00H<br />
+(<strong><a href="https://philippine-embassy.de/holidays/">Except on Philippine and German holidays</a></strong>)</p>
+<p>&nbsp;</p>
+</div>
+		</div></section>
+</div><div class="footer-widgets-2 widget-area"><section id="text-4" class="widget widget_text"><div class="widget-wrap"><h4 class="widget-title widgettitle">Philippine Migrant Workers Office (MWO)</h4>
+			<div class="textwidget"><p class="selectable-text copyable-text"><strong><span class="selectable-text copyable-text">For OEC and Verification of Employment Contracts of Balik-Manggagawa in Germany, Belgium, Luxembourg, The Netherlands, and Russia: </span></strong></p>
+<p><strong>Mobile:</strong> +49 17681317465 (WhatsApp);<br />
+<strong>email:</strong> mwo.germanyoec@gmail.com</p>
+<p><b>For accreditation of Agency and Direct Hires in <strong><span class="selectable-text copyable-text">Germany, Belgium, Luxembourg, The Netherlands, and Russia:</span></strong></b></p>
+<p><strong>Mobile:</strong> +49 15229021623 (WhatsApp/Viber)<br />
+<strong>email:</strong> germany@mwoberlin.com</p>
+<p class="selectable-text copyable-text"><strong><span class="selectable-text copyable-text">For OWWA membership, welfare, and labor case assistance: </span></strong></p>
+<p><strong>Mobile:</strong> +49 152 2823 8085 (WhatsApp)<br />
+<strong>email:</strong> owwamemb@gmail.com; mwo_berlin@dmw.gov.ph</p>
+</div>
+		</div></section>
+</div><div class="footer-widgets-3 widget-area">		<section id="recent-posts-3" class="widget widget_recent_entries"><div class="widget-wrap">		<h4 class="widget-title widgettitle">Recent Stories</h4>
+		<ul>
+											<li>
+					<a href="https://philippine-embassy.de/2026/11/05/asean-germany-biodiversity-cooperation-spotlighted-in-forum-in-berlin-ambassador-almojuela-highlights-philippines-leadership/">ASEAN-Germany Biodiversity Cooperation Spotlighted in Forum in Berlin: Ambassador Almojuela highlights Philippines’ leadership</a>
+									</li>
+											<li>
+					<a href="https://philippine-embassy.de/2026/11/03/berlin-science-and-culture-festival-2026-philippine-embassy-convenes-asean-scientists-for-biodiversity-conservation/">Berlin Science and Culture Festival 2026: Philippine Embassy convenes ASEAN Scientists for biodiversity conservation</a>
+									</li>
+											<li>
+					<a href="https://philippine-embassy.de/2026/10/30/pulitzer-prize-winner-susie-ibarra-brings-philippine-musical-heritage-and-biodiversity-to-berlin-stage-in-european-premiere-of-sky-islands/">Pulitzer Prize winner Susie Ibarra brings Philippine musical heritage and biodiversity to Berlin stage in European premiere of Sky Islands</a>
+									</li>
+											<li>
+					<a href="https://philippine-embassy.de/2026/10/20/berlin-concert-of-university-of-santo-tomas-singers-marks-72-years-of-philippines-germany-relations/">Berlin Concert of University of Santo Tomas Singers marks 72 years of Philippines-Germany Relations</a>
+									</li>
+											<li>
+					<a href="https://philippine-embassy.de/2026/10/18/dialogue-in-bonn-talks-about-evolving-profile-of-filipino-diaspora-in-germany/">Dialogue in Bonn talks about evolving profile of Filipino Diaspora in Germany</a>
+									</li>
+					</ul>
+		</div></section>
+</div></div></div><footer class="site-footer" itemscope itemtype="http://schema.org/WPFooter"><div class="wrap">Copyright &#x000A9;&nbsp;2026 </div></footer></div>    <script>jQuery(document).ready(function($) { $('#flags a, a.single-language').each(function() { $(this).attr('data-lang', $(this).attr('title')); }); $("a.flag").on("click",function(){function l(){doGoogleLanguageTranslator(default_lang+"|"+default_lang); }function n(){doGoogleLanguageTranslator(default_lang+"|"+lang_prefix); } lang_text=$(this).attr('data-lang'),default_lang="en",lang_prefix=$(this).attr("class").split(" ")[2],$(".tool-container").hide(),lang_prefix==default_lang?l():n()}),0==$("body > #google_language_translator").length&&$("#glt-footer").html("<div id='google_language_translator'></div>")});</script>
+
+    <div id='glt-footer'></div><script type='text/javascript'>function GoogleLanguageTranslatorInit() { new google.translate.TranslateElement({pageLanguage: 'en', layout: google.translate.TranslateElement.InlineLayout.HORIZONTAL, autoDisplay: false}, 'google_language_translator');}</script><script type='text/javascript' src='//translate.google.com/translate_a/element.js?cb=GoogleLanguageTranslatorInit'></script><script type='text/javascript' src='https://philippine-embassy.de/wp-includes/js/jquery/ui/core.min.js?ver=1.11.4'></script>
+<script type='text/javascript' src='https://philippine-embassy.de/wp-includes/js/jquery/ui/datepicker.min.js?ver=1.11.4'></script>
+<script type='text/javascript'>
+jQuery(document).ready(function(jQuery){jQuery.datepicker.setDefaults({"closeText":"Close","currentText":"Today","monthNames":["January","February","March","April","May","June","July","August","September","October","November","December"],"monthNamesShort":["Jan","Feb","Mar","Apr","May","Jun","Jul","Aug","Sep","Oct","Nov","Dec"],"nextText":"Next","prevText":"Previous","dayNames":["Sunday","Monday","Tuesday","Wednesday","Thursday","Friday","Saturday"],"dayNamesShort":["Sun","Mon","Tue","Wed","Thu","Fri","Sat"],"dayNamesMin":["S","M","T","W","T","F","S"],"dateFormat":"MM d, yy","firstDay":1,"isRTL":false});});
+</script>
+<script type='text/javascript' src='https://philippine-embassy.de/wp-content/plugins/simple-share-buttons-adder/js/ssba.min.js?ver=4.9.3'></script>
+<script type='text/javascript' src='https://philippine-embassy.de/wp-content/plugins/dynamic-to-top/js/libs/jquery.easing.js?ver=1.3'></script>
+<script type='text/javascript'>
+/* <![CDATA[ */
+var mv_dynamic_to_top = {"text":"To Top","version":"0","min":"300","speed":"1100","easing":"easeInExpo","margin":"20"};
+/* ]]> */
+</script>
+<script type='text/javascript' src='https://philippine-embassy.de/wp-content/plugins/dynamic-to-top/js/dynamic.to.top.min.js?ver=3.4.2'></script>
+<script type='text/javascript' src='https://philippine-embassy.de/wp-includes/js/wp-embed.min.js?ver=4.9.3'></script>
+</body></html>

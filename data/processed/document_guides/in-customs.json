@@ -1,0 +1,131 @@
+{
+  "version": "1.0.0",
+  "model": "deepseek/deepseek-v4-flash",
+  "source_id": "in-customs",
+  "source_sha256": "941f326c354d89786d7b2e313f356df79cf833e613b68e0a462d7c7897bfdcea",
+  "chunks_sha256": "01494dcde69ced6e5c0a112c5d4113c5d280f032c649933656e071b65649f5f9",
+  "summary": "Tài liệu là cẩm nang hải quan dành cho hành khách quốc tế đến Ấn Độ năm 2026, do CBIC ban hành. Nó bao quát các quy định về hành lý, miễn thuế, trang sức, ngoại tệ, thú cưng và chuyển cư. Tài liệu hướng dẫn khai báo điện tử qua hệ thống ATITHI và phân biệt rõ luồng Xanh và Đỏ. Cần lưu ý rằng cẩm nang này chỉ mang tính tham khảo, không có giá trị pháp lý thay thế các thông báo chính thức trên Công báo.",
+  "outline": [
+    {
+      "section_id": "in-customs-s001",
+      "title": "Giới thiệu và phạm vi áp dụng",
+      "anchor": "This \"Guide for International Travellers,\" updated as of February",
+      "page_start": 3,
+      "page_end": 3,
+      "chunk_start": 1,
+      "chunk_end": 1,
+      "first_chunk_id": "in-customs-p03-c001-cf59cebc",
+      "last_chunk_id": "in-customs-p03-c001-cf59cebc"
+    },
+    {
+      "section_id": "in-customs-s002",
+      "title": "Tổng quan về khung hành lý",
+      "anchor": "Welcome to India. The Indian Customs under the",
+      "page_start": 5,
+      "page_end": 6,
+      "chunk_start": 2,
+      "chunk_end": 3,
+      "first_chunk_id": "in-customs-p05-c002-266df0c5",
+      "last_chunk_id": "in-customs-p06-c003-e321e3bf"
+    },
+    {
+      "section_id": "in-customs-s003",
+      "title": "Hướng dẫn trước khi đến: Luồng Hải quan và Miễn thuế",
+      "anchor": "What You Must Know Before Arrival",
+      "page_start": 7,
+      "page_end": 7,
+      "chunk_start": 4,
+      "chunk_end": 5,
+      "first_chunk_id": "in-customs-p07-c004-facd76d6",
+      "last_chunk_id": "in-customs-p07-c005-9aa601a0"
+    },
+    {
+      "section_id": "in-customs-s004",
+      "title": "Chi tiết khung hành lý: Miễn thuế, Trang sức, Chuyển cư",
+      "anchor": "Baggage Framework at a Glance",
+      "page_start": 8,
+      "page_end": 11,
+      "chunk_start": 6,
+      "chunk_end": 10,
+      "first_chunk_id": "in-customs-p08-c006-e1ea775e",
+      "last_chunk_id": "in-customs-p11-c010-de886a9b"
+    },
+    {
+      "section_id": "in-customs-s005",
+      "title": "Câu hỏi thường gặp (FAQ) về hành lý và miễn thuế",
+      "anchor": "Frequently Asked Questions (FAQs)",
+      "page_start": 12,
+      "page_end": 31,
+      "chunk_start": 11,
+      "chunk_end": 30,
+      "first_chunk_id": "in-customs-p12-c011-c7f1f313",
+      "last_chunk_id": "in-customs-p31-c030-42b4063e"
+    },
+    {
+      "section_id": "in-customs-s006",
+      "title": "Quy định về ngoại tệ và tiền Ấn Độ",
+      "anchor": "When foreign exchange in the form of currency",
+      "page_start": 32,
+      "page_end": 32,
+      "chunk_start": 31,
+      "chunk_end": 31,
+      "first_chunk_id": "in-customs-p32-c031-315ecb72",
+      "last_chunk_id": "in-customs-p32-c031-315ecb72"
+    },
+    {
+      "section_id": "in-customs-s007",
+      "title": "Quy định nhập khẩu thú cưng",
+      "anchor": "What are the requirements for bringing a pet",
+      "page_start": 33,
+      "page_end": 33,
+      "chunk_start": 32,
+      "chunk_end": 32,
+      "first_chunk_id": "in-customs-p33-c032-11ee5d72",
+      "last_chunk_id": "in-customs-p33-c032-11ee5d72"
+    },
+    {
+      "section_id": "in-customs-s008",
+      "title": "Hàng hóa bị cấm và chế tài xử phạt",
+      "anchor": "What articles are strictly prohibited for import",
+      "page_start": 34,
+      "page_end": 36,
+      "chunk_start": 33,
+      "chunk_end": 35,
+      "first_chunk_id": "in-customs-p34-c033-314fbc74",
+      "last_chunk_id": "in-customs-p36-c035-2c79154e"
+    },
+    {
+      "section_id": "in-customs-s009",
+      "title": "Khiếu nại và thông tin liên hệ Hải quan",
+      "anchor": "GRIEVANCE REDRESSAL",
+      "page_start": 37,
+      "page_end": 40,
+      "chunk_start": 36,
+      "chunk_end": 47,
+      "first_chunk_id": "in-customs-p37-c036-09fb49fd",
+      "last_chunk_id": "in-customs-p40-c047-14892741"
+    },
+    {
+      "section_id": "in-customs-s010",
+      "title": "Nền tảng ATITHI và khai báo điện tử",
+      "anchor": "ATITHI 2.0 is India’s upgraded, unified passenger‑facilitation",
+      "page_start": 41,
+      "page_end": 45,
+      "chunk_start": 48,
+      "chunk_end": 52,
+      "first_chunk_id": "in-customs-p41-c048-1614e701",
+      "last_chunk_id": "in-customs-p45-c052-87f6c6c2"
+    },
+    {
+      "section_id": "in-customs-s011",
+      "title": "Tổng quan các mẫu khai báo CBD",
+      "anchor": "The Customs Baggage (Declaration & Processing) Regulations, 2026",
+      "page_start": 46,
+      "page_end": 65,
+      "chunk_start": 53,
+      "chunk_end": 76,
+      "first_chunk_id": "in-customs-p46-c053-1d372526",
+      "last_chunk_id": "in-customs-p65-c076-7776b121"
+    }
+  ]
+}

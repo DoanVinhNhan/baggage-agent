@@ -1,0 +1,164 @@
+{
+  "version": "1.0.0",
+  "model": "deepseek/deepseek-v4-flash",
+  "source_id": "vj-med",
+  "source_sha256": "66d5f1ec399f31be84c619d975b186180a86b3aedaa5355b3ea97bc962afbd75",
+  "chunks_sha256": "5a05239538bd3c4c77f84c02aca053a74e7ba353469a436c8096894de538b439",
+  "summary": "Tài liệu quy định về các dịch vụ hỗ trợ đặc biệt của Vietjet Air dành cho hành khách cần xe lăn, khiếm thị, khiếm thính, phụ nữ có thai, trẻ em, người cao tuổi và các trường hợp cần xác nhận sức khỏe. Nội dung bao gồm điều kiện chấp nhận vận chuyển, yêu cầu đặt dịch vụ trước 24 giờ và các giới hạn về số lượng. Tài liệu không cung cấp dịch vụ nôi, cáng hay bình oxy trên máy bay. Các mục về thú cưng và hỗ trợ hành trình chỉ dẫn liên kết đến trang chi tiết riêng.",
+  "outline": [
+    {
+      "section_id": "vj-med-s001",
+      "title": "1. Dịch vụ cho khách cần hỗ trợ xe lăn / 1a. Phân loại khách cần hỗ trợ xe lăn",
+      "anchor": "Dịch vụ cho khách cần hỗ trợ xe lăn",
+      "page_start": 1,
+      "page_end": 1,
+      "chunk_start": 0,
+      "chunk_end": 0,
+      "first_chunk_id": "vj-med-p01-c000-fbf63839",
+      "last_chunk_id": "vj-med-p01-c000-fbf63839"
+    },
+    {
+      "section_id": "vj-med-s002",
+      "title": "1b. Điều kiện chấp nhận vận chuyển xe lăn",
+      "anchor": "Khách cần phải đặt dịch vụ xe lăn trước 24 tiếng",
+      "page_start": 1,
+      "page_end": 1,
+      "chunk_start": 1,
+      "chunk_end": 1,
+      "first_chunk_id": "vj-med-p01-c001-e141f6ea",
+      "last_chunk_id": "vj-med-p01-c001-e141f6ea"
+    },
+    {
+      "section_id": "vj-med-s003",
+      "title": "2. Dịch vụ cho khách khiếm thị (BLND) / 2b. Điều kiện chấp nhận vận chuyển khiếm thị",
+      "anchor": "Là dịch vụ trợ giúp cho hành khách mất khả năng cảm nhận thị giác",
+      "page_start": 1,
+      "page_end": 1,
+      "chunk_start": 2,
+      "chunk_end": 2,
+      "first_chunk_id": "vj-med-p01-c002-52ecfd3c",
+      "last_chunk_id": "vj-med-p01-c002-52ecfd3c"
+    },
+    {
+      "section_id": "vj-med-s004",
+      "title": "3. Dịch vụ cho khách khiếm thính (DEAF) / 4. Khách mua thêm ghế (EXST)",
+      "anchor": "Khách khiếm thính có người đi cùng",
+      "page_start": 1,
+      "page_end": 1,
+      "chunk_start": 3,
+      "chunk_end": 3,
+      "first_chunk_id": "vj-med-p01-c003-d6b1b455",
+      "last_chunk_id": "vj-med-p01-c003-d6b1b455"
+    },
+    {
+      "section_id": "vj-med-s005",
+      "title": "5. Khách là phụ nữ có thai (PREG) / 5a. Phụ nữ có thai đến đủ 27 tuần / 5b. Phụ nữ có thai trên 27 tuần đến 32 tuần / 5c. Phụ nữ có thai trên 32 tuần",
+      "anchor": "Hành khách đang trong quá trình thai kỳ có nhu cầu đi lại",
+      "page_start": 1,
+      "page_end": 1,
+      "chunk_start": 4,
+      "chunk_end": 4,
+      "first_chunk_id": "vj-med-p01-c004-72ec07ab",
+      "last_chunk_id": "vj-med-p01-c004-72ec07ab"
+    },
+    {
+      "section_id": "vj-med-s006",
+      "title": "5d. Tình trạng sức khỏe không bình thường / 6. Khách phải xác nhận sức khỏe trước chuyến bay",
+      "anchor": "Đối với tình trạng sức khỏe của khách không bình thường",
+      "page_start": 1,
+      "page_end": 1,
+      "chunk_start": 5,
+      "chunk_end": 5,
+      "first_chunk_id": "vj-med-p01-c005-d2cf212d",
+      "last_chunk_id": "vj-med-p01-c005-d2cf212d"
+    },
+    {
+      "section_id": "vj-med-s007",
+      "title": "6a. Dấu hiệu cần xác nhận sức khỏe",
+      "anchor": "Những hành khách bị giảm hoặc mất khả năng tự phục vụ",
+      "page_start": 1,
+      "page_end": 1,
+      "chunk_start": 6,
+      "chunk_end": 6,
+      "first_chunk_id": "vj-med-p01-c006-f3756d3e",
+      "last_chunk_id": "vj-med-p01-c006-f3756d3e"
+    },
+    {
+      "section_id": "vj-med-s008",
+      "title": "6b. Điều kiện chấp nhận vận chuyển - người đi cùng",
+      "anchor": "Khách có khả năng tự đi lại, tự phục vụ bản thân",
+      "page_start": 1,
+      "page_end": 1,
+      "chunk_start": 7,
+      "chunk_end": 7,
+      "first_chunk_id": "vj-med-p01-c007-515bfe0e",
+      "last_chunk_id": "vj-med-p01-c007-515bfe0e"
+    },
+    {
+      "section_id": "vj-med-s009",
+      "title": "6b. Điều kiện về xác nhận sức khỏe",
+      "anchor": "Giấy phải được xác nhận từ các cơ sở y tế",
+      "page_start": 1,
+      "page_end": 1,
+      "chunk_start": 8,
+      "chunk_end": 8,
+      "first_chunk_id": "vj-med-p01-c008-add7f312",
+      "last_chunk_id": "vj-med-p01-c008-add7f312"
+    },
+    {
+      "section_id": "vj-med-s010",
+      "title": "7. Khách là trẻ sơ sinh (INF)",
+      "anchor": "Là hành khách từ 14 ngày tuổi đến dưới 02 tuổi",
+      "page_start": 1,
+      "page_end": 1,
+      "chunk_start": 9,
+      "chunk_end": 9,
+      "first_chunk_id": "vj-med-p01-c009-693db507",
+      "last_chunk_id": "vj-med-p01-c009-693db507"
+    },
+    {
+      "section_id": "vj-med-s011",
+      "title": "7b. Trẻ em (CHD)",
+      "anchor": "Là hành khách từ 02 tuổi trở lên đến dưới 12 tuổi",
+      "page_start": 1,
+      "page_end": 1,
+      "chunk_start": 10,
+      "chunk_end": 10,
+      "first_chunk_id": "vj-med-p01-c010-973264f5",
+      "last_chunk_id": "vj-med-p01-c010-973264f5"
+    },
+    {
+      "section_id": "vj-med-s012",
+      "title": "7c. Trẻ em đi một mình (UM)",
+      "anchor": "Là hành khách từ 06 đến dưới 12 tuổi không có người đi cùng",
+      "page_start": 1,
+      "page_end": 1,
+      "chunk_start": 11,
+      "chunk_end": 11,
+      "first_chunk_id": "vj-med-p01-c011-a39907b4",
+      "last_chunk_id": "vj-med-p01-c011-a39907b4"
+    },
+    {
+      "section_id": "vj-med-s013",
+      "title": "7d. Trẻ vị thành niên đi một mình (YPTA) / 8. Các trường hợp không cung cấp dịch vụ",
+      "anchor": "Là hành khách từ 12 đến dưới 14 tuổi không có người đi cùng",
+      "page_start": 1,
+      "page_end": 1,
+      "chunk_start": 12,
+      "chunk_end": 12,
+      "first_chunk_id": "vj-med-p01-c012-c979634c",
+      "last_chunk_id": "vj-med-p01-c012-c979634c"
+    },
+    {
+      "section_id": "vj-med-s014",
+      "title": "9. Khách là người cao tuổi / 10. Dịch vụ vận chuyển thú cưng - SKY PET / 11. Dịch vụ hỗ trợ suốt hành trình bay - SKY MATE",
+      "anchor": "Là hành khách từ 60 tuổi trở lên có nhu cầu đi lại",
+      "page_start": 1,
+      "page_end": 1,
+      "chunk_start": 13,
+      "chunk_end": 14,
+      "first_chunk_id": "vj-med-p01-c013-5c6bc367",
+      "last_chunk_id": "vj-med-p01-c014-ef3b3914"
+    }
+  ]
+}

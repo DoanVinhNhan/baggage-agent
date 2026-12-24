@@ -1,0 +1,118 @@
+{
+  "version": "1.0.0",
+  "model": "deepseek/deepseek-v4-flash",
+  "source_id": "tr-baggage",
+  "source_sha256": "0ec4d1c202e449eeec842188e1ae5b6f53b976300bbfd857493d7e3d5e045848",
+  "chunks_sha256": "1f6edc12d58a71ca212311b5437f4b0721335d16ec966cb7ea181ef5e8e28bd9",
+  "summary": "Tài liệu hướng dẫn về quy định hải quan cho hành khách nhập cảnh Thổ Nhĩ Kỳ, bao gồm miễn thuế hành lý xách tay, đồ dùng cá nhân, quà tặng, thuốc lá, rượu, và các ngoại lệ như điện thoại di động, vũ khí, thực phẩm. Phạm vi áp dụng cho hành khách trên 15 tuổi với hạn mức 430 EUR (150 EUR cho dưới 15 tuổi) và thuế suất 30% hoặc 60% nếu vượt quá. Cần tra cứu các điều kiện chi tiết tại Phụ lục 9 và các điều khoản về thời hạn, kiểm tra thú cưng. Giới hạn quan trọng: không áp dụng cho tài xế phương tiện vận tải và hàng hóa thương mại.",
+  "outline": [
+    {
+      "section_id": "tr-baggage-s001",
+      "title": "Đối tượng hành khách và hành lý đi cùng",
+      "anchor": "## Passenger Transactions",
+      "page_start": 1,
+      "page_end": 1,
+      "line_start": 17,
+      "chunk_start": 1,
+      "chunk_end": 2,
+      "first_chunk_id": "tr-baggage-p01-c001-e4f62a5c",
+      "last_chunk_id": "tr-baggage-p01-c002-a07e8b47"
+    },
+    {
+      "section_id": "tr-baggage-s002",
+      "title": "Miễn thuế đồ dùng cá nhân, quà tặng và hành lý đi cùng",
+      "anchor": "**Question: What is Personal Belongings Exemption?**",
+      "page_start": 1,
+      "page_end": 1,
+      "line_start": 47,
+      "chunk_start": 3,
+      "chunk_end": 4,
+      "first_chunk_id": "tr-baggage-p01-c003-1a0d41cc",
+      "last_chunk_id": "tr-baggage-p01-c004-aad75a06"
+    },
+    {
+      "section_id": "tr-baggage-s003",
+      "title": "Miễn thuế thuốc lá và rượu",
+      "anchor": "**Question: How exemption is applied to accompanied tobacco and tobacco products and alcoholic products?**",
+      "page_start": 1,
+      "page_end": 1,
+      "line_start": 63,
+      "chunk_start": 5,
+      "chunk_end": 5,
+      "first_chunk_id": "tr-baggage-p01-c005-e32f92dd",
+      "last_chunk_id": "tr-baggage-p01-c005-e32f92dd"
+    },
+    {
+      "section_id": "tr-baggage-s004",
+      "title": "Thuế khi vượt hạn mức",
+      "anchor": "**Question: How the items are taxed in case of exceeding exemption limits?**",
+      "page_start": 1,
+      "page_end": 1,
+      "line_start": 73,
+      "chunk_start": 6,
+      "chunk_end": 6,
+      "first_chunk_id": "tr-baggage-p01-c006-00b39697",
+      "last_chunk_id": "tr-baggage-p01-c006-00b39697"
+    },
+    {
+      "section_id": "tr-baggage-s005",
+      "title": "Điều kiện hàng hóa nhập khẩu có thuế",
+      "anchor": "**Question: What are the conditions regarding items that will be put into free circulation via accompanied baggage or mail or rapid courier with taxes paid?**",
+      "page_start": 1,
+      "page_end": 1,
+      "line_start": 79,
+      "chunk_start": 7,
+      "chunk_end": 7,
+      "first_chunk_id": "tr-baggage-p01-c007-8034d10c",
+      "last_chunk_id": "tr-baggage-p01-c007-8034d10c"
+    },
+    {
+      "section_id": "tr-baggage-s006",
+      "title": "Gia hạn thời gian",
+      "anchor": "**Question: Is it possible to apply time extension in case the time periods granted for passenger transactions in Articles 58 and 58 of Council of Ministers Resolution Number 2009/15481 are",
+      "page_start": 1,
+      "page_end": 1,
+      "line_start": 91,
+      "chunk_start": 8,
+      "chunk_end": 8,
+      "first_chunk_id": "tr-baggage-p01-c008-7e2aad59",
+      "last_chunk_id": "tr-baggage-p01-c008-7e2aad59"
+    },
+    {
+      "section_id": "tr-baggage-s007",
+      "title": "Ngoại lệ đối với điện thoại, vũ khí, sản phẩm động vật, thực phẩm và thuốc",
+      "anchor": "**Question: What are the exceptions for items that passengers entering to Turkey may bring in accompanied baggage?**",
+      "page_start": 1,
+      "page_end": 1,
+      "line_start": 95,
+      "chunk_start": 9,
+      "chunk_end": 11,
+      "first_chunk_id": "tr-baggage-p01-c009-6eb5ba5f",
+      "last_chunk_id": "tr-baggage-p01-c011-0921596f"
+    },
+    {
+      "section_id": "tr-baggage-s008",
+      "title": "Phí nhãn thiết bị điện tử",
+      "anchor": "**Question: What are label fees to be charged to electronic devices in accompanied baggage?**",
+      "page_start": 1,
+      "page_end": 1,
+      "line_start": 109,
+      "chunk_start": 12,
+      "chunk_end": 12,
+      "first_chunk_id": "tr-baggage-p01-c012-8b9abbe7",
+      "last_chunk_id": "tr-baggage-p01-c012-8b9abbe7"
+    },
+    {
+      "section_id": "tr-baggage-s009",
+      "title": "Yêu cầu nhập cảnh thú cưng / Phụ lục 9: Danh sách đồ dùng cá nhân",
+      "anchor": "**Question: What are entry requirements for household pets?**",
+      "page_start": 1,
+      "page_end": 1,
+      "line_start": 113,
+      "chunk_start": 13,
+      "chunk_end": 16,
+      "first_chunk_id": "tr-baggage-p01-c013-bbc3a7ca",
+      "last_chunk_id": "tr-baggage-p01-c016-409a9d9e"
+    }
+  ]
+}

@@ -1,0 +1,98 @@
+{
+  "version": "1.0.0",
+  "model": "deepseek/deepseek-v4-flash",
+  "source_id": "mn-law",
+  "source_sha256": "72ddda4f0aab31379f1ae69634a2f0835fce922e62d698a3cb871c15ed51947c",
+  "chunks_sha256": "903fb787b9783e5689ea54ba77d11eddbf99f343daddc5499085957d4f27d1f0",
+  "summary": "Tài liệu quy định quy trình hải quan đối với đồ dùng cá nhân của hành khách tại Mông Cổ, bao gồm định nghĩa, danh mục miễn thuế, hàng hóa không được coi là đồ dùng cá nhân, quy định về ngoại tệ, thuốc men và phương tiện cá nhân. Tài liệu cũng hướng dẫn thủ tục khai báo hải quan, kiểm tra qua cổng đỏ và xanh, cùng các biện pháp xử lý vi phạm. Các điều khoản cụ thể về số lượng, hạn mức và miễn trừ được nêu chi tiết trong từng phần.",
+  "outline": [
+    {
+      "section_id": "mn-law-s001",
+      "title": "1. Nguyên tắc chung",
+      "anchor": "Зорчигчийн хувийн хэрэглээний эд зүйлийг гаалийн хилээр нэвтрүүлэх",
+      "page_start": 1,
+      "page_end": 1,
+      "chunk_start": 1,
+      "chunk_end": 1,
+      "first_chunk_id": "mn-law-p01-c001-e4193dfe",
+      "last_chunk_id": "mn-law-p01-c001-e4193dfe"
+    },
+    {
+      "section_id": "mn-law-s002",
+      "title": "2. Đồ dùng cá nhân được mang qua biên giới",
+      "anchor": "Зорчигчийн хувийн хэрэглээний эд зүйлд аяллын үеэр зорчигчийн хэрэглээнд шаардагдах эд зүйл",
+      "page_start": 1,
+      "page_end": 1,
+      "chunk_start": 2,
+      "chunk_end": 2,
+      "first_chunk_id": "mn-law-p01-c002-8dced8bc",
+      "last_chunk_id": "mn-law-p01-c002-8dced8bc"
+    },
+    {
+      "section_id": "mn-law-s003",
+      "title": "3. Hàng hóa không thuộc đồ dùng cá nhân",
+      "anchor": "Дараах бараа зорчигчийн хувийн хэрэглээний эд зүйлд хамаарахгүй",
+      "page_start": 1,
+      "page_end": 1,
+      "chunk_start": 3,
+      "chunk_end": 4,
+      "first_chunk_id": "mn-law-p01-c003-b8447a76",
+      "last_chunk_id": "mn-law-p01-c004-8f6b10f7"
+    },
+    {
+      "section_id": "mn-law-s004",
+      "title": "4. Miễn thuế và hạn mức",
+      "anchor": "Зорчигч нь энэ журмын 2.1-д заасан бараанаас гадна дараах тоо хэмжээ бүхий эд зүйлийг",
+      "page_start": 1,
+      "page_end": 1,
+      "chunk_start": 5,
+      "chunk_end": 6,
+      "first_chunk_id": "mn-law-p01-c005-38af2793",
+      "last_chunk_id": "mn-law-p01-c006-b2169385"
+    },
+    {
+      "section_id": "mn-law-s005",
+      "title": "5. Quy định về ngoại tệ",
+      "anchor": "Монгол Улсын болон гадаадын иргэн, харъяалалгүй хүн биедээ авч яваа валютыг",
+      "page_start": 1,
+      "page_end": 1,
+      "chunk_start": 7,
+      "chunk_end": 7,
+      "first_chunk_id": "mn-law-p01-c007-ea637f37",
+      "last_chunk_id": "mn-law-p01-c007-ea637f37"
+    },
+    {
+      "section_id": "mn-law-s006",
+      "title": "6. Thuốc cá nhân / 7. Phương tiện cá nhân",
+      "anchor": "Зорчигчийн хувийн хэрэглээний эмийг улсын хилээр нэвтрүүлэх",
+      "page_start": 1,
+      "page_end": 1,
+      "chunk_start": 8,
+      "chunk_end": 9,
+      "first_chunk_id": "mn-law-p01-c008-076605ea",
+      "last_chunk_id": "mn-law-p01-c009-2fec36bb"
+    },
+    {
+      "section_id": "mn-law-s007",
+      "title": "8. Thủ tục hải quan",
+      "anchor": "Тусгай журам тогтоогоогүй бол зорчигчийн биедээ авч яваа хувийн хэрэглээний эд зүйл",
+      "page_start": 1,
+      "page_end": 1,
+      "chunk_start": 10,
+      "chunk_end": 11,
+      "first_chunk_id": "mn-law-p01-c010-16b34243",
+      "last_chunk_id": "mn-law-p01-c011-f73901f9"
+    },
+    {
+      "section_id": "mn-law-s008",
+      "title": "9. Kiểm tra hải quan",
+      "anchor": "Олон улсын нисэх онгоцны буудал болон хос гарцын систем нэвтрүүлсэн хилийн боомтод",
+      "page_start": 1,
+      "page_end": 1,
+      "chunk_start": 12,
+      "chunk_end": 16,
+      "first_chunk_id": "mn-law-p01-c012-bdbf4eda",
+      "last_chunk_id": "mn-law-p01-c016-c1f14ba7"
+    }
+  ]
+}

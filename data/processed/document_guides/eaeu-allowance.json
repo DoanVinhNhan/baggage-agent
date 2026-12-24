@@ -1,0 +1,87 @@
+{
+  "version": "1.0.0",
+  "model": "deepseek/deepseek-v4-flash",
+  "source_id": "eaeu-allowance",
+  "source_sha256": "a81f3b1c68bca6e52fd2bb74aa7fd384f769775cc3496a0717292a5ade9fa0a6",
+  "chunks_sha256": "c58b83546854b29d16fceac4a05321bbde3b3172380de6163fe9ad813cdf4469",
+  "summary": "Tài liệu là Phụ lục 1 của Quyết định 107 (có sửa đổi) của Ủy ban Kinh tế Á Âu, quy định các định mức về giá trị, trọng lượng và số lượng đối với hàng hóa dùng cá nhân được nhập khẩu vào lãnh thổ hải quan Liên minh Kinh tế Á Âu (EAEU) mà không phải nộp thuế hải quan. Tài liệu bao gồm các quy định chi tiết cho từng phương thức vận chuyển (hàng không, đường bộ, chuyển phát nhanh, bưu chính), có phân biệt theo quốc gia thành viên và thời điểm áp dụng. Cần lưu ý các ngoại lệ như rượu, thuốc lá, giải thưởng, thiết bị chuyên nghiệp, và các ghi chú về điều kiện độ tuổi và hàng hóa đã qua sử dụng.",
+  "outline": [
+    {
+      "section_id": "eaeu-allowance-s001",
+      "title": "Định mức cho hàng hóa nhập khẩu bằng đường hàng không",
+      "anchor": "1. Товары для личного пользования (за стоимость не превышает сумму, эквивалентную",
+      "page_start": 1,
+      "page_end": 1,
+      "chunk_start": 0,
+      "chunk_end": 0,
+      "first_chunk_id": "eaeu-allowance-p01-c000-354e8a91",
+      "last_chunk_id": "eaeu-allowance-p01-c000-354e8a91"
+    },
+    {
+      "section_id": "eaeu-allowance-s002",
+      "title": "Định mức cho hàng hóa nhập khẩu bằng đường bộ hoặc đi bộ",
+      "anchor": "для Республики Беларусь, Республики",
+      "page_start": 1,
+      "page_end": 1,
+      "chunk_start": 1,
+      "chunk_end": 1,
+      "first_chunk_id": "eaeu-allowance-p01-c001-f8d16473",
+      "last_chunk_id": "eaeu-allowance-p01-c001-f8d16473"
+    },
+    {
+      "section_id": "eaeu-allowance-s003",
+      "title": "Định mức cho hàng hóa do người vận chuyển giao",
+      "anchor": "3. Товары для личного пользования (за до 1 апреля 2024 г. - стоимость не превышает",
+      "page_start": 1,
+      "page_end": 1,
+      "chunk_start": 2,
+      "chunk_end": 2,
+      "first_chunk_id": "eaeu-allowance-p01-c002-a38fcfc9",
+      "last_chunk_id": "eaeu-allowance-p01-c002-a38fcfc9"
+    },
+    {
+      "section_id": "eaeu-allowance-s004",
+      "title": "Định mức cho hàng hóa gửi qua bưu chính quốc tế / Định mức cho đồ uống có cồn / Giải thưởng (huy chương, cúp) / Thiết bị thể thao và chuyên nghiệp",
+      "anchor": "4. Товары для личного пользования (за стоимость не превышает сумму, эквивалентную",
+      "page_start": 2,
+      "page_end": 2,
+      "chunk_start": 3,
+      "chunk_end": 3,
+      "first_chunk_id": "eaeu-allowance-p02-c003-600a0a0f",
+      "last_chunk_id": "eaeu-allowance-p02-c003-600a0a0f"
+    },
+    {
+      "section_id": "eaeu-allowance-s005",
+      "title": "Quan tài và tro cốt / Tiền mặt và công cụ tiền tệ",
+      "anchor": "8. Гробы с телами (останками) и урны с прахом независимо от стоимости и веса",
+      "page_start": 2,
+      "page_end": 2,
+      "chunk_start": 4,
+      "chunk_end": 4,
+      "first_chunk_id": "eaeu-allowance-p02-c004-111cae67",
+      "last_chunk_id": "eaeu-allowance-p02-c004-111cae67"
+    },
+    {
+      "section_id": "eaeu-allowance-s006",
+      "title": "Ghi chú: Định nghĩa đồ uống có cồn / Ghi chú: Hàng hóa đã qua sử dụng",
+      "anchor": "Примечания: 1. Для целей настоящего документа под алкогольными напитками с концентрацией",
+      "page_start": 3,
+      "page_end": 3,
+      "chunk_start": 5,
+      "chunk_end": 5,
+      "first_chunk_id": "eaeu-allowance-p03-c005-05b0cb09",
+      "last_chunk_id": "eaeu-allowance-p03-c005-05b0cb09"
+    },
+    {
+      "section_id": "eaeu-allowance-s007",
+      "title": "Ghi chú: Điều kiện độ tuổi cho rượu và thuốc lá",
+      "anchor": "3. Нормы ввоза на таможенную территорию Союза алкогольных напитков с концентрацией спирта",
+      "page_start": 3,
+      "page_end": 3,
+      "chunk_start": 6,
+      "chunk_end": 6,
+      "first_chunk_id": "eaeu-allowance-p03-c006-7394a250",
+      "last_chunk_id": "eaeu-allowance-p03-c006-7394a250"
+    }
+  ]
+}

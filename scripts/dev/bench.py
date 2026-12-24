@@ -17,10 +17,19 @@ import httpx
 from inspect_retrieval import DATA, ONTOLOGY, ROOT, backend
 from pydantic_core import to_jsonable_python
 
-from flight_baggage_agent.application.orchestrators.baggage_agent import BaggageAgent
+from flight_baggage_agent.application.orchestrators.baggage_agent import (
+    DEFAULT_MAX_REQUESTS,
+    BaggageAgent,
+)
 from flight_baggage_agent.application.ports.language_model import ModelError
-from flight_baggage_agent.interfaces.cli.agent import agent_provider, build_agent_model, clean_trace
-from flight_baggage_agent.knowledge.retrieval import GeminiQueryEncoder
+from flight_baggage_agent.interfaces.cli.agent import (
+    add_research_options,
+    agent_provider,
+    build_agent_model,
+    clean_trace,
+    research_options,
+)
+from flight_baggage_agent.knowledge.retrieval import GeminiQueryEncoder, OpenRouterEncoder
 
 QUESTIONS = DATA / "eval/domain/independent-baggage-questions-30.txt"
 RUNS = ROOT / "tmp/bench"
@@ -95,7 +104,7 @@ class Trace:
                 self.prompt = event["input"]["question"]
             else:
                 for result in event["input"]:
-                    for key in ("matches", "neighbours"):
+                    for key in ("matches", "neighbours", "passages"):
                         for row in result.get(key, []):
                             if "chunk_id" in row:
                                 self.shown[row["ref"]] = row["chunk_id"]
@@ -136,6 +145,10 @@ class Trace:
                 "chunk_id": h.chunk.chunk_id,
                 "source_id": h.chunk.source_id,
                 "score": h.score,
+                "match_level": h.match_level,
+                "section_id": h.section_id,
+                "section_title": h.section_title,
+                "level_scores": h.level_scores,
                 "bm25_score": h.bm25_score,
                 "vector_score": h.vector_score,
                 "title": h.document.title,
@@ -163,7 +176,8 @@ def run_case(path, question, number, mode, adapter, config):
         model.on_response = trace.generation
         adapter.on_retrieval = trace.retrieval
         # A shared read-only index, but no shared conversation, query cache or counters.
-        encoder = GeminiQueryEncoder(http_post=trace.embed) if mode == "gemini" else None
+        factory = {"gemini": GeminiQueryEncoder, "openrouter": OpenRouterEncoder}.get(mode)
+        encoder = factory(http_post=trace.embed) if factory else None
         adapter.retriever.query_encoder = encoder
         agent = BaggageAgent(
             model,
@@ -172,6 +186,8 @@ def run_case(path, question, number, mode, adapter, config):
             max_requests=config["max_requests"],
             strict=False,
             trace=trace.emit,
+            compact_results=config["compact_results"],
+            document_context=config["document_context"],
         )
         try:
             answer = agent.ask(question)
@@ -206,6 +222,7 @@ def run_case(path, question, number, mode, adapter, config):
         "model": model.model,
         "generation_requests": model.requests_sent,
         "embedding_requests": getattr(encoder, "requests_sent", 0),
+        "embedding_cost_usd": getattr(encoder, "cost", 0.0),
         "tokens": model.total_tokens,
         "token_usage_complete": len(trace.responses) == model.requests_sent
         and all(
@@ -247,6 +264,9 @@ def summarize(folder, attempts, config):
         "changed_questions": sorted({r["case"] for r in rows if r["prompt_changed"]}),
         "failed_or_interrupted": sum(r["status"] != "ok" for r in rows),
         "reported_cost_usd": round(math.fsum(costs), 12) if costs else None,
+        "embedding_cost_usd": round(
+            math.fsum(r.get("embedding_cost_usd", 0.0) for r in attempts), 12
+        ),
         "unknown_token_attempts": sum(not r["token_usage_complete"] for r in attempts),
         "unknown_cost_attempts": sum(not r["cost_complete"] for r in attempts),
         **{
@@ -265,6 +285,7 @@ def summarize(folder, attempts, config):
         "seconds",
         "generation_requests",
         "embedding_requests",
+        "embedding_cost_usd",
         "tokens",
         "token_usage_complete",
         "reported_cost_usd",
@@ -288,7 +309,7 @@ def summarize(folder, attempts, config):
     lines = [
         "# Kiểm thử hành lý",
         progress,
-        f"Chi phí tạo câu trả lời do nhà cung cấp báo · {cost}. Có {totals['unknown_cost_attempts']} lần thử thiếu số liệu. Chưa tính phí embedding.",
+        f"Chi phí tạo câu trả lời do nhà cung cấp báo · {cost}. Có {totals['unknown_cost_attempts']} lần thử thiếu số liệu. Chi phí embedding ghi nhận riêng {totals['embedding_cost_usd']:.8f} USD.",
         "Kết quả là bản thử nghiệm chưa chấm độ chính xác. Thống kê tính cả những lần thử lại.",
     ]
     if totals["changed_questions"]:
@@ -299,7 +320,11 @@ def summarize(folder, attempts, config):
         rel = f"{n:02d}/{mode}/{r['attempt']}"
         if mode == config["backends"][0]:
             lines.append(f"## Câu {n:02d} · {r['question']}")
-        label = "BM25" if mode == "bm25" else "BM25 + Gemini embedding"
+        label = {
+            "bm25": "BM25",
+            "gemini": "BM25 + Gemini embedding",
+            "openrouter": "BM25 + BGE-M3",
+        }[mode]
         lines.append(f"### {label} · {r['model']}")
         if r["prompt_changed"]:
             lines.append(f"Câu gửi cho model · {r['sent_question']}")
@@ -339,6 +364,15 @@ def setup(args):
         DATA / "indexes/bm25_v0.json",
         ONTOLOGY,
     ]
+    files.extend(sorted((DATA / "processed/document_guides").glob("*.json")))
+    files.extend([DATA / "indexes/bm25_document.json", DATA / "indexes/bm25_section.json"])
+    if "openrouter" in modes:
+        files.extend(
+            [
+                DATA / "indexes/embeddings_openrouter.npz",
+                DATA / "indexes/index_manifest_openrouter.json",
+            ]
+        )
     if "gemini" in modes:
         files.extend(
             [DATA / "indexes/embeddings_gemini_v0.npz", DATA / "indexes/index_manifest_gemini.json"]
@@ -347,15 +381,22 @@ def setup(args):
     model = build_agent_model()
     config = {
         "backends": modes,
+        **research_options(args, prior),
         "provider": provider,
         "model": model.model,
         "limit": args.limit if args.limit is not None else prior.get("limit", 30),
         "top_k": args.top_k if args.top_k is not None else prior.get("top_k", 3),
-        "max_requests": args.max_requests
-        if args.max_requests is not None
-        else prior.get("max_requests", 4),
+        "max_requests": (
+            args.max_requests
+            if args.max_requests is not None
+            else prior.get("max_requests", DEFAULT_MAX_REQUESTS)
+        ),
         "strict": False,
-        "embedding_model": GeminiQueryEncoder().model_name if "gemini" in modes else None,
+        "embedding_model": (
+            OpenRouterEncoder.model_name
+            if "openrouter" in modes
+            else GeminiQueryEncoder().model_name if "gemini" in modes else None
+        ),
         "web": False,
         "sha256": {
             str(p.relative_to(ROOT)): hashlib.sha256(p.read_bytes()).hexdigest() for p in files
@@ -368,15 +409,17 @@ def setup(args):
     if args.resume and config != prior:
         raise ValueError("Cấu hình, bộ câu hỏi hoặc kho dữ liệu đã thay đổi. Hãy tạo lần chạy mới.")
     adapters = {mode: backend(mode) for mode in modes}
-    if "gemini" in adapters:
-        retriever = adapters["gemini"].retriever
+    for mode, adapter in adapters.items():
+        if mode == "bm25":
+            continue
+        retriever = adapter.retriever
         vector, encoder = retriever.vector, retriever.query_encoder
         if (
             not vector.is_available
             or vector.dimension != encoder.dimension
             or vector.model_name != encoder.model_name
         ):
-            raise ValueError("Chỉ mục không khớp với model embedding Gemini.")
+            raise ValueError(f"Chỉ mục không khớp với model embedding {mode}.")
     return questions[: config["limit"]], config, adapters
 
 
@@ -445,13 +488,15 @@ def main():
     )
     parser.add_argument(
         "--backend",
-        choices=("bm25", "gemini", "both"),
-        help="gemini dùng BM25 kết hợp Gemini embedding. both so sánh hai cách.",
+        choices=("bm25", "gemini", "openrouter", "both"),
+        help="openrouter dùng BM25 và BGE-M3. both so sánh BM25 với Gemini.",
     )
     parser.add_argument("--limit", type=int, help="Chạy N câu đầu tiên.")
+    add_research_options(parser)
     parser.add_argument("--top-k", type=int, help="Số đoạn mỗi truy vấn, mặc định 3.")
     parser.add_argument(
-        "--max-requests", type=int, help="Giới hạn lượt gọi model mỗi câu, mặc định 4."
+        "--max-requests", type=int,
+        help=f"Giới hạn lượt gọi model mỗi câu, mặc định {DEFAULT_MAX_REQUESTS}."
     )
     parser.add_argument(
         "--resume", type=Path, help="Thư mục lần chạy trước. Chỉ thử lại câu lỗi hoặc chưa xong."

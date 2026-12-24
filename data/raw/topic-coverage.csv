@@ -1,0 +1,30 @@
+﻿Nhóm,Nghiệp vụ,Nguồn trong catalog chính,Tham khảo và chờ rà,Điểm cần kiểm tra
+Vật phẩm thông thường,Thực phẩm và đồ có mùi,vna-food-and-drinks vj-baggage-rules-vi vna-carriage-full-terms,vna-food-on-board vna-international-items-guide,"Tra đúng sản phẩm, cách bảo quản và hành vi sử dụng trên chuyến bay."
+Vật phẩm thông thường,Mỹ phẩm và bình xịt,vna-medicine-cosmetics-aerosols vn-han-baggage-guide vj-baggage-rules-vi,vna-international-items-guide iata-dgr,"Kiểm tra phân loại chất, nguy cơ và bình chịu áp."
+Vật phẩm thông thường,Chất lỏng và gel,vn-bca-tt-14-2026-avsec vna-liquids,iata-passenger-baggage-rules iata-travel icao-steb,"Giữ nguyên đơn vị, loại chuyến và ngoại lệ tại điểm soi chiếu."
+Vật phẩm thông thường,"Đồ đông lạnh, đá khô",vj-baggage-rules-vi vna-dry-ice kr-icn-seafood-quarantine vna-carriage-full-terms vn-animal-quarantine-67,iata-dgr-67-table-2-3-a vna-international-items-guide,"Tách hàng hóa, chất giữ lạnh và cửa khẩu."
+Thiết bị điện tử,Pin lithium và sạc dự phòng,vna-lithium-batteries vna-portable-electronic-devices vj-power-banks,vn-caav-power-bank-news iata-travel-batteries icao-power-bank-news icao-add iata-power iata-lithium vna-power-bank-guide,"Đối chiếu quy định theo ngày, vị trí cất, sử dụng và giao hành lý tại cửa ra máy bay."
+Thiết bị điện tử,Thiết bị sinh nhiệt và máy dùng khí,,vn-bca-dangerous-items-annex vna-dg-table-2016 iata-dgr-67-table-2-3-a iata-dgr iata-lithium,"Chưa khẳng định hiệu lực thay thế của danh mục mới, cần kiểm tra cột ngoại lệ."
+Thiết bị điện tử,Vali thông minh,vna-smart-luggage,iata-dgr-67-table-2-3-a iata-lithium vna-international-items-guide,Thiếu điều khoản riêng của VJ nếu không được nêu trong quy định pin.
+Y tế,Kim tiêm,vna-medical-requirements vna-medical-faq vj-med,,Thiết bị cá nhân của VN có nêu kim tiêm. Phải xác minh soi chiếu và giấy tờ tại nơi đi.
+Y tế,"Insulin, bút tiêm và túi gel",vna-liquids vn-bca-tt-14-2026-avsec vna-medical-faq sg-hsa-personal-medication-form,sg-healthhub-travelling sg-incb-2026 incb-guide,Hồ sơ thuốc và điều kiện soi chiếu túi gel phải được kiểm tra độc lập.
+Y tế,CPAP,vna-medical-requirements vna-portable-electronic-devices vna-additional-cabin-items vna-medical-faq,vna-medical-it iata-assist,Chưa có căn cứ đầy đủ để cho phép vận hành thiết bị khi ngủ trên từng chuyến.
+Y tế,Xe lăn điện và dụng cụ hỗ trợ,vna-wheelchairs vna-reduced-mobility vna-additional-cabin-items vna-medical-faq vj-med,iata-mobility-aids iata-assist,"Đối chiếu loại pin, khả năng tháo pin và được chấp thuận trước."
+Hành lý đặc biệt,Nhạc cụ,vna-cabin-seat-baggage vj-baggage-rules-vi vj-terms,iata-interline,Xem riêng điều kiện mua chỗ và hộp đàn của từng hãng.
+Hành lý đặc biệt,Xe đẩy trẻ em,vj-baggage-rules-vi vna-infants-children vna-additional-cabin-items vj-terms vj-med,,Phân biệt miễn cước và nơi giao nhận xe.
+Hành lý đặc biệt,Dụng cụ thể thao,vna-sports-equipment vj-baggage-rules-vi vj-terms vj-fee,vn-bca-dangerous-items-annex,Cần tra riêng loại dụng cụ và nơi xếp đối với từng hãng.
+Hành lý đặc biệt,Mua ghế riêng,vna-cabin-seat-baggage vj-baggage-rules-vi vj-terms,,"Xác nhận tải trọng ghế, cách đặt và phí theo hãng."
+Hạn mức,Gộp hạn mức hành lý,vj-baggage-rules-vi vj-baggage-faq vna-carriage-full-terms vj-terms vj-fare,vna-checked-allowance-snapshot,Chưa tìm được điều khoản xác nhận quyền gộp hạn mức VN hoặc VJ theo mã đặt chỗ.
+Hạn mức,Quá cước và giới hạn theo kiện,vna-airport-excess-fees vna-checked-size-faq vj-fee vj-fare,vna-checked-allowance-snapshot,"Rà phí đúng ngày, hành trình, đơn vị và hành lý vượt chuẩn."
+Hạn mức,Mua thêm và quyền theo chặng,vna-prepaid-baggage vj-baggage-rules-vi vj-fee vj-fare,vna-checked-allowance-snapshot,Không suy ra quyền chuyển giữa các chặng hoặc sang xách tay.
+Hạn mức,Phụ kiện cá nhân và số kiện,vna-carry-on-baggage vna-additional-cabin-items vj-baggage-rules-vi vna-cabin-faq vj-fare,vna-cabin-en,"Đối chiếu loại vé, số kiện và kích thước phụ kiện."
+Hành trình,Nối chuyến và soi chiếu lại,vna-connecting-baggage vj-connecting-flights vj-connecting-faq eu-air-luggage-guide eu-sec,qa-avsec icao-steb,Thiếu điều khoản trực tiếp tại DOH về hàng miễn thuế mua ở sân bay khác.
+Hành trình,Liên danh và hãng khai thác,vj-codeshare vna-carriage-full-terms,iata-interline,"Kiểm tra hãng khai thác theo chặng, không tự áp chính sách liên hãng cho hành lý cabin."
+Hành trình,Gửi hành lý thông chặng,vj-connecting-flights vj-connecting-faq vna-connecting-baggage vna-carriage-full-terms,iata-interline iata-tracking,Cần thỏa thuận và nơi nhận kiện thực tế. Theo dõi hành lý không đồng nghĩa gửi thông chặng.
+Nhập cảnh,Hải quan và khai báo,au-abf-passenger-card au-passenger-card-vi au-abf-passenger-food jp-customs-traveller-allowances vn-customs-nd-134-duty-free vn-animal-quarantine-67 jp-customs sg-guide qa-customs,vn-decree-134-2016-full vn-declaration-120-2015 vn-plant-law-41-2013 vn-plant-list-14-2024 wco-travellers,Tra riêng từng cửa khẩu trong route-coverage.csv. Rà các văn bản thay đổi tại Việt Nam.
+Nhập cảnh,Kiểm dịch thực vật tại Nhật,jp-maff-passenger-quarantine-vi jp-maff-plant-import jp-maff-annex-2 jp-customs,jp-maff-lookup-guide ippc-plants,"Cần loài, xuất xứ, dạng sản phẩm và kết quả tra cụ thể."
+Nhập cảnh,Kiểm dịch tại Úc,au-abf-traveller-goods au-abf-passenger-food,au-bicon-portal ippc-plants,Phân biệt nghĩa vụ khai báo với quyết định kiểm dịch. Cần kết quả BICON theo sản phẩm.
+Nhập cảnh,"Nhập cảnh Singapore, thuốc và thiết bị",sg-hsa-personal-medication-form sg-controlled-items sg-guide,sg-incb-2026,Thiếu toàn văn hai trang HSA về thuốc và thiết bị. Không mở rộng hồ sơ INCB sang thiết bị.
+Nhập cảnh,Kiểm dịch thủy sản tại Incheon,kr-icn-seafood-quarantine kr-plant kr-declare,,"Giới hạn tại ICN. Không nhân rộng sang PUS, CJJ và TAE."
+Nhập cảnh,Kiểm dịch động thực vật khi vào Việt Nam,vn-animal-quarantine-67,vn-plant-law-41-2013 vn-plant-list-14-2024 ippc-plants,Rà danh mục theo xuất xứ và dạng chế biến.
+Y tế,Thuốc kiểm soát đưa vào Việt Nam,,vn-law-120-2025 vn-decree-163-2025 incb-guide,"Đối chiếu hoạt chất, văn bản hướng dẫn và lượng dùng. Chưa rà hai bản quét."

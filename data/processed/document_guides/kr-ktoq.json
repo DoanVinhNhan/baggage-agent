@@ -1,0 +1,109 @@
+{
+  "version": "1.0.0",
+  "model": "deepseek/deepseek-v4-flash",
+  "source_id": "kr-ktoq",
+  "source_sha256": "0526fe18f8b90c9edd63e6fd0db2a87571c0e7cb2aeb7211455f9179ad851371",
+  "chunks_sha256": "476061229f71dec2bfb27f46d2083f9abeb67a9bc7e2d11cfd020b31dc7b36db",
+  "summary": "Tài liệu hướng dẫn hành khách nhập cảnh Hàn Quốc về quy trình kiểm dịch động vật và thực vật. Nội dung bao gồm các mặt hàng phải khai báo, mặt hàng bị cấm và thông tin liên hệ của cơ quan kiểm dịch. Tài liệu phân biệt rõ quy định kiểm dịch động vật và thực vật, đồng thời nhấn mạnh yêu cầu về giấy chứng nhận kiểm dịch từ nước xuất khẩu. Các thông tin chi tiết về hạn mức, số liệu cụ thể không được đề cập trong tài liệu này.",
+  "outline": [
+    {
+      "section_id": "kr-ktoq-s001",
+      "title": "Kiểm dịch động vật",
+      "anchor": "Travelers carrying live animals and/or animal products",
+      "page_start": 1,
+      "page_end": 1,
+      "chunk_start": 0,
+      "chunk_end": 0,
+      "first_chunk_id": "kr-ktoq-p01-c000-f54a4d3a",
+      "last_chunk_id": "kr-ktoq-p01-c000-f54a4d3a"
+    },
+    {
+      "section_id": "kr-ktoq-s002",
+      "title": "Các mặt hàng phải khai báo (động vật)",
+      "anchor": "Meat and poultry items such as beef, pork, lamb, chicken, etc.",
+      "page_start": 1,
+      "page_end": 1,
+      "chunk_start": 1,
+      "chunk_end": 1,
+      "first_chunk_id": "kr-ktoq-p01-c001-dc00e8fe",
+      "last_chunk_id": "kr-ktoq-p01-c001-dc00e8fe"
+    },
+    {
+      "section_id": "kr-ktoq-s003",
+      "title": "Các mặt hàng bị cấm (động vật)",
+      "anchor": "Items originating from or passing through prohibited regions",
+      "page_start": 1,
+      "page_end": 1,
+      "chunk_start": 2,
+      "chunk_end": 2,
+      "first_chunk_id": "kr-ktoq-p01-c002-74991392",
+      "last_chunk_id": "kr-ktoq-p01-c002-74991392"
+    },
+    {
+      "section_id": "kr-ktoq-s004",
+      "title": "Thông tin liên hệ kiểm dịch động vật",
+      "anchor": "Import & export inspection: Import +82-32-740-2671, Export +82-32-740-2660~1",
+      "page_start": 1,
+      "page_end": 1,
+      "chunk_start": 3,
+      "chunk_end": 3,
+      "first_chunk_id": "kr-ktoq-p01-c003-4dfdb3bf",
+      "last_chunk_id": "kr-ktoq-p01-c003-4dfdb3bf"
+    },
+    {
+      "section_id": "kr-ktoq-s005",
+      "title": "Kiểm dịch thực vật",
+      "anchor": "Travelers carrying plants, fruits, vegetables, seeds, orchids, nursery stock, cut flowers, soil",
+      "page_start": 1,
+      "page_end": 1,
+      "chunk_start": 4,
+      "chunk_end": 4,
+      "first_chunk_id": "kr-ktoq-p01-c004-79593eb3",
+      "last_chunk_id": "kr-ktoq-p01-c004-79593eb3"
+    },
+    {
+      "section_id": "kr-ktoq-s006",
+      "title": "Các mặt hàng phải khai báo (thực vật)",
+      "anchor": "Fruits, vegetables, cut flowers, seeds, kernels, sapling, bulbs or tubers, roots, nuts",
+      "page_start": 1,
+      "page_end": 1,
+      "chunk_start": 5,
+      "chunk_end": 5,
+      "first_chunk_id": "kr-ktoq-p01-c005-9e01b4e7",
+      "last_chunk_id": "kr-ktoq-p01-c005-9e01b4e7"
+    },
+    {
+      "section_id": "kr-ktoq-s007",
+      "title": "Các mặt hàng bị cấm (thực vật)",
+      "anchor": "All fresh fruits and vegetables",
+      "page_start": 1,
+      "page_end": 1,
+      "chunk_start": 6,
+      "chunk_end": 6,
+      "first_chunk_id": "kr-ktoq-p01-c006-f6fab541",
+      "last_chunk_id": "kr-ktoq-p01-c006-f6fab541"
+    },
+    {
+      "section_id": "kr-ktoq-s008",
+      "title": "Thông tin liên hệ kiểm dịch thực vật",
+      "anchor": "Carry-on plant inspection: Import +82-32-740-2079 / Export +82-32-740-2077",
+      "page_start": 1,
+      "page_end": 1,
+      "chunk_start": 7,
+      "chunk_end": 7,
+      "first_chunk_id": "kr-ktoq-p01-c007-a7a9e6e2",
+      "last_chunk_id": "kr-ktoq-p01-c007-a7a9e6e2"
+    },
+    {
+      "section_id": "kr-ktoq-s009",
+      "title": "Thông tin thêm về kiểm dịch động thực vật",
+      "anchor": "Animal & Plant Quarantine Agency website: www.qia.go.kr",
+      "page_start": 1,
+      "page_end": 1,
+      "chunk_start": 8,
+      "chunk_end": 11,
+      "first_chunk_id": "kr-ktoq-p01-c008-119c4af5",
+      "last_chunk_id": "kr-ktoq-p01-c011-04d6b172"
+    }
+  ]
+}

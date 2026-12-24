@@ -67,7 +67,27 @@ def test_real_corpus_retrieval_and_superseded_filtering() -> None:
     eval_data = json.loads(
         (REPO_ROOT / "data" / "eval" / "retrieval_queries_v0.json").read_text(encoding="utf-8")
     )
-    ret_cases = [RetrievalEvalCase.model_validate(x) for x in eval_data["retrieval_queries"]]
+    # Retain all passenger queries. The historical plan and infrastructure
+    # questions exercise exclusion instead of scoring removed sources as hits.
+    ret_cases, excluded = [], []
+    for row in eval_data["retrieval_queries"]:
+        case = RetrievalEvalCase.model_validate(row)
+        if all(sid.startswith(("infra-", "proj-")) for sid in case.expected_source_ids):
+            excluded.append(case)
+            assert set(case.expected_source_ids).isdisjoint(retriever.docs_by_id)
+            response = retriever.retrieve(
+                RetrievalQuery(
+                    query_text=case.query_text, doc_categories=case.doc_categories, level="auto"
+                )
+            )
+            assert not any(
+                h.document.source_id.startswith(("infra-", "proj-")) for h in response.hits
+            )
+        else:
+            assert set(case.expected_source_ids) & retriever.docs_by_id.keys()
+            ret_cases.append(case)
+    assert len(ret_cases) >= 19
+    assert len(excluded) == 7
     ont_cases = [OntologyEvalCase.model_validate(x) for x in eval_data["ontology_cases"]]
 
     q_gemini_vec = REPO_ROOT / "data" / "eval" / "query_embeddings_gemini_v0.npz"
@@ -101,7 +121,8 @@ def test_real_corpus_retrieval_and_superseded_filtering() -> None:
     assert resp.hits
     src = resp.hits[0].contract_source
     assert {"source_id", "title", "publisher", "version", "locator"}.issubset(src.keys())
-    assert "infra-broker-guide-legacy" in resp.filtered_outdated_sources
+    assert "infra-broker-guide-legacy" not in retriever.docs_by_id
+    assert not any(h.document.source_id.startswith(("infra-", "proj-")) for h in resp.hits)
 
 
 def test_strict_cabin_checked_carrier_and_temporal_isolation_on_fixture() -> None:

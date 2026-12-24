@@ -1,0 +1,153 @@
+{
+  "version": "1.0.0",
+  "model": "deepseek/deepseek-v4-flash",
+  "source_id": "th-fda",
+  "source_sha256": "b77ac64f1c70a04f77be6a4a18eb50009ba6b16063e8871227644bd96d3fd77a",
+  "chunks_sha256": "e62653a03ea36023db3041b9f17887f2fb712aad6f4f6f10df0f1edc0b4b32c1",
+  "summary": "Tài liệu của Thai FDA giải đáp các thắc mắc về nhập khẩu thuốc dùng cá nhân vào Thái Lan, đăng ký thuốc cho người và thú y. Nội dung bao gồm điều kiện miễn trừ cho khách du lịch mang thuốc hiện đại dưới 30 ngày, quy trình đăng ký vaccine và thuốc COVID-19, cũng như phân loại và thủ tục đăng ký thuốc thú y. Cần phân biệt các trang dẫn liên kết đến quy định chi tiết với văn bản có điều kiện cụ thể như giấy phép và hồ sơ kỹ thuật.",
+  "outline": [
+    {
+      "section_id": "th-fda-s001",
+      "title": "1) Vấn đề liên quan đến nhập khẩu thuốc dùng cá nhân",
+      "anchor": "Q1: What should I do if I need to bring drugs from abroad for personal use when traveling to Thailand?",
+      "page_start": 1,
+      "page_end": 1,
+      "chunk_start": 0,
+      "chunk_end": 0,
+      "first_chunk_id": "th-fda-p01-c000-e939aa36",
+      "last_chunk_id": "th-fda-p01-c000-e939aa36"
+    },
+    {
+      "section_id": "th-fda-s002",
+      "title": "Điều kiện mang thuốc hiện đại cho khách du lịch (Mục 13(4) Luật Dược)",
+      "anchor": "Under section 12 of the Drugs Act, B.E. 2510 (1967), no person shall manufacture",
+      "page_start": 1,
+      "page_end": 1,
+      "chunk_start": 1,
+      "chunk_end": 1,
+      "first_chunk_id": "th-fda-p01-c001-7acd98b7",
+      "last_chunk_id": "th-fda-p01-c001-7acd98b7"
+    },
+    {
+      "section_id": "th-fda-s003",
+      "title": "Trường hợp không phải khách du lịch: mua thuốc có sẵn hoặc tìm thuốc thay thế",
+      "anchor": "2.2) Where the drug under that trade name is not available for sale in Thailand",
+      "page_start": 1,
+      "page_end": 1,
+      "chunk_start": 2,
+      "chunk_end": 2,
+      "first_chunk_id": "th-fda-p01-c002-3d2a45b1",
+      "last_chunk_id": "th-fda-p01-c002-3d2a45b1"
+    },
+    {
+      "section_id": "th-fda-s004",
+      "title": "2) Vấn đề liên quan đến đăng ký thuốc",
+      "anchor": "Q2: What is the format of the Certificate of Pharmaceutical Product that needs to be submitted together with the application for vaccine and biological product registration?",
+      "page_start": 1,
+      "page_end": 1,
+      "chunk_start": 3,
+      "chunk_end": 3,
+      "first_chunk_id": "th-fda-p01-c003-f52badc5",
+      "last_chunk_id": "th-fda-p01-c003-f52badc5"
+    },
+    {
+      "section_id": "th-fda-s005",
+      "title": "Kênh đặc biệt đăng ký thuốc COVID-19",
+      "anchor": "A3: You may learn about the procedures for COVID-19-related drug registration from the Notifications",
+      "page_start": 1,
+      "page_end": 1,
+      "chunk_start": 4,
+      "chunk_end": 4,
+      "first_chunk_id": "th-fda-p01-c004-fe59a0cf",
+      "last_chunk_id": "th-fda-p01-c004-fe59a0cf"
+    },
+    {
+      "section_id": "th-fda-s006",
+      "title": "3) Vấn đề liên quan đến đăng ký thuốc thú y hiện đại",
+      "anchor": "Q4: What are the categories of veterinary drug registration?",
+      "page_start": 1,
+      "page_end": 1,
+      "chunk_start": 5,
+      "chunk_end": 5,
+      "first_chunk_id": "th-fda-p01-c005-0ae75b50",
+      "last_chunk_id": "th-fda-p01-c005-0ae75b50"
+    },
+    {
+      "section_id": "th-fda-s007",
+      "title": "Phân loại đăng ký thuốc thú y (bảng chi tiết)",
+      "anchor": "Veterinary Drugs|  Names of Public Manuals",
+      "page_start": 1,
+      "page_end": 1,
+      "chunk_start": 6,
+      "chunk_end": 6,
+      "first_chunk_id": "th-fda-p01-c006-a9443d1a",
+      "last_chunk_id": "th-fda-p01-c006-a9443d1a"
+    },
+    {
+      "section_id": "th-fda-s008",
+      "title": "Tải mẫu đơn đăng ký thuốc thú y",
+      "anchor": "A5: The documents and forms for the application for veterinary drug registration can be found",
+      "page_start": 1,
+      "page_end": 1,
+      "chunk_start": 7,
+      "chunk_end": 7,
+      "first_chunk_id": "th-fda-p01-c007-bd72c72a",
+      "last_chunk_id": "th-fda-p01-c007-bd72c72a"
+    },
+    {
+      "section_id": "th-fda-s009",
+      "title": "Thời gian xử lý đăng ký thuốc thú y",
+      "anchor": "A6: The time required for a veterinary drug registration will depend on the category",
+      "page_start": 1,
+      "page_end": 1,
+      "chunk_start": 8,
+      "chunk_end": 8,
+      "first_chunk_id": "th-fda-p01-c008-301626b5",
+      "last_chunk_id": "th-fda-p01-c008-301626b5"
+    },
+    {
+      "section_id": "th-fda-s010",
+      "title": "Lệ phí đăng ký thuốc thú y",
+      "anchor": "A7: Registration fees will be collected in accordance with the Notification of the Ministry of Public Health",
+      "page_start": 1,
+      "page_end": 1,
+      "chunk_start": 9,
+      "chunk_end": 9,
+      "first_chunk_id": "th-fda-p01-c009-376f139e",
+      "last_chunk_id": "th-fda-p01-c009-376f139e"
+    },
+    {
+      "section_id": "th-fda-s011",
+      "title": "Bảng lệ phí chi tiết theo loại thuốc thú y",
+      "anchor": "Drug Categories|  Application/Dossier Screening Validation Fee| Technical Document Evaluation Fee| Certificate of Registration Fee",
+      "page_start": 1,
+      "page_end": 1,
+      "chunk_start": 10,
+      "chunk_end": 10,
+      "first_chunk_id": "th-fda-p01-c010-9d43d4ca",
+      "last_chunk_id": "th-fda-p01-c010-9d43d4ca"
+    },
+    {
+      "section_id": "th-fda-s012",
+      "title": "Quy trình đăng ký thuốc thú y hiện đại",
+      "anchor": "1. In the case of domestic manufacturing, the manufacturer must be a licensed manufacturer",
+      "page_start": 1,
+      "page_end": 1,
+      "chunk_start": 11,
+      "chunk_end": 11,
+      "first_chunk_id": "th-fda-p01-c011-b07bf3dd",
+      "last_chunk_id": "th-fda-p01-c011-b07bf3dd"
+    },
+    {
+      "section_id": "th-fda-s013",
+      "title": "Bước đăng ký cho thuốc nhập khẩu",
+      "anchor": "Step 3: Application for drug registration and approval by submitting the application form for drug registration",
+      "page_start": 1,
+      "page_end": 1,
+      "chunk_start": 12,
+      "chunk_end": 14,
+      "first_chunk_id": "th-fda-p01-c012-de0bb638",
+      "last_chunk_id": "th-fda-p01-c014-bf0803b9"
+    }
+  ]
+}

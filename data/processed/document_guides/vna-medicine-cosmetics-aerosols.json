@@ -1,0 +1,21 @@
+{
+  "version": "1.0.0",
+  "model": "deepseek/deepseek-v4-flash",
+  "source_id": "vna-medicine-cosmetics-aerosols",
+  "source_sha256": "90f16885eeeefd634fb90874a71864f304e4f8e51006b2676dd599de0bafa8f4",
+  "chunks_sha256": "fd2868826c783300cd41edbf086fe52ee39bad43ddbb2a750c13a08f341a5737",
+  "summary": "Tài liệu quy định về việc mang mỹ phẩm, thuốc và bình xịt trên các chuyến bay của Vietnam Airlines, bao gồm điều kiện về khối lượng, đóng gói và phân biệt giữa hành lý xách tay và ký gửi. Có ngoại lệ đặc biệt cho các chuyến bay đi từ/đến Mỹ. Tài liệu không đề cập đến các vật phẩm khác ngoài danh sách đã nêu.",
+  "outline": [
+    {
+      "section_id": "vna-medicine-cosmetics-aerosols-s001",
+      "title": "Điều kiện mang thuốc y tế, đồ trang điểm, bình xịt / Lưu ý cho chuyến bay đi từ/đến Mỹ",
+      "anchor": "Các loại thuốc y tế không có chất phóng xạ",
+      "page_start": 1,
+      "page_end": 1,
+      "chunk_start": 0,
+      "chunk_end": 1,
+      "first_chunk_id": "vna-medicine-cosmetics-aerosols-p01-c000-dbb03bd2",
+      "last_chunk_id": "vna-medicine-cosmetics-aerosols-p01-c001-664ba356"
+    }
+  ]
+}

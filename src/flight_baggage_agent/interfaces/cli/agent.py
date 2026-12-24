@@ -1,5 +1,6 @@
 """Composition root for a console session. No history or traces persisted by default."""
 
+import argparse
 import json
 import os
 import re
@@ -17,6 +18,25 @@ from flight_baggage_agent.domain.models.trip import Trip
 from flight_baggage_agent.infrastructure.llm.agent import GeminiAgentModel
 from flight_baggage_agent.infrastructure.llm.official_search import OfficialSearch
 from flight_baggage_agent.infrastructure.llm.openrouter import OpenRouterModel
+
+
+def add_research_options(parser):
+    parser.add_argument(
+        "--compact-results", action=argparse.BooleanOptionalAction,
+        help="Ẩn metadata kỹ thuật trong kết quả gửi model. Mặc định tắt.",
+    )
+    parser.add_argument(
+        "--document-context", action=argparse.BooleanOptionalAction,
+        help="Kèm tóm tắt và các đề mục gần đoạn tìm thấy. Mặc định bật.",
+    )
+
+
+def research_options(args, prior=None):
+    prior = prior or {}
+    return {
+        key: prior.get(key, default) if getattr(args, key) is None else getattr(args, key)
+        for key, default in (("compact_results", False), ("document_context", True))
+    }
 
 
 def agent_provider() -> str:
@@ -81,6 +101,7 @@ def run_agent(args, adapter, questions):
         strict=args.strict,
         web=web,
         trace=trace if args.trace else None,
+        **research_options(args),
     )
     shared = Session(trip=trip) if args.chat else None
 
@@ -89,9 +110,12 @@ def run_agent(args, adapter, questions):
         tokens = model.total_tokens
         encoder = adapter.retriever.query_encoder
         before = getattr(encoder, "requests_sent", 0)
+        cost_before = getattr(encoder, "cost", 0.0)
         answer = agent.ask(question, shared or Session(trip=trip))
         if any(s["mode"] == "bm25_fallback" for s in answer.searches):
             print("Một số truy vấn chỉ dùng BM25 vì không lấy được embedding.", file=sys.stderr)
+        if any(s.get("fallback_reason") == "partial_vector_coverage" for s in answer.searches):
+            print("Chỉ mục vector chỉ bao phủ một phần kho. Các phần còn lại dùng BM25.", file=sys.stderr)
         print(answer.render())
         if args.trace:
             trace(
@@ -106,6 +130,7 @@ def run_agent(args, adapter, questions):
                     "generation_requests": answer.requests,
                     "tokens": model.total_tokens - tokens,
                     "embedding_requests": getattr(encoder, "requests_sent", 0) - before,
+                    "embedding_cost_usd": getattr(encoder, "cost", 0.0) - cost_before,
                     "searches": answer.searches,
                     "seconds": round(monotonic() - started, 2),
                 }

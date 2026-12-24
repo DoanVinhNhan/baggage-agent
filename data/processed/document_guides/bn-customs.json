@@ -1,0 +1,98 @@
+{
+  "version": "1.0.0",
+  "model": "deepseek/deepseek-v4-flash",
+  "source_id": "bn-customs",
+  "source_sha256": "4c45431ce7c78e82911d23d11ca4ecb9785c8250b78b6f7591bab7ba120eb870",
+  "chunks_sha256": "6eb737af4b03125280dd4a7dda66b940bc674f40da0d3c8c2a524bde10f9de5b",
+  "summary": "Tài liệu của Hải quan Brunei quy định về miễn thuế hành khách khi nhập cảnh, bao gồm các vật dụng cá nhân, thuốc lá, rượu, thực phẩm chế biến, mỹ phẩm, thuốc, thực vật và thức ăn động vật. Các điều kiện chi tiết về số lượng, giá trị và yêu cầu khai báo được nêu rõ, kèm theo cảnh báo về việc khai báo sai. Tài liệu không đề cập đến các quy định khác ngoài các mặt hàng này.",
+  "outline": [
+    {
+      "section_id": "bn-customs-s001",
+      "title": "Vật dụng cá nhân",
+      "anchor": "Pursuant to the Second Schedule, Part B, No. 9 of Customs Import Duties Order, 2007",
+      "page_start": 1,
+      "page_end": 1,
+      "chunk_start": 0,
+      "chunk_end": 0,
+      "first_chunk_id": "bn-customs-p01-c000-20e2c386",
+      "last_chunk_id": "bn-customs-p01-c000-20e2c386"
+    },
+    {
+      "section_id": "bn-customs-s002",
+      "title": "Thuốc lá",
+      "anchor": "There is no personal concession granted for importing cigarettes into Brunei Darussalam",
+      "page_start": 1,
+      "page_end": 1,
+      "chunk_start": 1,
+      "chunk_end": 1,
+      "first_chunk_id": "bn-customs-p01-c001-91744076",
+      "last_chunk_id": "bn-customs-p01-c001-91744076"
+    },
+    {
+      "section_id": "bn-customs-s003",
+      "title": "Rượu",
+      "anchor": "Alcoholic beverages of all kinds are allowed to be imported into Brunei Darussalam",
+      "page_start": 1,
+      "page_end": 1,
+      "chunk_start": 2,
+      "chunk_end": 2,
+      "first_chunk_id": "bn-customs-p01-c002-3ac94360",
+      "last_chunk_id": "bn-customs-p01-c002-3ac94360"
+    },
+    {
+      "section_id": "bn-customs-s004",
+      "title": "Cảnh báo",
+      "anchor": "Failure to give true and correct declaration is an offence punishable under Section 138",
+      "page_start": 1,
+      "page_end": 1,
+      "chunk_start": 3,
+      "chunk_end": 3,
+      "first_chunk_id": "bn-customs-p01-c003-8a191615",
+      "last_chunk_id": "bn-customs-p01-c003-8a191615"
+    },
+    {
+      "section_id": "bn-customs-s005",
+      "title": "Thực phẩm chế biến",
+      "anchor": "Each item of food imported is less or equal to 3 pieces each",
+      "page_start": 1,
+      "page_end": 1,
+      "chunk_start": 4,
+      "chunk_end": 4,
+      "first_chunk_id": "bn-customs-p01-c004-4ad9f01f",
+      "last_chunk_id": "bn-customs-p01-c004-4ad9f01f"
+    },
+    {
+      "section_id": "bn-customs-s006",
+      "title": "Mỹ phẩm, thuốc và thực phẩm chức năng",
+      "anchor": "Ministry of Health has introduced the threshold value for cosmetic products for personal consumption",
+      "page_start": 1,
+      "page_end": 1,
+      "chunk_start": 5,
+      "chunk_end": 5,
+      "first_chunk_id": "bn-customs-p01-c005-f02bcab5",
+      "last_chunk_id": "bn-customs-p01-c005-f02bcab5"
+    },
+    {
+      "section_id": "bn-customs-s007",
+      "title": "Thực vật và sản phẩm thực vật nhập khẩu",
+      "anchor": "The maximum quantity (per person) for imported plants and plants product are as follows",
+      "page_start": 1,
+      "page_end": 1,
+      "chunk_start": 6,
+      "chunk_end": 6,
+      "first_chunk_id": "bn-customs-p01-c006-3cbf418c",
+      "last_chunk_id": "bn-customs-p01-c006-3cbf418c"
+    },
+    {
+      "section_id": "bn-customs-s008",
+      "title": "Thức ăn động vật nhập khẩu",
+      "anchor": "Quantity allowance for each category of animal feed are as follows",
+      "page_start": 1,
+      "page_end": 1,
+      "chunk_start": 7,
+      "chunk_end": 7,
+      "first_chunk_id": "bn-customs-p01-c007-c097c3c6",
+      "last_chunk_id": "bn-customs-p01-c007-c097c3c6"
+    }
+  ]
+}

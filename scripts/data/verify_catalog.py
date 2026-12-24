@@ -1,4 +1,4 @@
-"""Verify data/raw/catalog.json against disk SHA-256 checksums and human-doc/pdf-checksums.sha256."""
+"""Verify baggage sources against their checksums and processed chunks."""
 
 from __future__ import annotations
 
@@ -16,7 +16,7 @@ from flight_baggage_agent.knowledge.metadata.validator import MetadataValidator 
 
 
 def load_reference_checksums(checksum_file: Path) -> dict[str, str]:
-    """Return mapping of filename -> expected sha256 from pdf-checksums.sha256."""
+    """Return mapping of filename -> expected sha256 from checksum file."""
     mapping: dict[str, str] = {}
     for raw_line in checksum_file.read_text(encoding="utf-8").splitlines():
         line = raw_line.strip()
@@ -32,7 +32,7 @@ def main(argv: list[str] | None = None) -> int:
     parser = argparse.ArgumentParser(description="Kiểm định tính toàn vẹn của data/raw/catalog.json")
     parser.add_argument("--catalog", default=str(REPO_ROOT / "data" / "raw" / "catalog.json"))
     parser.add_argument("--chunks", default=str(REPO_ROOT / "data" / "processed" / "chunks.jsonl"))
-    parser.add_argument("--checksums", default=str(REPO_ROOT / "human-doc" / "pdf-checksums.sha256"))
+    parser.add_argument("--checksums", type=Path, help="Tệp SHA-256 bổ sung của nguồn hành lý")
     args = parser.parse_args(argv)
 
     catalog_path = Path(args.catalog)
@@ -48,16 +48,15 @@ def main(argv: list[str] | None = None) -> int:
     validator = MetadataValidator(REPO_ROOT)
     report = validator.validate_all(catalog, chunks, verify_files_on_disk=True)
 
-    checksum_path = Path(args.checksums)
     checksum_errors: list[str] = []
-    if checksum_path.is_file():
-        expected_map = load_reference_checksums(checksum_path)
+    if args.checksums is not None:
+        expected_map = load_reference_checksums(args.checksums)
         catalog_by_filename = {Path(d.file_path).name: d.sha256 for d in catalog.documents}
         for fname, exp_sha in expected_map.items():
             got_sha = catalog_by_filename.get(fname)
             if got_sha != exp_sha:
                 checksum_errors.append(
-                    f"Lệch checksum so với pdf-checksums.sha256 cho '{fname}': catalog={got_sha}, ref={exp_sha}"
+                    f"Lệch checksum so với {args.checksums} cho '{fname}': catalog={got_sha}, ref={exp_sha}"
                 )
 
     print(

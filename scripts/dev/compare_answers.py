@@ -24,7 +24,12 @@ from flight_baggage_agent.application.ports.language_model import ModelError
 from flight_baggage_agent.infrastructure.llm.agent import GeminiAgentModel
 from flight_baggage_agent.infrastructure.llm.gemini import GeminiLanguageModel
 from flight_baggage_agent.infrastructure.llm.openrouter import OpenRouterModel
-from flight_baggage_agent.interfaces.cli.agent import agent_provider, build_agent_model
+from flight_baggage_agent.interfaces.cli.agent import (
+    add_research_options,
+    agent_provider,
+    build_agent_model,
+    research_options,
+)
 
 CASES = DATA / "eval/domain/answer-comparison-v1.json"
 MODES = ("plain", "google", "legacy", "agent")
@@ -72,7 +77,9 @@ def measure(mode, text, args):
         if mode in ("plain", "google"):
             reply = direct(models[0], text, mode == "google")
         elif mode == "agent":
-            agent = BaggageAgent(models[0], store, top_k=args.top_k, strict=args.strict)
+            agent = BaggageAgent(
+                models[0], store, top_k=args.top_k, strict=args.strict, **research_options(args)
+            )
             reply = agent.ask(text).render()
         else:
             plan = RetrievalPlanner(top_k=args.top_k).plan_turn(
@@ -114,6 +121,7 @@ def main():
         "--strict", action="store_true", help="Kiểm tra chặt đầu ra của chế độ agent."
     )
     parser.add_argument("--backend", choices=("gemini", "bm25"), default="bm25")
+    add_research_options(parser)
     parser.add_argument("--top-k", type=int, default=3, choices=range(1, 51))
     args = parser.parse_args()
     cases = json.loads(CASES.read_text(encoding="utf-8"))["cases"]

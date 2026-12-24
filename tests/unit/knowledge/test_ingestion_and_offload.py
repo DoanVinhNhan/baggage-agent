@@ -161,31 +161,87 @@ def test_adaptive_page_router_triggers_only_when_needed() -> None:
     ).use_ocr is False
 
 
-def test_deterministic_ingestion_on_real_five_pdfs(tmp_path: Path) -> None:
+def test_deterministic_ingestion_on_public_digital_pdfs(tmp_path: Path) -> None:
+    # Exercise five text PDFs offline, independently of image-only documents requiring OCR.
+    source_ids = {"vn-caav-ct-3557-lithium", "au-passenger-card-vi",
+                  "sg-hsa-personal-medication-form", "de-customs", "eaeu-allowance"}
+    catalog = json.loads((REPO_ROOT / "data/raw/catalog.json").read_bytes())
+    catalog["documents"] = [d for d in catalog["documents"] if d["source_id"] in source_ids]
+    catalog_path = tmp_path / "catalog.json"
+    catalog_path.write_text(json.dumps(catalog), encoding="utf-8")
     out1 = tmp_path / "run1"
     out2 = tmp_path / "run2"
     pipeline = IngestionPipeline(REPO_ROOT, extractor=DocumentExtractor())
 
     sum1, rep1 = pipeline.run(
-        catalog_path=REPO_ROOT / "data" / "raw" / "catalog.json",
+        catalog_path=catalog_path,
         output_dir=out1,
         ocr_mode="never",
     )
     sum2, _ = pipeline.run(
-        catalog_path=REPO_ROOT / "data" / "raw" / "catalog.json",
+        catalog_path=catalog_path,
         output_dir=out2,
         ocr_mode="never",
     )
 
     assert rep1.is_valid
-    assert sum1.document_count >= 5
+    assert sum1.document_count == len(source_ids)
     assert sum1.valid_locator_rate == 1.0
     assert sum1.chunks_sha256 == sum2.chunks_sha256
 
     chunks_text = (out1 / "chunks.jsonl").read_text(encoding="utf-8")
-    # Verify Vietnamese spacing was preserved (not glued like "Kếhoạch")
-    assert "Kế hoạch xây dựng" in chunks_text
-    assert "Kếhoạch" not in chunks_text
+    assert "trong hành lý của hành khách" in chunks_text
+    assert "tronghành" not in chunks_text
+
+
+def test_merged_html_headers_and_row_labels_survive_chunk_boundaries(tmp_path):
+    doc = _doc(UsageRights.PUBLIC)
+    src = tmp_path / "rules.html"
+    src.write_text(
+        '<table><tr><th rowspan="2">Vật</th><th colspan="2">Cho phép</th>'
+        '<th rowspan="2">Phê duyệt</th></tr><tr><th>Ký gửi</th><th>Xách tay</th></tr>'
+        '<tr><td colspan="4">Nhóm A</td></tr>'
+        '<tr><td rowspan="2">Pin</td><td>Không</td><td>Có</td><td>Không</td></tr>'
+        '<tr><td>Có</td><td>Không</td><td>' + 'x'*320 + '</td></tr></table>'
+        '<p>Kết thúc.</p>', encoding="utf-8",
+    )
+    pages = DocumentExtractor()._extract_html(doc, src)
+    chunks = HeadingTableChunker(target_chars=110, min_chunk_chars=20).chunk_document(doc, pages)
+    table = [c for c in chunks if c.has_markdown_table]
+    assert len(table) >= 2
+    for chunk in table:
+        assert "Vật | Cho phép / Ký gửi | Cho phép / Xách tay | Phê duyệt" in chunk.text
+        assert "Nhóm A" in chunk.text
+    assert "Pin | Có | Không | " + "x"*320 in table[-1].text
+    assert "Pin | Không | Có | Không" in pages[0].text
+    assert "Kết thúc." in chunks[-1].text
+
+
+def test_numbered_group_label_stops_at_the_next_numbered_item():
+    from flight_baggage_agent.knowledge.ingestion.chunker import _split_oversized_block
+
+    header = "Vật phẩm | Ký gửi | Xách tay\n---|---|---"
+    group = "13) Diêm, bật lửa |  |"
+    block = "\n".join([
+        header, group, "Diêm | Có | " + "a" * 80,
+        "Bật lửa | Không | " + "b" * 80, "14) Thiết bị | Có | " + "c" * 80,
+        "15) Ba lô | Có | " + "d" * 80,
+    ])
+    parts = _split_oversized_block(block, 170)
+    assert all(part.startswith(header) for part in parts)
+    assert group in next(part for part in parts if "Bật lửa |" in part)
+    for item in ("14) Thiết bị", "15) Ba lô"):
+        assert group not in next(part for part in parts if item in part)
+
+
+def test_irregular_table_retains_source_instead_of_guessing_columns(tmp_path):
+    doc = _doc(UsageRights.PUBLIC)
+    src = tmp_path / "odd.html"
+    src.write_text('<table><tr><th>Hãng</th><th>Giá</th></tr>'
+                   '<tr><td rowspan="42">VN</td><td>125</td></tr>'
+                   '<tr><td>315</td></tr></table>', encoding="utf-8")
+    text = DocumentExtractor()._extract_html(doc, src)[0].text
+    assert "125" in text and "315" in text and text.count("VN") == 1
 
 
 def test_chunker_preserves_markdown_tables_and_infers_scope_conservatively() -> None:

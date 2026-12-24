@@ -1,0 +1,131 @@
+{
+  "version": "1.0.0",
+  "model": "deepseek/deepseek-v4-flash",
+  "source_id": "vna-reduced-mobility",
+  "source_sha256": "d08d35836fa70b0a9e927e6ef5a7eedb33cccf4ac7c0fd61fd64503973159edd",
+  "chunks_sha256": "8981929258897840c3588a633a7af91073a6fefd55b09317cde7eaf707db6061",
+  "summary": "Tài liệu của Vietnam Airlines hướng dẫn dịch vụ hỗ trợ hành khách hạn chế khả năng di chuyển, bao gồm quy định đặt trước, thiết bị hỗ trợ, chó dẫn đường và người đi cùng. Phạm vi áp dụng riêng cho chuyến bay đi/đến Mỹ và các chuyến bay khác. Cần tra cứu các điều kiện cụ thể về thời gian đặt dịch vụ và yêu cầu kèm theo. Tài liệu không đề cập đến hạn mức bồi thường hay quy trình khiếu nại.",
+  "outline": [
+    {
+      "section_id": "vna-reduced-mobility-s001",
+      "title": "Hành khách hạn chế khả năng di chuyển",
+      "anchor": "Vietnam Airlines mang đến các dịch vụ hỗ trợ dành cho hành khách hạn chế khả năng di chuyển",
+      "page_start": 1,
+      "page_end": 1,
+      "chunk_start": 0,
+      "chunk_end": 0,
+      "first_chunk_id": "vna-reduced-mobility-p01-c000-f9f2a5d7",
+      "last_chunk_id": "vna-reduced-mobility-p01-c000-f9f2a5d7"
+    },
+    {
+      "section_id": "vna-reduced-mobility-s002",
+      "title": "1. Trên chuyến bay đi từ/đến Mỹ",
+      "anchor": "Hành khách khuyết tật trên chuyến bay do Vietnam Airlines khai thác vui lòng tham khảo",
+      "page_start": 1,
+      "page_end": 1,
+      "chunk_start": 1,
+      "chunk_end": 1,
+      "first_chunk_id": "vna-reduced-mobility-p01-c001-d3bc6b6d",
+      "last_chunk_id": "vna-reduced-mobility-p01-c001-d3bc6b6d"
+    },
+    {
+      "section_id": "vna-reduced-mobility-s003",
+      "title": "Dịch vụ dành cho hành khách khuyết tật",
+      "anchor": "Hành khách đặt tối thiểu 48 tiếng trước giờ khởi hành dự kiến cho các trường hợp sau",
+      "page_start": 1,
+      "page_end": 1,
+      "chunk_start": 2,
+      "chunk_end": 2,
+      "first_chunk_id": "vna-reduced-mobility-p01-c002-ae3e6e44",
+      "last_chunk_id": "vna-reduced-mobility-p01-c002-ae3e6e44"
+    },
+    {
+      "section_id": "vna-reduced-mobility-s004",
+      "title": "Cơ quan Bảo vệ quyền lợi khách hàng",
+      "anchor": "Điện thoại: 1-800-778-4838 (cuộc gọi thoại) và 1-800-455-9880 (TTY - cuộc gọi văn bản)",
+      "page_start": 1,
+      "page_end": 1,
+      "chunk_start": 3,
+      "chunk_end": 3,
+      "first_chunk_id": "vna-reduced-mobility-p01-c003-4b691641",
+      "last_chunk_id": "vna-reduced-mobility-p01-c003-4b691641"
+    },
+    {
+      "section_id": "vna-reduced-mobility-s005",
+      "title": "2. Trên chuyến bay khác",
+      "anchor": "Hành khách hạn chế khả năng di chuyển trên chuyến bay do Vietnam Airlines khai thác vui lòng tham khảo",
+      "page_start": 1,
+      "page_end": 1,
+      "chunk_start": 4,
+      "chunk_end": 4,
+      "first_chunk_id": "vna-reduced-mobility-p01-c004-81347b80",
+      "last_chunk_id": "vna-reduced-mobility-p01-c004-81347b80"
+    },
+    {
+      "section_id": "vna-reduced-mobility-s006",
+      "title": "Dịch vụ dành cho hành khách hạn chế khả năng di chuyển",
+      "anchor": "Dịch vụ dành cho hành khách khiếm thính",
+      "page_start": 1,
+      "page_end": 1,
+      "chunk_start": 5,
+      "chunk_end": 5,
+      "first_chunk_id": "vna-reduced-mobility-p01-c005-89052fae",
+      "last_chunk_id": "vna-reduced-mobility-p01-c005-89052fae"
+    },
+    {
+      "section_id": "vna-reduced-mobility-s007",
+      "title": "Các thiết bị hỗ trợ di chuyển",
+      "anchor": "Hành khách hạn chế khả năng di chuyển được mang 01 thiết bị trợ giúp đi lại như nạng, gậy chống",
+      "page_start": 1,
+      "page_end": 1,
+      "chunk_start": 6,
+      "chunk_end": 6,
+      "first_chunk_id": "vna-reduced-mobility-p01-c006-5cf8c611",
+      "last_chunk_id": "vna-reduced-mobility-p01-c006-5cf8c611"
+    },
+    {
+      "section_id": "vna-reduced-mobility-s008",
+      "title": "Chó dẫn đường cho hành khách hạn chế khả năng di chuyển",
+      "anchor": "Vietnam Airlines vận chuyển miễn phí chó dẫn đường",
+      "page_start": 1,
+      "page_end": 1,
+      "chunk_start": 7,
+      "chunk_end": 7,
+      "first_chunk_id": "vna-reduced-mobility-p01-c007-4beda28f",
+      "last_chunk_id": "vna-reduced-mobility-p01-c007-4beda28f"
+    },
+    {
+      "section_id": "vna-reduced-mobility-s009",
+      "title": "Dịch vụ tiếp viên đi cùng",
+      "anchor": "Vietnam Airlines sẽ bố trí tiếp viên đi cùng để trợ giúp hành khách trên chuyến bay",
+      "page_start": 1,
+      "page_end": 1,
+      "chunk_start": 8,
+      "chunk_end": 8,
+      "first_chunk_id": "vna-reduced-mobility-p01-c008-06106b3c",
+      "last_chunk_id": "vna-reduced-mobility-p01-c008-06106b3c"
+    },
+    {
+      "section_id": "vna-reduced-mobility-s010",
+      "title": "Người đi cùng hành khách hạn chế khả năng di chuyển",
+      "anchor": "Vietnam Airlines khuyến khích hành khách hạn chế khả năng di chuyển nên có người đi cùng",
+      "page_start": 1,
+      "page_end": 1,
+      "chunk_start": 9,
+      "chunk_end": 9,
+      "first_chunk_id": "vna-reduced-mobility-p01-c009-9b037cdc",
+      "last_chunk_id": "vna-reduced-mobility-p01-c009-9b037cdc"
+    },
+    {
+      "section_id": "vna-reduced-mobility-s011",
+      "title": "3. Thông tin liên quan",
+      "anchor": "Dịch vụ cho trẻ em",
+      "page_start": 1,
+      "page_end": 1,
+      "chunk_start": 10,
+      "chunk_end": 11,
+      "first_chunk_id": "vna-reduced-mobility-p01-c010-a2cc2c44",
+      "last_chunk_id": "vna-reduced-mobility-p01-c011-84ca8abb"
+    }
+  ]
+}

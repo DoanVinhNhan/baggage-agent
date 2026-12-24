@@ -5,7 +5,9 @@ from __future__ import annotations
 import hashlib
 import re
 
-from flight_baggage_agent.knowledge.ingestion.pdf_extractor import ExtractedPage, detect_headings
+from flight_baggage_agent.knowledge.ingestion.pdf_extractor import (
+    ExtractedPage, detect_headings, heading_text,
+)
 from flight_baggage_agent.knowledge.metadata.schema import (
     BaggageScope,
     ChunkLocator,
@@ -21,7 +23,7 @@ _CHECKED_HINTS = ("ký gửi", "checked", "khoang hàng", "hold baggage")
 
 _LEGAL_LVL1_RE = re.compile(r"^(?:Chương|Phần|Phụ\s+lục)\s+[\dIVXLCDM]+\b", re.IGNORECASE)
 _LEGAL_LVL2_RE = re.compile(r"^Mục\s+[\dIVXLCDM]+\b", re.IGNORECASE)
-_LEGAL_LVL3_RE = re.compile(r"^Điều\s+\d+\b", re.IGNORECASE)
+_LEGAL_LVL3_RE = re.compile(r"^(?:Điều|Article)\s+\d+\b(?!\.\d)", re.IGNORECASE)
 
 
 def _legal_heading_level(heading: str) -> int | None:
@@ -74,6 +76,17 @@ def infer_baggage_scope(
 
 
 _TABLE_SEP_RE = re.compile(r"^[\s|:-]+$")
+_TABLE_ITEM_RE = re.compile(r"^\s*(\d+)[.)](?:\s|$)")
+
+
+def _table_header(lines: list[str], pos: int = 0) -> bool:
+    return (
+        pos + 1 < len(lines)
+        and "|" in lines[pos]
+        and "|" in lines[pos + 1]
+        and "---" in lines[pos + 1]
+        and bool(_TABLE_SEP_RE.fullmatch(lines[pos + 1]))
+    )
 
 
 def _split_oversized_block(block: str, max_chars: int) -> list[str]:
@@ -84,18 +97,44 @@ def _split_oversized_block(block: str, max_chars: int) -> list[str]:
     lines = block.splitlines()
     header_lines: list[str] = []
     body_lines = lines
-    if (
-        len(lines) >= 2
-        and "|" in lines[0]
-        and "|" in lines[1]
-        and "---" in lines[1]
-        and _TABLE_SEP_RE.match(lines[1].strip())
-    ):
+    if _table_header(lines):
         header_lines = lines[:2]
         body_lines = lines[2:]
 
-    header_len = sum(len(h) + 1 for h in header_lines)
-    effective_limit = max(300, max_chars - header_len)
+    if header_lines:
+        # Keep a full-width group label (e.g. a fare condition) with its rows.
+        parts = []
+        current = list(header_lines)
+        group = ""
+        group_item = None
+        size = sum(len(h) + 1 for h in header_lines)
+        for line in body_lines:
+            cells = line.split("|")
+            group_row = (
+                len(cells) >= 3 and cells[0].strip() and not any(c.strip() for c in cells[1:])
+            )
+            item = _TABLE_ITEM_RE.match(cells[0])
+            if group_row:
+                group = line
+                group_item = item.group(1) if item else None
+            elif group_item and item and item.group(1) != group_item:
+                # A numbered subheading only covers its own unnumbered continuation rows.
+                group = ""
+                group_item = None
+            if len(current) > 2 and size + len(line) > max_chars:
+                parts.append("\n".join(current))
+                current = list(header_lines)
+                if group and not group_row:
+                    current.append(group)
+                size = sum(len(h) + 1 for h in current)
+            # A single row may exceed the soft target. Keep its conditions intact.
+            current.append(line)
+            size += len(line) + 1
+        if len(current) > 2:
+            parts.append("\n".join(current))
+        return parts or [block]
+
+    effective_limit = max(300, max_chars)
 
     parts: list[str] = []
     cur: list[str] = []
@@ -104,18 +143,18 @@ def _split_oversized_block(block: str, max_chars: int) -> list[str]:
     for line in body_lines:
         if len(line) > effective_limit:
             if cur:
-                parts.append("\n".join([*header_lines, *cur]).strip())
+                parts.append("\n".join(cur).strip())
                 cur = []
                 cur_len = 0
             for start in range(0, len(line), effective_limit):
                 seg = line[start : start + effective_limit].strip()
                 if seg:
-                    parts.append("\n".join([*header_lines, seg]).strip())
+                    parts.append(seg)
             continue
 
         added = len(line) + (1 if cur else 0)
         if cur and (cur_len + added > effective_limit):
-            parts.append("\n".join([*header_lines, *cur]).strip())
+            parts.append("\n".join(cur).strip())
             cur = [line]
             cur_len = len(line)
         else:
@@ -123,7 +162,7 @@ def _split_oversized_block(block: str, max_chars: int) -> list[str]:
             cur_len += added
 
     if cur:
-        parts.append("\n".join([*header_lines, *cur]).strip())
+        parts.append("\n".join(cur).strip())
 
     return [p for p in parts if p]
 
@@ -138,10 +177,21 @@ def _split_blocks_preserving_tables(
     in_table = False
     headings = known_headings or set()
 
-    for line in text.splitlines():
+    lines = text.splitlines()
+    for index, line in enumerate(lines):
         stripped = line.strip()
-        is_table_line = stripped.startswith("|") and "|" in stripped[1:]
-        norm_heading = re.sub(r"[*_`]+", "", re.sub(r"\s+", " ", stripped).lstrip("# ")).strip()
+        # Markdown exported from HTML often omits the two outer pipes.
+        starts_table = _table_header(lines, index)
+        if starts_table:
+            in_table = False
+        # Only continue unframed rows when their columns match the header.
+        is_table_line = (
+            starts_table
+            or (stripped.startswith("|") and "|" in stripped[1:])
+            or (in_table and "|" in stripped
+                and stripped.count("|") == current[0].count("|"))
+        )
+        norm_heading = heading_text(stripped)
         is_heading_line = norm_heading in headings and not is_table_line
 
         if is_table_line:
@@ -199,6 +249,8 @@ class HeadingTableChunker:
         self,
         doc: SourceDocumentMetadata,
         pages: list[ExtractedPage],
+        *,
+        section_starts: dict[int, dict[int, str]] | None = None,
     ) -> list[DocumentChunk]:
         chunks: list[DocumentChunk] = []
         active_section = doc.title
@@ -206,16 +258,27 @@ class HeadingTableChunker:
         chunk_index = 0
 
         for page in pages:
-            page_headings = set(page.detected_headings or detect_headings(page.text))
-            raw_blocks = _split_blocks_preserving_tables(page.text, known_headings=page_headings)
-            max_block_chars = int(self.target_chars * 1.4)
-            blocks = [
-                sub
-                for blk in raw_blocks
-                for sub in _split_oversized_block(blk, max_block_chars)
-            ]
-            if not blocks:
-                continue
+            # Reviewed boundaries take precedence over heuristic subheadings, including
+            # on continuation pages. Split before buffering or splitting large blocks.
+            page_headings = set() if section_starts else {
+                heading_text(h) for h in (page.detected_headings or detect_headings(page.text))
+            }
+            starts = (section_starts or {}).get(page.page_number, {})
+            lines = page.text.splitlines()
+            cuts = sorted({1, *starts, len(lines) + 1})
+            blocks = []
+            for begin, stop in zip(cuts, cuts[1:]):
+                region = "\n".join(lines[begin - 1 : stop - 1])
+                boundary = starts.get(begin)
+                for blk in _split_blocks_preserving_tables(region, known_headings=page_headings):
+                    # Prefer a list item boundary over cutting through a long clause.
+                    parts = [blk]
+                    if section_starts and len(blk) > self.target_chars and not blk.startswith("|"):
+                        parts = re.split(r"\n(?=[a-z]\.\s+)", blk)
+                    for part in parts:
+                        for sub in _split_oversized_block(part, int(self.target_chars * 1.4)):
+                            blocks.append((sub, boundary))
+                            boundary = None
 
             buffer: list[str] = []
             buffer_len = 0
@@ -237,7 +300,7 @@ class HeadingTableChunker:
                     section_path=section_hierarchy,
                     text=full_text,
                 )
-                has_table = any(line.lstrip().startswith("|") for line in body.splitlines())
+                has_table = t_idx is not None or any(line.lstrip().startswith("|") for line in body.splitlines())
                 chunks.append(
                     DocumentChunk(
                         chunk_id=cid,
@@ -265,16 +328,25 @@ class HeadingTableChunker:
                 )
                 chunk_index += 1
 
-            for block in blocks:
-                first_line = re.sub(r"[*_`]+", "", re.sub(r"\s+", " ", block.splitlines()[0]).strip().lstrip("# ")).strip()
+            for block, boundary in blocks:
+                if boundary:
+                    if buffer:
+                        _flush(active_section, active_path, buffer_table_idx)
+                        buffer, buffer_len, buffer_table_idx = [], 0, None
+                    active_section, active_path = boundary, [boundary]
+                first_line = heading_text(block.splitlines()[0])
                 is_heading_block = (
                     first_line in page_headings and len(block.splitlines()) <= 2 and len(first_line) <= 140
+                    and not _table_header(block.splitlines())
                 )
-                is_table_block = block.lstrip().startswith("|")
+                is_table_block = block.lstrip().startswith("|") or _table_header(block.splitlines())
 
                 if is_heading_block:
                     legal_level = _legal_heading_level(first_line)
                     flush_threshold = 40 if legal_level is not None else self.min_chunk_chars
+                    if (legal_level == 3 and _legal_heading_level(active_section) == 3
+                            and any(not part.isdigit() for part in buffer)):
+                        flush_threshold = 0
                     if buffer and buffer_len >= flush_threshold:
                         _flush(active_section, active_path, buffer_table_idx)
                         buffer = []
@@ -288,7 +360,13 @@ class HeadingTableChunker:
 
                 if is_table_block:
                     table_counter_on_page += 1
-                    if buffer and (buffer_len + len(block) > self.target_chars * 1.4):
+                    # Preserve page-layout tables from PDF extraction. For HTML keep
+                    # the same paragraph budget as the surrounding prose.
+                    framed = block.startswith("|") and block.splitlines()[0].rstrip().endswith("|")
+                    limit = self.target_chars * 1.4 if framed else self.target_chars
+                    if buffer and buffer_len + len(block) > limit and (
+                        buffer_len >= self.min_chunk_chars or framed
+                    ):
                         _flush(active_section, active_path, buffer_table_idx)
                         buffer = []
                         buffer_len = 0

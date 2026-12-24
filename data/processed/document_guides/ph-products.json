@@ -1,0 +1,98 @@
+{
+  "version": "1.0.0",
+  "model": "deepseek/deepseek-v4-flash",
+  "source_id": "ph-products",
+  "source_sha256": "735096adba9bdda3931d8324616db69970eabc7bc0c069fe76fff0b3d531d50b",
+  "chunks_sha256": "e5e96be213f298f76cb9c92ce256e686ddb506fd7b6f42d6e5968617c809695b",
+  "summary": "Tài liệu hướng dẫn về việc mang sản phẩm quản lý chuyên ngành vào Philippines dành cho cá nhân, dựa trên Thông tư liên tịch số 1 ngày 22 tháng 6 năm 2015. Nội dung bao gồm danh sách các sản phẩm được phép mang theo với số lượng giới hạn, các mặt hàng cần có giấy phép trước, và quy định về thuốc kê đơn. Tài liệu phân biệt rõ các sản phẩm được miễn kiểm tra trước nếu đáp ứng điều kiện và các mặt hàng bị cấm hoặc yêu cầu giấy phép từ cơ quan chức năng. Không đề cập đến thủ tục hải quan chi tiết hay các quy định chung khác.",
+  "outline": [
+    {
+      "section_id": "ph-products-s001",
+      "title": "Giới thiệu và cơ sở pháp lý",
+      "anchor": "Importation of Regulated Products for Personal Use into the Philippines",
+      "page_start": 1,
+      "page_end": 1,
+      "chunk_start": 0,
+      "chunk_end": 0,
+      "first_chunk_id": "ph-products-p01-c000-9dc95533",
+      "last_chunk_id": "ph-products-p01-c000-9dc95533"
+    },
+    {
+      "section_id": "ph-products-s002",
+      "title": "Điều 1: Sản phẩm quản lý chuyên ngành và số lượng giới hạn",
+      "anchor": "Philippine authorities consider the following items as Regulated Products",
+      "page_start": 1,
+      "page_end": 1,
+      "chunk_start": 1,
+      "chunk_end": 1,
+      "first_chunk_id": "ph-products-p01-c001-161795ff",
+      "last_chunk_id": "ph-products-p01-c001-161795ff"
+    },
+    {
+      "section_id": "ph-products-s003",
+      "title": "Danh sách sản phẩm và hạn mức chi tiết",
+      "anchor": "Assorted cosmetics: 5 kilograms",
+      "page_start": 1,
+      "page_end": 1,
+      "chunk_start": 2,
+      "chunk_end": 2,
+      "first_chunk_id": "ph-products-p01-c002-da31ca62",
+      "last_chunk_id": "ph-products-p01-c002-da31ca62"
+    },
+    {
+      "section_id": "ph-products-s004",
+      "title": "Hậu quả khi vượt quá hạn mức",
+      "anchor": "Any quantity of the above-cited products, whether declared or undeclared",
+      "page_start": 1,
+      "page_end": 1,
+      "chunk_start": 3,
+      "chunk_end": 3,
+      "first_chunk_id": "ph-products-p01-c003-c0af2de7",
+      "last_chunk_id": "ph-products-p01-c003-c0af2de7"
+    },
+    {
+      "section_id": "ph-products-s005",
+      "title": "Thực phẩm tươi hoặc đông lạnh chưa qua chế biến",
+      "anchor": "Fresh or frozen unprocessed foods – including fresh fruits",
+      "page_start": 1,
+      "page_end": 1,
+      "chunk_start": 4,
+      "chunk_end": 4,
+      "first_chunk_id": "ph-products-p01-c004-2170d0b0",
+      "last_chunk_id": "ph-products-p01-c004-2170d0b0"
+    },
+    {
+      "section_id": "ph-products-s006",
+      "title": "Thuốc trừ sâu",
+      "anchor": "Importation of any household urban pesticides shall require prior FDA",
+      "page_start": 1,
+      "page_end": 1,
+      "chunk_start": 5,
+      "chunk_end": 5,
+      "first_chunk_id": "ph-products-p01-c005-451fac63",
+      "last_chunk_id": "ph-products-p01-c005-451fac63"
+    },
+    {
+      "section_id": "ph-products-s007",
+      "title": "Thuốc nguy hiểm, tiền chất và hóa chất thiết yếu",
+      "anchor": "Travellers to the Philippines who take prescription drugs",
+      "page_start": 1,
+      "page_end": 1,
+      "chunk_start": 6,
+      "chunk_end": 6,
+      "first_chunk_id": "ph-products-p01-c006-3459a1d4",
+      "last_chunk_id": "ph-products-p01-c006-3459a1d4"
+    },
+    {
+      "section_id": "ph-products-s008",
+      "title": "Hướng dẫn liên hệ khi không chắc chắn",
+      "anchor": "If you are uncertain whether the prescription drug you are using",
+      "page_start": 1,
+      "page_end": 1,
+      "chunk_start": 7,
+      "chunk_end": 7,
+      "first_chunk_id": "ph-products-p01-c007-9c7ebb00",
+      "last_chunk_id": "ph-products-p01-c007-9c7ebb00"
+    }
+  ]
+}

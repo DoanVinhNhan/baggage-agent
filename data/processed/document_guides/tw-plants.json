@@ -1,0 +1,21 @@
+{
+  "version": "1.0.0",
+  "model": "deepseek/deepseek-v4-flash",
+  "source_id": "tw-plants",
+  "source_sha256": "863fa6383fe53ee8933669acce5af7d65afd876c80d78986fdf1cc052240e014",
+  "chunks_sha256": "b00ec543573b3f51c2f5692ef29c8a86cd3749a36c12a75774677f65bf95e5c5",
+  "summary": "Tài liệu hướng dẫn hành khách nhập cảnh Đài Loan về quy định kiểm dịch động thực vật. Hầu hết động thực vật và sản phẩm liên quan đều bị cấm mang theo, trừ khi có giấy chứng nhận kiểm dịch. Hành khách cần liên hệ cơ quan thẩm quyền nếu có thắc mắc và phải đi qua luồng đỏ (khai báo hàng hóa). Phiên bản tiếng Trung sẽ được ưu tiên áp dụng nếu có sự khác biệt với bản tiếng Anh.",
+  "outline": [
+    {
+      "section_id": "tw-plants-s001",
+      "title": "Quy định kiểm dịch động thực vật / Liên hệ cơ quan thẩm quyền / Quy trình khai báo và ưu tiên ngôn ngữ",
+      "anchor": "Almost all animals/plants or the related products are prohibited to carry into by passengers",
+      "page_start": 1,
+      "page_end": 1,
+      "chunk_start": 0,
+      "chunk_end": 0,
+      "first_chunk_id": "tw-plants-p01-c000-70b5da8a",
+      "last_chunk_id": "tw-plants-p01-c000-70b5da8a"
+    }
+  ]
+}

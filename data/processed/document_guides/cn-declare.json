@@ -1,0 +1,21 @@
+{
+  "version": "1.0.0",
+  "model": "deepseek/deepseek-v4-flash",
+  "source_id": "cn-declare",
+  "source_sha256": "6cf835dfae11388373caf3ab1734ba5610611bc72cc8789848d51c56dc38eea8",
+  "chunks_sha256": "fde3a73bb750bd85ea5e04c860c49b7c4463e2085cf42bdbfd50fecc769aca84",
+  "summary": "Thông báo 43/2025 của Tổng cục Hải quan Trung Quốc quy định về khai báo hành lý cho người xuất nhập cảnh, bao gồm các trường hợp bắt buộc khai báo bằng tờ khai giấy hoặc điện tử, lựa chọn kênh đỏ hoặc xanh, và các ngoại lệ như hành lý tạm thời. Tài liệu thay thế quy định cũ từ năm 2007, có hiệu lực từ 1/4/2025, tập trung vào thủ tục hải quan mà không đưa ra hạn mức cụ thể.",
+  "outline": [
+    {
+      "section_id": "cn-declare-s001",
+      "title": "Mục đích và phạm vi áp dụng / Điều 1: Khai báo bằng tờ khai giấy và chọn kênh đỏ / Điều 2: Miễn khai báo và chọn kênh xanh / Điều 3: Các trường hợp phải khai báo khi nhập cảnh / Điều 4: Các trường hợp phải khai báo khi xuất cảnh",
+      "anchor": "为便利进出境人员办理行李物品申报手续，现就有关事项公告如下",
+      "page_start": 1,
+      "page_end": 1,
+      "chunk_start": 0,
+      "chunk_end": 0,
+      "first_chunk_id": "cn-declare-p01-c000-2c1c973a",
+      "last_chunk_id": "cn-declare-p01-c000-2c1c973a"
+    }
+  ]
+}

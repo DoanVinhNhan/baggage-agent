@@ -1,0 +1,175 @@
+{
+  "version": "1.0.0",
+  "model": "deepseek/deepseek-v4-flash",
+  "source_id": "kr-kto",
+  "source_sha256": "109cf1d53e6ecc82ac34844547773eebe65b050b2b1dec5ed0d36acfca3797e9",
+  "chunks_sha256": "3d1f18aa2a9799d069e99c484ba933c04479569fa7f121ecfeafec7da1007306",
+  "summary": "Tài liệu hướng dẫn thủ tục nhập cảnh Hàn Quốc, bao gồm quy trình kiểm tra nhập cảnh, giấy tờ cần chuẩn bị (tờ khai nhập cảnh, tờ khai hải quan, Q-Code) và hệ thống cửa tự động. Nội dung phân biệt rõ các trang dẫn liên kết đến website chính thức với các điều kiện chi tiết về miễn trừ và ngoại lệ. Tài liệu không đưa ra kết luận hay lời khuyên cho hành khách.",
+  "outline": [
+    {
+      "section_id": "kr-kto-s001",
+      "title": "Kiểm tra nhập cảnh bắt buộc và miễn trừ",
+      "anchor": "Any inbound foreign visitor who is age 17 or older entering",
+      "page_start": 1,
+      "page_end": 1,
+      "chunk_start": 0,
+      "chunk_end": 0,
+      "first_chunk_id": "kr-kto-p01-c000-5d3d72da",
+      "last_chunk_id": "kr-kto-p01-c000-5d3d72da"
+    },
+    {
+      "section_id": "kr-kto-s002",
+      "title": "Quy trình kiểm tra nhập cảnh có người hướng dẫn",
+      "anchor": "Wait in the foreign passport holders queue for an available",
+      "page_start": 1,
+      "page_end": 1,
+      "chunk_start": 1,
+      "chunk_end": 1,
+      "first_chunk_id": "kr-kto-p01-c001-648ddadf",
+      "last_chunk_id": "kr-kto-p01-c001-648ddadf"
+    },
+    {
+      "section_id": "kr-kto-s003",
+      "title": "Hệ thống nhập cảnh tự động (Smart Entry Service)",
+      "anchor": "The Smart Entry Service is now available to citizens of",
+      "page_start": 1,
+      "page_end": 1,
+      "chunk_start": 2,
+      "chunk_end": 2,
+      "first_chunk_id": "kr-kto-p01-c002-91949e34",
+      "last_chunk_id": "kr-kto-p01-c002-91949e34"
+    },
+    {
+      "section_id": "kr-kto-s004",
+      "title": "Quy trình cửa tự động",
+      "anchor": "Scan your passport",
+      "page_start": 1,
+      "page_end": 1,
+      "chunk_start": 3,
+      "chunk_end": 3,
+      "first_chunk_id": "kr-kto-p01-c003-4011b3de",
+      "last_chunk_id": "kr-kto-p01-c003-4011b3de"
+    },
+    {
+      "section_id": "kr-kto-s005",
+      "title": "Chuẩn bị giấy tờ trên máy bay",
+      "anchor": "You can expedite your arrival process by completing the required",
+      "page_start": 1,
+      "page_end": 1,
+      "chunk_start": 4,
+      "chunk_end": 4,
+      "first_chunk_id": "kr-kto-p01-c004-c70abf5c",
+      "last_chunk_id": "kr-kto-p01-c004-c70abf5c"
+    },
+    {
+      "section_id": "kr-kto-s006",
+      "title": "Tờ khai nhập cảnh (Arrival Card)",
+      "anchor": "Visitors entering Korea are required to submit an arrival card, except",
+      "page_start": 1,
+      "page_end": 1,
+      "chunk_start": 5,
+      "chunk_end": 5,
+      "first_chunk_id": "kr-kto-p01-c005-5eab5f2d",
+      "last_chunk_id": "kr-kto-p01-c005-5eab5f2d"
+    },
+    {
+      "section_id": "kr-kto-s007",
+      "title": "Tờ khai hải quan (Customs Declaration Form)",
+      "anchor": "All passengers entering Korea with items to declare are required",
+      "page_start": 1,
+      "page_end": 1,
+      "chunk_start": 6,
+      "chunk_end": 6,
+      "first_chunk_id": "kr-kto-p01-c006-e9340cc1",
+      "last_chunk_id": "kr-kto-p01-c006-e9340cc1"
+    },
+    {
+      "section_id": "kr-kto-s008",
+      "title": "Quy định miễn thuế và hạn mức",
+      "anchor": "Each traveler is limited to purchases valued up to USD 800",
+      "page_start": 1,
+      "page_end": 1,
+      "chunk_start": 7,
+      "chunk_end": 7,
+      "first_chunk_id": "kr-kto-p01-c007-90009620",
+      "last_chunk_id": "kr-kto-p01-c007-90009620"
+    },
+    {
+      "section_id": "kr-kto-s009",
+      "title": "Q-Code khai báo y tế",
+      "anchor": "Travelers entering Korea from Quarantine Inspection Required Area must be",
+      "page_start": 1,
+      "page_end": 1,
+      "chunk_start": 8,
+      "chunk_end": 8,
+      "first_chunk_id": "kr-kto-p01-c008-3b703af9",
+      "last_chunk_id": "kr-kto-p01-c008-3b703af9"
+    },
+    {
+      "section_id": "kr-kto-s010",
+      "title": "Câu hỏi thường gặp: Dấu vân tay cho người nước ngoài",
+      "anchor": "Do all foreigners need to provide fingerprints when entering Korea",
+      "page_start": 1,
+      "page_end": 1,
+      "chunk_start": 9,
+      "chunk_end": 9,
+      "first_chunk_id": "kr-kto-p01-c009-ea4da717",
+      "last_chunk_id": "kr-kto-p01-c009-ea4da717"
+    },
+    {
+      "section_id": "kr-kto-s011",
+      "title": "Câu hỏi thường gặp: e-Arrival card",
+      "anchor": "What is the e-Arrival card for Korea and do I need",
+      "page_start": 1,
+      "page_end": 1,
+      "chunk_start": 10,
+      "chunk_end": 10,
+      "first_chunk_id": "kr-kto-p01-c010-db29d65d",
+      "last_chunk_id": "kr-kto-p01-c010-db29d65d"
+    },
+    {
+      "section_id": "kr-kto-s012",
+      "title": "Câu hỏi thường gặp: Cổng tự động (Smart Entry Service)",
+      "anchor": "How does the automated immigration gate (Smart Entry Service) work in",
+      "page_start": 1,
+      "page_end": 1,
+      "chunk_start": 11,
+      "chunk_end": 11,
+      "first_chunk_id": "kr-kto-p01-c011-9a8ed270",
+      "last_chunk_id": "kr-kto-p01-c011-9a8ed270"
+    },
+    {
+      "section_id": "kr-kto-s013",
+      "title": "Câu hỏi thường gặp: Tờ khai hải quan",
+      "anchor": "Do I need to fill out a customs declaration form when",
+      "page_start": 1,
+      "page_end": 1,
+      "chunk_start": 12,
+      "chunk_end": 12,
+      "first_chunk_id": "kr-kto-p01-c012-95693d0f",
+      "last_chunk_id": "kr-kto-p01-c012-95693d0f"
+    },
+    {
+      "section_id": "kr-kto-s014",
+      "title": "Câu hỏi thường gặp: Miễn thuế và Q-Code",
+      "anchor": "Each traveler entering Korea is allowed the following duty-free amounts: total",
+      "page_start": 1,
+      "page_end": 1,
+      "chunk_start": 13,
+      "chunk_end": 13,
+      "first_chunk_id": "kr-kto-p01-c013-a1a7d603",
+      "last_chunk_id": "kr-kto-p01-c013-a1a7d603"
+    },
+    {
+      "section_id": "kr-kto-s015",
+      "title": "Câu hỏi thường gặp: Giấy tờ cần chuẩn bị",
+      "anchor": "Before arriving in Korea, prepare the following: (1) Arrival card —",
+      "page_start": 1,
+      "page_end": 1,
+      "chunk_start": 14,
+      "chunk_end": 17,
+      "first_chunk_id": "kr-kto-p01-c014-975fca65",
+      "last_chunk_id": "kr-kto-p01-c017-6ebd7f61"
+    }
+  ]
+}

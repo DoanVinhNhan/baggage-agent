@@ -1,0 +1,1466 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+    <meta name="description" content="C&#x1EA3;ng h&#xE0;ng kh&#xF4;ng qu&#x1ED1;c t&#x1EBF; N&#x1ED9;i B&#xE0;i" />
+    <meta name="keywords" />
+
+    <title data-rt="text">H&#x1B0;&#x1EDB;ng d&#x1EAB;n h&#xE0;nh l&#xFD; - C&#x1EA3;ng h&#xE0;ng kh&#xF4;ng qu&#x1ED1;c t&#x1EBF; N&#x1ED9;i B&#xE0;i</title>
+
+    <script>
+        (function () {
+            try {
+                var pref = '' || localStorage.getItem('noibai-rt-lang');
+                var off = sessionStorage.getItem('noibai-rt-unavailable');
+                if (pref && !(off !== null && Date.now() - Number(off) < 300000)) document.documentElement.classList.add('rt-pending');
+            } catch (e) { /* storage bị chặn: không có lớp phủ */ }
+        })();
+    </script>
+
+        <link rel="canonical" href="https://localhost:8090/vi/guide/baggage" />
+            <link rel="alternate" hreflang="vi" href="https://localhost:8090/vi/guide/baggage" />
+            <link rel="alternate" hreflang="en" href="https://localhost:8090/en/guide/baggage" />
+            <link rel="alternate" hreflang="ja" href="https://localhost:8090/ja/guide/baggage" />
+            <link rel="alternate" hreflang="ko" href="https://localhost:8090/ko/guide/baggage" />
+            <link rel="alternate" hreflang="zh-Hans" href="https://localhost:8090/zh/guide/baggage" />
+            <link rel="alternate" hreflang="de" href="https://localhost:8090/de/guide/baggage" />
+            <link rel="alternate" hreflang="es" href="https://localhost:8090/es/guide/baggage" />
+            <link rel="alternate" hreflang="fi" href="https://localhost:8090/fi/guide/baggage" />
+            <link rel="alternate" hreflang="fr" href="https://localhost:8090/fr/guide/baggage" />
+            <link rel="alternate" hreflang="it" href="https://localhost:8090/it/guide/baggage" />
+            <link rel="alternate" hreflang="mn" href="https://localhost:8090/mn/guide/baggage" />
+            <link rel="alternate" hreflang="ne" href="https://localhost:8090/ne/guide/baggage" />
+            <link rel="alternate" hreflang="no" href="https://localhost:8090/no/guide/baggage" />
+            <link rel="alternate" hreflang="pt" href="https://localhost:8090/pt/guide/baggage" />
+            <link rel="alternate" hreflang="ru" href="https://localhost:8090/ru/guide/baggage" />
+            <link rel="alternate" hreflang="sv" href="https://localhost:8090/sv/guide/baggage" />
+            <link rel="alternate" hreflang="th" href="https://localhost:8090/th/guide/baggage" />
+            <link rel="alternate" hreflang="tr" href="https://localhost:8090/tr/guide/baggage" />
+            <link rel="alternate" hreflang="uk" href="https://localhost:8090/uk/guide/baggage" />
+        <link rel="alternate" hreflang="x-default" href="https://localhost:8090/vi/guide/baggage" />
+
+<meta property="og:type" content="website" />
+<meta property="og:site_name" content="C&#x1EA3;ng h&#xE0;ng kh&#xF4;ng qu&#x1ED1;c t&#x1EBF; N&#x1ED9;i B&#xE0;i" />
+<meta property="og:title" content="H&#x1B0;&#x1EDB;ng d&#x1EAB;n h&#xE0;nh l&#xFD;" />
+    <meta property="og:description" content="C&#x1EA3;ng h&#xE0;ng kh&#xF4;ng qu&#x1ED1;c t&#x1EBF; N&#x1ED9;i B&#xE0;i" />
+<meta property="og:url" content="https://localhost:8090/vi/guide/baggage" />
+    <meta name="twitter:card" content="summary" />
+
+        <link rel="icon" type="image/x-icon" sizes="32x32" href="/favicon.ico?v=mYPAryjZBBr2ICWgsfDLujWGgtXriGRadsB5AI1kmPo" />
+        <link rel="icon" type="image/svg+xml" href="/favicon.svg?v=0XOesKa_iJzAqYL8yb9RAbrqLdNMgq-BzWj6myjZ2xQ" />
+    <link rel="apple-touch-icon" href="/apple-touch-icon.png?v=3uhm22GyJQyuUOV4D8JPArj8UcSfP8O158EwsrdSRc0" />
+
+            <link rel="preconnect" href="https://noibaiairport.vn" />
+        <link rel="stylesheet" href="/dist/css/site.min.css?v=cXtupr6C7uwSQXRZHCAarxadoddu8aCxQDPpRfXhtFA" />
+            <style>.footer{z-index:50;font-size:14px;color:var(--gray-text)}.footer-main{background-color:var(--bg-warm);position:relative}.footer-content{display:flex;flex-wrap:wrap;padding:60px 0}.footer hr{height:1px;border:none;background-color:var(--dark-gray);margin:0}.footer-links{width:100%;margin-bottom:32px}.footer-flex{display:flex;flex-flow:row wrap;min-width:0;justify-content:flex-end}.toggle-icon{display:none}.footer-column{width:100%;margin-bottom:20px}@media(min-width:576px){.footer-column{width:50%}}@media(min-width:1024px){.footer-column{width:33.333%}}.footer-column h5{font-size:20px;line-height:28px;font-weight:500;text-transform:uppercase;color:var(--text-color);margin-bottom:12px}.footer-column ul li a{color:var(--gray-text);font-size:14px;font-weight:400;transition:color .3s}.footer-column ul li a:hover{color:var(--primary-color);text-decoration:underline}.footer-right{width:100%}@media(min-width:1280px){.footer-right{width:30%}}.footer-app{margin-bottom:15px}.footer-app a{display:block;width:fit-content;line-height:0}.footer-app a+a{margin-top:12px}.footer-app a img{display:block;width:133px;height:auto}.footer-app h5,.footer-certificate h5{font-size:20px;line-height:28px;font-weight:500;text-transform:uppercase;color:var(--text-color);margin-bottom:12px}.certificate-images{display:flex;align-items:center;gap:24px;flex-wrap:wrap}.certificate-images img{width:80px;height:auto;aspect-ratio:1 / 1;object-fit:contain}@media(min-width:992px){.footer-column{width:33.333%}}@media(max-width:1300px){.footer-column{width:48%}}@media(max-width:992px){.footer-flex{flex-wrap:wrap;gap:20px}}@media(max-width:576px){.certificate-images{gap:12px}.certificate-images img{width:60px}}.footer-info{padding:60px 0;display:flex;flex-direction:column;gap:32px;text-align:center}.footer-info h4{font-size:32px;line-height:45px;color:var(--text-color);font-weight:500;font-family:var(--font-typeface);text-transform:uppercase}.footer-info h4{font-family:"ACV Typeface",var(--font-family)}.contact-links{display:flex;justify-content:center;align-items:center;font-size:16px;line-height:24px;color:var(--gray-text);gap:48px;flex-wrap:wrap}@media(max-width:576px){.contact-links{gap:10px;font-size:14px}}.contact-link{display:flex;justify-content:center;align-items:flex-start;gap:12px}.contact-link img{width:24px;height:24px;flex-shrink:0}.footer-bottom{background:var(--gradient-base);height:auto}@media(min-width:1280px){.footer-bottom{height:56px}}.footer-bottom-content{display:flex;justify-content:space-between;align-items:center;color:var(--light-text);padding:6px 12px;height:100%}@media(min-width:1280px){.footer-bottom-content{padding:0}}.copyright{display:flex;align-items:center;gap:16px}.copyright img{display:none;height:40px;width:auto;max-width:215px;object-fit:contain}.copyright p{display:flex;flex-direction:column;line-height:20px;font-size:16px;font-weight:400;gap:6px}.social-links{display:none;align-items:center;gap:20px}.social-links a img{width:32px}@media(min-width:768px){.copyright img{display:flex}.copyright p{flex-direction:row}.social-links{display:flex}.footer-right{width:30%}.footer-links{width:70%;margin-bottom:0}}@media(max-width:768px){.footer-info h4{font-size:24px;line-height:30px}.footer-flex{flex-direction:column}.footer-links{width:100%;margin-bottom:32px}.footer-column{margin:0;border-bottom:1px solid #444;width:100%}.footer-column h5{padding:10px 0;font-size:1.2em;line-height:1.2em;display:flex;justify-content:space-between;align-items:center}.toggle-icon{display:inline-block}.footer-column ul{display:none;padding-bottom:15px}.footer-column.active ul{display:block}.footer-column.active .toggle-icon i{transform:rotate(180deg);transition:transform .3s ease}.footer-right{width:100%;margin-top:20px}}@media(min-width:769px)and (max-width:1300px){.footer-flex{justify-content:flex-start}}.footer-pattern{display:none;position:absolute;bottom:0;left:0;height:273px;pointer-events:none}.footer-pattern img{display:block;width:100%;height:100%}@media(min-width:576px){.footer-pattern{display:block;width:300px}}@media(min-width:768px){.footer-pattern{width:400px}}@media(min-width:1280px){.footer-pattern{width:442px}}@media(max-width:576px){.footer-column{width:100%}.footer-info h4{font-size:18px}}@media(min-width:1301px){.footer-content{display:grid;grid-template-columns:repeat(3,1fr) 1.2857fr}.footer-links,.footer-flex,.footer-right{display:contents}.footer-column{width:auto}.footer-app{grid-column:4;grid-row:1}.footer-certificate{grid-column:4;grid-row:2}}
+</style>
+        <style>
+        *,:before,:after{box-sizing:border-box;border-width:0;border-style:solid;border-color:#e5e7eb}
+        *{font-family:var(--font-family)}
+        body{background-color:#fff;color:#393b51;font-family:var(--font-family);font-size:18px;line-height:32px;font-weight:400}
+        .container{width:100%;padding:0 15px}
+        @media(min-width:1301px){.container{width:90%;max-width:1530px;padding:0}}
+        </style>
+        <link rel="stylesheet" href="/dist/css/tailwind-styles.min.css?v=5P6F282XngOufjOP5_owQNKHyogVaHjO64j7G1svfhU" />
+        <link rel="stylesheet" href="/dist/css/common.min.css?v=NAbYGNBhDHIJCunG6i7yMSscksiE8jPsW5AQ5gB1LxM" />
+
+    <script src="/dist/js/img-fallback.min.js?v=85Bed6XKezjlcoJlpRw_E8Vcu59QrLJfJqdXzNm4qUQ" defer></script>
+    
+    <link rel="stylesheet" href="/dist/css/departure-guide-styles.min.css?v=TzrosKfzd2hustk5cRTNdvOTna89c3_4C82qfYmfVSo" />
+
+</head>
+<body>
+    <div b-rssx28a9vn id="rt-banner" class="rt-banner" role="status" aria-live="polite" hidden></div>
+    <div b-rssx28a9vn id="rt-loading" class="rt-loading" role="status">
+        <span b-rssx28a9vn class="rt-loading__spinner" aria-hidden="true"></span>
+        <span b-rssx28a9vn class="rt-loading__text">Translating, please wait…</span>
+    </div>
+    <a b-rssx28a9vn href="#main-content" class="skip-link sr-only-focusable" data-rt="text">B&#x1ECF; qua &#x111;i&#x1EC1;u h&#x1B0;&#x1EDB;ng</a>
+
+    <header b-rssx28a9vn class="header" role="banner">
+        
+<div class="header-top">
+    <div class="container">
+        <div class="header-top-content">
+            <span class="header-top-text" data-rt="text">C&#x1EA3;ng h&#xE0;ng kh&#xF4;ng qu&#x1ED1;c t&#x1EBF; N&#x1ED9;i B&#xE0;i</span>
+            <div class="dropdown">
+                <div class="dropdown-toggle">
+                    <a href="/vi/about-us" data-rt="text">V&#x1EC1; ch&#xFA;ng t&#xF4;i</a>
+                    <img src="/icons/arrowdown.svg" alt="" class="dropdown-icon" aria-hidden="true" width="16" height="16" decoding="async" />
+                </div>
+                <div class="dropdown-menu">
+                                    <a href="/vi/about-us" class="dropdown-item" data-rt="text">V&#x1EC1; ch&#xFA;ng t&#xF4;i</a>
+                                    <a href="/vi/careers" class="dropdown-item" data-rt="text">Tuy&#x1EC3;n d&#x1EE5;ng</a>
+                                    <a href="/vi/media" class="dropdown-item" data-rt="text">Truy&#x1EC1;n th&#xF4;ng</a>
+                                    <a href="/vi/quotation" class="dropdown-item" data-rt="text">Y&#xEA;u c&#x1EA7;u b&#xE1;o gi&#xE1;</a>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<div class="header-main">
+    <div class="container">
+        <div class="header-main-content">
+            <div class="logo">
+                
+<a href="/vi" aria-label="C&#x1EA3;ng h&#xE0;ng kh&#xF4;ng qu&#x1ED1;c t&#x1EBF; N&#x1ED9;i B&#xE0;i - Trang ch&#x1EE7;">
+    <img alt="C&#x1EA3;ng h&#xE0;ng kh&#xF4;ng qu&#x1ED1;c t&#x1EBF; N&#x1ED9;i B&#xE0;i" class="logo-desktop" width="215" height="38" onerror="this.onerror=null;this.removeAttribute('srcset');this.src='/icons/logoHeader.svg';" src="https://noibaiairport.vn/media/public/11111111-1111-1111-1111-111111111111/01a259cc-3de4-71b8-848b-d2cbba6f3ad7/image?variant=small" srcset="https://noibaiairport.vn/media/public/11111111-1111-1111-1111-111111111111/01a259cc-3de4-71b8-848b-d2cbba6f3ad7/image?variant=small&amp;w=160 160w, https://noibaiairport.vn/media/public/11111111-1111-1111-1111-111111111111/01a259cc-3de4-71b8-848b-d2cbba6f3ad7/image?variant=small&amp;w=240 240w" sizes="215px" loading="lazy" decoding="async" />
+    <img alt="C&#x1EA3;ng h&#xE0;ng kh&#xF4;ng qu&#x1ED1;c t&#x1EBF; N&#x1ED9;i B&#xE0;i" class="logo-mobile" width="109" height="37" onerror="this.onerror=null;this.removeAttribute('srcset');this.src='/icons/logo_mobile.svg';" src="https://noibaiairport.vn/media/public/11111111-1111-1111-1111-111111111111/01a259ce-6da9-7b13-b8e1-b092b26594b8/image?variant=small" srcset="https://noibaiairport.vn/media/public/11111111-1111-1111-1111-111111111111/01a259ce-6da9-7b13-b8e1-b092b26594b8/image?variant=small&amp;w=160 160w, https://noibaiairport.vn/media/public/11111111-1111-1111-1111-111111111111/01a259ce-6da9-7b13-b8e1-b092b26594b8/image?variant=small&amp;w=240 240w" sizes="109px" decoding="async" />
+</a>
+
+            </div>
+
+            <nav class="main-nav" aria-label="&#x110;i&#x1EC1;u h&#x1B0;&#x1EDB;ng ch&#xED;nh">
+                <ul class="main-menu" data-more-label="Th&#xEA;m">
+                        <li class="menu-item">
+                                <a href="/vi/flights" data-rt="text">CHUY&#x1EBE;N BAY</a>
+                                <div class="submenu" aria-hidden="true">
+                                    <div class="container">
+                                        <div class="submenu-content">
+                                                    <a href="/vi/flights/airlines" data-rt="text">Th&#xF4;ng tin h&#xE3;ng h&#xE0;ng kh&#xF4;ng</a>
+                                                    <a href="/vi/flights/information" data-rt="text">Th&#xF4;ng tin chuy&#x1EBF;n bay</a>
+                                                    <a href="/vi/flights/route" data-rt="text">Tuy&#x1EBF;n &#x111;&#x1B0;&#x1EDD;ng bay</a>
+                                        </div>
+                                    </div>
+                                </div>
+                        </li>
+                        <li class="menu-item">
+                                <a href="/vi/guide" data-rt="text">Th&#xF4;ng tin s&#xE2;n bay</a>
+                                <div class="submenu" aria-hidden="true">
+                                    <div class="container">
+                                        <div class="submenu-content">
+                                                    <a href="/vi/guide/departure" data-rt="text">H&#x1B0;&#x1EDB;ng d&#x1EAB;n chuy&#x1EBF;n &#x111;i</a>
+                                                    <a href="/vi/guide/arrival" data-rt="text">H&#x1B0;&#x1EDB;ng d&#x1EAB;n chuy&#x1EBF;n &#x111;&#x1EBF;n</a>
+                                                    <a href="/vi/guide/transit" data-rt="text">H&#x1B0;&#x1EDB;ng d&#x1EAB;n qu&#xE1; c&#x1EA3;nh/chuy&#x1EC3;n ti&#x1EBF;p</a>
+                                                    <a href="/vi/guide/facilities" data-rt="text">Ti&#x1EC7;n &#xED;ch &amp; D&#x1ECB;ch v&#x1EE5;</a>
+                                                    <a href="/vi/guide/special-assistance" data-rt="text">H&#x1ED7; tr&#x1EE3; &#x111;&#x1EB7;c bi&#x1EC7;t</a>
+                                                    <a href="/vi/guide/baggage" data-rt="text">H&#x1B0;&#x1EDB;ng d&#x1EAB;n h&#xE0;nh l&#xFD;</a>
+                                                    <a href="/vi/guide/du-lich-cung-gia-dinh-va-tre-nho" data-rt="text">Du l&#x1ECB;ch c&#xF9;ng gia &#x111;&#xEC;nh v&#xE0; tr&#x1EBB; nh&#x1ECF;</a>
+                                        </div>
+                                    </div>
+                                </div>
+                        </li>
+                        <li class="menu-item">
+                                <a href="/vi/dine-shop" data-rt="text">KH&#xC1;M PH&#xC1; S&#xC2;N BAY</a>
+                                <div class="submenu" aria-hidden="true">
+                                    <div class="container">
+                                        <div class="submenu-content">
+                                                    <a href="/vi/dine-shop?tab=dining" data-rt="text">&#x102;n u&#x1ED1;ng</a>
+                                                    <a href="/vi/dine-shop?tab=shop" data-rt="text">Mua s&#x1EAF;m</a>
+                                                    <a href="/vi/dine-shop?tab=promotion" data-rt="text">Khuy&#x1EBF;n m&#xE3;i</a>
+                                                    <a href="/vi/dine-shop?tab=phong-cho-san-bay" data-rt="text">Ph&#xF2;ng ch&#x1EDD; s&#xE2;n bay</a>
+                                        </div>
+                                    </div>
+                                </div>
+                        </li>
+                        <li class="menu-item">
+                                <a href="/vi/transportation" data-rt="text">PH&#x1AF;&#x1A0;NG TI&#x1EC6;N S&#xC2;N BAY</a>
+                                <div class="submenu" aria-hidden="true">
+                                    <div class="container">
+                                        <div class="submenu-content">
+                                                    <a href="/vi/transportation?tab=international" data-rt="text">&#x110;&#x1EBF;n v&#xE0; r&#x1EDD;i s&#xE2;n bay</a>
+                                                    <a href="/vi/transportation?tab=parking" data-rt="text">B&#xE3;i &#x111;&#x1ED7; xe</a>
+                                                    <a href="/vi/transportation?tab=between-terminal" data-rt="text">Gi&#x1EEF;a c&#xE1;c nh&#xE0; ga</a>
+                                        </div>
+                                    </div>
+                                </div>
+                        </li>
+                        <li class="menu-item">
+                                <a href="/vi/news" data-rt="text">TIN T&#x1EE8;C</a>
+                                <div class="submenu" aria-hidden="true">
+                                    <div class="container">
+                                        <div class="submenu-content">
+                                                    <a href="/vi/news?tab=latest-news" data-rt="text">Tin t&#x1EE9;c m&#x1EDB;i</a>
+                                                    <a href="/vi/news?tab=tourist" data-rt="text">Th&#xF4;ng tin du l&#x1ECB;ch</a>
+                                        </div>
+                                    </div>
+                                </div>
+                        </li>
+                        <li class="menu-item">
+                                <a href="/vi/map" data-rt="text">B&#x1EA2;N &#x110;&#x1ED2;</a>
+                                <div class="submenu" aria-hidden="true">
+                                    <div class="container">
+                                        <div class="submenu-content">
+                                                    <a href="/vi/map?terminal=1" data-rt="text">Nh&#xE0; ga qu&#x1ED1;c n&#x1ED9;i T1</a>
+                                                    <a href="/vi/map?terminal=2" data-rt="text">Nh&#xE0; ga qu&#x1ED1;c t&#x1EBF; T2</a>
+                                        </div>
+                                    </div>
+                                </div>
+                        </li>
+                </ul>
+            </nav>
+
+            <div class="header-right">
+                <div class="weather-city">
+                    <div class="weather">
+                        <img src="/assets/weather/rain.svg" alt="Weather" class="weather-icon" width="32" height="32" />
+                        <span class="temp-toggle" data-temp-c="17">
+                            <span class="temp-primary">17<span class="temp-unit">°C</span></span>
+                            <span class="temp-sep">|</span>
+                            <span class="temp-secondary" data-unit="F">°F</span>
+                        </span>
+                    </div>
+                    <div class="divider" aria-hidden="true"></div>
+                    <div class="city-dropdown dropdown">
+                        <div class="dropdown-toggle">
+                            <span data-rt="text">H&#xC0; N&#x1ED8;I</span>
+                            <img src="/icons/arrowdown.svg" alt="" class="dropdown-icon" aria-hidden="true" width="16" height="16" decoding="async" />
+                        </div>
+                        <div class="dropdown-menu">
+                                        <div class="dropdown-item" data-region-code="01" data-rt="text">H&#xE0; N&#x1ED9;i</div>
+                                        <div class="dropdown-item" data-region-code="91" data-rt="text">An Giang</div>
+                                        <div class="dropdown-item" data-region-code="24" data-rt="text">B&#x1EAF;c Ninh</div>
+                                        <div class="dropdown-item" data-region-code="96" data-rt="text">C&#xE0; Mau</div>
+                                        <div class="dropdown-item" data-region-code="92" data-rt="text">C&#x1EA7;n Th&#x1A1;</div>
+                                        <div class="dropdown-item" data-region-code="04" data-rt="text">Cao B&#x1EB1;ng</div>
+                                        <div class="dropdown-item" data-region-code="48" data-rt="text">&#x110;&#xE0; N&#x1EB5;ng</div>
+                                        <div class="dropdown-item" data-region-code="66" data-rt="text">&#x110;&#x1EAF;k L&#x1EAF;k</div>
+                                        <div class="dropdown-item" data-region-code="11" data-rt="text">&#x110;i&#x1EC7;n Bi&#xEA;n</div>
+                                        <div class="dropdown-item" data-region-code="75" data-rt="text">&#x110;&#x1ED3;ng Nai</div>
+                                        <div class="dropdown-item" data-region-code="82" data-rt="text">&#x110;&#x1ED3;ng Th&#xE1;p</div>
+                                        <div class="dropdown-item" data-region-code="52" data-rt="text">Gia Lai</div>
+                                        <div class="dropdown-item" data-region-code="42" data-rt="text">H&#xE0; T&#x129;nh</div>
+                                        <div class="dropdown-item" data-region-code="31" data-rt="text">H&#x1EA3;i Ph&#xF2;ng</div>
+                                        <div class="dropdown-item" data-region-code="46" data-rt="text">Hu&#x1EBF;</div>
+                                        <div class="dropdown-item" data-region-code="33" data-rt="text">H&#x1B0;ng Y&#xEA;n</div>
+                                        <div class="dropdown-item" data-region-code="56" data-rt="text">Kh&#xE1;nh H&#xF2;a</div>
+                                        <div class="dropdown-item" data-region-code="12" data-rt="text">Lai Ch&#xE2;u</div>
+                                        <div class="dropdown-item" data-region-code="68" data-rt="text">L&#xE2;m &#x110;&#x1ED3;ng</div>
+                                        <div class="dropdown-item" data-region-code="20" data-rt="text">L&#x1EA1;ng S&#x1A1;n</div>
+                                        <div class="dropdown-item" data-region-code="15" data-rt="text">L&#xE0;o Cai</div>
+                                        <div class="dropdown-item" data-region-code="40" data-rt="text">Ngh&#x1EC7; An</div>
+                                        <div class="dropdown-item" data-region-code="37" data-rt="text">Ninh B&#xEC;nh</div>
+                                        <div class="dropdown-item" data-region-code="25" data-rt="text">Ph&#xFA; Th&#x1ECD;</div>
+                                        <div class="dropdown-item" data-region-code="51" data-rt="text">Qu&#x1EA3;ng Ng&#xE3;i</div>
+                                        <div class="dropdown-item" data-region-code="22" data-rt="text">Qu&#x1EA3;ng Ninh</div>
+                                        <div class="dropdown-item" data-region-code="44" data-rt="text">Qu&#x1EA3;ng Tr&#x1ECB;</div>
+                                        <div class="dropdown-item" data-region-code="14" data-rt="text">S&#x1A1;n La</div>
+                                        <div class="dropdown-item" data-region-code="80" data-rt="text">T&#xE2;y Ninh</div>
+                                        <div class="dropdown-item" data-region-code="19" data-rt="text">Th&#xE1;i Nguy&#xEA;n</div>
+                                        <div class="dropdown-item" data-region-code="38" data-rt="text">Thanh H&#xF3;a</div>
+                                        <div class="dropdown-item" data-region-code="79" data-rt="text">TP H&#x1ED3; Ch&#xED; Minh</div>
+                                        <div class="dropdown-item" data-region-code="08" data-rt="text">Tuy&#xEA;n Quang</div>
+                                        <div class="dropdown-item" data-region-code="86" data-rt="text">V&#x129;nh Long</div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="header-actions">
+                    <div class="search-icon" id="searchToggle" role="button" aria-label="T&#xEC;m ki&#x1EBF;m" tabindex="0">
+                        <img src="/icons/search_white.svg" alt="Search" width="22" height="22" decoding="async" />
+                    </div>
+                    <div class="language-dropdown dropdown" aria-label="Ch&#x1ECD;n ng&#xF4;n ng&#x1EEF;">
+                        <div class="dropdown-toggle">
+                            <img src="/icons/vn_flag.svg" alt="vi" class="flag-icon" width="24" height="24" decoding="async" />
+                        </div>
+                        <div class="dropdown-menu">
+                            <a href="/vi/guide/baggage" class="dropdown-item" hreflang="vi">
+                                <img data-lazy-src="/icons/vn_flag.svg" alt="Vietnam" class="flag-icon" width="24" height="24" />
+                                <span>Tiếng Việt</span>
+                            </a>
+                            <a href="/en/guide/baggage" class="dropdown-item" hreflang="en">
+                                <img data-lazy-src="/icons/england_flag.png" alt="English" class="flag-icon" width="24" height="24" />
+                                <span>English</span>
+                            </a>
+                            <a href="/ja/guide/baggage" class="dropdown-item" hreflang="ja">
+                                <img data-lazy-src="/icons/japan_flag.png" alt="Japan" class="flag-icon" width="24" height="24" />
+                                <span>日本語</span>
+                            </a>
+                            <a href="/ko/guide/baggage" class="dropdown-item" hreflang="ko">
+                                <img data-lazy-src="/icons/korea_flag.png" alt="Korea" class="flag-icon" width="24" height="24" />
+                                <span>한국어</span>
+                            </a>
+                            <a href="/zh/guide/baggage" class="dropdown-item" hreflang="zh">
+                                <img data-lazy-src="/icons/china_flag.png" alt="China" class="flag-icon" width="24" height="24" />
+                                <span>中文</span>
+                            </a>
+                        </div>
+                    </div>
+                </div>
+
+                <button class="mobile-menu-toggle" id="mobileMenuToggle" aria-label="M&#x1EDF; menu" aria-expanded="false" aria-controls="mobileMenu">
+                    <i class="fas fa-bars" aria-hidden="true"></i>
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <div class="search-panel" id="searchPanel" role="search" aria-hidden="true" inert data-search-url="/vi/search">
+        <div class="container">
+            <div class="search-panel-content">
+                <div class="search-panel-header">
+                    <h2 data-rt="text">T&#xCC;M KI&#x1EBE;M</h2>
+                </div>
+                <div class="search-bar">
+                    <input type="text" placeholder="T&#xEC;m ki&#x1EBF;m chuy&#x1EBF;n bay, &#x111;i&#x1EC3;m &#x111;&#x1EBF;n, d&#x1ECB;ch v&#x1EE5;..." data-rt="placeholder" id="searchInput" aria-label="T&#xEC;m ki&#x1EBF;m" />
+                    <button type="submit" aria-label="T&#xEC;m ki&#x1EBF;m">
+                        <img data-lazy-src="/icons/search.svg" alt="" aria-hidden="true" width="24" height="24" />
+                    </button>
+                    <div class="search-dropdown" id="searchDropdown" role="listbox">
+                        <div class="search-dropdown-header">
+                            <button class="close-search-dropdown" id="closeSearchDropdown" aria-label="&#x110;&#xF3;ng">
+                                <i class="fas fa-times" aria-hidden="true"></i>
+                            </button>
+                        </div>
+                        <div class="recent-searches" style="display:none;"></div>
+                        <!-- A.1.2.2 (UC-NIA-006) — kết quả autocomplete, JS (site.js) điền động khi gõ -->
+                        <div class="search-live-results" id="searchLiveResults" style="display:none;" data-rt-scope
+                             data-label-flights="Chuy&#x1EBF;n bay" data-label-airlines="H&#xE3;ng bay"
+                             data-label-routes="&#x110;i&#x1EC3;m &#x111;&#x1EBF;n" data-label-bus="Tr&#x1EA1;m xe bu&#xFD;t"
+                             data-label-transport="Ph&#x1B0;&#x1A1;ng ti&#x1EC7;n s&#xE2;n bay" data-label-shops="C&#x1EED;a h&#xE0;ng"
+                             data-label-news="Tin t&#x1EE9;c" data-label-places="&#x110;&#x1ECB;a &#x111;i&#x1EC3;m"
+                             data-label-no-results="Kh&#xF4;ng t&#xEC;m th&#x1EA5;y k&#x1EBF;t qu&#x1EA3;"></div>
+                    </div>
+                </div>
+            </div>
+        </div>
+        <button class="close-search-panel" id="closeSearchPanel" aria-label="&#x110;&#xF3;ng">
+            <i class="fas fa-times" aria-hidden="true"></i>
+        </button>
+    </div>
+
+    <nav class="mobile-menu" id="mobileMenu" aria-label="Menu mobile" aria-hidden="true" inert>
+        <ul>
+                <li class="mobile-menu-item">
+                    <div class="mobile-menu-header">
+                        <span data-link="/vi/flights" data-rt="text">CHUY&#x1EBE;N BAY</span>
+                        <i class="fas fa-chevron-down" aria-hidden="true"></i>
+                    </div>
+                        <ul class="mobile-submenu">
+                                <li>
+                                        <a href="/vi/flights/airlines" data-rt="text">Th&#xF4;ng tin h&#xE3;ng h&#xE0;ng kh&#xF4;ng</a>
+                                </li>
+                                <li>
+                                        <a href="/vi/flights/information" data-rt="text">Th&#xF4;ng tin chuy&#x1EBF;n bay</a>
+                                </li>
+                                <li>
+                                        <a href="/vi/flights/route" data-rt="text">Tuy&#x1EBF;n &#x111;&#x1B0;&#x1EDD;ng bay</a>
+                                </li>
+                        </ul>
+                </li>
+                <li class="mobile-menu-item">
+                    <div class="mobile-menu-header">
+                        <span data-link="/vi/guide" data-rt="text">Th&#xF4;ng tin s&#xE2;n bay</span>
+                        <i class="fas fa-chevron-down" aria-hidden="true"></i>
+                    </div>
+                        <ul class="mobile-submenu">
+                                <li>
+                                        <a href="/vi/guide/departure" data-rt="text">H&#x1B0;&#x1EDB;ng d&#x1EAB;n chuy&#x1EBF;n &#x111;i</a>
+                                </li>
+                                <li>
+                                        <a href="/vi/guide/arrival" data-rt="text">H&#x1B0;&#x1EDB;ng d&#x1EAB;n chuy&#x1EBF;n &#x111;&#x1EBF;n</a>
+                                </li>
+                                <li>
+                                        <a href="/vi/guide/transit" data-rt="text">H&#x1B0;&#x1EDB;ng d&#x1EAB;n qu&#xE1; c&#x1EA3;nh/chuy&#x1EC3;n ti&#x1EBF;p</a>
+                                </li>
+                                <li>
+                                        <a href="/vi/guide/facilities" data-rt="text">Ti&#x1EC7;n &#xED;ch &amp; D&#x1ECB;ch v&#x1EE5;</a>
+                                </li>
+                                <li>
+                                        <a href="/vi/guide/special-assistance" data-rt="text">H&#x1ED7; tr&#x1EE3; &#x111;&#x1EB7;c bi&#x1EC7;t</a>
+                                </li>
+                                <li>
+                                        <a href="/vi/guide/baggage" data-rt="text">H&#x1B0;&#x1EDB;ng d&#x1EAB;n h&#xE0;nh l&#xFD;</a>
+                                </li>
+                                <li>
+                                        <a href="/vi/guide/du-lich-cung-gia-dinh-va-tre-nho" data-rt="text">Du l&#x1ECB;ch c&#xF9;ng gia &#x111;&#xEC;nh v&#xE0; tr&#x1EBB; nh&#x1ECF;</a>
+                                </li>
+                        </ul>
+                </li>
+                <li class="mobile-menu-item">
+                    <div class="mobile-menu-header">
+                        <span data-link="/vi/dine-shop" data-rt="text">KH&#xC1;M PH&#xC1; S&#xC2;N BAY</span>
+                        <i class="fas fa-chevron-down" aria-hidden="true"></i>
+                    </div>
+                        <ul class="mobile-submenu">
+                                <li>
+                                        <a href="/vi/dine-shop?tab=dining" data-rt="text">&#x102;n u&#x1ED1;ng</a>
+                                </li>
+                                <li>
+                                        <a href="/vi/dine-shop?tab=shop" data-rt="text">Mua s&#x1EAF;m</a>
+                                </li>
+                                <li>
+                                        <a href="/vi/dine-shop?tab=promotion" data-rt="text">Khuy&#x1EBF;n m&#xE3;i</a>
+                                </li>
+                                <li>
+                                        <a href="/vi/dine-shop?tab=phong-cho-san-bay" data-rt="text">Ph&#xF2;ng ch&#x1EDD; s&#xE2;n bay</a>
+                                </li>
+                        </ul>
+                </li>
+                <li class="mobile-menu-item">
+                    <div class="mobile-menu-header">
+                        <span data-link="/vi/transportation" data-rt="text">PH&#x1AF;&#x1A0;NG TI&#x1EC6;N S&#xC2;N BAY</span>
+                        <i class="fas fa-chevron-down" aria-hidden="true"></i>
+                    </div>
+                        <ul class="mobile-submenu">
+                                <li>
+                                        <a href="/vi/transportation?tab=international" data-rt="text">&#x110;&#x1EBF;n v&#xE0; r&#x1EDD;i s&#xE2;n bay</a>
+                                </li>
+                                <li>
+                                        <a href="/vi/transportation?tab=parking" data-rt="text">B&#xE3;i &#x111;&#x1ED7; xe</a>
+                                </li>
+                                <li>
+                                        <a href="/vi/transportation?tab=between-terminal" data-rt="text">Gi&#x1EEF;a c&#xE1;c nh&#xE0; ga</a>
+                                </li>
+                        </ul>
+                </li>
+                <li class="mobile-menu-item">
+                    <div class="mobile-menu-header">
+                        <span data-link="/vi/news" data-rt="text">TIN T&#x1EE8;C</span>
+                        <i class="fas fa-chevron-down" aria-hidden="true"></i>
+                    </div>
+                        <ul class="mobile-submenu">
+                                <li>
+                                        <a href="/vi/news?tab=latest-news" data-rt="text">Tin t&#x1EE9;c m&#x1EDB;i</a>
+                                </li>
+                                <li>
+                                        <a href="/vi/news?tab=tourist" data-rt="text">Th&#xF4;ng tin du l&#x1ECB;ch</a>
+                                </li>
+                        </ul>
+                </li>
+                <li class="mobile-menu-item">
+                    <div class="mobile-menu-header">
+                        <span data-link="/vi/map" data-rt="text">B&#x1EA2;N &#x110;&#x1ED2;</span>
+                        <i class="fas fa-chevron-down" aria-hidden="true"></i>
+                    </div>
+                        <ul class="mobile-submenu">
+                                <li>
+                                        <a href="/vi/map?terminal=1" data-rt="text">Nh&#xE0; ga qu&#x1ED1;c n&#x1ED9;i T1</a>
+                                </li>
+                                <li>
+                                        <a href="/vi/map?terminal=2" data-rt="text">Nh&#xE0; ga qu&#x1ED1;c t&#x1EBF; T2</a>
+                                </li>
+                        </ul>
+                </li>
+        </ul>
+        <div class="mobile-menu-footer">
+            <span data-rt="text">Ng&#xF4;n ng&#x1EEF;:</span>
+            <a href="/vi/guide/baggage" hreflang="vi"><img data-lazy-src="/icons/vn_flag.svg" alt="Tiếng Việt" class="flag-icon" width="24" height="24" /></a>
+            <a href="/en/guide/baggage" hreflang="en"><img data-lazy-src="/icons/england_flag.png" alt="English" class="flag-icon" width="24" height="24" /></a>
+            <a href="/ja/guide/baggage" hreflang="ja"><img data-lazy-src="/icons/japan_flag.png" alt="日本語" class="flag-icon" width="24" height="24" /></a>
+            <a href="/ko/guide/baggage" hreflang="ko"><img data-lazy-src="/icons/korea_flag.png" alt="한국어" class="flag-icon" width="24" height="24" /></a>
+            <a href="/zh/guide/baggage" hreflang="zh"><img data-lazy-src="/icons/china_flag.png" alt="中文" class="flag-icon" width="24" height="24" /></a>
+        </div>
+    </nav>
+</div>
+
+<div class="header-pattern" aria-hidden="true">
+    <img src="/icons/triangle_header.svg" alt="" width="195" height="80" />
+</div>
+
+    </header>
+
+    <main b-rssx28a9vn id="main-content" role="main" tabindex="-1" data-rt-scope>
+        
+
+<!-- Banner Section -->
+<section class="banner-section">
+    <div class="banner-image">
+        <img alt="H&#x1B0;&#x1EDB;ng d&#x1EAB;n h&#xE0;nh l&#xFD;" src="https://noibaiairport.vn/media/public/11111111-1111-1111-1111-111111111111/01a1e8da-7f53-7811-948e-a52caa53207d/1794537467174_1549515497783585714_9025950829693583728_c7d14f7f4821245a349478b2bcff87fd.jpg?variant=banner" srcset="https://noibaiairport.vn/media/public/11111111-1111-1111-1111-111111111111/01a1e8da-7f53-7811-948e-a52caa53207d/1794537467174_1549515497783585714_9025950829693583728_c7d14f7f4821245a349478b2bcff87fd.jpg?variant=banner&amp;w=480 480w, https://noibaiairport.vn/media/public/11111111-1111-1111-1111-111111111111/01a1e8da-7f53-7811-948e-a52caa53207d/1794537467174_1549515497783585714_9025950829693583728_c7d14f7f4821245a349478b2bcff87fd.jpg?variant=banner&amp;w=640 640w, https://noibaiairport.vn/media/public/11111111-1111-1111-1111-111111111111/01a1e8da-7f53-7811-948e-a52caa53207d/1794537467174_1549515497783585714_9025950829693583728_c7d14f7f4821245a349478b2bcff87fd.jpg?variant=banner&amp;w=750 750w, https://noibaiairport.vn/media/public/11111111-1111-1111-1111-111111111111/01a1e8da-7f53-7811-948e-a52caa53207d/1794537467174_1549515497783585714_9025950829693583728_c7d14f7f4821245a349478b2bcff87fd.jpg?variant=banner&amp;w=1080 1080w, https://noibaiairport.vn/media/public/11111111-1111-1111-1111-111111111111/01a1e8da-7f53-7811-948e-a52caa53207d/1794537467174_1549515497783585714_9025950829693583728_c7d14f7f4821245a349478b2bcff87fd.jpg?variant=banner&amp;w=1600 1600w" sizes="(max-width:576px) calc((100vw) * 0.7), 100vw" fetchpriority="high" decoding="async" />
+        <div class="banner-overlay"></div>
+        <div class="banner-content">
+            <h1>H&#x1B0;&#x1EDB;ng d&#x1EAB;n h&#xE0;nh l&#xFD;</h1>
+        </div>
+    </div>
+</section>
+
+<!-- Tab Section -->
+<div class="tab-container tab-bar">
+    <button class="tab active" data-tab="international">
+        QU&#x1ED0;C T&#x1EBE;
+    </button>
+    <button class="tab " data-tab="domestic">
+        N&#x1ED8;I &#x110;&#x1ECA;A
+    </button>
+</div>
+
+<!-- Main Content Section -->
+<div class="airport-guide-container">
+
+    <div class="content-wrapper">
+        <!-- Menu Sidebar -->
+        <div class="sidebar-column">
+            <div class="menu-sidebar">
+                <ul id="menuItems">
+            <li>
+                <a href="#" class="has-submenu" data-key="baggage-carry-on" data-rt="text">H&#xE0;nh l&#xFD; x&#xE1;ch tay</a>
+                <ul class="submenu-item">
+                        <li><a href="#section-cac-vat-pham-khong-duoc-mang-vao-khu-vuc-han-che-va-khoang-hanh-khach" data-key="cac-vat-pham-khong-duoc-mang-vao-khu-vuc-han-che-va-khoang-hanh-khach" data-rt="text">C&#xE1;c v&#x1EAD;t ph&#x1EA9;m kh&#xF4;ng &#x111;&#x1B0;&#x1EE3;c mang v&#xE0;o khu v&#x1EF1;c h&#x1EA1;n ch&#x1EBF; v&#xE0; khoang h&#xE0;nh kh&#xE1;ch</a></li>
+                        <li><a href="#section-chat-long-trong-hanh-ly-xach-tay" data-key="chat-long-trong-hanh-ly-xach-tay" data-rt="text">Ch&#x1EA5;t l&#x1ECF;ng trong h&#xE0;nh l&#xFD; x&#xE1;ch tay</a></li>
+                        <li><a href="#section-thiet-bi-dien-tu-pin-lithium-va-sac-du-phong-trong-hanh-ly-xach-tay" data-key="thiet-bi-dien-tu-pin-lithium-va-sac-du-phong-trong-hanh-ly-xach-tay" data-rt="text">Thi&#x1EBF;t b&#x1ECB; &#x111;i&#x1EC7;n t&#x1EED;, pin lithium v&#xE0; s&#x1EA1;c d&#x1EF1; ph&#xF2;ng trong h&#xE0;nh l&#xFD; x&#xE1;ch tay</a></li>
+                        <li><a href="#section-my-pham-nuoc-hoa-va-do-ve-sinh-ca-nhan-trong-hanh-ly-xach-tay" data-key="my-pham-nuoc-hoa-va-do-ve-sinh-ca-nhan-trong-hanh-ly-xach-tay" data-rt="text">M&#x1EF9; ph&#x1EA9;m, n&#x1B0;&#x1EDB;c hoa v&#xE0; &#x111;&#x1ED3; v&#x1EC7; sinh c&#xE1; nh&#xE2;n trong h&#xE0;nh l&#xFD; x&#xE1;ch tay</a></li>
+                        <li><a href="#section-do-uong-co-con-trong-hanh-ly-xach-tay" data-key="do-uong-co-con-trong-hanh-ly-xach-tay" data-rt="text">&#x110;&#x1ED3; u&#x1ED1;ng c&#xF3; c&#x1ED3;n trong h&#xE0;nh l&#xFD; x&#xE1;ch tay</a></li>
+                        <li><a href="#section-diem-va-bat-lua-trong-hanh-ly-xach-tay" data-key="diem-va-bat-lua-trong-hanh-ly-xach-tay" data-rt="text">Di&#xEA;m v&#xE0; b&#x1EAD;t l&#x1EED;a trong h&#xE0;nh l&#xFD; x&#xE1;ch tay</a></li>
+                        <li><a href="#section-cac-vat-pham-dac-biet-duoc-van-chuyen-co-dieu-kien-trong-hanh-ly-xach-tay" data-key="cac-vat-pham-dac-biet-duoc-van-chuyen-co-dieu-kien-trong-hanh-ly-xach-tay" data-rt="text">C&#xE1;c v&#x1EAD;t ph&#x1EA9;m &#x111;&#x1EB7;c bi&#x1EC7;t &#x111;&#x1B0;&#x1EE3;c v&#x1EAD;n chuy&#x1EC3;n c&#xF3; &#x111;i&#x1EC1;u ki&#x1EC7;n trong h&#xE0;nh l&#xFD; x&#xE1;ch tay</a></li>
+                </ul>
+            </li>
+            <li>
+                <a href="#" class="has-submenu" data-key="baggage-checked-baggage" data-rt="text">H&#xE0;nh l&#xFD; k&#xFD; g&#x1EED;i</a>
+                <ul class="submenu-item">
+                        <li><a href="#section-cac-vat-pham-khong-duoc-van-chuyen-trong-hanh-ly-ky-gui" data-key="cac-vat-pham-khong-duoc-van-chuyen-trong-hanh-ly-ky-gui" data-rt="text">C&#xE1;c v&#x1EAD;t ph&#x1EA9;m kh&#xF4;ng &#x111;&#x1B0;&#x1EE3;c v&#x1EAD;n chuy&#x1EC3;n trong h&#xE0;nh l&#xFD; k&#xFD; g&#x1EED;i</a></li>
+                        <li><a href="#section-thiet-bi-dien-tu-va-pin-lithium-trong-hanh-ly-ky-gui" data-key="thiet-bi-dien-tu-va-pin-lithium-trong-hanh-ly-ky-gui" data-rt="text">Thi&#x1EBF;t b&#x1ECB; &#x111;i&#x1EC7;n t&#x1EED; v&#xE0; pin lithium trong h&#xE0;nh l&#xFD; k&#xFD; g&#x1EED;i</a></li>
+                        <li><a href="#section-do-uong-co-con-trong-hanh-ly-ky-gui" data-key="do-uong-co-con-trong-hanh-ly-ky-gui" data-rt="text">&#x110;&#x1ED3; u&#x1ED1;ng c&#xF3; c&#x1ED3;n trong h&#xE0;nh l&#xFD; k&#xFD; g&#x1EED;i</a></li>
+                        <li><a href="#section-my-pham-do-ve-sinh-ca-nhan-va-binh-xit-trong-hanh-ly-ky-gui" data-key="my-pham-do-ve-sinh-ca-nhan-va-binh-xit-trong-hanh-ly-ky-gui" data-rt="text">M&#x1EF9; ph&#x1EA9;m, &#x111;&#x1ED3; v&#x1EC7; sinh c&#xE1; nh&#xE2;n v&#xE0; b&#xEC;nh x&#x1ECB;t trong h&#xE0;nh l&#xFD; k&#xFD; g&#x1EED;i</a></li>
+                        <li><a href="#section-cac-vat-pham-dac-biet-va-vat-pham-van-chuyen-co-dieu-kien-trong-hanh-ly-ky-gui" data-key="cac-vat-pham-dac-biet-va-vat-pham-van-chuyen-co-dieu-kien-trong-hanh-ly-ky-gui" data-rt="text">C&#xE1;c v&#x1EAD;t ph&#x1EA9;m &#x111;&#x1EB7;c bi&#x1EC7;t v&#xE0; v&#x1EAD;t ph&#x1EA9;m v&#x1EAD;n chuy&#x1EC3;n c&#xF3; &#x111;i&#x1EC1;u ki&#x1EC7;n trong h&#xE0;nh l&#xFD; k&#xFD; g&#x1EED;i</a></li>
+                </ul>
+            </li>
+            <li><a href="#section-baggage-lost-baggage" data-key="baggage-lost-baggage" data-rt="text">H&#xE0;nh l&#xFD; th&#x1EA5;t l&#x1EA1;c</a></li>
+            <li><a href="#section-trong-giu-hanh-ly" data-key="trong-giu-hanh-ly" data-rt="text">Tr&#xF4;ng gi&#x1EEF; h&#xE0;nh l&#xFD;</a></li>
+</ul>
+
+            </div>
+        </div>
+
+        <!-- Content Column -->
+        <div class="content-column">
+            <div id="infoContainer">
+                <p id="guideEmpty" class="transport-empty" hidden>N&#x1ED9;i dung &#x111;ang &#x111;&#x1B0;&#x1EE3;c c&#x1EAD;p nh&#x1EAD;t.</p>
+                    <div id="section-baggage-carry-on" class="info-section-group">
+                            <div class="info-section">
+                                <div class="info-header">
+                                    <div class="number">1</div>
+                                    <div class="title" data-rt="text">Qu&#xFD; kh&#xE1;ch vui l&#xF2;ng tham kh&#x1EA3;o Danh m&#x1EE5;c v&#x1EAD;t ph&#x1EA9;m nguy hi&#x1EC3;m c&#x1EA5;m, h&#x1EA1;n ch&#x1EBF; mang v&#xE0;o khu v&#x1EF1;c h&#x1EA1;n ch&#x1EBF;, mang l&#xEA;n t&#xE0;u bay t&#x1EA1;i &#x111;&#x1B0;&#x1EDD;ng d&#x1EAB;n</div>
+                                    <img class="h-[64.15px] absolute top-0 left-[-10px]" src="/images/vector_1.png" alt="" loading="lazy" decoding="async" />
+                                </div>
+                                <div class="info-content">
+                                    <div class="info-text">
+                                        <p class="clip-ellipsis preserve-newlines" data-rt="html"><a href="https://byvn.net/5iWB" class="contact-auto" target="_blank" rel="noopener noreferrer">https://byvn.net/5iWB</a></p>
+                                    </div>
+                                </div>
+                            </div>
+                    </div>
+                    <div id="section-cac-vat-pham-khong-duoc-mang-vao-khu-vuc-han-che-va-khoang-hanh-khach" class="info-section-group">
+                            <div class="info-section">
+                                <div class="info-header">
+                                    <div class="number">2</div>
+                                    <div class="title" data-rt="text">Ch&#x1EA5;t n&#x1ED5; v&#xE0; v&#x1EAD;t ph&#x1EA9;m g&#xE2;y ch&#xE1;y n&#x1ED5;</div>
+                                    <img class="h-[64.15px] absolute top-0 left-[-10px]" src="/images/vector_1.png" alt="" loading="lazy" decoding="async" />
+                                </div>
+                                <div class="info-content">
+                                        <div class="info-image">
+                                            <img alt="Ch&#x1EA5;t n&#x1ED5; v&#xE0; v&#x1EAD;t ph&#x1EA9;m g&#xE2;y ch&#xE1;y n&#x1ED5;" src="https://noibaiairport.vn/media/public/11111111-1111-1111-1111-111111111111/01a1d410-d990-725b-97ad-37765d3fa6a2/ap-phich-an-toan-hang-khong_-chat-no-bi-cam.png?variant=small" srcset="https://noibaiairport.vn/media/public/11111111-1111-1111-1111-111111111111/01a1d410-d990-725b-97ad-37765d3fa6a2/ap-phich-an-toan-hang-khong_-chat-no-bi-cam.png?variant=small&amp;w=320 320w, https://noibaiairport.vn/media/public/11111111-1111-1111-1111-111111111111/01a1d410-d990-725b-97ad-37765d3fa6a2/ap-phich-an-toan-hang-khong_-chat-no-bi-cam.png?variant=small&amp;w=480 480w, https://noibaiairport.vn/media/public/11111111-1111-1111-1111-111111111111/01a1d410-d990-725b-97ad-37765d3fa6a2/ap-phich-an-toan-hang-khong_-chat-no-bi-cam.png?variant=small&amp;w=640 640w, https://noibaiairport.vn/media/public/11111111-1111-1111-1111-111111111111/01a1d410-d990-725b-97ad-37765d3fa6a2/ap-phich-an-toan-hang-khong_-chat-no-bi-cam.png?variant=small&amp;w=750 750w, https://noibaiairport.vn/media/public/11111111-1111-1111-1111-111111111111/01a1d410-d990-725b-97ad-37765d3fa6a2/ap-phich-an-toan-hang-khong_-chat-no-bi-cam.png?variant=small&amp;w=1080 1080w" sizes="(max-width:576px) calc((calc(100vw - 70px)) * 0.7), (max-width:767px) calc(100vw - 70px), (max-width:992px) calc((100vw - 90px) * 0.43), (max-width:1300px) calc(32vw - 45px), (max-width:1530px) calc(32vw - 26px), 454px" loading="lazy" decoding="async" />
+                                        </div>
+                                    <div class="info-text">
+                                        <p class="clip-ellipsis preserve-newlines" data-rt="text">Đạn, k&#237;p nổ, ng&#242;i nổ, d&#226;y ch&#225;y chậm, m&#236;n, lựu đạn, c&#225;c loại ph&#225;o, thuốc ph&#225;o, thuốc nổ, thuốc s&#250;ng, chất nổ dẻo, vật m&#244; phỏng thiết bị nổ.</p>
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="info-section">
+                                <div class="info-header">
+                                    <div class="number">3</div>
+                                    <div class="title" data-rt="text">V&#x169; kh&#xED; v&#xE0; v&#x1EAD;t d&#x1EE5;ng gi&#x1ED1;ng v&#x169; kh&#xED;</div>
+                                    <img class="h-[64.15px] absolute top-0 left-[-10px]" src="/images/vector_1.png" alt="" loading="lazy" decoding="async" />
+                                </div>
+                                <div class="info-content">
+                                        <div class="info-image">
+                                            <img alt="V&#x169; kh&#xED; v&#xE0; v&#x1EAD;t d&#x1EE5;ng gi&#x1ED1;ng v&#x169; kh&#xED;" src="https://noibaiairport.vn/media/public/11111111-1111-1111-1111-111111111111/01a1d413-9375-754a-92b0-4ae30745a720/ap-phich-an-toan-hang-khong_-cam-vu-khi.png?variant=small" srcset="https://noibaiairport.vn/media/public/11111111-1111-1111-1111-111111111111/01a1d413-9375-754a-92b0-4ae30745a720/ap-phich-an-toan-hang-khong_-cam-vu-khi.png?variant=small&amp;w=320 320w, https://noibaiairport.vn/media/public/11111111-1111-1111-1111-111111111111/01a1d413-9375-754a-92b0-4ae30745a720/ap-phich-an-toan-hang-khong_-cam-vu-khi.png?variant=small&amp;w=480 480w, https://noibaiairport.vn/media/public/11111111-1111-1111-1111-111111111111/01a1d413-9375-754a-92b0-4ae30745a720/ap-phich-an-toan-hang-khong_-cam-vu-khi.png?variant=small&amp;w=640 640w, https://noibaiairport.vn/media/public/11111111-1111-1111-1111-111111111111/01a1d413-9375-754a-92b0-4ae30745a720/ap-phich-an-toan-hang-khong_-cam-vu-khi.png?variant=small&amp;w=750 750w, https://noibaiairport.vn/media/public/11111111-1111-1111-1111-111111111111/01a1d413-9375-754a-92b0-4ae30745a720/ap-phich-an-toan-hang-khong_-cam-vu-khi.png?variant=small&amp;w=1080 1080w" sizes="(max-width:576px) calc((calc(100vw - 70px)) * 0.7), (max-width:767px) calc(100vw - 70px), (max-width:992px) calc((100vw - 90px) * 0.43), (max-width:1300px) calc(32vw - 45px), (max-width:1530px) calc(32vw - 26px), 454px" loading="lazy" decoding="async" />
+                                        </div>
+                                    <div class="info-text">
+                                        <p class="clip-ellipsis preserve-newlines" data-rt="text">•	C&#225;c loại s&#250;ng (s&#250;ng ngắn, s&#250;ng trường, tiểu li&#234;n, s&#250;ng bắn đạn gh&#233;m, s&#250;ng săn v&#224; c&#225;c loại s&#250;ng kh&#225;c), bộ phận cấu tạo của s&#250;ng, gồm cả ống ngắm; s&#250;ng hơi, s&#250;ng bắn ph&#225;o s&#225;ng.
+•	C&#225;c thiết bị ph&#243;ng điện v&#224; c&#225;c loại thiết bị ph&#243;ng điện tự tạo.
+•	Vật dụng, đồ chơi giống vũ kh&#237; thật như s&#250;ng, bom, m&#236;n, lựu đạn, đạn, ngư l&#244;i, thủy l&#244;i, vỏ đạn, c&#225;c vật được chế t&#225;c từ vỏ đạn.
+•	S&#250;ng la-de, thiết bị ph&#225;t tia la-de, trừ b&#250;t la-de d&#249;ng trong giảng dạy, thuyết tr&#236;nh.
+•	S&#250;ng bắn ph&#225;o s&#225;ng v&#224; s&#250;ng hiệu lệnh.</p>
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="info-section">
+                                <div class="info-header">
+                                    <div class="number">4</div>
+                                    <div class="title" data-rt="text">Ch&#x1EA5;t h&#xF3;a h&#x1ECD;c nguy hi&#x1EC3;m</div>
+                                    <img class="h-[64.15px] absolute top-0 left-[-10px]" src="/images/vector_1.png" alt="" loading="lazy" decoding="async" />
+                                </div>
+                                <div class="info-content">
+                                        <div class="info-image">
+                                            <img alt="Ch&#x1EA5;t h&#xF3;a h&#x1ECD;c nguy hi&#x1EC3;m" src="https://noibaiairport.vn/media/public/11111111-1111-1111-1111-111111111111/01a1d3ee-c43a-71de-80db-2c9b2dc5b7b6/cam-nang-hoa-chat-nguy-hiem-tai-san-bay-hlxt.png?variant=small" srcset="https://noibaiairport.vn/media/public/11111111-1111-1111-1111-111111111111/01a1d3ee-c43a-71de-80db-2c9b2dc5b7b6/cam-nang-hoa-chat-nguy-hiem-tai-san-bay-hlxt.png?variant=small&amp;w=320 320w, https://noibaiairport.vn/media/public/11111111-1111-1111-1111-111111111111/01a1d3ee-c43a-71de-80db-2c9b2dc5b7b6/cam-nang-hoa-chat-nguy-hiem-tai-san-bay-hlxt.png?variant=small&amp;w=480 480w, https://noibaiairport.vn/media/public/11111111-1111-1111-1111-111111111111/01a1d3ee-c43a-71de-80db-2c9b2dc5b7b6/cam-nang-hoa-chat-nguy-hiem-tai-san-bay-hlxt.png?variant=small&amp;w=640 640w, https://noibaiairport.vn/media/public/11111111-1111-1111-1111-111111111111/01a1d3ee-c43a-71de-80db-2c9b2dc5b7b6/cam-nang-hoa-chat-nguy-hiem-tai-san-bay-hlxt.png?variant=small&amp;w=750 750w, https://noibaiairport.vn/media/public/11111111-1111-1111-1111-111111111111/01a1d3ee-c43a-71de-80db-2c9b2dc5b7b6/cam-nang-hoa-chat-nguy-hiem-tai-san-bay-hlxt.png?variant=small&amp;w=1080 1080w" sizes="(max-width:576px) calc((calc(100vw - 70px)) * 0.7), (max-width:767px) calc(100vw - 70px), (max-width:992px) calc((100vw - 90px) * 0.43), (max-width:1300px) calc(32vw - 45px), (max-width:1530px) calc(32vw - 26px), 454px" loading="lazy" decoding="async" />
+                                        </div>
+                                    <div class="info-text">
+                                        <p class="clip-ellipsis preserve-newlines" data-rt="text">B&#236;nh xịt hơi cay, b&#236;nh xịt a-x&#237;t, b&#236;nh xịt chống c&#244;n tr&#249;ng, h&#243;a chất c&#243; khả năng g&#226;y phản ứng nguy hiểm v&#224; c&#225;c h&#243;a chất nguy hiểm kh&#225;c. C&#243; ngoại lệ đối với b&#236;nh xịt d&#249;ng để s&#225;t khuẩn tr&#234;n t&#224;u bay theo quy định.</p>
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="info-section">
+                                <div class="info-header">
+                                    <div class="number">5</div>
+                                    <div class="title" data-rt="text">V&#x1EAD;t s&#x1EAF;c nh&#x1ECD;n</div>
+                                    <img class="h-[64.15px] absolute top-0 left-[-10px]" src="/images/vector_1.png" alt="" loading="lazy" decoding="async" />
+                                </div>
+                                <div class="info-content">
+                                    <div class="info-text">
+                                        <p class="clip-ellipsis preserve-newlines" data-rt="text">•	R&#236;u, dao phay, dao lam, dao rọc giấy.
+•	Dao c&#243; lưỡi d&#224;i tr&#234;n 6 cm hoặc tổng chiều d&#224;i c&#225;n v&#224; lưỡi tr&#234;n 10 cm.
+•	K&#233;o c&#243; lưỡi d&#224;i tr&#234;n 6 cm t&#237;nh từ điểm nối giữa hai lưỡi hoặc tổng chiều d&#224;i c&#225;n v&#224; lưỡi tr&#234;n 10 cm.
+•	Dụng cụ v&#245; thuật c&#243; đầu nhọn hoặc cạnh sắc.
+•	Ch&#226;n đế m&#225;y ảnh, camera, gậy, c&#225;n &#244; c&#243; đầu nhọn bịt kim loại.
+•	C&#225;c vật sắc, nhọn kh&#225;c c&#243; thể sử dụng l&#224;m hung kh&#237; tấn c&#244;ng, c&#243; tổng chiều d&#224;i tr&#234;n 10 cm.</p>
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="info-section">
+                                <div class="info-header">
+                                    <div class="number">6</div>
+                                    <div class="title" data-rt="text">D&#x1EE5;ng c&#x1EE5; lao &#x111;&#x1ED9;ng c&#xF3; th&#x1EC3; g&#xE2;y th&#x1B0;&#x1A1;ng t&#xED;ch</div>
+                                    <img class="h-[64.15px] absolute top-0 left-[-10px]" src="/images/vector_1.png" alt="" loading="lazy" decoding="async" />
+                                </div>
+                                <div class="info-content">
+                                        <div class="info-image">
+                                            <img alt="D&#x1EE5;ng c&#x1EE5; lao &#x111;&#x1ED9;ng c&#xF3; th&#x1EC3; g&#xE2;y th&#x1B0;&#x1A1;ng t&#xED;ch" src="https://noibaiairport.vn/media/public/11111111-1111-1111-1111-111111111111/01a1d419-7dbe-7057-a92a-cb25a6c8eba3/dung-cu-lao-dong-bi-cam-gay-thuong-tich.png?variant=small" srcset="https://noibaiairport.vn/media/public/11111111-1111-1111-1111-111111111111/01a1d419-7dbe-7057-a92a-cb25a6c8eba3/dung-cu-lao-dong-bi-cam-gay-thuong-tich.png?variant=small&amp;w=320 320w, https://noibaiairport.vn/media/public/11111111-1111-1111-1111-111111111111/01a1d419-7dbe-7057-a92a-cb25a6c8eba3/dung-cu-lao-dong-bi-cam-gay-thuong-tich.png?variant=small&amp;w=480 480w, https://noibaiairport.vn/media/public/11111111-1111-1111-1111-111111111111/01a1d419-7dbe-7057-a92a-cb25a6c8eba3/dung-cu-lao-dong-bi-cam-gay-thuong-tich.png?variant=small&amp;w=640 640w, https://noibaiairport.vn/media/public/11111111-1111-1111-1111-111111111111/01a1d419-7dbe-7057-a92a-cb25a6c8eba3/dung-cu-lao-dong-bi-cam-gay-thuong-tich.png?variant=small&amp;w=750 750w, https://noibaiairport.vn/media/public/11111111-1111-1111-1111-111111111111/01a1d419-7dbe-7057-a92a-cb25a6c8eba3/dung-cu-lao-dong-bi-cam-gay-thuong-tich.png?variant=small&amp;w=1080 1080w" sizes="(max-width:576px) calc((calc(100vw - 70px)) * 0.7), (max-width:767px) calc(100vw - 70px), (max-width:992px) calc((100vw - 90px) * 0.43), (max-width:1300px) calc(32vw - 45px), (max-width:1530px) calc(32vw - 26px), 454px" loading="lazy" decoding="async" />
+                                        </div>
+                                    <div class="info-text">
+                                        <p class="clip-ellipsis preserve-newlines" data-rt="text">Khoan, mũi khoan, cưa, đ&#232;n kh&#242;, dụng cụ bắn v&#237;t, bắn đinh, bắn ghim; dụng cụ c&#243; lưỡi sắc hoặc mũi nhọn d&#224;i tr&#234;n 6 cm c&#243; thể sử dụng l&#224;m vũ kh&#237;; b&#250;a, cờ-l&#234;, mỏ lết, k&#236;m d&#224;i tr&#234;n 10 cm v&#224; c&#225;c dụng cụ kh&#225;c thuộc Danh mục.</p>
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="info-section">
+                                <div class="info-header">
+                                    <div class="number">7</div>
+                                    <div class="title" data-rt="text">C&#xE1;c v&#x1EAD;t &#x111;&#x1EA7;u t&#xF9; c&#xF3; th&#x1EC3; g&#xE2;y th&#x1B0;&#x1A1;ng t&#xED;ch</div>
+                                    <img class="h-[64.15px] absolute top-0 left-[-10px]" src="/images/vector_1.png" alt="" loading="lazy" decoding="async" />
+                                </div>
+                                <div class="info-content">
+                                        <div class="info-image">
+                                            <img alt="C&#xE1;c v&#x1EAD;t &#x111;&#x1EA7;u t&#xF9; c&#xF3; th&#x1EC3; g&#xE2;y th&#x1B0;&#x1A1;ng t&#xED;ch" src="https://noibaiairport.vn/media/public/11111111-1111-1111-1111-111111111111/01a1d41a-ed6c-7ba3-a650-64717d5a5521/cac-vat-dau-tu-bi-cam-tren-may-bay.png?variant=small" srcset="https://noibaiairport.vn/media/public/11111111-1111-1111-1111-111111111111/01a1d41a-ed6c-7ba3-a650-64717d5a5521/cac-vat-dau-tu-bi-cam-tren-may-bay.png?variant=small&amp;w=320 320w, https://noibaiairport.vn/media/public/11111111-1111-1111-1111-111111111111/01a1d41a-ed6c-7ba3-a650-64717d5a5521/cac-vat-dau-tu-bi-cam-tren-may-bay.png?variant=small&amp;w=480 480w, https://noibaiairport.vn/media/public/11111111-1111-1111-1111-111111111111/01a1d41a-ed6c-7ba3-a650-64717d5a5521/cac-vat-dau-tu-bi-cam-tren-may-bay.png?variant=small&amp;w=640 640w, https://noibaiairport.vn/media/public/11111111-1111-1111-1111-111111111111/01a1d41a-ed6c-7ba3-a650-64717d5a5521/cac-vat-dau-tu-bi-cam-tren-may-bay.png?variant=small&amp;w=750 750w, https://noibaiairport.vn/media/public/11111111-1111-1111-1111-111111111111/01a1d41a-ed6c-7ba3-a650-64717d5a5521/cac-vat-dau-tu-bi-cam-tren-may-bay.png?variant=small&amp;w=1080 1080w" sizes="(max-width:576px) calc((calc(100vw - 70px)) * 0.7), (max-width:767px) calc(100vw - 70px), (max-width:992px) calc((100vw - 90px) * 0.43), (max-width:1300px) calc(32vw - 45px), (max-width:1530px) calc(32vw - 26px), 454px" loading="lazy" decoding="async" />
+                                        </div>
+                                    <div class="info-text">
+                                        <p class="clip-ellipsis preserve-newlines" data-rt="text">Gậy b&#243;ng ch&#224;y, gậy đ&#225;nh g&#244;n, gậy kh&#250;c c&#244;n cầu, gậy bi-a, gậy trượt tuyết, d&#249;i cui, dụng cụ v&#224; thiết bị tập luyện v&#245; thuật.</p>
+                                    </div>
+                                </div>
+                            </div>
+                    </div>
+                    <div id="section-chat-long-trong-hanh-ly-xach-tay" class="info-section-group">
+                            <div class="info-section">
+                                <div class="info-header">
+                                    <div class="number">8</div>
+                                    <div class="title" data-rt="text">Ch&#x1EA5;t l&#x1ECF;ng mang theo ng&#x1B0;&#x1EDD;i v&#xE0; trong h&#xE0;nh l&#xFD; x&#xE1;ch tay tr&#xEA;n chuy&#x1EBF;n bay qu&#x1ED1;c t&#x1EBF;</div>
+                                    <img class="h-[64.15px] absolute top-0 left-[-10px]" src="/images/vector_1.png" alt="" loading="lazy" decoding="async" />
+                                </div>
+                                <div class="info-content">
+                                        <div class="info-image">
+                                            <img alt="Ch&#x1EA5;t l&#x1ECF;ng mang theo ng&#x1B0;&#x1EDD;i v&#xE0; trong h&#xE0;nh l&#xFD; x&#xE1;ch tay tr&#xEA;n chuy&#x1EBF;n bay qu&#x1ED1;c t&#x1EBF;" src="https://noibaiairport.vn/media/public/11111111-1111-1111-1111-111111111111/01a1e296-ea1a-7633-8312-3d63808cd0b2/quy-dinh-chat-long-tai-san-bay-quoc-te-xach-tay-qte.png?variant=small" srcset="https://noibaiairport.vn/media/public/11111111-1111-1111-1111-111111111111/01a1e296-ea1a-7633-8312-3d63808cd0b2/quy-dinh-chat-long-tai-san-bay-quoc-te-xach-tay-qte.png?variant=small&amp;w=320 320w, https://noibaiairport.vn/media/public/11111111-1111-1111-1111-111111111111/01a1e296-ea1a-7633-8312-3d63808cd0b2/quy-dinh-chat-long-tai-san-bay-quoc-te-xach-tay-qte.png?variant=small&amp;w=480 480w, https://noibaiairport.vn/media/public/11111111-1111-1111-1111-111111111111/01a1e296-ea1a-7633-8312-3d63808cd0b2/quy-dinh-chat-long-tai-san-bay-quoc-te-xach-tay-qte.png?variant=small&amp;w=640 640w, https://noibaiairport.vn/media/public/11111111-1111-1111-1111-111111111111/01a1e296-ea1a-7633-8312-3d63808cd0b2/quy-dinh-chat-long-tai-san-bay-quoc-te-xach-tay-qte.png?variant=small&amp;w=750 750w, https://noibaiairport.vn/media/public/11111111-1111-1111-1111-111111111111/01a1e296-ea1a-7633-8312-3d63808cd0b2/quy-dinh-chat-long-tai-san-bay-quoc-te-xach-tay-qte.png?variant=small&amp;w=1080 1080w" sizes="(max-width:576px) calc((calc(100vw - 70px)) * 0.7), (max-width:767px) calc(100vw - 70px), (max-width:992px) calc((100vw - 90px) * 0.43), (max-width:1300px) calc(32vw - 45px), (max-width:1530px) calc(32vw - 26px), 454px" loading="lazy" decoding="async" />
+                                        </div>
+                                    <div class="info-text">
+                                        <p class="clip-ellipsis preserve-newlines" data-rt="text">Theo Điều 49 Th&#244;ng tư số 14/2026/TT-BCA, khi qua điểm kiểm tra an ninh h&#224;ng kh&#244;ng v&#224;o khu vực c&#225;ch ly quốc tế, h&#224;nh kh&#225;ch phải tu&#226;n thủ:
+•	Dung t&#237;ch mỗi chai, lọ, b&#236;nh chứa kh&#244;ng qu&#225; 100 ml.
+•	Tổng lượng chất lỏng kh&#244;ng qu&#225; 1 l&#237;t mỗi h&#224;nh kh&#225;ch.
+•	Chai, lọ, b&#236;nh chứa phải được đ&#243;ng k&#237;n ho&#224;n to&#224;n.
+C&#225;c trường hợp ngoại lệ
+Thuốc chữa bệnh: Kh&#244;ng &#225;p dụng giới hạn n&#234;u tr&#234;n nếu c&#243; đơn thuốc ghi r&#245; họ t&#234;n, địa chỉ người k&#234; đơn v&#224; họ t&#234;n người sử dụng thuốc ph&#249; hợp với họ t&#234;n tr&#234;n thẻ l&#234;n t&#224;u bay.
+Sữa v&#224; thức ăn d&#224;nh cho trẻ em, trẻ sơ sinh: Kh&#244;ng &#225;p dụng giới hạn khi c&#243; trẻ em hoặc trẻ sơ sinh đi c&#249;ng.
+Chất lỏng mua tại cửa h&#224;ng trong khu c&#225;ch ly quốc tế hoặc tr&#234;n chuyến bay quốc tế: Được ph&#233;p mang theo người v&#224; trong h&#224;nh l&#253; x&#225;ch tay kh&#244;ng giới hạn dung t&#237;ch nếu được đựng trong t&#250;i nhựa an ninh d&#225;n k&#237;n.
+Lưu &#253;: C&#225;c trường hợp ngoại lệ kh&#244;ng loại trừ quy định cấm, hạn chế đối với vật phẩm nguy hiểm.</p>
+                                    </div>
+                                </div>
+                            </div>
+                    </div>
+                    <div id="section-thiet-bi-dien-tu-pin-lithium-va-sac-du-phong-trong-hanh-ly-xach-tay" class="info-section-group">
+                            <div class="info-section">
+                                <div class="info-header">
+                                    <div class="number">9</div>
+                                    <div class="title" data-rt="text">Thi&#x1EBF;t b&#x1ECB; &#x111;i&#x1EC7;n t&#x1EED; c&#xE1; nh&#xE2;n</div>
+                                    <img class="h-[64.15px] absolute top-0 left-[-10px]" src="/images/vector_1.png" alt="" loading="lazy" decoding="async" />
+                                </div>
+                                <div class="info-content">
+                                        <div class="info-image">
+                                            <img alt="Thi&#x1EBF;t b&#x1ECB; &#x111;i&#x1EC7;n t&#x1EED; c&#xE1; nh&#xE2;n" src="https://noibaiairport.vn/media/public/11111111-1111-1111-1111-111111111111/01a1d3c7-acba-74d1-837f-0c07df50035d/thiet-bi-dien-tu-ca-nhan.png?variant=small" srcset="https://noibaiairport.vn/media/public/11111111-1111-1111-1111-111111111111/01a1d3c7-acba-74d1-837f-0c07df50035d/thiet-bi-dien-tu-ca-nhan.png?variant=small&amp;w=320 320w, https://noibaiairport.vn/media/public/11111111-1111-1111-1111-111111111111/01a1d3c7-acba-74d1-837f-0c07df50035d/thiet-bi-dien-tu-ca-nhan.png?variant=small&amp;w=480 480w, https://noibaiairport.vn/media/public/11111111-1111-1111-1111-111111111111/01a1d3c7-acba-74d1-837f-0c07df50035d/thiet-bi-dien-tu-ca-nhan.png?variant=small&amp;w=640 640w, https://noibaiairport.vn/media/public/11111111-1111-1111-1111-111111111111/01a1d3c7-acba-74d1-837f-0c07df50035d/thiet-bi-dien-tu-ca-nhan.png?variant=small&amp;w=750 750w, https://noibaiairport.vn/media/public/11111111-1111-1111-1111-111111111111/01a1d3c7-acba-74d1-837f-0c07df50035d/thiet-bi-dien-tu-ca-nhan.png?variant=small&amp;w=1080 1080w" sizes="(max-width:576px) calc((calc(100vw - 70px)) * 0.7), (max-width:767px) calc(100vw - 70px), (max-width:992px) calc((100vw - 90px) * 0.43), (max-width:1300px) calc(32vw - 45px), (max-width:1530px) calc(32vw - 26px), 454px" loading="lazy" decoding="async" />
+                                        </div>
+                                    <div class="info-text">
+                                        <p class="clip-ellipsis preserve-newlines" data-rt="text">Điện thoại, m&#225;y t&#237;nh x&#225;ch tay, m&#225;y ảnh v&#224; c&#225;c thiết bị điện tử sử dụng pin lithium-ion dưới 100Wh hoặc pin kim loại lithium chứa dưới 2g lithium c&#243; thể được vận chuyển trong h&#224;nh l&#253; x&#225;ch tay, h&#224;nh l&#253; k&#253; gửi hoặc theo người khi đ&#225;p ứng c&#225;c điều kiện quy định.
+
+Khuyến kh&#237;ch mang thiết bị điện tử trong h&#224;nh l&#253; x&#225;ch tay.
+
+Thiết bị c&#243; pin lithium-ion từ 100Wh đến 160Wh hoặc pin kim loại lithium từ 2g đến 8g phải được h&#227;ng h&#224;ng kh&#244;ng chấp thuận.</p>
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="info-section">
+                                <div class="info-header">
+                                    <div class="number">10</div>
+                                    <div class="title" data-rt="text">Pin d&#x1EF1; ph&#xF2;ng, s&#x1EA1;c d&#x1EF1; ph&#xF2;ng</div>
+                                    <img class="h-[64.15px] absolute top-0 left-[-10px]" src="/images/vector_1.png" alt="" loading="lazy" decoding="async" />
+                                </div>
+                                <div class="info-content">
+                                        <div class="info-image">
+                                            <img alt="Pin d&#x1EF1; ph&#xF2;ng, s&#x1EA1;c d&#x1EF1; ph&#xF2;ng" src="https://noibaiairport.vn/media/public/11111111-1111-1111-1111-111111111111/01a1d3ce-998b-7bb5-b73c-547495e9e55d/huong-dan-thiet-bi-dien-tu-va-pin-lithium.png?variant=small" srcset="https://noibaiairport.vn/media/public/11111111-1111-1111-1111-111111111111/01a1d3ce-998b-7bb5-b73c-547495e9e55d/huong-dan-thiet-bi-dien-tu-va-pin-lithium.png?variant=small&amp;w=320 320w, https://noibaiairport.vn/media/public/11111111-1111-1111-1111-111111111111/01a1d3ce-998b-7bb5-b73c-547495e9e55d/huong-dan-thiet-bi-dien-tu-va-pin-lithium.png?variant=small&amp;w=480 480w, https://noibaiairport.vn/media/public/11111111-1111-1111-1111-111111111111/01a1d3ce-998b-7bb5-b73c-547495e9e55d/huong-dan-thiet-bi-dien-tu-va-pin-lithium.png?variant=small&amp;w=640 640w, https://noibaiairport.vn/media/public/11111111-1111-1111-1111-111111111111/01a1d3ce-998b-7bb5-b73c-547495e9e55d/huong-dan-thiet-bi-dien-tu-va-pin-lithium.png?variant=small&amp;w=750 750w, https://noibaiairport.vn/media/public/11111111-1111-1111-1111-111111111111/01a1d3ce-998b-7bb5-b73c-547495e9e55d/huong-dan-thiet-bi-dien-tu-va-pin-lithium.png?variant=small&amp;w=1080 1080w" sizes="(max-width:576px) calc((calc(100vw - 70px)) * 0.7), (max-width:767px) calc(100vw - 70px), (max-width:992px) calc((100vw - 90px) * 0.43), (max-width:1300px) calc(32vw - 45px), (max-width:1530px) calc(32vw - 26px), 454px" loading="lazy" decoding="async" />
+                                        </div>
+                                    <div class="info-text">
+                                        <p class="clip-ellipsis preserve-newlines" data-rt="text">•	Kh&#244;ng được để trong h&#224;nh l&#253; k&#253; gửi.
+
+•	Chỉ được vận chuyển trong h&#224;nh l&#253; x&#225;ch tay hoặc theo người theo điều kiện &#225;p dụng.
+
+•	Phải được bảo vệ chống đoản mạch.
+
+Đối với pin lithium-ion dự ph&#242;ng từ 100 Wh đến 160 Wh:
+
+•	Tối đa 02 vi&#234;n mỗi h&#224;nh kh&#225;ch.
+
+•	Phải được h&#227;ng h&#224;ng kh&#244;ng chấp thuận.
+
+•	Phải đ&#225;p ứng điều kiện bảo vệ chống đoản mạch.
+
+H&#224;nh kh&#225;ch cần kiểm tra dung lượng v&#224; y&#234;u cầu vận chuyển của pin dự ph&#242;ng với h&#227;ng h&#224;ng kh&#244;ng trước chuyến bay.</p>
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="info-section">
+                                <div class="info-header">
+                                    <div class="number">11</div>
+                                    <div class="title" data-rt="text"></div>
+                                    <img class="h-[64.15px] absolute top-0 left-[-10px]" src="/images/vector_1.png" alt="" loading="lazy" decoding="async" />
+                                </div>
+                                <div class="info-content">
+                                    <div class="info-text">
+                                        <p class="clip-ellipsis preserve-newlines" data-rt="text"></p>
+                                    </div>
+                                </div>
+                            </div>
+                    </div>
+                    <div id="section-my-pham-nuoc-hoa-va-do-ve-sinh-ca-nhan-trong-hanh-ly-xach-tay" class="info-section-group">
+                            <div class="info-section">
+                                <div class="info-header">
+                                    <div class="number">12</div>
+                                    <div class="title" data-rt="text">M&#x1EF9; ph&#x1EA9;m, n&#x1B0;&#x1EDB;c hoa v&#xE0; &#x111;&#x1ED3; v&#x1EC7; sinh c&#xE1; nh&#xE2;n</div>
+                                    <img class="h-[64.15px] absolute top-0 left-[-10px]" src="/images/vector_1.png" alt="" loading="lazy" decoding="async" />
+                                </div>
+                                <div class="info-content">
+                                        <div class="info-image">
+                                            <img alt="M&#x1EF9; ph&#x1EA9;m, n&#x1B0;&#x1EDB;c hoa v&#xE0; &#x111;&#x1ED3; v&#x1EC7; sinh c&#xE1; nh&#xE2;n" src="https://noibaiairport.vn/media/public/11111111-1111-1111-1111-111111111111/01a1d43f-d913-71c5-b952-e9139f8d52b2/huong-dan-van-chuyen-my-pham-bang-may-bay-hlxt-qte.png?variant=small" srcset="https://noibaiairport.vn/media/public/11111111-1111-1111-1111-111111111111/01a1d43f-d913-71c5-b952-e9139f8d52b2/huong-dan-van-chuyen-my-pham-bang-may-bay-hlxt-qte.png?variant=small&amp;w=320 320w, https://noibaiairport.vn/media/public/11111111-1111-1111-1111-111111111111/01a1d43f-d913-71c5-b952-e9139f8d52b2/huong-dan-van-chuyen-my-pham-bang-may-bay-hlxt-qte.png?variant=small&amp;w=480 480w, https://noibaiairport.vn/media/public/11111111-1111-1111-1111-111111111111/01a1d43f-d913-71c5-b952-e9139f8d52b2/huong-dan-van-chuyen-my-pham-bang-may-bay-hlxt-qte.png?variant=small&amp;w=640 640w, https://noibaiairport.vn/media/public/11111111-1111-1111-1111-111111111111/01a1d43f-d913-71c5-b952-e9139f8d52b2/huong-dan-van-chuyen-my-pham-bang-may-bay-hlxt-qte.png?variant=small&amp;w=750 750w, https://noibaiairport.vn/media/public/11111111-1111-1111-1111-111111111111/01a1d43f-d913-71c5-b952-e9139f8d52b2/huong-dan-van-chuyen-my-pham-bang-may-bay-hlxt-qte.png?variant=small&amp;w=1080 1080w" sizes="(max-width:576px) calc((calc(100vw - 70px)) * 0.7), (max-width:767px) calc(100vw - 70px), (max-width:992px) calc((100vw - 90px) * 0.43), (max-width:1300px) calc(32vw - 45px), (max-width:1530px) calc(32vw - 26px), 454px" loading="lazy" decoding="async" />
+                                        </div>
+                                    <div class="info-text">
+                                        <p class="clip-ellipsis preserve-newlines" data-rt="text">Mỹ phẩm, nước hoa, keo xịt t&#243;c v&#224; c&#225;c sản phẩm vệ sinh c&#225; nh&#226;n được vận chuyển theo điều kiện:
+•	Mỗi b&#236;nh chứa kh&#244;ng qu&#225; 0,5 kg hoặc 0,5 l&#237;t.
+•	Van xả b&#236;nh xịt phải được bảo vệ chống r&#242; rỉ.
+•	Dung dịch xịt kh&#244;ng được g&#226;y ảnh hưởng hoặc cảm gi&#225;c kh&#243; chịu cho th&#224;nh vi&#234;n tổ bay.
+•	Tổng khối lượng hoặc thể t&#237;ch c&#225;c vật phẩm thuộc mục 3, 8 v&#224; 11 của Mục III Danh mục kh&#244;ng qu&#225; 2 kg hoặc 2 l&#237;t mỗi h&#224;nh kh&#225;ch.
+Lưu &#253; quan trọng: Khi mang c&#225;c vật phẩm n&#224;y theo người hoặc trong h&#224;nh l&#253; x&#225;ch tay tr&#234;n chuyến bay quốc tế, h&#224;nh kh&#225;ch vẫn phải tu&#226;n thủ giới hạn chất lỏng theo quy định, trừ c&#225;c trường hợp ngoại lệ tương ứng.
+B&#236;nh xịt kh&#244;ng độc hại, kh&#244;ng dễ ch&#225;y d&#249;ng trong thể thao hoặc gia đ&#236;nh chỉ được vận chuyển trong h&#224;nh l&#253; k&#253; gửi theo điều kiện quy định.</p>
+                                    </div>
+                                </div>
+                            </div>
+                    </div>
+                    <div id="section-do-uong-co-con-trong-hanh-ly-xach-tay" class="info-section-group">
+                            <div class="info-section">
+                                <div class="info-header">
+                                    <div class="number">13</div>
+                                    <div class="title" data-rt="text">&#x110;&#x1ED3; u&#x1ED1;ng c&#xF3; c&#x1ED3;n</div>
+                                    <img class="h-[64.15px] absolute top-0 left-[-10px]" src="/images/vector_1.png" alt="" loading="lazy" decoding="async" />
+                                </div>
+                                <div class="info-content">
+                                        <div class="info-image">
+                                            <img alt="&#x110;&#x1ED3; u&#x1ED1;ng c&#xF3; c&#x1ED3;n" src="https://noibaiairport.vn/media/public/11111111-1111-1111-1111-111111111111/01a1e1fc-15b8-7b09-9a08-81d83b6b5d35/quy-dinh-do-uong-co-con-len-may-bay-xach-tay-quoc-te.png?variant=small" srcset="https://noibaiairport.vn/media/public/11111111-1111-1111-1111-111111111111/01a1e1fc-15b8-7b09-9a08-81d83b6b5d35/quy-dinh-do-uong-co-con-len-may-bay-xach-tay-quoc-te.png?variant=small&amp;w=320 320w, https://noibaiairport.vn/media/public/11111111-1111-1111-1111-111111111111/01a1e1fc-15b8-7b09-9a08-81d83b6b5d35/quy-dinh-do-uong-co-con-len-may-bay-xach-tay-quoc-te.png?variant=small&amp;w=480 480w, https://noibaiairport.vn/media/public/11111111-1111-1111-1111-111111111111/01a1e1fc-15b8-7b09-9a08-81d83b6b5d35/quy-dinh-do-uong-co-con-len-may-bay-xach-tay-quoc-te.png?variant=small&amp;w=640 640w, https://noibaiairport.vn/media/public/11111111-1111-1111-1111-111111111111/01a1e1fc-15b8-7b09-9a08-81d83b6b5d35/quy-dinh-do-uong-co-con-len-may-bay-xach-tay-quoc-te.png?variant=small&amp;w=750 750w, https://noibaiairport.vn/media/public/11111111-1111-1111-1111-111111111111/01a1e1fc-15b8-7b09-9a08-81d83b6b5d35/quy-dinh-do-uong-co-con-len-may-bay-xach-tay-quoc-te.png?variant=small&amp;w=1080 1080w" sizes="(max-width:576px) calc((calc(100vw - 70px)) * 0.7), (max-width:767px) calc(100vw - 70px), (max-width:992px) calc((100vw - 90px) * 0.43), (max-width:1300px) calc(32vw - 45px), (max-width:1530px) calc(32vw - 26px), 454px" loading="lazy" decoding="async" />
+                                        </div>
+                                    <div class="info-text">
+                                        <p class="clip-ellipsis preserve-newlines" data-rt="text">•	Nồng độ cồn từ 24% trở xuống: Kh&#244;ng bị hạn chế theo mục quy định về đồ uống c&#243; cồn trong Danh mục vật phẩm nguy hiểm cấm, hạn chế mang v&#224;o khu vực hạn chế, mang l&#234;n t&#224;u bay.
+•	Nồng độ cồn tr&#234;n 24% đến 70%: Phải được đựng trong b&#236;nh của nh&#224; sản xuất, c&#242;n nguy&#234;n ni&#234;m phong v&#224; nh&#227;n m&#225;c; mỗi b&#236;nh kh&#244;ng qu&#225; 5 l&#237;t, tổng lượng mỗi h&#224;nh kh&#225;ch kh&#244;ng qu&#225; 5 l&#237;t.
+•	Nồng độ cồn tr&#234;n 70%: Kh&#244;ng được mang theo người, trong h&#224;nh l&#253; x&#225;ch tay hoặc h&#224;nh l&#253; k&#253; gửi.
+Đối với đồ uống c&#243; cồn trong h&#224;nh l&#253; x&#225;ch tay, h&#224;nh kh&#225;ch phải đồng thời tu&#226;n thủ quy định về chất lỏng đối với chuyến bay quốc tế v&#224; c&#225;c trường hợp ngoại lệ tương ứng.</p>
+                                    </div>
+                                </div>
+                            </div>
+                    </div>
+                    <div id="section-diem-va-bat-lua-trong-hanh-ly-xach-tay" class="info-section-group">
+                            <div class="info-section">
+                                <div class="info-header">
+                                    <div class="number">14</div>
+                                    <div class="title" data-rt="text">Di&#xEA;m v&#xE0; b&#x1EAD;t l&#x1EED;a</div>
+                                    <img class="h-[64.15px] absolute top-0 left-[-10px]" src="/images/vector_1.png" alt="" loading="lazy" decoding="async" />
+                                </div>
+                                <div class="info-content">
+                                        <div class="info-image">
+                                            <img alt="Di&#xEA;m v&#xE0; b&#x1EAD;t l&#x1EED;a" src="https://noibaiairport.vn/media/public/11111111-1111-1111-1111-111111111111/01a1e209-a0f6-7a88-b18a-d8f57fdae8f2/quy-dinh-diem-va-bat-lua-tren-may-bay-xach-tay-quoc-te.png?variant=small" srcset="https://noibaiairport.vn/media/public/11111111-1111-1111-1111-111111111111/01a1e209-a0f6-7a88-b18a-d8f57fdae8f2/quy-dinh-diem-va-bat-lua-tren-may-bay-xach-tay-quoc-te.png?variant=small&amp;w=320 320w, https://noibaiairport.vn/media/public/11111111-1111-1111-1111-111111111111/01a1e209-a0f6-7a88-b18a-d8f57fdae8f2/quy-dinh-diem-va-bat-lua-tren-may-bay-xach-tay-quoc-te.png?variant=small&amp;w=480 480w, https://noibaiairport.vn/media/public/11111111-1111-1111-1111-111111111111/01a1e209-a0f6-7a88-b18a-d8f57fdae8f2/quy-dinh-diem-va-bat-lua-tren-may-bay-xach-tay-quoc-te.png?variant=small&amp;w=640 640w, https://noibaiairport.vn/media/public/11111111-1111-1111-1111-111111111111/01a1e209-a0f6-7a88-b18a-d8f57fdae8f2/quy-dinh-diem-va-bat-lua-tren-may-bay-xach-tay-quoc-te.png?variant=small&amp;w=750 750w, https://noibaiairport.vn/media/public/11111111-1111-1111-1111-111111111111/01a1e209-a0f6-7a88-b18a-d8f57fdae8f2/quy-dinh-diem-va-bat-lua-tren-may-bay-xach-tay-quoc-te.png?variant=small&amp;w=1080 1080w" sizes="(max-width:576px) calc((calc(100vw - 70px)) * 0.7), (max-width:767px) calc(100vw - 70px), (max-width:992px) calc((100vw - 90px) * 0.43), (max-width:1300px) calc(32vw - 45px), (max-width:1530px) calc(32vw - 26px), 454px" loading="lazy" decoding="async" />
+                                        </div>
+                                    <div class="info-text">
+                                        <p class="clip-ellipsis preserve-newlines" data-rt="text">Bao di&#234;m an to&#224;n loại nhỏ v&#224; bật lửa nhỏ d&#249;ng để h&#250;t thuốc l&#225; được mang theo người theo điều kiện tại Danh mục vật phẩm nguy hiểm cấm, hạn chế mang v&#224;o khu vực hạn chế, mang l&#234;n t&#224;u bay.
+•	Bao di&#234;m an to&#224;n loại nhỏ: tối đa 01 bao mỗi h&#224;nh kh&#225;ch.
+•	Bật lửa nhỏ d&#249;ng để h&#250;t thuốc l&#225;: tối đa 01 chiếc mỗi h&#224;nh kh&#225;ch v&#224; đ&#225;p ứng điều kiện về nhi&#234;n liệu.
+Kh&#244;ng được để c&#225;c vật phẩm n&#224;y trong h&#224;nh l&#253; x&#225;ch tay hoặc h&#224;nh l&#253; k&#253; gửi.
+Di&#234;m kh&#244;ng an to&#224;n, nhi&#234;n liệu v&#224; b&#236;nh ga dự ph&#242;ng cho bật lửa bị cấm vận chuyển.
+Bật lửa dạng đ&#232;n h&#224;n, đ&#232;n kh&#242; c&#243; điều kiện ri&#234;ng về cơ chế bảo vệ chống k&#237;ch hoạt ngo&#224;i &#253; muốn.</p>
+                                    </div>
+                                </div>
+                            </div>
+                    </div>
+                    <div id="section-cac-vat-pham-dac-biet-duoc-van-chuyen-co-dieu-kien-trong-hanh-ly-xach-tay" class="info-section-group">
+                            <div class="info-section">
+                                <div class="info-header">
+                                    <div class="number">15</div>
+                                    <div class="title" data-rt="text">Thu&#x1ED1;c v&#xE0; thi&#x1EBF;t b&#x1ECB; y t&#x1EBF;</div>
+                                    <img class="h-[64.15px] absolute top-0 left-[-10px]" src="/images/vector_1.png" alt="" loading="lazy" decoding="async" />
+                                </div>
+                                <div class="info-content">
+                                        <div class="info-image">
+                                            <img alt="Thu&#x1ED1;c v&#xE0; thi&#x1EBF;t b&#x1ECB; y t&#x1EBF;" src="https://noibaiairport.vn/media/public/11111111-1111-1111-1111-111111111111/01a1e231-ba99-7dda-b527-043b74711518/huong-dan-thuoc-va-thiet-bi-y-te-khi-bay-xach-tay-qte.png?variant=small" srcset="https://noibaiairport.vn/media/public/11111111-1111-1111-1111-111111111111/01a1e231-ba99-7dda-b527-043b74711518/huong-dan-thuoc-va-thiet-bi-y-te-khi-bay-xach-tay-qte.png?variant=small&amp;w=320 320w, https://noibaiairport.vn/media/public/11111111-1111-1111-1111-111111111111/01a1e231-ba99-7dda-b527-043b74711518/huong-dan-thuoc-va-thiet-bi-y-te-khi-bay-xach-tay-qte.png?variant=small&amp;w=480 480w, https://noibaiairport.vn/media/public/11111111-1111-1111-1111-111111111111/01a1e231-ba99-7dda-b527-043b74711518/huong-dan-thuoc-va-thiet-bi-y-te-khi-bay-xach-tay-qte.png?variant=small&amp;w=640 640w, https://noibaiairport.vn/media/public/11111111-1111-1111-1111-111111111111/01a1e231-ba99-7dda-b527-043b74711518/huong-dan-thuoc-va-thiet-bi-y-te-khi-bay-xach-tay-qte.png?variant=small&amp;w=750 750w, https://noibaiairport.vn/media/public/11111111-1111-1111-1111-111111111111/01a1e231-ba99-7dda-b527-043b74711518/huong-dan-thuoc-va-thiet-bi-y-te-khi-bay-xach-tay-qte.png?variant=small&amp;w=1080 1080w" sizes="(max-width:576px) calc((calc(100vw - 70px)) * 0.7), (max-width:767px) calc(100vw - 70px), (max-width:992px) calc((100vw - 90px) * 0.43), (max-width:1300px) calc(32vw - 45px), (max-width:1530px) calc(32vw - 26px), 454px" loading="lazy" decoding="async" />
+                                        </div>
+                                    <div class="info-text">
+                                        <p class="clip-ellipsis preserve-newlines" data-rt="text">Thuốc y tế kh&#244;ng c&#243; chất ph&#243;ng xạ, bao gồm b&#236;nh xịt, được vận chuyển theo giới hạn dung t&#237;ch, khối lượng v&#224; điều kiện bảo vệ chống r&#242; rỉ.
+Đối với thuốc dạng lỏng trong h&#224;nh l&#253; x&#225;ch tay, phải tu&#226;n thủ quy định về chất lỏng quốc tế v&#224; điều kiện ngoại lệ tương ứng.
+Thiết bị y tế điện tử d&#249;ng pin lithium được &#225;p dụng điều kiện ri&#234;ng về loại pin, dung lượng, mục đ&#237;ch sử dụng v&#224; y&#234;u cầu chấp thuận của h&#227;ng h&#224;ng kh&#244;ng.</p>
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="info-section">
+                                <div class="info-header">
+                                    <div class="number">16</div>
+                                    <div class="title" data-rt="text">B&#xEC;nh kh&#xED; &#xF4;xy ho&#x1EB7;c b&#xEC;nh kh&#xED; nh&#x1ECF; d&#xF9;ng trong y t&#x1EBF;</div>
+                                    <img class="h-[64.15px] absolute top-0 left-[-10px]" src="/images/vector_1.png" alt="" loading="lazy" decoding="async" />
+                                </div>
+                                <div class="info-content">
+                                        <div class="info-image">
+                                            <img alt="B&#xEC;nh kh&#xED; &#xF4;xy ho&#x1EB7;c b&#xEC;nh kh&#xED; nh&#x1ECF; d&#xF9;ng trong y t&#x1EBF;" src="https://noibaiairport.vn/media/public/11111111-1111-1111-1111-111111111111/01a1e233-ef37-78fe-ab99-864f651f7ada/huong-dan-van-chuyen-binh-khi-oxy-y-te-xach-tay-quoc-te.png?variant=small" srcset="https://noibaiairport.vn/media/public/11111111-1111-1111-1111-111111111111/01a1e233-ef37-78fe-ab99-864f651f7ada/huong-dan-van-chuyen-binh-khi-oxy-y-te-xach-tay-quoc-te.png?variant=small&amp;w=320 320w, https://noibaiairport.vn/media/public/11111111-1111-1111-1111-111111111111/01a1e233-ef37-78fe-ab99-864f651f7ada/huong-dan-van-chuyen-binh-khi-oxy-y-te-xach-tay-quoc-te.png?variant=small&amp;w=480 480w, https://noibaiairport.vn/media/public/11111111-1111-1111-1111-111111111111/01a1e233-ef37-78fe-ab99-864f651f7ada/huong-dan-van-chuyen-binh-khi-oxy-y-te-xach-tay-quoc-te.png?variant=small&amp;w=640 640w, https://noibaiairport.vn/media/public/11111111-1111-1111-1111-111111111111/01a1e233-ef37-78fe-ab99-864f651f7ada/huong-dan-van-chuyen-binh-khi-oxy-y-te-xach-tay-quoc-te.png?variant=small&amp;w=750 750w, https://noibaiairport.vn/media/public/11111111-1111-1111-1111-111111111111/01a1e233-ef37-78fe-ab99-864f651f7ada/huong-dan-van-chuyen-binh-khi-oxy-y-te-xach-tay-quoc-te.png?variant=small&amp;w=1080 1080w" sizes="(max-width:576px) calc((calc(100vw - 70px)) * 0.7), (max-width:767px) calc(100vw - 70px), (max-width:992px) calc((100vw - 90px) * 0.43), (max-width:1300px) calc(32vw - 45px), (max-width:1530px) calc(32vw - 26px), 454px" loading="lazy" decoding="async" />
+                                        </div>
+                                    <div class="info-text">
+                                        <p class="clip-ellipsis preserve-newlines" data-rt="text">•	Tổng khối lượng mỗi b&#236;nh kh&#244;ng qu&#225; 5 kg.
+•	Xi lanh v&#224; van phải được bảo vệ chống hư hỏng, r&#242; rỉ.
+•	Phải được h&#227;ng h&#224;ng kh&#244;ng chấp thuận.
+•	Phải th&#244;ng b&#225;o cho người chỉ huy t&#224;u bay về số lượng v&#224; vị tr&#237; chất xếp.
+B&#236;nh kh&#237; hoặc xi lanh chứa &#244;xy h&#243;a lỏng bị cấm vận chuyển.</p>
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="info-section">
+                                <div class="info-header">
+                                    <div class="number">17</div>
+                                    <div class="title" data-rt="text">Va-li th&#xF4;ng minh c&#xF3; trang b&#x1ECB; pin lithium</div>
+                                    <img class="h-[64.15px] absolute top-0 left-[-10px]" src="/images/vector_1.png" alt="" loading="lazy" decoding="async" />
+                                </div>
+                                <div class="info-content">
+                                        <div class="info-image">
+                                            <img alt="Va-li th&#xF4;ng minh c&#xF3; trang b&#x1ECB; pin lithium" src="https://noibaiairport.vn/media/public/11111111-1111-1111-1111-111111111111/01a1e236-39e1-7b25-9770-184d9b878b50/huong-dan-vali-thong-minh-pin-lithium-xach-tay-qte.png?variant=small" srcset="https://noibaiairport.vn/media/public/11111111-1111-1111-1111-111111111111/01a1e236-39e1-7b25-9770-184d9b878b50/huong-dan-vali-thong-minh-pin-lithium-xach-tay-qte.png?variant=small&amp;w=320 320w, https://noibaiairport.vn/media/public/11111111-1111-1111-1111-111111111111/01a1e236-39e1-7b25-9770-184d9b878b50/huong-dan-vali-thong-minh-pin-lithium-xach-tay-qte.png?variant=small&amp;w=480 480w, https://noibaiairport.vn/media/public/11111111-1111-1111-1111-111111111111/01a1e236-39e1-7b25-9770-184d9b878b50/huong-dan-vali-thong-minh-pin-lithium-xach-tay-qte.png?variant=small&amp;w=640 640w, https://noibaiairport.vn/media/public/11111111-1111-1111-1111-111111111111/01a1e236-39e1-7b25-9770-184d9b878b50/huong-dan-vali-thong-minh-pin-lithium-xach-tay-qte.png?variant=small&amp;w=750 750w, https://noibaiairport.vn/media/public/11111111-1111-1111-1111-111111111111/01a1e236-39e1-7b25-9770-184d9b878b50/huong-dan-vali-thong-minh-pin-lithium-xach-tay-qte.png?variant=small&amp;w=1080 1080w" sizes="(max-width:576px) calc((calc(100vw - 70px)) * 0.7), (max-width:767px) calc(100vw - 70px), (max-width:992px) calc((100vw - 90px) * 0.43), (max-width:1300px) calc(32vw - 45px), (max-width:1530px) calc(32vw - 26px), 454px" loading="lazy" decoding="async" />
+                                        </div>
+                                    <div class="info-text">
+                                        <p class="clip-ellipsis preserve-newlines" data-rt="text">Va-li được vận chuyển trong h&#224;nh l&#253; x&#225;ch tay hoặc theo người theo c&#225;c điều kiện về pin v&#224; bảo vệ chống đoản mạch.
+Đối với loại sử dụng pin lithium-ion từ 100Wh đến 160Wh hoặc pin kim loại lithium từ 2g đến 8g, phải được h&#227;ng h&#224;ng kh&#244;ng chấp thuận.</p>
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="info-section">
+                                <div class="info-header">
+                                    <div class="number">18</div>
+                                    <div class="title" data-rt="text">&#x110;&#xE1; kh&#xF4;</div>
+                                    <img class="h-[64.15px] absolute top-0 left-[-10px]" src="/images/vector_1.png" alt="" loading="lazy" decoding="async" />
+                                </div>
+                                <div class="info-content">
+                                        <div class="info-image">
+                                            <img alt="&#x110;&#xE1; kh&#xF4;" src="https://noibaiairport.vn/media/public/11111111-1111-1111-1111-111111111111/01a1e236-e9c7-73ea-aace-e702d1df41f8/huong-dan-mang-da-kho-khi-bay%282%29.png?variant=small" srcset="https://noibaiairport.vn/media/public/11111111-1111-1111-1111-111111111111/01a1e236-e9c7-73ea-aace-e702d1df41f8/huong-dan-mang-da-kho-khi-bay%282%29.png?variant=small&amp;w=320 320w, https://noibaiairport.vn/media/public/11111111-1111-1111-1111-111111111111/01a1e236-e9c7-73ea-aace-e702d1df41f8/huong-dan-mang-da-kho-khi-bay%282%29.png?variant=small&amp;w=480 480w, https://noibaiairport.vn/media/public/11111111-1111-1111-1111-111111111111/01a1e236-e9c7-73ea-aace-e702d1df41f8/huong-dan-mang-da-kho-khi-bay%282%29.png?variant=small&amp;w=640 640w, https://noibaiairport.vn/media/public/11111111-1111-1111-1111-111111111111/01a1e236-e9c7-73ea-aace-e702d1df41f8/huong-dan-mang-da-kho-khi-bay%282%29.png?variant=small&amp;w=750 750w, https://noibaiairport.vn/media/public/11111111-1111-1111-1111-111111111111/01a1e236-e9c7-73ea-aace-e702d1df41f8/huong-dan-mang-da-kho-khi-bay%282%29.png?variant=small&amp;w=1080 1080w" sizes="(max-width:576px) calc((calc(100vw - 70px)) * 0.7), (max-width:767px) calc(100vw - 70px), (max-width:992px) calc((100vw - 90px) * 0.43), (max-width:1300px) calc(32vw - 45px), (max-width:1530px) calc(32vw - 26px), 454px" loading="lazy" decoding="async" />
+                                        </div>
+                                    <div class="info-text">
+                                        <p class="clip-ellipsis preserve-newlines" data-rt="text">Được vận chuyển theo điều kiện:
+•	Kh&#244;ng qu&#225; 2,5 kg mỗi h&#224;nh kh&#225;ch.
+•	Chỉ để bảo quản thực phẩm hoặc chất dễ hư hỏng kh&#244;ng phải h&#224;ng nguy hiểm.
+•	Bao b&#236; phải c&#243; lỗ tho&#225;t kh&#237; CO₂.
+•	Phải được h&#227;ng h&#224;ng kh&#244;ng chấp thuận.</p>
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="info-section">
+                                <div class="info-header">
+                                    <div class="number">19</div>
+                                    <div class="title" data-rt="text">C&#xE1;c v&#x1EAD;t ph&#x1EA9;m &#x111;&#x1EB7;c bi&#x1EC7;t kh&#xE1;c</div>
+                                    <img class="h-[64.15px] absolute top-0 left-[-10px]" src="/images/vector_1.png" alt="" loading="lazy" decoding="async" />
+                                </div>
+                                <div class="info-content">
+                                        <div class="info-image">
+                                            <img alt="C&#xE1;c v&#x1EAD;t ph&#x1EA9;m &#x111;&#x1EB7;c bi&#x1EC7;t kh&#xE1;c" src="https://noibaiairport.vn/media/public/11111111-1111-1111-1111-111111111111/01a1e22a-1272-7cc6-bc91-40b9141e7f51/bien-an-toan-san-bay_-vat-pham-dac-biet%281%29.png?variant=small" srcset="https://noibaiairport.vn/media/public/11111111-1111-1111-1111-111111111111/01a1e22a-1272-7cc6-bc91-40b9141e7f51/bien-an-toan-san-bay_-vat-pham-dac-biet%281%29.png?variant=small&amp;w=320 320w, https://noibaiairport.vn/media/public/11111111-1111-1111-1111-111111111111/01a1e22a-1272-7cc6-bc91-40b9141e7f51/bien-an-toan-san-bay_-vat-pham-dac-biet%281%29.png?variant=small&amp;w=480 480w, https://noibaiairport.vn/media/public/11111111-1111-1111-1111-111111111111/01a1e22a-1272-7cc6-bc91-40b9141e7f51/bien-an-toan-san-bay_-vat-pham-dac-biet%281%29.png?variant=small&amp;w=640 640w, https://noibaiairport.vn/media/public/11111111-1111-1111-1111-111111111111/01a1e22a-1272-7cc6-bc91-40b9141e7f51/bien-an-toan-san-bay_-vat-pham-dac-biet%281%29.png?variant=small&amp;w=750 750w, https://noibaiairport.vn/media/public/11111111-1111-1111-1111-111111111111/01a1e22a-1272-7cc6-bc91-40b9141e7f51/bien-an-toan-san-bay_-vat-pham-dac-biet%281%29.png?variant=small&amp;w=1080 1080w" sizes="(max-width:576px) calc((calc(100vw - 70px)) * 0.7), (max-width:767px) calc(100vw - 70px), (max-width:992px) calc((100vw - 90px) * 0.43), (max-width:1300px) calc(32vw - 45px), (max-width:1530px) calc(32vw - 26px), 454px" loading="lazy" decoding="async" />
+                                        </div>
+                                    <div class="info-text">
+                                        <p class="clip-ellipsis preserve-newlines" data-rt="text">C&#225;c vật phẩm như m&#225;y uốn t&#243;c d&#249;ng kh&#237; hydrocarbon, ba l&#244; cứu hộ tuyết lở, thiết bị an to&#224;n c&#225; nh&#226;n tự l&#224;m phồng, pin nhi&#234;n liệu v&#224; thiết bị chuy&#234;n dụng kh&#225;c &#225;p dụng điều kiện ri&#234;ng theo Danh mục vật phẩm nguy hiểm cấm, hạn chế mang v&#224;o khu vực hạn chế, mang l&#234;n t&#224;u bay.
+H&#224;nh kh&#225;ch n&#234;n li&#234;n hệ h&#227;ng h&#224;ng kh&#244;ng trước chuyến bay để được hướng dẫn.</p>
+                                    </div>
+                                </div>
+                            </div>
+                    </div>
+                    <div id="section-baggage-checked-baggage" class="info-section-group">
+                            <div class="info-section">
+                                <div class="info-header">
+                                    <div class="number">20</div>
+                                    <div class="title" data-rt="text">Qu&#xFD; kh&#xE1;ch truy c&#x1EAD;p &#x111;&#x1B0;&#x1EDD;ng link n&#xE0;y &#x111;&#x1EC3; tham kh&#x1EA3;o c&#xE1;c th&#xF4;ng tin v&#x1EC1; Danh m&#x1EE5;c v&#x1EAD;t ph&#x1EA9;m nguy hi&#x1EC3;m c&#x1EA5;m, h&#x1EA1;n ch&#x1EBF; mang v&#xE0;o khu v&#x1EF1;c h&#x1EA1;n ch&#x1EBF;, mang l&#xEA;n t&#xE0;u bay</div>
+                                    <img class="h-[64.15px] absolute top-0 left-[-10px]" src="/images/vector_1.png" alt="" loading="lazy" decoding="async" />
+                                </div>
+                                <div class="info-content">
+                                    <div class="info-text">
+                                        <p class="clip-ellipsis preserve-newlines" data-rt="html"><a href="https://byvn.net/eq7Q" class="contact-auto" target="_blank" rel="noopener noreferrer">https://byvn.net/eq7Q</a></p>
+                                    </div>
+                                </div>
+                            </div>
+                    </div>
+                    <div id="section-cac-vat-pham-khong-duoc-van-chuyen-trong-hanh-ly-ky-gui" class="info-section-group">
+                            <div class="info-section">
+                                <div class="info-header">
+                                    <div class="number">21</div>
+                                    <div class="title" data-rt="text">C&#xE1;c v&#x1EAD;t ph&#x1EA9;m kh&#xF4;ng &#x111;&#x1B0;&#x1EE3;c v&#x1EAD;n chuy&#x1EC3;n</div>
+                                    <img class="h-[64.15px] absolute top-0 left-[-10px]" src="/images/vector_1.png" alt="" loading="lazy" decoding="async" />
+                                </div>
+                                <div class="info-content">
+                                        <div class="info-image">
+                                            <img alt="C&#xE1;c v&#x1EAD;t ph&#x1EA9;m kh&#xF4;ng &#x111;&#x1B0;&#x1EE3;c v&#x1EAD;n chuy&#x1EC3;n" src="https://noibaiairport.vn/media/public/11111111-1111-1111-1111-111111111111/01a1e23f-280b-7096-a7a3-b8bc6a3c52f3/vat-pham-cam-trong-khoang-hang-may-bay-ky-gui-noi-dia.png?variant=small" srcset="https://noibaiairport.vn/media/public/11111111-1111-1111-1111-111111111111/01a1e23f-280b-7096-a7a3-b8bc6a3c52f3/vat-pham-cam-trong-khoang-hang-may-bay-ky-gui-noi-dia.png?variant=small&amp;w=320 320w, https://noibaiairport.vn/media/public/11111111-1111-1111-1111-111111111111/01a1e23f-280b-7096-a7a3-b8bc6a3c52f3/vat-pham-cam-trong-khoang-hang-may-bay-ky-gui-noi-dia.png?variant=small&amp;w=480 480w, https://noibaiairport.vn/media/public/11111111-1111-1111-1111-111111111111/01a1e23f-280b-7096-a7a3-b8bc6a3c52f3/vat-pham-cam-trong-khoang-hang-may-bay-ky-gui-noi-dia.png?variant=small&amp;w=640 640w, https://noibaiairport.vn/media/public/11111111-1111-1111-1111-111111111111/01a1e23f-280b-7096-a7a3-b8bc6a3c52f3/vat-pham-cam-trong-khoang-hang-may-bay-ky-gui-noi-dia.png?variant=small&amp;w=750 750w, https://noibaiairport.vn/media/public/11111111-1111-1111-1111-111111111111/01a1e23f-280b-7096-a7a3-b8bc6a3c52f3/vat-pham-cam-trong-khoang-hang-may-bay-ky-gui-noi-dia.png?variant=small&amp;w=1080 1080w" sizes="(max-width:576px) calc((calc(100vw - 70px)) * 0.7), (max-width:767px) calc(100vw - 70px), (max-width:992px) calc((100vw - 90px) * 0.43), (max-width:1300px) calc(32vw - 45px), (max-width:1530px) calc(32vw - 26px), 454px" loading="lazy" decoding="async" />
+                                        </div>
+                                    <div class="info-text">
+                                        <p class="clip-ellipsis preserve-newlines" data-rt="text">C&#225;c vật phẩm sau bị cấm vận chuyển trong khoang h&#224;ng, trừ trường hợp ph&#225;p luật c&#243; quy định kh&#225;c:
+•	K&#237;p nổ, ng&#242;i nổ, d&#226;y ch&#225;y chậm.
+•	M&#236;n, lựu đạn, thiết bị nổ qu&#226;n dụng.
+•	C&#225;c loại ph&#225;o, thuốc ph&#225;o.
+•	Đạn kh&#243;i, quả tạo kh&#243;i.
+•	Thuốc nổ, thuốc s&#250;ng, chất nổ dẻo.
+•	Xăng, dầu, nhi&#234;n liệu nạp cho bật lửa.
+•	Di&#234;m kh&#244;ng an to&#224;n.
+•	&#212;xy lỏng.
+Đạn chỉ được xem x&#233;t vận chuyển trong h&#224;nh l&#253; k&#253; gửi theo điều kiện đặc biệt tại Doc 9284 của ICAO v&#224; được người khai th&#225;c t&#224;u bay chấp thuận.</p>
+                                    </div>
+                                </div>
+                            </div>
+                    </div>
+                    <div id="section-thiet-bi-dien-tu-va-pin-lithium-trong-hanh-ly-ky-gui" class="info-section-group">
+                            <div class="info-section">
+                                <div class="info-header">
+                                    <div class="number">22</div>
+                                    <div class="title" data-rt="text">Thi&#x1EBF;t b&#x1ECB; &#x111;i&#x1EC7;n t&#x1EED; v&#xE0; pin lithium</div>
+                                    <img class="h-[64.15px] absolute top-0 left-[-10px]" src="/images/vector_1.png" alt="" loading="lazy" decoding="async" />
+                                </div>
+                                <div class="info-content">
+                                        <div class="info-image">
+                                            <img alt="Thi&#x1EBF;t b&#x1ECB; &#x111;i&#x1EC7;n t&#x1EED; v&#xE0; pin lithium" src="https://noibaiairport.vn/media/public/11111111-1111-1111-1111-111111111111/01a1d395-dde6-7263-8e96-53339c3f3dc8/thiet-bi-dien-tu-va-pin-lithium.png?variant=small" srcset="https://noibaiairport.vn/media/public/11111111-1111-1111-1111-111111111111/01a1d395-dde6-7263-8e96-53339c3f3dc8/thiet-bi-dien-tu-va-pin-lithium.png?variant=small&amp;w=320 320w, https://noibaiairport.vn/media/public/11111111-1111-1111-1111-111111111111/01a1d395-dde6-7263-8e96-53339c3f3dc8/thiet-bi-dien-tu-va-pin-lithium.png?variant=small&amp;w=480 480w, https://noibaiairport.vn/media/public/11111111-1111-1111-1111-111111111111/01a1d395-dde6-7263-8e96-53339c3f3dc8/thiet-bi-dien-tu-va-pin-lithium.png?variant=small&amp;w=640 640w, https://noibaiairport.vn/media/public/11111111-1111-1111-1111-111111111111/01a1d395-dde6-7263-8e96-53339c3f3dc8/thiet-bi-dien-tu-va-pin-lithium.png?variant=small&amp;w=750 750w, https://noibaiairport.vn/media/public/11111111-1111-1111-1111-111111111111/01a1d395-dde6-7263-8e96-53339c3f3dc8/thiet-bi-dien-tu-va-pin-lithium.png?variant=small&amp;w=1080 1080w" sizes="(max-width:576px) calc((calc(100vw - 70px)) * 0.7), (max-width:767px) calc(100vw - 70px), (max-width:992px) calc((100vw - 90px) * 0.43), (max-width:1300px) calc(32vw - 45px), (max-width:1530px) calc(32vw - 26px), 454px" loading="lazy" decoding="async" />
+                                        </div>
+                                    <div class="info-text">
+                                        <p class="clip-ellipsis preserve-newlines" data-rt="text">Thiết bị điện tử c&#225; nh&#226;n sử dụng pin lithium-ion dưới 100Wh hoặc pin kim loại lithium chứa dưới 2g lithium c&#243; thể được k&#253; gửi khi đ&#225;p ứng c&#225;c điều kiện:
+•	Phải được tắt nguồn ho&#224;n to&#224;n, kh&#244;ng để ở chế độ ngủ hoặc ngủ đ&#244;ng.
+•	Phải được bảo vệ chống k&#237;ch hoạt ngo&#224;i &#253; muốn.
+Đối với thiết bị c&#243; pin lithium-ion từ 100 Wh đến 160 Wh hoặc pin kim loại lithium từ 2g đến 8g, phải được h&#227;ng h&#224;ng kh&#244;ng chấp thuận.
+Pin lithium dự ph&#242;ng kh&#244;ng được vận chuyển trong h&#224;nh l&#253; k&#253; gửi.</p>
+                                    </div>
+                                </div>
+                            </div>
+                    </div>
+                    <div id="section-do-uong-co-con-trong-hanh-ly-ky-gui" class="info-section-group">
+                            <div class="info-section">
+                                <div class="info-header">
+                                    <div class="number">23</div>
+                                    <div class="title" data-rt="text">&#x110;&#x1ED3; u&#x1ED1;ng c&#xF3; c&#x1ED3;n</div>
+                                    <img class="h-[64.15px] absolute top-0 left-[-10px]" src="/images/vector_1.png" alt="" loading="lazy" decoding="async" />
+                                </div>
+                                <div class="info-content">
+                                        <div class="info-image">
+                                            <img alt="&#x110;&#x1ED3; u&#x1ED1;ng c&#xF3; c&#x1ED3;n" src="https://noibaiairport.vn/media/public/11111111-1111-1111-1111-111111111111/01a1d398-974f-72df-8774-27c9d6a761f4/minh-hoa-cac-loai-do-uong-co-con.png?variant=small" srcset="https://noibaiairport.vn/media/public/11111111-1111-1111-1111-111111111111/01a1d398-974f-72df-8774-27c9d6a761f4/minh-hoa-cac-loai-do-uong-co-con.png?variant=small&amp;w=320 320w, https://noibaiairport.vn/media/public/11111111-1111-1111-1111-111111111111/01a1d398-974f-72df-8774-27c9d6a761f4/minh-hoa-cac-loai-do-uong-co-con.png?variant=small&amp;w=480 480w, https://noibaiairport.vn/media/public/11111111-1111-1111-1111-111111111111/01a1d398-974f-72df-8774-27c9d6a761f4/minh-hoa-cac-loai-do-uong-co-con.png?variant=small&amp;w=640 640w, https://noibaiairport.vn/media/public/11111111-1111-1111-1111-111111111111/01a1d398-974f-72df-8774-27c9d6a761f4/minh-hoa-cac-loai-do-uong-co-con.png?variant=small&amp;w=750 750w, https://noibaiairport.vn/media/public/11111111-1111-1111-1111-111111111111/01a1d398-974f-72df-8774-27c9d6a761f4/minh-hoa-cac-loai-do-uong-co-con.png?variant=small&amp;w=1080 1080w" sizes="(max-width:576px) calc((calc(100vw - 70px)) * 0.7), (max-width:767px) calc(100vw - 70px), (max-width:992px) calc((100vw - 90px) * 0.43), (max-width:1300px) calc(32vw - 45px), (max-width:1530px) calc(32vw - 26px), 454px" loading="lazy" decoding="async" />
+                                        </div>
+                                    <div class="info-text">
+                                        <p class="clip-ellipsis preserve-newlines" data-rt="text">•	Nồng độ cồn từ 24% trở xuống: Kh&#244;ng bị hạn chế theo mục quy định về đồ uống c&#243; cồn.
+•	Nồng độ cồn tr&#234;n 24% đến 70%: Phải đựng trong b&#236;nh của nh&#224; sản xuất, nguy&#234;n ni&#234;m phong v&#224; nh&#227;n m&#225;c; mỗi b&#236;nh kh&#244;ng qu&#225; 5 l&#237;t v&#224; mỗi h&#224;nh kh&#225;ch kh&#244;ng qu&#225; 5 l&#237;t.
+•	Nồng độ cồn tr&#234;n 70%: Kh&#244;ng được vận chuyển.</p>
+                                    </div>
+                                </div>
+                            </div>
+                    </div>
+                    <div id="section-my-pham-do-ve-sinh-ca-nhan-va-binh-xit-trong-hanh-ly-ky-gui" class="info-section-group">
+                            <div class="info-section">
+                                <div class="info-header">
+                                    <div class="number">24</div>
+                                    <div class="title" data-rt="text">M&#x1EF9; ph&#x1EA9;m, &#x111;&#x1ED3; v&#x1EC7; sinh c&#xE1; nh&#xE2;n v&#xE0; b&#xEC;nh x&#x1ECB;t</div>
+                                    <img class="h-[64.15px] absolute top-0 left-[-10px]" src="/images/vector_1.png" alt="" loading="lazy" decoding="async" />
+                                </div>
+                                <div class="info-content">
+                                        <div class="info-image">
+                                            <img alt="M&#x1EF9; ph&#x1EA9;m, &#x111;&#x1ED3; v&#x1EC7; sinh c&#xE1; nh&#xE2;n v&#xE0; b&#xEC;nh x&#x1ECB;t" src="https://noibaiairport.vn/media/public/11111111-1111-1111-1111-111111111111/01a1d39e-9afa-750a-8551-87984b911ea6/my-pham-va-do-ve-sinh-tai-san-bay-cropped.png?variant=small" srcset="https://noibaiairport.vn/media/public/11111111-1111-1111-1111-111111111111/01a1d39e-9afa-750a-8551-87984b911ea6/my-pham-va-do-ve-sinh-tai-san-bay-cropped.png?variant=small&amp;w=320 320w, https://noibaiairport.vn/media/public/11111111-1111-1111-1111-111111111111/01a1d39e-9afa-750a-8551-87984b911ea6/my-pham-va-do-ve-sinh-tai-san-bay-cropped.png?variant=small&amp;w=480 480w, https://noibaiairport.vn/media/public/11111111-1111-1111-1111-111111111111/01a1d39e-9afa-750a-8551-87984b911ea6/my-pham-va-do-ve-sinh-tai-san-bay-cropped.png?variant=small&amp;w=640 640w, https://noibaiairport.vn/media/public/11111111-1111-1111-1111-111111111111/01a1d39e-9afa-750a-8551-87984b911ea6/my-pham-va-do-ve-sinh-tai-san-bay-cropped.png?variant=small&amp;w=750 750w, https://noibaiairport.vn/media/public/11111111-1111-1111-1111-111111111111/01a1d39e-9afa-750a-8551-87984b911ea6/my-pham-va-do-ve-sinh-tai-san-bay-cropped.png?variant=small&amp;w=1080 1080w" sizes="(max-width:576px) calc((calc(100vw - 70px)) * 0.7), (max-width:767px) calc(100vw - 70px), (max-width:992px) calc((100vw - 90px) * 0.43), (max-width:1300px) calc(32vw - 45px), (max-width:1530px) calc(32vw - 26px), 454px" loading="lazy" decoding="async" />
+                                        </div>
+                                    <div class="info-text">
+                                        <p class="clip-ellipsis preserve-newlines" data-rt="text">C&#225;c vật phẩm như nước hoa, keo xịt t&#243;c v&#224; đồ vệ sinh c&#225; nh&#226;n được k&#253; gửi theo c&#225;c điều kiện:
+•	Mỗi b&#236;nh chứa kh&#244;ng qu&#225; 0,5 kg hoặc 0,5 l&#237;t.
+•	Van xả b&#236;nh xịt phải được bảo vệ chống r&#242; rỉ.
+•	Tổng khối lượng hoặc thể t&#237;ch c&#225;c vật phẩm thuộc mục 3, 8 v&#224; 11 của Mục III Danh mục kh&#244;ng qu&#225; 2 kg hoặc 2 l&#237;t mỗi h&#224;nh kh&#225;ch.
+B&#236;nh xịt kh&#244;ng độc hại, kh&#244;ng dễ ch&#225;y d&#249;ng trong thể thao hoặc gia đ&#236;nh thuộc mục 11 chỉ được vận chuyển trong h&#224;nh l&#253; k&#253; gửi theo điều kiện quy định.</p>
+                                    </div>
+                                </div>
+                            </div>
+                    </div>
+                    <div id="section-cac-vat-pham-dac-biet-va-vat-pham-van-chuyen-co-dieu-kien-trong-hanh-ly-ky-gui" class="info-section-group">
+                            <div class="info-section">
+                                <div class="info-header">
+                                    <div class="number">25</div>
+                                    <div class="title" data-rt="text">Xe l&#x103;n ch&#x1EA1;y b&#x1EB1;ng pin v&#xE0; thi&#x1EBF;t b&#x1ECB; h&#x1ED7; tr&#x1EE3; di chuy&#x1EC3;n</div>
+                                    <img class="h-[64.15px] absolute top-0 left-[-10px]" src="/images/vector_1.png" alt="" loading="lazy" decoding="async" />
+                                </div>
+                                <div class="info-content">
+                                        <div class="info-image">
+                                            <img alt="Xe l&#x103;n ch&#x1EA1;y b&#x1EB1;ng pin v&#xE0; thi&#x1EBF;t b&#x1ECB; h&#x1ED7; tr&#x1EE3; di chuy&#x1EC3;n" src="https://noibaiairport.vn/media/public/11111111-1111-1111-1111-111111111111/01a1d3a4-fdb2-7f95-8325-61837dffbc31/xe-lan-chay-bang-pin-va-thiet-bi-ho-tro-di-chuyen.png?variant=small" srcset="https://noibaiairport.vn/media/public/11111111-1111-1111-1111-111111111111/01a1d3a4-fdb2-7f95-8325-61837dffbc31/xe-lan-chay-bang-pin-va-thiet-bi-ho-tro-di-chuyen.png?variant=small&amp;w=320 320w, https://noibaiairport.vn/media/public/11111111-1111-1111-1111-111111111111/01a1d3a4-fdb2-7f95-8325-61837dffbc31/xe-lan-chay-bang-pin-va-thiet-bi-ho-tro-di-chuyen.png?variant=small&amp;w=480 480w, https://noibaiairport.vn/media/public/11111111-1111-1111-1111-111111111111/01a1d3a4-fdb2-7f95-8325-61837dffbc31/xe-lan-chay-bang-pin-va-thiet-bi-ho-tro-di-chuyen.png?variant=small&amp;w=640 640w, https://noibaiairport.vn/media/public/11111111-1111-1111-1111-111111111111/01a1d3a4-fdb2-7f95-8325-61837dffbc31/xe-lan-chay-bang-pin-va-thiet-bi-ho-tro-di-chuyen.png?variant=small&amp;w=750 750w, https://noibaiairport.vn/media/public/11111111-1111-1111-1111-111111111111/01a1d3a4-fdb2-7f95-8325-61837dffbc31/xe-lan-chay-bang-pin-va-thiet-bi-ho-tro-di-chuyen.png?variant=small&amp;w=1080 1080w" sizes="(max-width:576px) calc((calc(100vw - 70px)) * 0.7), (max-width:767px) calc(100vw - 70px), (max-width:992px) calc((100vw - 90px) * 0.43), (max-width:1300px) calc(32vw - 45px), (max-width:1530px) calc(32vw - 26px), 454px" loading="lazy" decoding="async" />
+                                        </div>
+                                    <div class="info-text">
+                                        <p class="clip-ellipsis preserve-newlines" data-rt="text">Xe lăn chạy bằng pin v&#224; thiết bị hỗ trợ di chuyển tương tự c&#243; thể được vận chuyển trong khoang h&#224;ng khi đ&#225;p ứng điều kiện tương ứng với từng loại pin.
+•	Phải được h&#227;ng h&#224;ng kh&#244;ng chấp thuận.
+•	Phải thực hiện c&#225;c biện ph&#225;p bảo vệ pin v&#224; ph&#242;ng tr&#225;nh đoản mạch.
+•	Việc th&#225;o pin, đ&#243;ng g&#243;i v&#224; vận chuyển pin dự ph&#242;ng phải tu&#226;n thủ điều kiện đối với từng loại pin.
+Đối với xe lăn d&#249;ng pin lithium-ion c&#243; thể th&#225;o rời, Danh mục quy định pin th&#225;o rời kh&#244;ng qu&#225; 300Wh, tối đa 01 pin dự ph&#242;ng kh&#244;ng qu&#225; 300Wh hoặc 02 pin dự ph&#242;ng, mỗi vi&#234;n kh&#244;ng qu&#225; 160Wh.</p>
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="info-section">
+                                <div class="info-header">
+                                    <div class="number">26</div>
+                                    <div class="title" data-rt="text">Va-li c&#xF3; trang b&#x1ECB; pin lithium</div>
+                                    <img class="h-[64.15px] absolute top-0 left-[-10px]" src="/images/vector_1.png" alt="" loading="lazy" decoding="async" />
+                                </div>
+                                <div class="info-content">
+                                        <div class="info-image">
+                                            <img alt="Va-li c&#xF3; trang b&#x1ECB; pin lithium" src="https://noibaiairport.vn/media/public/11111111-1111-1111-1111-111111111111/01a1d3a9-a06d-7885-8849-99a75a264190/huong-dan-va-li-thong-minh-co-pin-lithium.png?variant=small" srcset="https://noibaiairport.vn/media/public/11111111-1111-1111-1111-111111111111/01a1d3a9-a06d-7885-8849-99a75a264190/huong-dan-va-li-thong-minh-co-pin-lithium.png?variant=small&amp;w=320 320w, https://noibaiairport.vn/media/public/11111111-1111-1111-1111-111111111111/01a1d3a9-a06d-7885-8849-99a75a264190/huong-dan-va-li-thong-minh-co-pin-lithium.png?variant=small&amp;w=480 480w, https://noibaiairport.vn/media/public/11111111-1111-1111-1111-111111111111/01a1d3a9-a06d-7885-8849-99a75a264190/huong-dan-va-li-thong-minh-co-pin-lithium.png?variant=small&amp;w=640 640w, https://noibaiairport.vn/media/public/11111111-1111-1111-1111-111111111111/01a1d3a9-a06d-7885-8849-99a75a264190/huong-dan-va-li-thong-minh-co-pin-lithium.png?variant=small&amp;w=750 750w, https://noibaiairport.vn/media/public/11111111-1111-1111-1111-111111111111/01a1d3a9-a06d-7885-8849-99a75a264190/huong-dan-va-li-thong-minh-co-pin-lithium.png?variant=small&amp;w=1080 1080w" sizes="(max-width:576px) calc((calc(100vw - 70px)) * 0.7), (max-width:767px) calc(100vw - 70px), (max-width:992px) calc((100vw - 90px) * 0.43), (max-width:1300px) calc(32vw - 45px), (max-width:1530px) calc(32vw - 26px), 454px" loading="lazy" decoding="async" />
+                                        </div>
+                                    <div class="info-text">
+                                        <p class="clip-ellipsis preserve-newlines" data-rt="text">Va-li c&#243; trang bị pin lithium chỉ c&#243; thể k&#253; gửi khi đ&#225;p ứng c&#225;c điều kiện th&#225;o pin, bảo vệ pin theo Danh mục. Một số trường hợp phải được h&#227;ng h&#224;ng kh&#244;ng chấp thuận.</p>
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="info-section">
+                                <div class="info-header">
+                                    <div class="number">27</div>
+                                    <div class="title" data-rt="text">Nhi&#x1EC7;t k&#x1EBF; y t&#x1EBF; ch&#x1EE9;a th&#x1EE7;y ng&#xE2;n</div>
+                                    <img class="h-[64.15px] absolute top-0 left-[-10px]" src="/images/vector_1.png" alt="" loading="lazy" decoding="async" />
+                                </div>
+                                <div class="info-content">
+                                        <div class="info-image">
+                                            <img alt="Nhi&#x1EC7;t k&#x1EBF; y t&#x1EBF; ch&#x1EE9;a th&#x1EE7;y ng&#xE2;n" src="https://noibaiairport.vn/media/public/11111111-1111-1111-1111-111111111111/01a1d3aa-fe87-7a82-a032-b934d6d2cb1c/nhiet-ke-y-te-chua-thuy-ngan.png?variant=small" srcset="https://noibaiairport.vn/media/public/11111111-1111-1111-1111-111111111111/01a1d3aa-fe87-7a82-a032-b934d6d2cb1c/nhiet-ke-y-te-chua-thuy-ngan.png?variant=small&amp;w=320 320w, https://noibaiairport.vn/media/public/11111111-1111-1111-1111-111111111111/01a1d3aa-fe87-7a82-a032-b934d6d2cb1c/nhiet-ke-y-te-chua-thuy-ngan.png?variant=small&amp;w=480 480w, https://noibaiairport.vn/media/public/11111111-1111-1111-1111-111111111111/01a1d3aa-fe87-7a82-a032-b934d6d2cb1c/nhiet-ke-y-te-chua-thuy-ngan.png?variant=small&amp;w=640 640w, https://noibaiairport.vn/media/public/11111111-1111-1111-1111-111111111111/01a1d3aa-fe87-7a82-a032-b934d6d2cb1c/nhiet-ke-y-te-chua-thuy-ngan.png?variant=small&amp;w=750 750w, https://noibaiairport.vn/media/public/11111111-1111-1111-1111-111111111111/01a1d3aa-fe87-7a82-a032-b934d6d2cb1c/nhiet-ke-y-te-chua-thuy-ngan.png?variant=small&amp;w=1080 1080w" sizes="(max-width:576px) calc((calc(100vw - 70px)) * 0.7), (max-width:767px) calc(100vw - 70px), (max-width:992px) calc((100vw - 90px) * 0.43), (max-width:1300px) calc(32vw - 45px), (max-width:1530px) calc(32vw - 26px), 454px" loading="lazy" decoding="async" />
+                                        </div>
+                                    <div class="info-text">
+                                        <p class="clip-ellipsis preserve-newlines" data-rt="text">Mỗi h&#224;nh kh&#225;ch được mang 01 nhiệt kế y tế chứa thủy ng&#226;n trong h&#224;nh l&#253; k&#253; gửi, chỉ sử dụng cho mục đ&#237;ch c&#225; nh&#226;n v&#224; phải được đặt trong hộp hoặc vỏ bảo vệ.</p>
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="info-section">
+                                <div class="info-header">
+                                    <div class="number">28</div>
+                                    <div class="title" data-rt="text">&#x110;&#xE1; kh&#xF4;</div>
+                                    <img class="h-[64.15px] absolute top-0 left-[-10px]" src="/images/vector_1.png" alt="" loading="lazy" decoding="async" />
+                                </div>
+                                <div class="info-content">
+                                        <div class="info-image">
+                                            <img alt="&#x110;&#xE1; kh&#xF4;" src="https://noibaiairport.vn/media/public/11111111-1111-1111-1111-111111111111/01a1d3b7-d81b-7650-9b3f-fa5cccbaec09/huong-dan-mang-da-kho-khi-bay.png?variant=small" srcset="https://noibaiairport.vn/media/public/11111111-1111-1111-1111-111111111111/01a1d3b7-d81b-7650-9b3f-fa5cccbaec09/huong-dan-mang-da-kho-khi-bay.png?variant=small&amp;w=320 320w, https://noibaiairport.vn/media/public/11111111-1111-1111-1111-111111111111/01a1d3b7-d81b-7650-9b3f-fa5cccbaec09/huong-dan-mang-da-kho-khi-bay.png?variant=small&amp;w=480 480w, https://noibaiairport.vn/media/public/11111111-1111-1111-1111-111111111111/01a1d3b7-d81b-7650-9b3f-fa5cccbaec09/huong-dan-mang-da-kho-khi-bay.png?variant=small&amp;w=640 640w, https://noibaiairport.vn/media/public/11111111-1111-1111-1111-111111111111/01a1d3b7-d81b-7650-9b3f-fa5cccbaec09/huong-dan-mang-da-kho-khi-bay.png?variant=small&amp;w=750 750w, https://noibaiairport.vn/media/public/11111111-1111-1111-1111-111111111111/01a1d3b7-d81b-7650-9b3f-fa5cccbaec09/huong-dan-mang-da-kho-khi-bay.png?variant=small&amp;w=1080 1080w" sizes="(max-width:576px) calc((calc(100vw - 70px)) * 0.7), (max-width:767px) calc(100vw - 70px), (max-width:992px) calc((100vw - 90px) * 0.43), (max-width:1300px) calc(32vw - 45px), (max-width:1530px) calc(32vw - 26px), 454px" loading="lazy" decoding="async" />
+                                        </div>
+                                    <div class="info-text">
+                                        <p class="clip-ellipsis preserve-newlines" data-rt="text">Đ&#225; kh&#244; được k&#253; gửi khi đ&#225;p ứng điều kiện:
+•	Kh&#244;ng qu&#225; 2,5 kg mỗi h&#224;nh kh&#225;ch.
+•	D&#249;ng để bảo quản thực phẩm hoặc chất dễ hư hỏng kh&#244;ng phải h&#224;ng nguy hiểm.
+•	Bao b&#236; phải c&#243; lỗ tho&#225;t kh&#237; CO₂.
+•	Phải được h&#227;ng h&#224;ng kh&#244;ng chấp thuận.
+•	Bao b&#236; phải ghi nh&#227;n “DRY ICE” hoặc “CARBON DIOXIDE, SOLID” v&#224; khối lượng tịnh theo quy định.</p>
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="info-section">
+                                <div class="info-header">
+                                    <div class="number">29</div>
+                                    <div class="title" data-rt="text">C&#xE1;c v&#x1EAD;t ph&#x1EA9;m &#x111;&#x1EB7;c bi&#x1EC7;t kh&#xE1;c</div>
+                                    <img class="h-[64.15px] absolute top-0 left-[-10px]" src="/images/vector_1.png" alt="" loading="lazy" decoding="async" />
+                                </div>
+                                <div class="info-content">
+                                    <div class="info-text">
+                                        <p class="clip-ellipsis preserve-newlines" data-rt="text">H&#224;nh kh&#225;ch vui l&#242;ng li&#234;n hệ h&#227;ng h&#224;ng kh&#244;ng trước chuyến bay để được hướng dẫn.</p>
+                                    </div>
+                                </div>
+                            </div>
+                    </div>
+                    <div id="section-baggage-lost-baggage" class="info-section-group">
+                            <div class="info-section">
+                                <div class="info-header">
+                                    <div class="number">30</div>
+                                    <div class="title" data-rt="text">Qu&#xFD; kh&#xE1;ch truy c&#x1EAD;p &#x111;&#x1B0;&#x1EDD;ng link &#x111;&#x1EC3; c&#x1EAD;p nh&#x1EAD;t th&#xF4;ng tin h&#xE0;nh l&#xFD; th&#x1EA5;t l&#x1EA1;c </div>
+                                    <img class="h-[64.15px] absolute top-0 left-[-10px]" src="/images/vector_1.png" alt="" loading="lazy" decoding="async" />
+                                </div>
+                                <div class="info-content">
+                                    <div class="info-text">
+                                        <p class="clip-ellipsis preserve-newlines" data-rt="html"><a href="https://bags.noibaiairport.vn/" class="contact-auto" target="_blank" rel="noopener noreferrer">https://bags.noibaiairport.vn/</a></p>
+                                    </div>
+                                </div>
+                            </div>
+                    </div>
+                    <div id="section-trong-giu-hanh-ly" class="info-section-group">
+                            <div class="info-section">
+                                <div class="info-header">
+                                    <div class="number">31</div>
+                                    <div class="title" data-rt="text"></div>
+                                    <img class="h-[64.15px] absolute top-0 left-[-10px]" src="/images/vector_1.png" alt="" loading="lazy" decoding="async" />
+                                </div>
+                                <div class="info-content">
+                                        <div class="info-image">
+                                            <img alt="" src="https://noibaiairport.vn/media/public/11111111-1111-1111-1111-111111111111/01a215f1-8e6c-7972-9542-49ebe531e3fb/gia-trong-giu-hanh-ly.jpg?variant=small" srcset="https://noibaiairport.vn/media/public/11111111-1111-1111-1111-111111111111/01a215f1-8e6c-7972-9542-49ebe531e3fb/gia-trong-giu-hanh-ly.jpg?variant=small&amp;w=320 320w, https://noibaiairport.vn/media/public/11111111-1111-1111-1111-111111111111/01a215f1-8e6c-7972-9542-49ebe531e3fb/gia-trong-giu-hanh-ly.jpg?variant=small&amp;w=480 480w, https://noibaiairport.vn/media/public/11111111-1111-1111-1111-111111111111/01a215f1-8e6c-7972-9542-49ebe531e3fb/gia-trong-giu-hanh-ly.jpg?variant=small&amp;w=640 640w, https://noibaiairport.vn/media/public/11111111-1111-1111-1111-111111111111/01a215f1-8e6c-7972-9542-49ebe531e3fb/gia-trong-giu-hanh-ly.jpg?variant=small&amp;w=750 750w, https://noibaiairport.vn/media/public/11111111-1111-1111-1111-111111111111/01a215f1-8e6c-7972-9542-49ebe531e3fb/gia-trong-giu-hanh-ly.jpg?variant=small&amp;w=1080 1080w" sizes="(max-width:576px) calc((calc(100vw - 70px)) * 0.7), (max-width:767px) calc(100vw - 70px), (max-width:992px) calc((100vw - 90px) * 0.43), (max-width:1300px) calc(32vw - 45px), (max-width:1530px) calc(32vw - 26px), 454px" loading="lazy" decoding="async" />
+                                        </div>
+                                    <div class="info-text">
+                                        <p class="clip-ellipsis preserve-newlines" data-rt="html">Vị tri: 2-E04K1, khu vực c&#244;ng cộng, tầng 2, c&#225;nh Đ&#244;ng, Nh&#224; ga T2
+Hotline: <a href="tel:+84984571668" class="contact-auto">0984571668</a>
+Thời gian hoạt động: 06:00 - 24:00
+H&#236;nh thức thanh to&#225;n: Tiền mặt, Chuyển khoản m&#227; Qr-code, Thẻ Visa
+Nhận tr&#244;ng giữ h&#224;nh l&#253; c&#243; thời hạn cho h&#224;nh kh&#225;ch (trước khi tiếp nhận tr&#244;ng giữ h&#224;nh l&#253; cho kh&#225;ch h&#224;ng, h&#224;nh l&#253; của kh&#225;ch h&#224;ng phải được kiểm tra qua hệ thống an ninh soi chiếu theo quy định của cảng)</p>
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="info-section">
+                                <div class="info-header">
+                                    <div class="number">32</div>
+                                    <div class="title" data-rt="text"></div>
+                                    <img class="h-[64.15px] absolute top-0 left-[-10px]" src="/images/vector_1.png" alt="" loading="lazy" decoding="async" />
+                                </div>
+                                <div class="info-content">
+                                    <div class="info-text">
+                                        <p class="clip-ellipsis preserve-newlines" data-rt="text"></p>
+                                    </div>
+                                </div>
+                            </div>
+                    </div>
+            </div>
+
+            <!-- Button Links -->
+            <div class="button-links">
+                <a href="/vi/transportation?tab=between-terminal" class="button-link">
+                    GI&#x1EEE;A C&#xC1;C NH&#xC0; GA
+                    <span style="float: right;"><img src="/icons/arrow_right2.svg" alt="Arrow" loading="lazy" decoding="async" /></span>
+                </a>
+                <a href="/vi/guide/facilities" class="button-link">
+                    D&#x1ECA;CH V&#x1EE4; V&#xC0; TI&#x1EC6;N &#xCD;CH
+                    <span style="float: right;"><img src="/icons/arrow_right2.svg" alt="Arrow" loading="lazy" decoding="async" /></span>
+                </a>
+            </div>
+        </div>
+    </div>
+</div>
+
+
+    </main>
+
+    <footer b-rssx28a9vn class="footer" role="contentinfo" data-rt-scope>
+        
+<div class="footer-main">
+    <div class="container">
+        <div class="footer-content">
+            <div class="footer-links">
+                <div class="footer-flex">
+                        <div class="footer-column">
+                            <h5 aria-level="2">CHUY&#x1EBE;N BAY <span class="toggle-icon"><i class="fas fa-chevron-down" aria-hidden="true"></i></span></h5>
+                            <ul>
+                                    <li>
+                                            <a href="/vi/flights/information">Th&#xF4;ng tin chuy&#x1EBF;n bay</a>
+                                    </li>
+                                    <li>
+                                            <a href="/vi/flights/airlines">Th&#xF4;ng tin h&#xE3;ng h&#xE0;ng kh&#xF4;ng</a>
+                                    </li>
+                                    <li>
+                                            <a href="/vi/flights/route">Tuy&#x1EBF;n &#x111;&#x1B0;&#x1EDD;ng bay</a>
+                                    </li>
+                            </ul>
+                        </div>
+                        <div class="footer-column">
+                            <h5 aria-level="2">PH&#x1AF;&#x1A0;NG TI&#x1EC6;N S&#xC2;N BAY <span class="toggle-icon"><i class="fas fa-chevron-down" aria-hidden="true"></i></span></h5>
+                            <ul>
+                                    <li>
+                                            <a href="/vi/transportation?tab=parking">B&#xE3;i &#x111;&#x1ED7; xe</a>
+                                    </li>
+                                    <li>
+                                            <a href="/vi/transportation?tab=international">&#x110;&#x1EBF;n v&#xE0; r&#x1EDD;i s&#xE2;n bay</a>
+                                    </li>
+                                    <li>
+                                            <a href="/vi/transportation?tab=between-terminal">Gi&#x1EEF;a c&#xE1;c nh&#xE0; ga</a>
+                                    </li>
+                            </ul>
+                        </div>
+                        <div class="footer-column">
+                            <h5 aria-level="2">TIN T&#x1EE8;C <span class="toggle-icon"><i class="fas fa-chevron-down" aria-hidden="true"></i></span></h5>
+                            <ul>
+                                    <li>
+                                            <a href="/vi/news?tab=news">Tin t&#x1EE9;c</a>
+                                    </li>
+                                    <li>
+                                            <a href="/vi/news?tab=tourist">Th&#xF4;ng tin du l&#x1ECB;ch</a>
+                                    </li>
+                            </ul>
+                        </div>
+                        <div class="footer-column">
+                            <h5 aria-level="2">H&#x1AF;&#x1EDA;NG D&#x1EAA;N S&#xC2;N BAY <span class="toggle-icon"><i class="fas fa-chevron-down" aria-hidden="true"></i></span></h5>
+                            <ul>
+                                    <li>
+                                            <a href="/vi/guide/departure">H&#x1B0;&#x1EDB;ng d&#x1EAB;n chuy&#x1EBF;n &#x111;i</a>
+                                    </li>
+                                    <li>
+                                            <a href="/vi/guide/arrival">H&#x1B0;&#x1EDB;ng d&#x1EAB;n chuy&#x1EBF;n &#x111;&#x1EBF;n</a>
+                                    </li>
+                                    <li>
+                                            <a href="/vi/guide/transit">H&#x1B0;&#x1EDB;ng d&#x1EAB;n qu&#xE1; c&#x1EA3;nh/chuy&#x1EC3;n ti&#x1EBF;p</a>
+                                    </li>
+                                    <li>
+                                            <a href="/vi/guide/facilities">C&#x1A1; s&#x1EDF; v&#x1EAD;t ch&#x1EA5;t &amp; D&#x1ECB;ch v&#x1EE5;</a>
+                                    </li>
+                                    <li>
+                                            <a href="/vi/guide/special-assistance">H&#x1ED7; tr&#x1EE3; &#x111;&#x1EB7;c bi&#x1EC7;t</a>
+                                    </li>
+                                    <li>
+                                            <a href="/vi/guide/du-lich-cung-gia-dinh-va-tre-nho">Du l&#x1ECB;ch c&#xF9;ng gia &#x111;&#xEC;nh v&#xE0; tr&#x1EBB; nh&#x1ECF;</a>
+                                    </li>
+                            </ul>
+                        </div>
+                        <div class="footer-column">
+                            <h5 aria-level="2">TRUNG T&#xC2;M H&#x1ED6; TR&#x1EE2; <span class="toggle-icon"><i class="fas fa-chevron-down" aria-hidden="true"></i></span></h5>
+                            <ul>
+                                    <li>
+                                            <a href="/vi/feedback">Ph&#x1EA3;n h&#x1ED3;i</a>
+                                    </li>
+                                    <li>
+                                            <a href="https://forms.cloud.microsoft/pages/responsepage.aspx?id=95dK_BR7t0W_Su9OlWlsUEq-CeP4d8FJo4ivARXr3EtUMUpHSlY0NUM0TEU2MFFXN0FINDVHQ0FUNSQlQCN0PWcu&amp;route=shorturl" target="_blank" rel="noopener noreferrer">Kh&#x1EA3;o s&#xE1;t tr&#x1EA3;i nghi&#x1EC7;m h&#xE0;nh kh&#xE1;ch</a>
+                                    </li>
+                                    <li>
+                                            <a href="http://bags.noibaiairport.vn/" target="_blank" rel="noopener noreferrer">H&#xE0;nh l&#xFD; th&#x1EA5;t l&#x1EA1;c</a>
+                                    </li>
+                                    <li>
+                                            <a href="/vi/map">B&#x1EA3;n &#x111;&#x1ED3;</a>
+                                    </li>
+                                    <li>
+                                            <a href="/vi/contact">Li&#xEA;n h&#x1EC7;</a>
+                                    </li>
+                            </ul>
+                        </div>
+                        <div class="footer-column">
+                            <h5 aria-level="2">KH&#xC1;M PH&#xC1; S&#xC2;N BAY <span class="toggle-icon"><i class="fas fa-chevron-down" aria-hidden="true"></i></span></h5>
+                            <ul>
+                                    <li>
+                                            <a href="/vi/dine-shop?tab=dining">&#x102;n u&#x1ED1;ng</a>
+                                    </li>
+                                    <li>
+                                            <a href="/vi/dine-shop?tab=shop">Mua s&#x1EAF;m</a>
+                                    </li>
+                                    <li>
+                                            <a href="/vi/dine-shop?tab=promotion">Khuy&#x1EBF;n m&#xE3;i</a>
+                                    </li>
+                                    <li>
+                                            <a href="/vi/dine-shop?tab=phong-cho-san-bay">Ph&#xF2;ng ch&#x1EDD; s&#xE2;n bay</a>
+                                    </li>
+                            </ul>
+                        </div>
+                </div>
+            </div>
+            <div class="footer-right">
+                <div class="footer-app">
+                    <h5 aria-level="2">&#x1EE8;ng d&#x1EE5;ng HAN Airport</h5>
+                    <a href="https://apps.apple.com/vn/app/inia/id6444115839" target="_blank" rel="noopener noreferrer"><img decoding="async" data-lazy-src="/images/ios.png" alt="Download on the App Store" translate="no" width="134" height="40" /><noscript><img loading="lazy" decoding="async" src="/images/ios.png" alt="Download on the App Store" width="134" height="40" /></noscript></a>
+                    <a href="https://play.google.com/store/apps/details?id=com.noibaiairport.nia" target="_blank" rel="noopener noreferrer"><img decoding="async" data-lazy-src="/images/android.png" alt="Get it on Google Play" translate="no" width="134" height="40" /><noscript><img loading="lazy" decoding="async" src="/images/android.png" alt="Get it on Google Play" width="134" height="40" /></noscript></a>
+                </div>
+                    <div class="footer-certificate">
+                        <h5 aria-level="2">CH&#x1EE8;NG NH&#x1EAC;N</h5>
+                        <div class="certificate-images">
+                                <a class="certificate-item" href="https://noibaiairport.vn/en/news/cang-hkqt-noi-bai-dat-cap-do-1-chuong-trinh-chung-nhan-quan-ly-phat-thai-cac-bon" target="_blank" rel="noopener noreferrer"><img decoding="async" data-lazy-src="https://noibaiairport.vn/media/public/11111111-1111-1111-1111-111111111111/01a1cac0-74b4-7540-972b-0c5f505253dc/image?variant=thumbnail" data-lazy-srcset="https://noibaiairport.vn/media/public/11111111-1111-1111-1111-111111111111/01a1cac0-74b4-7540-972b-0c5f505253dc/image?variant=thumbnail&amp;w=160 160w, https://noibaiairport.vn/media/public/11111111-1111-1111-1111-111111111111/01a1cac0-74b4-7540-972b-0c5f505253dc/image?variant=thumbnail&amp;w=240 240w" data-lazy-sizes="80px" alt="ACA Level 1" title="ACA Level 1" width="80" height="80" /><noscript><img loading="lazy" decoding="async" src="https://noibaiairport.vn/media/public/11111111-1111-1111-1111-111111111111/01a1cac0-74b4-7540-972b-0c5f505253dc/image?variant=thumbnail" srcset="https://noibaiairport.vn/media/public/11111111-1111-1111-1111-111111111111/01a1cac0-74b4-7540-972b-0c5f505253dc/image?variant=thumbnail&amp;w=160 160w, https://noibaiairport.vn/media/public/11111111-1111-1111-1111-111111111111/01a1cac0-74b4-7540-972b-0c5f505253dc/image?variant=thumbnail&amp;w=240 240w" sizes="80px" alt="ACA Level 1" title="ACA Level 1" width="80" height="80" /></noscript></a>
+                                <a class="certificate-item" href="https://noibai.saas.coquan.vn/en/news/cang-hkqt-noi-bai-duoc-aci-cap-chung-nhan-airport-health-accreditation-aha" target="_blank" rel="noopener noreferrer"><img decoding="async" data-lazy-src="https://noibaiairport.vn/media/public/11111111-1111-1111-1111-111111111111/01a1cabf-75b9-7caf-b992-a1eabfcb116f/image?variant=thumbnail" data-lazy-srcset="https://noibaiairport.vn/media/public/11111111-1111-1111-1111-111111111111/01a1cabf-75b9-7caf-b992-a1eabfcb116f/image?variant=thumbnail&amp;w=160 160w, https://noibaiairport.vn/media/public/11111111-1111-1111-1111-111111111111/01a1cabf-75b9-7caf-b992-a1eabfcb116f/image?variant=thumbnail&amp;w=240 240w" data-lazy-sizes="80px" alt="ACI" title="ACI" width="80" height="80" /><noscript><img loading="lazy" decoding="async" src="https://noibaiairport.vn/media/public/11111111-1111-1111-1111-111111111111/01a1cabf-75b9-7caf-b992-a1eabfcb116f/image?variant=thumbnail" srcset="https://noibaiairport.vn/media/public/11111111-1111-1111-1111-111111111111/01a1cabf-75b9-7caf-b992-a1eabfcb116f/image?variant=thumbnail&amp;w=160 160w, https://noibaiairport.vn/media/public/11111111-1111-1111-1111-111111111111/01a1cabf-75b9-7caf-b992-a1eabfcb116f/image?variant=thumbnail&amp;w=240 240w" sizes="80px" alt="ACI" title="ACI" width="80" height="80" /></noscript></a>
+                                <a class="certificate-item" href="https://noibai.saas.coquan.vn/en/news/cang-hkqt-noi-bai-lap-cu-dup-tang-8-bac-top-100-va-lan-dau-lot-top-10-the-gioi-theo-quy-mo" target="_blank" rel="noopener noreferrer"><img decoding="async" data-lazy-src="https://noibaiairport.vn/media/public/11111111-1111-1111-1111-111111111111/01a1cabf-aa03-7901-ad4f-0d9f52192ae8/image?variant=thumbnail" data-lazy-srcset="https://noibaiairport.vn/media/public/11111111-1111-1111-1111-111111111111/01a1cabf-aa03-7901-ad4f-0d9f52192ae8/image?variant=thumbnail&amp;w=160 160w, https://noibaiairport.vn/media/public/11111111-1111-1111-1111-111111111111/01a1cabf-aa03-7901-ad4f-0d9f52192ae8/image?variant=thumbnail&amp;w=240 240w" data-lazy-sizes="80px" alt="SkyTrax" title="SkyTrax" width="80" height="80" /><noscript><img loading="lazy" decoding="async" src="https://noibaiairport.vn/media/public/11111111-1111-1111-1111-111111111111/01a1cabf-aa03-7901-ad4f-0d9f52192ae8/image?variant=thumbnail" srcset="https://noibaiairport.vn/media/public/11111111-1111-1111-1111-111111111111/01a1cabf-aa03-7901-ad4f-0d9f52192ae8/image?variant=thumbnail&amp;w=160 160w, https://noibaiairport.vn/media/public/11111111-1111-1111-1111-111111111111/01a1cabf-aa03-7901-ad4f-0d9f52192ae8/image?variant=thumbnail&amp;w=240 240w" sizes="80px" alt="SkyTrax" title="SkyTrax" width="80" height="80" /></noscript></a>
+                        </div>
+                    </div>
+            </div>
+        </div>
+        <hr />
+        <div class="footer-info">
+            <h4 aria-level="2">C&#x1EA3;ng h&#xE0;ng kh&#xF4;ng qu&#x1ED1;c t&#x1EBF; N&#x1ED9;i B&#xE0;i</h4>
+            <div class="contact-links">
+                <span class="contact-link">
+                    <img decoding="async" data-lazy-src="/icons/location.svg" alt="" aria-hidden="true" width="24" height="24" />
+                    <span>C&#x1EA3;ng h&#xE0;ng kh&#xF4;ng qu&#x1ED1;c t&#x1EBF; N&#x1ED9;i B&#xE0;i, X&#xE3; N&#x1ED9;i B&#xE0;i, th&#xE0;nh ph&#x1ED1; H&#xE0; N&#x1ED9;i</span>
+                </span>
+                <a href="tel:1900636535" class="contact-link">
+                    <img decoding="async" data-lazy-src="/icons/phone.svg" alt="" aria-hidden="true" width="24" height="24" />
+                    <span>&#x110;&#x1B0;&#x1EDD;ng d&#xE2;y n&#xF3;ng: 1900.636.535</span>
+                </a>
+                    <a href="https://www.noibaiairport.vn/" class="contact-link" target="_blank" rel="noopener noreferrer">
+                        <img decoding="async" data-lazy-src="/icons/web.svg" alt="" aria-hidden="true" width="24" height="24" />
+                        <span>www.noibaiairport.vn</span>
+                    </a>
+                <a href="mailto:vanthu.han@acv.vn" class="contact-link">
+                    <img decoding="async" data-lazy-src="/icons/mail.svg" alt="" aria-hidden="true" width="24" height="24" />
+                    <span>vanthu.han@acv.vn</span>
+                </a>
+            </div>
+        </div>
+    </div>
+    <div class="footer-pattern" aria-hidden="true">
+        <img decoding="async" data-lazy-src="/icons/triangle_footer.svg" alt="" width="442" height="274" />
+    </div>
+</div>
+<div class="footer-bottom">
+    <div class="container h-full">
+        <div class="footer-bottom-content h-full">
+            <div class="copyright">
+                    <img decoding="async" data-lazy-src="https://noibaiairport.vn/media/public/11111111-1111-1111-1111-111111111111/01a259cc-3de4-71b8-848b-d2cbba6f3ad7/image?variant=small" alt="C&#x1EA3;ng h&#xE0;ng kh&#xF4;ng qu&#x1ED1;c t&#x1EBF; N&#x1ED9;i B&#xE0;i logo" width="109" height="37" onerror="this.onerror=null;this.removeAttribute('srcset');this.src='/icons/logo.svg';" />
+                <p>Copyright &#xA9; 2026 C&#x1EA3;ng h&#xE0;ng kh&#xF4;ng qu&#x1ED1;c t&#x1EBF; N&#x1ED9;i B&#xE0;i. B&#x1EA3;o l&#x1B0;u m&#x1ECD;i quy&#x1EC1;n.</p>
+            </div>
+            <div class="social-links">
+                <a href="https://www.facebook.com/share/1FrCk2DjA9/?mibextid=wwXIfr" aria-label="Facebook" target="_blank" rel="noopener noreferrer"><img decoding="async" data-lazy-src="/icons/facebook.png" alt="Facebook" width="32" height="32" /></a>
+                <a href="https://www.youtube.com/@noibaiinternationalairport324?si=IszR9FcrbzKuY-2f" aria-label="YouTube" target="_blank" rel="noopener noreferrer"><img decoding="async" data-lazy-src="/icons/youtube.svg" alt="YouTube" width="32" height="32" /></a>
+                <a href="https://www.tiktok.com/@hannoibaiairport?_r=1&_t=ZS-9Awr6LY14pp" aria-label="TikTok" target="_blank" rel="noopener noreferrer"><img decoding="async" data-lazy-src="/icons/tiktok-logo-thin.svg" alt="TikTok" width="32" height="32" /></a>
+                <a href="https://www.instagram.com/noibaiinternationalairport?mdxt=dDhpenFoaDYweTBo" aria-label="Instagram" target="_blank" rel="noopener noreferrer"><img decoding="async" data-lazy-src="/icons/instagram-logo-thin.svg" alt="Instagram" width="32" height="32" /></a>
+            </div>
+        </div>
+    </div>
+</div>
+    <a href="/vi/help-center" class="help-center-tab" aria-label="Trung t&#xE2;m h&#x1ED7; tr&#x1EE3;" title="Trung t&#xE2;m h&#x1ED7; tr&#x1EE3;" data-rt="title">
+        <img src="/icons/help-center.svg" alt="" aria-hidden="true" width="35" height="126" decoding="async" />
+    </a>
+
+<div class="floating-buttons">
+    <div class="action-buttons">
+        <button class="to-top-button" id="toTopButton" aria-label="L&#xEA;n &#x111;&#x1EA7;u trang" style="display:none">
+            <img decoding="async" data-lazy-src="/icons/arrow_top_white.svg" alt="" aria-hidden="true" width="20" height="22" />
+        </button>
+        <button class="chat-button" id="chatButton" aria-label="Chat v&#x1EDB;i ch&#xFA;ng t&#xF4;i">
+            <img src="/icons/chat.svg" id="chatbot-toggle-img" alt="" aria-hidden="true" width="40" height="40" loading="lazy" decoding="async" style="width:100%;height:100%;object-fit:cover;border-radius:50%;" />
+        </button>
+    </div>
+</div>
+
+    </footer>
+
+    <div b-rssx28a9vn class="search-overlay" id="globalOverlay"></div>
+
+    <script>
+      window.__RT_CONFIG__ = {"configUrl":"/site-api/translate/config","translateUrl":"/site-api/translate","pageType":"airportguide","labels":{"auto":"N\u1ED9i dung n\u00E0y \u0111\u01B0\u1EE3c d\u1ECBch t\u1EF1 \u0111\u1ED9ng v\u00E0 c\u00F3 th\u1EC3 ch\u01B0a ch\u00EDnh x\u00E1c.","unavailable":"D\u1ECBch t\u1EF1 \u0111\u1ED9ng t\u1EA1m th\u1EDDi kh\u00F4ng kh\u1EA3 d\u1EE5ng. \u0110ang hi\u1EC3n th\u1ECB n\u1ED9i dung g\u1ED1c.","otherLanguages":"Ng\u00F4n ng\u1EEF kh\u00E1c (d\u1ECBch t\u1EF1 \u0111\u1ED9ng)"}};
+    </script>
+    <script src="/dist/js/realtime-translate.min.js?v=eoLtu_BvUhFXB2D6FYlCWbyeZZMS5xX8Hy8CWLVFfdE" defer></script>
+    <script src="/dist/js/site.min.js?v=uzhphOit2hoFmMAZ28MAKMD4P54DM3vjL9f-_UHJ3J8" defer></script>
+    <script src="/dist/js/header-overflow.min.js?v=SlyybV-IymeONSt2vm4Mg7IYkAUPWPV2U03t5R5Hm-E" defer></script>
+    <script src="/dist/js/weather-region.min.js?v=MeExhTWf6gYtvhVBxVeQNft6jveRjT7B9u4Rx8YGMUA" defer></script>
+    
+    <link rel="stylesheet" href="/dist/css/read-more.min.css?v=8ut7q0QcWKvmOJ9KWrOid1CLINoR08cXWsfnpSHdy-Y" />
+<script src="/dist/js/read-more.min.js?v=mahGPAYNEdxs0-z5hUwiuXNXLP20eozZu_H1AWDJmVE" data-more="Xem th&#xEA;m" data-less="&#x1EA8;n b&#x1EDB;t" defer></script>
+
+    <script src="/dist/js/guide-menu-filter.min.js?v=V1_R8WW-_fzvxRjBSmMdKQ4VhqBPhracsDseU-O6raA" defer></script>
+    <script>
+        document.addEventListener('DOMContentLoaded', function () {
+            initHeaderVideo();
+
+            const tabs = document.querySelectorAll('.tab');
+            tabs.forEach(tab => {
+                tab.addEventListener('click', () => {
+                    const url = new URL(window.location.href);
+                    url.searchParams.set('tab', tab.dataset.tab);
+                    url.hash = ''; // đổi tab thì bỏ #section-… của tab cũ, tránh tự chọn mục theo hash cũ
+                    window.location.href = url.toString();
+                });
+            });
+
+        });
+
+        function initHeaderVideo() {
+            const video = document.getElementById('headerVideo');
+            const btn = document.getElementById('videoUnmuteBtn');
+            if (!video || !btn) return;
+
+            video.muted = true;
+            video.play().catch(() => {});
+
+            btn.addEventListener('click', function () {
+                video.muted = !video.muted;
+                btn.innerHTML = video.muted
+                    ? '<i class="fas fa-volume-mute"></i>'
+                    : '<i class="fas fa-volume-up"></i>';
+            });
+        }
+    </script>
+
+
+<style>
+  #chatbot-panel.chatbot-expanded {
+    bottom: auto !important;
+    right: auto !important;
+    width: 80% !important;
+    height: 85vh !important;
+    top: 50% !important;
+    left: 50% !important;
+    transform: translate(-50%, -50%) !important;
+  }
+  @media (max-width: 576px) {
+    #chatbot-panel.chatbot-expanded {
+      width: 100% !important;
+      height: 100% !important;
+      top: 0 !important;
+      left: 0 !important;
+      transform: none !important;
+      border-radius: 0 !important;
+      box-shadow: none !important;
+      padding-top: env(safe-area-inset-top, 0px) !important;
+      box-sizing: border-box !important;
+    }
+  }
+  /* WebView mobile: tránh notch/Dynamic Island che panel */
+  #chatbot-panel {
+    padding-bottom: env(safe-area-inset-bottom, 0px);
+  }
+  /* WebView mobile: scroll mượt trên màn hình cảm ứng */
+  #chatbot-messages {
+    -webkit-overflow-scrolling: touch;
+    touch-action: pan-y;
+  }
+</style>
+
+<div id="chatbot-widget" style="display:none;">
+  <div id="chatbot-panel"
+       style="display:none;position:fixed;bottom:92px;right:24px;z-index:9999;
+              width:360px;height:520px;background:#fff;border-radius:12px;
+              box-shadow:0 8px 32px rgba(0,0,0,0.2);flex-direction:column;overflow:hidden;">
+
+    <div id="chatbot-header"
+         style="background:#1565c0;color:#fff;padding:12px 16px;
+                display:flex;align-items:center;justify-content:space-between;">
+      <div style="display:flex;align-items:center;gap:8px;">
+        <img id="chatbot-header-avatar" alt="" width="32" height="32" loading="lazy"
+             style="display:none;width:32px;height:32px;border-radius:50%;object-fit:cover;flex-shrink:0;"
+             decoding="async" />
+        <span>H&#x1ED7; tr&#x1EE3; tr&#x1EF1;c tuy&#x1EBF;n</span>
+      </div>
+      <div style="display:flex;align-items:center;gap:8px;">
+        <div style="position:relative;">
+          <button id="chatbot-lang-btn" type="button"
+                  aria-haspopup="true" aria-expanded="false"
+                  style="background:none;border:1px solid rgba(255,255,255,0.6);border-radius:12px;color:#fff;
+                         cursor:pointer;font-size:12px;line-height:1;padding:4px 8px;
+                         display:inline-flex;align-items:center;gap:4px;"
+                  title="Ng&#xF4;n ng&#x1EEF;"><span id="chatbot-lang-icon" aria-hidden="true"
+                  style="display:inline-flex;align-items:center;">&#x1F310;</span><span id="chatbot-lang-label"></span></button>
+          <div id="chatbot-lang-menu" role="menu"
+               style="display:none;position:absolute;top:30px;right:0;z-index:10;min-width:170px;
+                      background:#fff;color:#212121;border-radius:8px;padding:4px 0;
+                      box-shadow:0 4px 16px rgba(0,0,0,0.25);font-size:14px;"></div>
+        </div>
+        <button id="chatbot-expand-btn"
+                style="background:none;border:none;color:#fff;cursor:pointer;font-size:18px;line-height:1;padding:0;"
+                title="M&#x1EDF; r&#x1ED9;ng">&#x2922;</button>
+        <button id="chatbot-close-btn"
+                style="background:none;border:none;color:#fff;cursor:pointer;font-size:18px;line-height:1;padding:0;">×</button>
+      </div>
+    </div>
+
+
+    <div id="chatbot-messages"
+         style="flex:1;overflow-y:auto;overflow-x:hidden;padding:12px;display:flex;flex-direction:column;gap:8px;">
+    </div>
+
+    <div id="chatbot-typing" style="display:none;padding:4px 12px;font-size:12px;color:#666;">
+      &#x110;ang nh&#x1EAD;p...
+      <span class="chatbot-typing-dots" aria-hidden="true"><span></span><span></span><span></span></span>
+    </div>
+
+    <div style="padding:12px;border-top:1px solid #e0e0e0;display:flex;gap:8px;">
+      <input id="chatbot-input"
+             type="text"
+             placeholder="Nh&#x1EAD;p tin nh&#x1EAF;n..."
+             style="flex:1;padding:8px 12px;border:1px solid #ddd;border-radius:20px;outline:none;font-size:14px;" />
+      <button id="chatbot-send-btn"
+              style="padding:8px 16px;background:#1565c0;color:#fff;
+                     border:none;border-radius:20px;cursor:pointer;font-size:14px;">
+        G&#x1EED;i
+      </button>
+    </div>
+  </div>
+</div>
+
+<script>
+  window.__CHATBOT_CONFIG__ = {
+    apiBaseUrl: 'https://noibaiairport.vn',
+    signalRHubUrl: 'https://noibaiairport.vn/hubs/chat',
+    aiStreamEnabled: true,
+    initialGreeting: null,
+    defaultLanguage: 'vi',
+    langLabels: {
+      other: "Ng\u00F4n ng\u1EEF kh\u00E1c",
+    },
+  };
+</script>
+
+<script src="/dist/js/chatbot-widget.min.js?v=_7t5Crz9YsZdVN_42XQuz4gncP_pNCXfnWK9MyHpmTo" defer></script>
+</body>
+</html>

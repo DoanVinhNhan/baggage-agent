@@ -17,19 +17,34 @@ class GeminiAgentModel(GeminiLanguageModel):
             model_env="GEMINI_AGENT_MODEL",
         )
 
-    def start(self, instructions: str, functions: list[dict]):
-        return GeminiChat(self, instructions, functions)
+    def start(
+        self, instructions: str, functions: list[dict], *, history: tuple[tuple[str, str], ...] = ()
+    ):
+        return GeminiChat(self, instructions, functions, history)
 
 
 class GeminiChat:
-    def __init__(self, model, instructions, functions):
+    def __init__(self, model, instructions, functions, history=()):
         self.model = model
-        self.history = []
-        self.settings = {
-            "systemInstruction": {"parts": [{"text": instructions}]},
-            "tools": [{"functionDeclarations": functions}],
-        }
+        self.settings = {}
+        self.reset_context(instructions, history)
+        self.set_functions(functions)
+
+    def reset_context(self, instructions: str, history: tuple[tuple[str, str], ...]) -> None:
         self.calls: list[Call] = []
+        self.settings["systemInstruction"] = {"parts": [{"text": instructions}]}
+        self.history = []
+        for question, answer in history:
+            self.history.append({"role": "user", "parts": [{"text": question}]})
+            self.history.append({"role": "model", "parts": [{"text": answer}]})
+
+        self.question_index = len(self.history)
+
+    def replace_question(self, question: str) -> None:
+        self.history[self.question_index] = {"role": "user", "parts": [{"text": question}]}
+
+    def set_functions(self, functions: list[dict]) -> None:
+        self.settings["tools"] = [{"functionDeclarations": functions}]
 
     def step(
         self, question: str | None, results: list[dict], *, tool_choice: ToolChoice = "required"
@@ -48,14 +63,13 @@ class GeminiChat:
                 for c, result in zip(self.calls, results, strict=True)
             ]
         self.history.append({"role": "user", "parts": parts})
-        mode = {"required": "ANY", "auto": "AUTO", "none": "NONE"}[tool_choice]
-        candidate = self.model.request(
-            {
-                **self.settings,
-                "contents": list(self.history),
-                "toolConfig": {"functionCallingConfig": {"mode": mode}},
-            }
-        )
+        payload = {**self.settings, "contents": list(self.history)}
+        if tool_choice == "none":
+            payload.pop("tools", None)
+        else:
+            mode = "ANY" if tool_choice == "required" else "AUTO"
+            payload["toolConfig"] = {"functionCallingConfig": {"mode": mode}}
+        candidate = self.model.request(payload)
         # Echo complete model parts including the original thought signatures and IDs.
         try:
             reply = candidate["content"]

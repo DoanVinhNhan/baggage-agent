@@ -10,6 +10,7 @@ from pathlib import Path
 from flight_baggage_agent.application.orchestrators.answer_generator import (
     AnswerGenerator,
 )
+from flight_baggage_agent.application.orchestrators.baggage_agent import DEFAULT_MAX_REQUESTS
 from flight_baggage_agent.application.orchestrators.retrieval_executor import (
     execute_plan,
 )
@@ -20,7 +21,11 @@ from flight_baggage_agent.application.orchestrators.retrieval_planner import (
 from flight_baggage_agent.application.ports.language_model import ModelError
 from flight_baggage_agent.domain.models.input import AgentInput, NormalizedInput
 from flight_baggage_agent.domain.models.retrieval import RetrievalPlan
-from flight_baggage_agent.interfaces.cli.agent import agent_provider, run_agent
+from flight_baggage_agent.interfaces.cli.agent import (
+    add_research_options,
+    agent_provider,
+    run_agent,
+)
 from flight_baggage_agent.interfaces.cli.answer import (
     build_answer_generator,
     render_answer,
@@ -32,6 +37,7 @@ from flight_baggage_agent.interfaces.cli.input_normalizer import (
 from flight_baggage_agent.knowledge.retrieval import (
     GeminiQueryEncoder,
     KnowledgeRetriever,
+    OpenRouterEncoder,
 )
 from flight_baggage_agent.knowledge.retrieval.adapter import KnowledgeRetrievalAdapter
 
@@ -77,7 +83,15 @@ def backend(mode: str) -> KnowledgeRetrievalAdapter | None:
     if mode == "plan":
         return None
     embeddings = manifest = encoder = None
-    if mode == "gemini":
+    if mode == "openrouter":
+        embeddings = DATA / "indexes/embeddings_openrouter.npz"
+        manifest = DATA / "indexes/index_manifest_openrouter.json"
+        if not embeddings.is_file() or not manifest.is_file():
+            raise FileNotFoundError("Thiếu chỉ mục OpenRouter. Chạy build_search_indexes.py --embed.")
+        if not os.environ.get("OPENROUTER_API_KEY"):
+            raise ValueError("Chưa đặt OPENROUTER_API_KEY.")
+        encoder = OpenRouterEncoder()
+    elif mode == "gemini":
         embeddings = DATA / "indexes/embeddings_gemini_v0.npz"
         manifest = DATA / "indexes/index_manifest_gemini.json"
         if not embeddings.is_file() or not manifest.is_file():
@@ -197,7 +211,8 @@ def main() -> None:
     parser.add_argument(
         "--strict", action="store_true", help="Bắt buộc finish và kiểm tra đầu ra của Agent."
     )
-    parser.add_argument("--backend", choices=("plan", "bm25", "gemini"))
+    parser.add_argument("--backend", choices=("plan", "bm25", "gemini", "openrouter"))
+    add_research_options(parser)
     parser.add_argument("--top-k", type=int, default=5)
     parser.add_argument("--legacy", action="store_true", help="Đối chiếu với luồng ba model cũ.")
     parser.add_argument(
@@ -210,7 +225,8 @@ def main() -> None:
     )
     parser.add_argument("--flight", type=Path, help="Tệp Trip của hành trình đã biết.")
     parser.add_argument(
-        "--max-requests", type=int, default=4, help="Giới hạn lượt sinh của một câu hỏi."
+        "--max-requests", type=int, default=DEFAULT_MAX_REQUESTS,
+        help="Giới hạn lượt sinh của một câu hỏi (mặc định %(default)s)."
     )
     parser.add_argument(
         "--web", action="store_true", help="Bật tìm web trên trang chính thức qua Brave Search."
@@ -222,7 +238,9 @@ def main() -> None:
         args.legacy or args.replay or args.input_reply or (args.path and not args.cases)
     )
     if (
-        args.chat or args.web or args.trace or args.flight or args.strict or args.max_requests != 4
+        args.chat or args.web or args.trace or args.flight or args.strict
+        or args.max_requests != DEFAULT_MAX_REQUESTS
+        or args.compact_results is not None or args.document_context is not None
     ) and not single:
         parser.error("Các tùy chọn Agent cần --answer --text, --answer --cases hoặc --chat.")
     if single and args.broaden_empty:
@@ -232,7 +250,7 @@ def main() -> None:
     if args.answer and (
         args.backend == "plan" or not (args.text or args.replay or args.path or args.chat)
     ):
-        parser.error("--answer cần câu hỏi hoặc tệp dữ liệu và backend bm25 hoặc gemini.")
+        parser.error("--answer cần câu hỏi hoặc tệp dữ liệu và backend bm25, openrouter hoặc gemini.")
     if not 1 <= args.top_k <= 50:
         parser.error("--top-k phải nằm trong khoảng 1 đến 50.")
     if args.text is not None and (args.path or args.cases or not args.text.strip()):

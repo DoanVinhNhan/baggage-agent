@@ -1,0 +1,98 @@
+{
+  "version": "1.0.0",
+  "model": "deepseek/deepseek-v4-flash",
+  "source_id": "ph-entry",
+  "source_sha256": "ddefe0f15800aa8ac4c422d376a748f2ca3a8b91907d92994e7a8a1ca8d7cc0f",
+  "chunks_sha256": "c3b70fb1e98178dba9fe887bdaf6a5ba22abcd29b59da86acd1e21028ef7e901",
+  "summary": "Tài liệu hướng dẫn khai báo hải quan điện tử qua hệ thống eTravel dành cho hành khách đến và đi từ Philippines, có hiệu lực từ ngày 10 tháng 5 năm 2024. Nội dung bao gồm các sân bay áp dụng, quy trình khai báo trực tuyến miễn phí trong vòng 72 giờ, và các loại hàng hóa, tiền tệ phải khai báo. Tài liệu phân biệt rõ các điều kiện miễn thuế, hàng hóa bị cấm, và chế tài xử phạt đối với hành vi không khai báo hoặc khai báo sai. Đây là văn bản quy định chi tiết, không phải trang dẫn liên kết.",
+  "outline": [
+    {
+      "section_id": "ph-entry-s001",
+      "title": "Các sân bay áp dụng và thời điểm triển khai eTravel",
+      "anchor": "The Bureau of Customs (BOC) has rolled-out the eTravel Customs System",
+      "page_start": 1,
+      "page_end": 1,
+      "chunk_start": 0,
+      "chunk_end": 0,
+      "first_chunk_id": "ph-entry-p01-c000-a027956d",
+      "last_chunk_id": "ph-entry-p01-c000-a027956d"
+    },
+    {
+      "section_id": "ph-entry-s002",
+      "title": "Đăng ký miễn phí qua website hoặc ứng dụng chính thức",
+      "anchor": "Registration to the eTravel portal is always FREE OF CHARGE",
+      "page_start": 1,
+      "page_end": 1,
+      "chunk_start": 1,
+      "chunk_end": 1,
+      "first_chunk_id": "ph-entry-p01-c001-1ff5d369",
+      "last_chunk_id": "ph-entry-p01-c001-1ff5d369"
+    },
+    {
+      "section_id": "ph-entry-s003",
+      "title": "Khai báo chung: các loại hàng hóa và tiền tệ phải khai báo",
+      "anchor": "Philippine Currency and/or any Philippine Monetary Instrument in excess",
+      "page_start": 1,
+      "page_end": 1,
+      "chunk_start": 2,
+      "chunk_end": 2,
+      "first_chunk_id": "ph-entry-p01-c002-1a78a302",
+      "last_chunk_id": "ph-entry-p01-c002-1a78a302"
+    },
+    {
+      "section_id": "ph-entry-s004",
+      "title": "Khai báo hành lý: miễn thuế, hàng bị cấm và chế tài",
+      "anchor": "All persons and baggage are subject to search at any time",
+      "page_start": 1,
+      "page_end": 1,
+      "chunk_start": 3,
+      "chunk_end": 3,
+      "first_chunk_id": "ph-entry-p01-c003-e29acb2e",
+      "last_chunk_id": "ph-entry-p01-c003-e29acb2e"
+    },
+    {
+      "section_id": "ph-entry-s005",
+      "title": "Danh sách hàng hóa bị cấm nhập khẩu",
+      "anchor": "Written or printed goods, negatives or cinematographic films",
+      "page_start": 1,
+      "page_end": 1,
+      "chunk_start": 4,
+      "chunk_end": 4,
+      "first_chunk_id": "ph-entry-p01-c004-a47493f6",
+      "last_chunk_id": "ph-entry-p01-c004-a47493f6"
+    },
+    {
+      "section_id": "ph-entry-s006",
+      "title": "Khai báo tiền tệ: ngưỡng phải khai và giấy phép BSP",
+      "anchor": "Any person bringing into or taking out of the Philippines local",
+      "page_start": 1,
+      "page_end": 1,
+      "chunk_start": 5,
+      "chunk_end": 5,
+      "first_chunk_id": "ph-entry-p01-c005-bcf91305",
+      "last_chunk_id": "ph-entry-p01-c005-bcf91305"
+    },
+    {
+      "section_id": "ph-entry-s007",
+      "title": "Chi tiết ngưỡng tiền tệ và trường hợp ngoại lệ",
+      "anchor": "Legal tender Philippine notes and coins, checks, money order",
+      "page_start": 1,
+      "page_end": 1,
+      "chunk_start": 6,
+      "chunk_end": 6,
+      "first_chunk_id": "ph-entry-p01-c006-8e363ef9",
+      "last_chunk_id": "ph-entry-p01-c006-8e363ef9"
+    },
+    {
+      "section_id": "ph-entry-s008",
+      "title": "Cảnh báo về chế tài đối với hành vi vi phạm",
+      "anchor": "NON-DECLARATION OR FALSE DECLARATION SHALL BE SUBJECT TO SANCTIONS",
+      "page_start": 1,
+      "page_end": 1,
+      "chunk_start": 7,
+      "chunk_end": 7,
+      "first_chunk_id": "ph-entry-p01-c007-f579bdaa",
+      "last_chunk_id": "ph-entry-p01-c007-f579bdaa"
+    }
+  ]
+}

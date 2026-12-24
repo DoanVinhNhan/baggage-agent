@@ -4,7 +4,7 @@ Tài liệu này mô tả kiến trúc kho dữ liệu, quy ước metadata/loca
 
 ## 1. Cấu trúc kho dữ liệu & Quy ước `source_id` / `locator`
 
-- `data/raw/catalog.json`: Manifest quản lý toàn bộ tài liệu gốc bất biến (`SourceCatalog`). File gốc không bao giờ bị sửa trực tiếp; mọi bản ghi đều mang mã băm `sha256`, số hiệu văn bản (`document_number`), quan hệ sửa đổi/bãi bỏ (`amends`, `repeals`, `superseded_by`), lịch sử rà soát (`last_verified_at`, `review_interval_days`) và 7 trạng thái pháp lý (`active`, `issued_not_effective`, `partially_repealed`, `suspended`, `expired`, `superseded`, `draft`).
+- `data/raw/catalog.json`: Danh mục nguồn nghiệp vụ hành lý (`SourceCatalog`). File gốc không bao giờ bị sửa trực tiếp; mọi bản ghi đều mang mã băm `sha256`, số hiệu văn bản (`document_number`), quan hệ sửa đổi/bãi bỏ (`amends`, `repeals`, `superseded_by`), lịch sử rà soát (`last_verified_at`, `review_interval_days`) và 7 trạng thái pháp lý (`active`, `issued_not_effective`, `partially_repealed`, `suspended`, `expired`, `superseded`, `draft`).
 - `data/raw/source_targets.json`: Danh sách mục tiêu thu thập nguồn chính thức 4 lớp (Luật/Thông tư Bộ Xây dựng, Bộ Công an, Cục HKVN, IATA Public Guidance, Vietnam Airlines, Vietjet Air, Hải quan VN) sẵn sàng nhập kho qua `scripts/data/acquire_source.py`.
 - `data/processed/chunks.jsonl`: Chứng cứ đã bóc tách (tạo từ `pipeline_version = "0.1.0"`).
 - `data/processed/ontology/ontology_v0.json`: 12 nhóm vật phẩm chuẩn hóa theo `baggage-agent-plan.pdf` (Trang 7–8) kèm alias tiếng Việt có dấu, không dấu và tiếng Anh.
@@ -14,7 +14,7 @@ Tài liệu này mô tả kiến trúc kho dữ liệu, quy ước metadata/loca
 
 Mỗi `DocumentChunk` chuyển trực tiếp sang cấu trúc `Source` của `Contract v0` thông qua `chunk.to_contract_source(doc)`:
 
-- `source_id`: Chữ thường `^[a-z0-9][a-z0-9_-]{2,63}$`, phân nhóm theo tiền tố (`proj-*`, `infra-*`, `vn-caav-*`, `vn-mot-*`, `iata-*`, `vna-*`, `vj-*`, `vn-customs-*`).
+- `source_id`: Chữ thường `^[a-z0-9][a-z0-9_-]{2,63}$`, phân nhóm theo tiền tố (`vn-caav-*`, `vn-mot-*`, `iata-*`, `vna-*`, `vj-*`, `vn-customs-*`).
 - `locator`: Chuỗi chuẩn hóa từ `ChunkLocator.format_locator()`, ví dụ:
   `"Trang 7, Mục 3.3 Gợi ý danh mục khi người dùng nhập, Bảng 1"`.
 
@@ -87,7 +87,7 @@ python scripts/data/run_ingestion.py --ocr-mode auto
 python scripts/data/run_ingestion.py --ocr-mode never
 
 # Smoke-test OCR 1 trang PDF công khai
-python scripts/data/test_opencode_ocr.py --pdf human-doc/baggage-agent-plan.pdf --page 7
+python scripts/data/test_opencode_ocr.py --source-id vn-bca-tt-14-2026-avsec --page 7
 ```
 
 **Quy tắc `PrivacyGuard`**: Chỉ tài liệu `usage_rights` là `public` hoặc `public_guidance_only` mới được phép gửi tới các model `*-free` của OpenCode (`nemotron-3.5-super-vl-free`, `deepseek-v4.1-flash-free`, `muse-ember-1.1-free`...). Tài liệu `internal_non_secret` hay `restricted` bị chặn cứng, chỉ chạy local hoặc trên VM Google Colab Pro riêng biệt.

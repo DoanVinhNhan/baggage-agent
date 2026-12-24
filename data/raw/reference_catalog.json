@@ -1,0 +1,2294 @@
+{
+  "catalog_version": "0.1.0",
+  "updated_at": "2026-12-23",
+  "documents": [
+    {
+      "source_id": "iata-passenger-baggage-rules",
+      "title": "Passenger baggage rules",
+      "publisher": "IATA",
+      "doc_category": "international_regulation",
+      "authority_tier": 4,
+      "scope": {
+        "countries": [
+          "INTL"
+        ],
+        "airports": [],
+        "carriers": [],
+        "baggage_scope": "both",
+        "route_types": [
+          "domestic",
+          "international",
+          "transit"
+        ]
+      },
+      "collected_date": "2026-12-23",
+      "review_interval_days": 30,
+      "version": "snapshot-2026-12-23",
+      "language": "en",
+      "file_path": "data/raw/collection/reference/international/iata-passenger-baggage-rules.html",
+      "official_url": "https://www.iata.org/en/programs/ops-infra/baggage/passenger-baggage-rules/",
+      "sha256": "8543f474c3ab44c545d85ffdf562b42615960c431e856e8aba867a6c79c8f371",
+      "page_count": 1,
+      "usage_rights": "restricted",
+      "verification_status": "unverified",
+      "notes": "Chỉ đối chiếu đúng ấn bản và mục. Kiểm tra quyền tái sử dụng. Cần xác minh quy định tại chặng, hãng và điểm kiểm tra thực tế. Hướng dẫn hành khách về chất lỏng và soi chiếu. Giữ đường dẫn và kiểm tra quyền khai thác trước khi lưu nội dung."
+    },
+    {
+      "source_id": "vn-bca-dangerous-items-annex",
+      "title": "Danh mục vật phẩm nguy hiểm",
+      "publisher": "Bộ Công an",
+      "doc_category": "national_law_security",
+      "authority_tier": 4,
+      "scope": {
+        "countries": [
+          "VN"
+        ],
+        "airports": [],
+        "carriers": [],
+        "baggage_scope": "both",
+        "route_types": [
+          "domestic",
+          "international",
+          "transit"
+        ]
+      },
+      "collected_date": "2026-12-23",
+      "review_interval_days": 30,
+      "version": "snapshot-2026-12-23",
+      "language": "vi",
+      "file_path": "data/raw/collection/reference/vn-border/vn-bca-dangerous-items-annex.pdf",
+      "official_url": "https://bocongan.gov.vn/media/bca-media/library-20260928162630-8dee94c8-7cef-4f85-9d90-1c2f1b3cbc1e-2-danh-muc-vpng-cam-han-che-mang-vao-khu-vuc-han-che-mang-len-tau-bay.pdf",
+      "sha256": "c4b09a38445f6d166f85ac4b7caaaf18a8dbde5c061b0dae9788fec9efa45cac",
+      "page_count": 34,
+      "usage_rights": "restricted",
+      "verification_status": "unverified",
+      "notes": "Đúng hoạt động và địa bàn chịu quy định an ninh Việt Nam. Kiểm tra văn bản gốc, ngày hiệu lực và quan hệ thay thế trước khi kết luận. PDF tr. 16–17 về máy uốn tóc dùng khí, tr. 20 về thiết bị pin sinh nhiệt. Giữ cột và chú thích. Chưa xác nhận quan hệ thay thế 1541/QĐ-CHK."
+    },
+    {
+      "source_id": "vn-bca-dangerous-items-notice",
+      "title": "Trang công bố danh mục và phụ lục",
+      "publisher": "Bộ Công an",
+      "doc_category": "national_law_security",
+      "authority_tier": 4,
+      "scope": {
+        "countries": [
+          "VN"
+        ],
+        "airports": [],
+        "carriers": [],
+        "baggage_scope": "both",
+        "route_types": [
+          "domestic",
+          "international",
+          "transit"
+        ]
+      },
+      "collected_date": "2026-12-23",
+      "review_interval_days": 30,
+      "version": "snapshot-2026-12-23",
+      "language": "vi",
+      "file_path": "data/raw/collection/reference/vn-border/vn-bca-dangerous-items-notice.html",
+      "official_url": "https://bocongan.gov.vn/chinh-sach-phap-luat/bai-viet/danh-muc-vat-pham-nguy-hiem-cam-han-che-mang-vao-khu-vuc-han-che-mang-len-tau-bay-1790587757",
+      "sha256": "0f3a7d70bde40cc127167baf9de65b411a703717802ffe1bf185dbddacec426d",
+      "page_count": 1,
+      "usage_rights": "restricted",
+      "verification_status": "unverified",
+      "notes": "Bài giải thích, trang dẫn hoặc bản lịch sử. Cần xác nhận văn bản gốc còn hiệu lực. Trang dẫn đến tệp danh mục ở dòng trên. Ghi làm đường dẫn gốc, không thêm bản thứ hai. Dùng để tìm phụ lục vn4."
+    },
+    {
+      "source_id": "vn-caav-power-bank-news",
+      "title": "Thông báo về sạc dự phòng",
+      "publisher": "Cục Hàng không Việt Nam",
+      "doc_category": "national_law_security",
+      "authority_tier": 4,
+      "scope": {
+        "countries": [
+          "VN"
+        ],
+        "airports": [],
+        "carriers": [],
+        "baggage_scope": "both",
+        "route_types": [
+          "domestic",
+          "international",
+          "transit"
+        ]
+      },
+      "collected_date": "2026-12-23",
+      "review_interval_days": 30,
+      "version": "snapshot-2026-12-23",
+      "language": "vi",
+      "file_path": "data/raw/collection/reference/vn-border/vn-caav-power-bank-news.html",
+      "official_url": "https://caa.gov.vn/hoat-dong-nganh/tu-ngay-01-7-2026-sac-du-phong-phai-duoc-van-chuyen-trong-hanh-ly-xach-tay-20260624135011119.htm",
+      "sha256": "c8436ce2e931d182c4d6c56ce81d6df8da9f26b7cc1c8998d90da6132faa664c",
+      "page_count": 1,
+      "usage_rights": "restricted",
+      "verification_status": "unverified",
+      "notes": "Bài giải thích, trang dẫn hoặc bản lịch sử. Cần xác nhận văn bản gốc còn hiệu lực. Nguồn đối chiếu với chỉ thị đã có. Dùng hồ sơ văn bản làm căn cứ chính."
+    },
+    {
+      "source_id": "vna-dg-table-2016",
+      "title": "Bảng vật phẩm nguy hiểm cho hành khách",
+      "publisher": "Vietnam Airlines",
+      "doc_category": "airline_policy",
+      "authority_tier": 4,
+      "scope": {
+        "countries": [
+          "VN",
+          "INTL"
+        ],
+        "airports": [],
+        "carriers": [
+          "VN"
+        ],
+        "baggage_scope": "both",
+        "route_types": [
+          "domestic",
+          "international",
+          "transit"
+        ]
+      },
+      "collected_date": "2026-12-23",
+      "review_interval_days": 30,
+      "version": "2016",
+      "language": "vi",
+      "file_path": "data/raw/collection/reference/vna/vna-dg-table-2016.pdf",
+      "official_url": "https://www.vietnamairlines.com/content/dam/legacy-site-assets/FilesDownload/Travel-Information/hanh-ly-nguy-hiem-duoc-phep-mang.pdf",
+      "sha256": "e05b75eadd9ef21d2d94ccaabc3caa33bbc124cf14ff3796f14433d0c61349d4",
+      "page_count": 8,
+      "usage_rights": "restricted",
+      "verification_status": "unverified",
+      "notes": "Bài giải thích, trang dẫn hoặc bản lịch sử. Cần xác nhận văn bản gốc còn hiệu lực. Đối chiếu hàng máy uốn tóc và ống nạp, xem cả các cột cho phép. Kiểm tra phiên bản trước khi dùng. Phụ lục năm 2016, bản lịch sử. URL cũ trả 404. Phải rà hiệu lực. Chỉ lưu lịch sử, loại khỏi nguồn áp dụng."
+    },
+    {
+      "source_id": "iata-dgr-67-table-2-3-a",
+      "title": "DGR 67, bảng 2.3.A",
+      "publisher": "IATA",
+      "doc_category": "international_regulation",
+      "authority_tier": 4,
+      "scope": {
+        "countries": [
+          "INTL"
+        ],
+        "airports": [],
+        "carriers": [],
+        "baggage_scope": "both",
+        "route_types": [
+          "domestic",
+          "international",
+          "transit"
+        ]
+      },
+      "collected_date": "2026-12-23",
+      "review_interval_days": 30,
+      "version": "DGR-67",
+      "language": "en",
+      "file_path": "data/raw/collection/reference/international/iata-dgr-67-table-2-3-a.pdf",
+      "official_url": "https://www.iata.org/contentassets/b08040a138dc4442a4f066e6fb99fe2a/dgr-67-en-2.3.a.pdf",
+      "sha256": "4ce1da6e7eb17816acbb89cee4911c59b63f5e30c3ff6e035dcc4c6f07f910d4",
+      "page_count": 2,
+      "usage_rights": "restricted",
+      "verification_status": "unverified",
+      "notes": "Chỉ đối chiếu đúng ấn bản và mục. Kiểm tra quyền tái sử dụng. Cần xác minh quy định tại chặng, hãng và điểm kiểm tra thực tế. Đối chiếu máy làm tóc dùng khí, bình khí nhỏ, đá khô, hành lý gắn pin và cột chấp thuận. Kiểm tra ấn bản và quyền sử dụng."
+    },
+    {
+      "source_id": "iata-travel-batteries",
+      "title": "Pin và việc chuyển hành lý xuống hầm ở cửa lên tàu bay",
+      "publisher": "IATA",
+      "doc_category": "international_regulation",
+      "authority_tier": 4,
+      "scope": {
+        "countries": [
+          "INTL"
+        ],
+        "airports": [],
+        "carriers": [],
+        "baggage_scope": "both",
+        "route_types": [
+          "domestic",
+          "international",
+          "transit"
+        ]
+      },
+      "collected_date": "2026-12-23",
+      "review_interval_days": 30,
+      "version": "snapshot-2026-12-23",
+      "language": "en",
+      "file_path": "data/raw/collection/reference/international/iata-travel-batteries.html",
+      "official_url": "https://www.iata.org/en/youandiata/travelers/batteries/",
+      "sha256": "265bbe6d108b456159e015992aefd1a2a118f829b70e9f86ca7983216d7b494d",
+      "page_count": 1,
+      "usage_rights": "restricted",
+      "verification_status": "unverified",
+      "notes": "Chỉ đối chiếu đúng ấn bản và mục. Kiểm tra quyền tái sử dụng. Cần xác minh quy định tại chặng, hãng và điểm kiểm tra thực tế. Mục hành lý bị chuyển sang ký gửi tại cửa. Phân biệt với tình huống hành khách đã bàn giao vali trước đó."
+    },
+    {
+      "source_id": "icao-power-bank-news",
+      "title": "Thông tin thay đổi về sạc dự phòng",
+      "publisher": "ICAO",
+      "doc_category": "international_regulation",
+      "authority_tier": 4,
+      "scope": {
+        "countries": [
+          "INTL"
+        ],
+        "airports": [],
+        "carriers": [],
+        "baggage_scope": "both",
+        "route_types": [
+          "domestic",
+          "international",
+          "transit"
+        ]
+      },
+      "collected_date": "2026-12-23",
+      "review_interval_days": 30,
+      "version": "snapshot-2026-12-23",
+      "language": "en",
+      "file_path": "data/raw/collection/reference/international/icao-power-bank-news.html",
+      "official_url": "https://www.icao.int/news/new-power-bank-restrictions-will-safeguard-international-aviation",
+      "sha256": "f457973ae4fb2c9f4616a9ad7a88e9bf184489b2311033b930b9b254d66987db",
+      "page_count": 1,
+      "usage_rights": "restricted",
+      "verification_status": "unverified",
+      "notes": "Chỉ đối chiếu đúng ấn bản và mục. Kiểm tra quyền tái sử dụng. Cần xác minh quy định tại chặng, hãng và điểm kiểm tra thực tế. Bản tin quốc tế để theo dõi thay đổi. Bộ đọc tiêu chuẩn chưa lấy được thân bài, chưa dùng làm điều khoản. Bản tin, chưa trích xuất được toàn văn bằng bộ đọc thử."
+    },
+    {
+      "source_id": "sg-healthhub-travelling",
+      "title": "Chuẩn bị insulin, bút và kim tiêm khi đi xa",
+      "publisher": "HealthHub Singapore",
+      "doc_category": "airport_customs",
+      "authority_tier": 4,
+      "scope": {
+        "countries": [
+          "SG"
+        ],
+        "airports": [],
+        "carriers": [],
+        "baggage_scope": "both",
+        "route_types": [
+          "international"
+        ]
+      },
+      "collected_date": "2026-12-23",
+      "review_interval_days": 30,
+      "version": "snapshot-2026-12-23",
+      "language": "en",
+      "file_path": "data/raw/collection/reference/sg/sg-healthhub-travelling.html",
+      "official_url": "https://www.healthhub.sg/programmes/diabetes-hub/travelling-overseas",
+      "sha256": "930fe4ba4a837fde770794dffa7de5014986e5d3780780a01f6bc156823dd9c0",
+      "page_count": 1,
+      "usage_rights": "restricted",
+      "verification_status": "unverified",
+      "notes": "Chỉ chuẩn bị cho chuyến đi. Không dùng làm căn cứ cho phép vận chuyển, sử dụng trên máy bay hay nhập cảnh. Nguồn hướng dẫn chuẩn bị đồ và giấy tờ cho người dùng insulin. Không cấp quyền qua soi chiếu hoặc nhập cảnh."
+    },
+    {
+      "source_id": "iata-mobility-aids",
+      "title": "Xe lăn và thiết bị di chuyển chạy pin",
+      "publisher": "IATA",
+      "doc_category": "international_regulation",
+      "authority_tier": 4,
+      "scope": {
+        "countries": [
+          "INTL"
+        ],
+        "airports": [],
+        "carriers": [],
+        "baggage_scope": "both",
+        "route_types": [
+          "domestic",
+          "international",
+          "transit"
+        ]
+      },
+      "collected_date": "2026-12-23",
+      "review_interval_days": 30,
+      "version": "snapshot-2026-12-23",
+      "language": "en",
+      "file_path": "data/raw/collection/reference/international/iata-mobility-aids.pdf",
+      "official_url": "https://www.iata.org/contentassets/6fea26dd84d24b26a7a1fd5788561d6e/mobility-aid-guidance-document.pdf",
+      "sha256": "47384917696ae9b4538afcc5273f64f3af0bc38ad8b66c0201e54a31940725e1",
+      "page_count": 17,
+      "usage_rights": "restricted",
+      "verification_status": "unverified",
+      "notes": "Chỉ đối chiếu đúng ấn bản và mục. Kiểm tra quyền tái sử dụng. Cần xác minh quy định tại chặng, hãng và điểm kiểm tra thực tế. Đọc theo loại pin, cách lắp và thông tin cần báo hãng. Kiểm tra phiên bản và quyền lưu trước khi nhập."
+    },
+    {
+      "source_id": "vna-medical-it",
+      "title": "Bản tiếng Ý về thiết bị cá nhân",
+      "publisher": "Vietnam Airlines",
+      "doc_category": "airline_policy",
+      "authority_tier": 4,
+      "scope": {
+        "countries": [
+          "VN",
+          "INTL"
+        ],
+        "airports": [],
+        "carriers": [
+          "VN"
+        ],
+        "baggage_scope": "both",
+        "route_types": [
+          "domestic",
+          "international",
+          "transit"
+        ]
+      },
+      "collected_date": "2026-12-23",
+      "review_interval_days": 30,
+      "version": "snapshot-2026-12-23",
+      "language": "it",
+      "file_path": "data/raw/collection/reference/vna/vna-medical-it.html",
+      "official_url": "https://www.vietnamairlines.com/it/it/travel-information/special-services/passengers-with-medical-requirements",
+      "sha256": "61643bbcb833969280aafae04b5b637567471c80ddaf863bbe0ee418909cb650",
+      "page_count": 1,
+      "usage_rights": "restricted",
+      "verification_status": "unverified",
+      "notes": "So với nguồn cùng chủ đề và thị trường trước khi hợp nhất. Không coi là một xác nhận độc lập. Đối chiếu thuật ngữ CPAP với bản tiếng Việt. Gắn cùng họ tài liệu, tránh tăng trọng số do lặp bản dịch. Đã loại thẻ định vị vna-geo khỏi bản thu mới. Giữ nguyên nội dung nghiệp vụ."
+    },
+    {
+      "source_id": "vna-cabin-en",
+      "title": "Kích thước hành lý xách tay tiếng Anh",
+      "publisher": "Vietnam Airlines",
+      "doc_category": "airline_policy",
+      "authority_tier": 4,
+      "scope": {
+        "countries": [
+          "VN",
+          "INTL"
+        ],
+        "airports": [],
+        "carriers": [
+          "VN"
+        ],
+        "baggage_scope": "cabin",
+        "route_types": [
+          "domestic",
+          "international",
+          "transit"
+        ]
+      },
+      "collected_date": "2026-12-23",
+      "review_interval_days": 30,
+      "version": "snapshot-2026-12-23",
+      "language": "en",
+      "file_path": "data/raw/collection/reference/vna/vna-cabin-en.html",
+      "official_url": "https://www.vietnamairlines.com/mo/en/travel-information/baggage/baggage-allowance-hand-baggage",
+      "sha256": "449671f94a1f4fc382934be374f90d139864a094707ca9d233cb27135c300ca6",
+      "page_count": 1,
+      "usage_rights": "restricted",
+      "verification_status": "unverified",
+      "notes": "So với nguồn cùng chủ đề và thị trường trước khi hợp nhất. Không coi là một xác nhận độc lập. Bản ngôn ngữ khác. Kiểm tra có nói rõ bánh xe và tay kéo hay chỉ nêu kích thước tối đa. Đã loại thẻ định vị vna-geo khỏi bản thu mới. Giữ nguyên nội dung nghiệp vụ."
+    },
+    {
+      "source_id": "jp-maff-guide-en",
+      "title": "Hướng dẫn hành khách tiếng Anh",
+      "publisher": "MAFF Nhật Bản",
+      "doc_category": "airport_customs",
+      "authority_tier": 4,
+      "scope": {
+        "countries": [
+          "JP"
+        ],
+        "airports": [],
+        "carriers": [],
+        "baggage_scope": "both",
+        "route_types": [
+          "international"
+        ]
+      },
+      "collected_date": "2026-12-23",
+      "review_interval_days": 30,
+      "version": "snapshot-2026-12-23",
+      "language": "en",
+      "file_path": "data/raw/collection/reference/jp/jp-maff-guide-en.html",
+      "official_url": "https://www.maff.go.jp/pps/j/pqaqinfo_en.html",
+      "sha256": "1aa1eea047726b1cfb311544a85e7dd9a43c460a889898e6a2062173465ace8b",
+      "page_count": 1,
+      "usage_rights": "restricted",
+      "verification_status": "unverified",
+      "notes": "So với nguồn cùng chủ đề và thị trường trước khi hợp nhất. Không coi là một xác nhận độc lập. Đối chiếu cùng bản tiếng Việt. Ưu tiên nội dung điều khoản hơn mục lục và danh sách liên kết."
+    },
+    {
+      "source_id": "jp-maff-lookup-guide",
+      "title": "Tra điều kiện nhập thực vật",
+      "publisher": "MAFF Nhật Bản",
+      "doc_category": "airport_customs",
+      "authority_tier": 4,
+      "scope": {
+        "countries": [
+          "JP"
+        ],
+        "airports": [],
+        "carriers": [],
+        "baggage_scope": "both",
+        "route_types": [
+          "international"
+        ]
+      },
+      "collected_date": "2026-12-23",
+      "review_interval_days": 30,
+      "version": "snapshot-2026-12-23",
+      "language": "en",
+      "file_path": "data/raw/collection/reference/jp/jp-maff-lookup-guide.html",
+      "official_url": "https://www.maff.go.jp/pps/e/notice.html",
+      "sha256": "139b4efe66954c6f577ce726d0b772d3df3864f257810bd9a91e21e5ffae8c3d",
+      "page_count": 1,
+      "usage_rights": "restricted",
+      "verification_status": "unverified",
+      "notes": "Nhập sản phẩm thuộc diện kiểm dịch vào Nhật. Phải khớp loại hàng, xuất xứ, bộ phận và cách chế biến. Không dùng cho phí của hãng. Cổng tra theo loại thực vật và xuất xứ. Lưu kết quả tra cụ thể kèm ngày và tham số khi quyền sử dụng cho phép. Trang dẫn tới công cụ tra cứu, không phải quyết định nhập một mặt hàng."
+    },
+    {
+      "source_id": "au-bicon-portal",
+      "title": "Cơ sở điều kiện nhập khẩu BICON",
+      "publisher": "DAFF Úc",
+      "doc_category": "airport_customs",
+      "authority_tier": 4,
+      "scope": {
+        "countries": [
+          "AU"
+        ],
+        "airports": [],
+        "carriers": [],
+        "baggage_scope": "both",
+        "route_types": [
+          "international"
+        ]
+      },
+      "collected_date": "2026-12-23",
+      "review_interval_days": 30,
+      "version": "snapshot-2026-12-23",
+      "language": "en",
+      "file_path": "data/raw/collection/reference/au/au-bicon-portal.txt",
+      "official_url": "https://bicon.agriculture.gov.au/",
+      "sha256": "b444709e0a40b1440c01b1454acf326f98fa1721fc7f2c97f30e7f3dec4e5f77",
+      "page_count": 1,
+      "usage_rights": "restricted",
+      "verification_status": "unverified",
+      "notes": "Hành khách nhập cảnh Úc. Phân biệt khai báo, kiểm dịch và điều kiện cho nhập theo mặt hàng. Cổng tra cứu không phải kết quả tra từng loại hàng. Tra mặt hàng, xuất xứ, mục đích và diện hành khách. Không lập chỉ mục riêng giao diện tìm kiếm. Chỉ lưu văn bản giao diện. Cần tra theo hàng hóa và xuất xứ."
+    },
+    {
+      "source_id": "vn-decree-134-2016-full",
+      "title": "Nghị định 134/2016/NĐ-CP, toàn văn",
+      "publisher": "Chính phủ Việt Nam",
+      "doc_category": "national_law_security",
+      "authority_tier": 4,
+      "scope": {
+        "countries": [
+          "VN"
+        ],
+        "airports": [],
+        "carriers": [],
+        "baggage_scope": "both",
+        "route_types": [
+          "international"
+        ]
+      },
+      "collected_date": "2026-12-23",
+      "review_interval_days": 30,
+      "version": "134/2016/ND-CP",
+      "language": "vi",
+      "file_path": "data/raw/collection/reference/vn-border/vn-decree-134-2016-full.pdf",
+      "official_url": "https://g7.cdnchinhphu.vn/api/download/stream?Url=tm-8mq6BhNw0NbrKRhTDAQWsKg3tuqaY0aWypnY78U6M2BY68Ekp0Gvvr483flbR0eFcHHqX6FoQ6wWguEwdoMrCdZ2DD54huEo1vpRQwUK2QS7hVv2uVhkm35gMrSC4&file_name=134_2016_N%c4%90-CP(15679).pdf",
+      "sha256": "ce416f405324729b03674d95974625f7348d2f0b183ad21796cbe62fe66ae16d",
+      "page_count": 60,
+      "usage_rights": "restricted",
+      "verification_status": "unverified",
+      "notes": "Đối chiếu văn bản hiện hành và phạm vi nhập cảnh. Công báo, bản Nghị định 134/2016/NĐ-CP. Rà sửa đổi và hiệu lực cho nhập cảnh Việt Nam."
+    },
+    {
+      "source_id": "vna-food-on-board",
+      "title": "Mang và dùng đồ ăn trên chuyến bay",
+      "publisher": "Vietnam Airlines",
+      "doc_category": "airline_policy",
+      "authority_tier": 4,
+      "scope": {
+        "countries": [
+          "VN",
+          "INTL"
+        ],
+        "airports": [],
+        "carriers": [
+          "VN"
+        ],
+        "baggage_scope": "both",
+        "route_types": [
+          "domestic",
+          "international",
+          "transit"
+        ]
+      },
+      "collected_date": "2026-12-23",
+      "review_interval_days": 30,
+      "version": "snapshot-2026-12-23",
+      "language": "vi",
+      "file_path": "data/raw/collection/reference/vna/vna-food-on-board.html",
+      "official_url": "https://www.vietnamairlines.com/vn/vi/plan-book/travel/travel-guide/co-duoc-mang-do-an-len-may-bay",
+      "sha256": "9fda154253b5b7c825700ba7d5a4c9634d60953e94742c51d1f40179c51fc928",
+      "page_count": 1,
+      "usage_rights": "restricted",
+      "verification_status": "unverified",
+      "notes": "Kiểm tra hãng khai thác, hành trình, hạng vé và thời điểm áp dụng. Bài hướng dẫn của hãng, có ví dụ đồ khô. Tách kiểm dịch tại điểm đến. Chờ rà soát hiệu lực và quyền sử dụng. Đã loại thẻ định vị vna-geo khỏi bản thu mới. Giữ nguyên nội dung nghiệp vụ."
+    },
+    {
+      "source_id": "vna-international-items-guide",
+      "title": "Hành lý quốc tế, thực phẩm đông lạnh và vật phẩm hạn chế",
+      "publisher": "Vietnam Airlines",
+      "doc_category": "airline_policy",
+      "authority_tier": 4,
+      "scope": {
+        "countries": [
+          "VN",
+          "INTL"
+        ],
+        "airports": [],
+        "carriers": [
+          "VN"
+        ],
+        "baggage_scope": "both",
+        "route_types": [
+          "domestic",
+          "international",
+          "transit"
+        ]
+      },
+      "collected_date": "2026-12-23",
+      "review_interval_days": 30,
+      "version": "snapshot-2026-12-23",
+      "language": "vi",
+      "file_path": "data/raw/collection/reference/vna/vna-international-items-guide.html",
+      "official_url": "https://www.vietnamairlines.com/be/vi/plan-book/travel/travel-guide/nhung-thu-khong-duoc-mang-len-may-bay-quoc-te",
+      "sha256": "2e4d81bff846e2ba055d122c586f3f9c7e000e1d4fe3378ddf163aadb2c8eb6f",
+      "page_count": 1,
+      "usage_rights": "restricted",
+      "verification_status": "unverified",
+      "notes": "Kiểm tra hãng khai thác, hành trình, hạng vé và thời điểm áp dụng. Bài tổng hợp. Ưu tiên điều khoản chi tiết và quy định an ninh hiện hành. Chờ rà soát hiệu lực và quyền sử dụng. Đã loại thẻ định vị vna-geo khỏi bản thu mới. Giữ nguyên nội dung nghiệp vụ."
+    },
+    {
+      "source_id": "vna-power-bank-guide",
+      "title": "Hướng dẫn về sạc dự phòng",
+      "publisher": "Vietnam Airlines",
+      "doc_category": "airline_policy",
+      "authority_tier": 4,
+      "scope": {
+        "countries": [
+          "VN",
+          "INTL"
+        ],
+        "airports": [],
+        "carriers": [
+          "VN"
+        ],
+        "baggage_scope": "both",
+        "route_types": [
+          "domestic",
+          "international",
+          "transit"
+        ]
+      },
+      "collected_date": "2026-12-23",
+      "review_interval_days": 30,
+      "version": "snapshot-2026-12-23",
+      "language": "vi",
+      "file_path": "data/raw/collection/reference/vna/vna-power-bank-guide.html",
+      "official_url": "https://www.vietnamairlines.com/go/vi/plan-book/travel/travel-guide/sac-du-phong-co-duoc-mang-len-may-bay-khong",
+      "sha256": "03768fa56d77c624454d789776ef26b803282ae5114b8ff5c10ad1023e72d0f2",
+      "page_count": 1,
+      "usage_rights": "restricted",
+      "verification_status": "unverified",
+      "notes": "Kiểm tra hãng khai thác, hành trình, hạng vé và thời điểm áp dụng. Bài giải thích. Rà thay đổi theo ngày và đối chiếu với chính sách pin của hãng. Chờ rà soát hiệu lực và quyền sử dụng. Đã loại thẻ định vị vna-geo khỏi bản thu mới. Giữ nguyên nội dung nghiệp vụ."
+    },
+    {
+      "source_id": "vn-decree-163-2025",
+      "title": "Nghị định 163/2025/NĐ-CP hướng dẫn Luật Dược",
+      "publisher": "Chính phủ Việt Nam",
+      "doc_category": "national_law_security",
+      "authority_tier": 4,
+      "scope": {
+        "countries": [
+          "VN"
+        ],
+        "airports": [],
+        "carriers": [],
+        "baggage_scope": "both",
+        "route_types": [
+          "international"
+        ]
+      },
+      "collected_date": "2026-12-23",
+      "review_interval_days": 30,
+      "version": "163/2025/ND-CP",
+      "language": "vi",
+      "file_path": "data/raw/collection/reference/vn-border/vn-decree-163-2025.pdf",
+      "official_url": "https://datafiles.chinhphu.vn/cpp/files/vbpq/2025/7/163nd.signed.pdf",
+      "sha256": "1634da4a839a9509557220d01222a4175aa43a24539455aeb209af6caa3b07ef",
+      "page_count": 288,
+      "usage_rights": "restricted",
+      "verification_status": "unverified",
+      "notes": "Đối chiếu ngày áp dụng, điều kiện và phạm vi quy định tại Việt Nam. Tra điều khoản thuốc mang theo người và các sửa đổi. Bản quét cần rà từng trang. Chờ rà soát hiệu lực và quyền sử dụng."
+    },
+    {
+      "source_id": "vn-law-120-2025",
+      "title": "Luật Phòng, chống ma túy 120/2025/QH15",
+      "publisher": "Quốc hội Việt Nam",
+      "doc_category": "national_law_security",
+      "authority_tier": 4,
+      "scope": {
+        "countries": [
+          "VN"
+        ],
+        "airports": [],
+        "carriers": [],
+        "baggage_scope": "both",
+        "route_types": [
+          "international"
+        ]
+      },
+      "collected_date": "2026-12-23",
+      "review_interval_days": 30,
+      "version": "120/2025/QH15",
+      "language": "vi",
+      "file_path": "data/raw/collection/reference/vn-border/vn-law-120-2025.pdf",
+      "official_url": "https://datafiles.chinhphu.vn/cpp/files/vbpq/2026/01/luat120-2025.pdf",
+      "sha256": "91a2d1759022a496950b4c1e0e0d5655760f384c8b2f7109498080b019f238ef",
+      "page_count": 33,
+      "usage_rights": "restricted",
+      "verification_status": "unverified",
+      "notes": "Đối chiếu ngày áp dụng, điều kiện và phạm vi quy định tại Việt Nam. Tra hoạt chất thuộc diện kiểm soát và văn bản hướng dẫn. Bản quét. Chờ rà soát hiệu lực và quyền sử dụng."
+    },
+    {
+      "source_id": "vna-checked-allowance-snapshot",
+      "title": "Bảng hành lý ký gửi miễn cước theo chặng",
+      "publisher": "Vietnam Airlines",
+      "doc_category": "airline_policy",
+      "authority_tier": 4,
+      "scope": {
+        "countries": [
+          "VN",
+          "INTL"
+        ],
+        "airports": [],
+        "carriers": [
+          "VN"
+        ],
+        "baggage_scope": "checked",
+        "route_types": [
+          "domestic",
+          "international",
+          "transit"
+        ]
+      },
+      "collected_date": "2026-12-23",
+      "review_interval_days": 30,
+      "version": "snapshot-2026-12-23",
+      "language": "vi",
+      "file_path": "data/raw/collection/reference/vna/vna-checked-allowance-snapshot.html",
+      "official_url": "https://www.vietnamairlines.com/gb/vi/travel-information/baggage/baggage-allowance-checked-baggage",
+      "sha256": "d05a9cfd622ff14bd490b904e99ce6da359add56bf9d4b6f4a90478d7684c740",
+      "page_count": 1,
+      "usage_rights": "restricted",
+      "verification_status": "unverified",
+      "notes": "Kiểm tra hãng khai thác, hành trình, hạng vé và thời điểm áp dụng. So với phiên bản đã lưu. Tách hạng vé, thị trường và ngày áp dụng. Chờ rà soát hiệu lực và quyền sử dụng. So sánh với vna-checked-baggage. Đã loại thẻ định vị vna-geo khỏi bản thu mới. Giữ nguyên nội dung nghiệp vụ."
+    },
+    {
+      "source_id": "vn-plant-law-41-2013",
+      "title": "Luật Bảo vệ và kiểm dịch thực vật 41/2013/QH13",
+      "publisher": "Quốc hội Việt Nam",
+      "doc_category": "national_law_security",
+      "authority_tier": 4,
+      "scope": {
+        "countries": [
+          "VN"
+        ],
+        "airports": [],
+        "carriers": [],
+        "baggage_scope": "both",
+        "route_types": [
+          "international"
+        ]
+      },
+      "collected_date": "2026-12-23",
+      "review_interval_days": 30,
+      "version": "41/2013/QH13",
+      "language": "vi",
+      "file_path": "data/raw/collection/reference/vn-border/vn-plant-law-41-2013.pdf",
+      "official_url": "https://www.vietnamtradeportal.gov.vn/kcfinder/upload/files/41_2013_QH13%20VN.pdf",
+      "sha256": "c3ee54bc80eb5c8896a56e13f949fc733d19a4b290a879afa8dcd273d3ae4f22",
+      "page_count": 43,
+      "usage_rights": "restricted",
+      "verification_status": "unverified",
+      "notes": "Đối chiếu ngày áp dụng, điều kiện và phạm vi quy định tại Việt Nam. Rà sửa đổi, danh mục mặt hàng và xuất xứ trước khi áp dụng cho hành lý cá nhân. Chờ rà soát hiệu lực và quyền sử dụng."
+    },
+    {
+      "source_id": "vn-plant-list-14-2024",
+      "title": "Thông tư 14/2024/TT-BNNPTNT về danh mục kiểm dịch thực vật",
+      "publisher": "Bộ Nông nghiệp và Phát triển nông thôn",
+      "doc_category": "national_law_security",
+      "authority_tier": 4,
+      "scope": {
+        "countries": [
+          "VN"
+        ],
+        "airports": [],
+        "carriers": [],
+        "baggage_scope": "both",
+        "route_types": [
+          "international"
+        ]
+      },
+      "collected_date": "2026-12-23",
+      "review_interval_days": 30,
+      "version": "14/2024/TT-BNNPTNT",
+      "language": "vi",
+      "file_path": "data/raw/collection/reference/vn-border/vn-plant-list-14-2024.pdf",
+      "official_url": "https://www.ppd.gov.vn/FileUpload/Documents/241111_thong_tu_so_14_2024_ttbnnptnt.pdf",
+      "sha256": "e09f6a83c14192bb249f10c598a60f1c72c2ba2516b449f56e8ab3c4c20602f8",
+      "page_count": 4,
+      "usage_rights": "restricted",
+      "verification_status": "unverified",
+      "notes": "Đối chiếu ngày áp dụng, điều kiện và phạm vi quy định tại Việt Nam. Bản quét. Đối chiếu danh mục, diện miễn và thay đổi sau ban hành. Chờ rà soát hiệu lực và quyền sử dụng."
+    },
+    {
+      "source_id": "vn-declaration-120-2015",
+      "title": "Thông tư 120/2015/TT-BTC về tờ khai hải quan xuất nhập cảnh",
+      "publisher": "Bộ Tài chính Việt Nam",
+      "doc_category": "national_law_security",
+      "authority_tier": 4,
+      "scope": {
+        "countries": [
+          "VN"
+        ],
+        "airports": [],
+        "carriers": [],
+        "baggage_scope": "both",
+        "route_types": [
+          "international"
+        ]
+      },
+      "collected_date": "2026-12-23",
+      "review_interval_days": 30,
+      "version": "120/2015/TT-BTC",
+      "language": "vi",
+      "file_path": "data/raw/collection/reference/vn-border/vn-declaration-120-2015.pdf",
+      "official_url": "https://www.vietnamtradeportal.gov.vn/kcfinder/upload/files/120_2015_TT-BTC.pdf",
+      "sha256": "53a044a2ffcf5abbbb51b632000bd20c0cb399c92cfb9040bbdadb484ad506f2",
+      "page_count": 9,
+      "usage_rights": "restricted",
+      "verification_status": "unverified",
+      "notes": "Đối chiếu ngày áp dụng, điều kiện và phạm vi quy định tại Việt Nam. Bản gốc 2015. Cần tra các sửa đổi và biểu mẫu hiện hành. Chờ rà soát hiệu lực và quyền sử dụng."
+    },
+    {
+      "source_id": "icao-add",
+      "title": "Doc 9284, bản 2025–2026, phụ lục bổ sung số 1 ngày 27/03/2026",
+      "publisher": "ICAO",
+      "doc_category": "international_regulation",
+      "authority_tier": 4,
+      "scope": {
+        "countries": [
+          "INTL"
+        ],
+        "airports": [],
+        "carriers": [],
+        "baggage_scope": "both",
+        "route_types": [
+          "domestic",
+          "international",
+          "transit"
+        ]
+      },
+      "collected_date": "2026-12-23",
+      "review_interval_days": 30,
+      "version": "2025-2026-addendum-1",
+      "language": "en",
+      "file_path": "data/raw/collection/reference/international/icao-add.pdf",
+      "official_url": "https://www.icao.int/sites/default/files/publications/DocSeries/9284_2025_2026_add_01_en.pdf",
+      "sha256": "73b69092c67ada5207d55d4d2ff57e5613255933eb7b937eb83697ca4aea14b0",
+      "page_count": 6,
+      "usage_rights": "restricted",
+      "verification_status": "unverified",
+      "notes": "Dùng để đối chiếu, cần căn cứ trực tiếp tại nơi áp dụng. Đọc cùng bản nền và các cập nhật sau đó. Kiểm tra phiên bản khi đổi năm. Chờ rà soát hiệu lực và quyền sử dụng."
+    },
+    {
+      "source_id": "icao-steb",
+      "title": "Chất lỏng và túi niêm phong an ninh STEB",
+      "publisher": "ICAO",
+      "doc_category": "international_regulation",
+      "authority_tier": 4,
+      "scope": {
+        "countries": [
+          "INTL"
+        ],
+        "airports": [],
+        "carriers": [],
+        "baggage_scope": "both",
+        "route_types": [
+          "domestic",
+          "international",
+          "transit"
+        ]
+      },
+      "collected_date": "2026-12-23",
+      "review_interval_days": 30,
+      "version": "snapshot-2026-12-23",
+      "language": "en",
+      "file_path": "data/raw/collection/reference/international/icao-steb.html",
+      "official_url": "https://www.icao.int/aviation-security-policy-section/LAGS_STEBS",
+      "sha256": "75e14ea7f9226e88542e76d3e75ec6c22faf05ca06498397be8f00ef7576b035",
+      "page_count": 1,
+      "usage_rights": "restricted",
+      "verification_status": "unverified",
+      "notes": "Dùng để đối chiếu, cần căn cứ trực tiếp tại nơi áp dụng. Nguyên tắc quốc tế. Phải tra điểm soi chiếu lại và nơi mua. Chờ rà soát hiệu lực và quyền sử dụng."
+    },
+    {
+      "source_id": "iata-power",
+      "title": "Thay đổi về sạc dự phòng, hướng dẫn nhà khai thác ngày 31/03/2026",
+      "publisher": "IATA",
+      "doc_category": "international_regulation",
+      "authority_tier": 4,
+      "scope": {
+        "countries": [
+          "INTL"
+        ],
+        "airports": [],
+        "carriers": [],
+        "baggage_scope": "both",
+        "route_types": [
+          "domestic",
+          "international",
+          "transit"
+        ]
+      },
+      "collected_date": "2026-12-23",
+      "review_interval_days": 30,
+      "version": "2026-03-31",
+      "language": "en",
+      "file_path": "data/raw/collection/reference/international/iata-power.pdf",
+      "official_url": "https://www.iata.org/contentassets/90f8038b0eea42069554b2f4530f49ea/guidance-to-operators---power-banks.pdf",
+      "sha256": "363b03fcb033cbec1637dfc16d24322c088dea901556efc5f913a7967b43c265",
+      "page_count": 14,
+      "usage_rights": "restricted",
+      "verification_status": "unverified",
+      "notes": "Dùng để đối chiếu, cần căn cứ trực tiếp tại nơi áp dụng. Đối chiếu chính sách hãng, tách mang theo, vị trí cất và sử dụng. Chờ rà soát hiệu lực và quyền sử dụng."
+    },
+    {
+      "source_id": "iata-lithium",
+      "title": "Pin lithium của hành khách, bản 31/03/2026",
+      "publisher": "IATA",
+      "doc_category": "international_regulation",
+      "authority_tier": 4,
+      "scope": {
+        "countries": [
+          "INTL"
+        ],
+        "airports": [],
+        "carriers": [],
+        "baggage_scope": "both",
+        "route_types": [
+          "domestic",
+          "international",
+          "transit"
+        ]
+      },
+      "collected_date": "2026-12-23",
+      "review_interval_days": 30,
+      "version": "2026-03-31",
+      "language": "en",
+      "file_path": "data/raw/collection/reference/international/iata-lithium.pdf",
+      "official_url": "https://www.iata.org/contentassets/6fea26dd84d24b26a7a1fd5788561d6e/passengers_travelling_with_lithium_batteries.pdf",
+      "sha256": "4cc69cd13e1c186d2a078a565695668b583e06b74291fdb1e5f15688d33b407d",
+      "page_count": 9,
+      "usage_rights": "restricted",
+      "verification_status": "unverified",
+      "notes": "Dùng để đối chiếu, cần căn cứ trực tiếp tại nơi áp dụng. Pin rời, sạc dự phòng, thiết bị, thẻ theo dõi và vali thông minh. Chờ rà soát hiệu lực và quyền sử dụng."
+    },
+    {
+      "source_id": "iata-interline",
+      "title": "Tiêu chuẩn hành lý liên hãng, bản 2020",
+      "publisher": "IATA",
+      "doc_category": "international_regulation",
+      "authority_tier": 4,
+      "scope": {
+        "countries": [
+          "INTL"
+        ],
+        "airports": [],
+        "carriers": [],
+        "baggage_scope": "both",
+        "route_types": [
+          "domestic",
+          "international",
+          "transit"
+        ]
+      },
+      "collected_date": "2026-12-23",
+      "review_interval_days": 30,
+      "version": "2020",
+      "language": "en",
+      "file_path": "data/raw/collection/reference/international/iata-interline.pdf",
+      "official_url": "https://www.iata.org/contentassets/e7a533819be440edbb1e49da96e0f2a8/guidance-document-on-baggage-standards-for-interline.pdf",
+      "sha256": "397f890852c1cf46bc8071cc3a4a65b0800eaebdafe9eec3aa7f8b37bbb0c31b",
+      "page_count": 24,
+      "usage_rights": "restricted",
+      "verification_status": "unverified",
+      "notes": "Dùng để đối chiếu, cần căn cứ trực tiếp tại nơi áp dụng. Hướng dẫn xác định chính sách hành lý. Xác minh thỏa thuận thực tế và nơi nhận lại kiện. Chờ rà soát hiệu lực và quyền sử dụng."
+    },
+    {
+      "source_id": "iata-assist",
+      "title": "Mã yêu cầu dịch vụ đặc biệt SSR và hỗ trợ hành khách",
+      "publisher": "IATA",
+      "doc_category": "international_regulation",
+      "authority_tier": 4,
+      "scope": {
+        "countries": [
+          "INTL"
+        ],
+        "airports": [],
+        "carriers": [],
+        "baggage_scope": "both",
+        "route_types": [
+          "domestic",
+          "international",
+          "transit"
+        ]
+      },
+      "collected_date": "2026-12-23",
+      "review_interval_days": 30,
+      "version": "snapshot-2026-12-23",
+      "language": "en",
+      "file_path": "data/raw/collection/reference/international/iata-assist.pdf",
+      "official_url": "https://www.iata.org/contentassets/7b3762815ac44a10b83ccf5560c1b308/best-practices-on-the-application-of-ssr-codes-and-assistance-service.pdf",
+      "sha256": "1895065ec61e69cce1764d7476f9c72d17647f890d790ab582a18e4b6e19228a",
+      "page_count": 11,
+      "usage_rights": "restricted",
+      "verification_status": "unverified",
+      "notes": "Dùng để đối chiếu, cần căn cứ trực tiếp tại nơi áp dụng. Tra dịch vụ hỗ trợ. Không suy quyền sử dụng thiết bị y tế trên khoang. Chờ rà soát hiệu lực và quyền sử dụng."
+    },
+    {
+      "source_id": "iata-travel",
+      "title": "Câu hỏi hành khách về hành lý và chất lỏng",
+      "publisher": "IATA",
+      "doc_category": "international_regulation",
+      "authority_tier": 4,
+      "scope": {
+        "countries": [
+          "INTL"
+        ],
+        "airports": [],
+        "carriers": [],
+        "baggage_scope": "both",
+        "route_types": [
+          "domestic",
+          "international",
+          "transit"
+        ]
+      },
+      "collected_date": "2026-12-23",
+      "review_interval_days": 30,
+      "version": "snapshot-2026-12-23",
+      "language": "en",
+      "file_path": "data/raw/collection/reference/international/iata-travel.html",
+      "official_url": "https://www.iata.org/en/youandiata/travelers/baggage/",
+      "sha256": "04f2c43294da30b6ab018234b61067a9cd70cd09a3e11a79dffb4969960c3a63",
+      "page_count": 1,
+      "usage_rights": "restricted",
+      "verification_status": "unverified",
+      "notes": "Dùng để đối chiếu, cần căn cứ trực tiếp tại nơi áp dụng. Hướng dẫn chung, phải tra quy định sân bay và hãng. Chờ rà soát hiệu lực và quyền sử dụng."
+    },
+    {
+      "source_id": "iata-dgr",
+      "title": "Hàng nguy hiểm dành cho hành khách",
+      "publisher": "IATA",
+      "doc_category": "international_regulation",
+      "authority_tier": 4,
+      "scope": {
+        "countries": [
+          "INTL"
+        ],
+        "airports": [],
+        "carriers": [],
+        "baggage_scope": "both",
+        "route_types": [
+          "domestic",
+          "international",
+          "transit"
+        ]
+      },
+      "collected_date": "2026-12-23",
+      "review_interval_days": 30,
+      "version": "snapshot-2026-12-23",
+      "language": "en",
+      "file_path": "data/raw/collection/reference/international/iata-dgr.html",
+      "official_url": "https://www.iata.org/en/programs/cargo/dangerous-goods/dgr-guidance-passengers/",
+      "sha256": "1656eb72f76c5caafe2d231be5c0f5b2c54537a79099cb0b344c1d735699df4b",
+      "page_count": 1,
+      "usage_rights": "restricted",
+      "verification_status": "unverified",
+      "notes": "Dùng để đối chiếu, cần căn cứ trực tiếp tại nơi áp dụng. Kiểm tra ngoại lệ, chấp thuận của hãng và đúng phiên bản bảng 2.3.A. Chờ rà soát hiệu lực và quyền sử dụng."
+    },
+    {
+      "source_id": "incb-guide",
+      "title": "Hành khách đi nước ngoài với thuốc chứa chất kiểm soát",
+      "publisher": "INCB",
+      "doc_category": "international_regulation",
+      "authority_tier": 4,
+      "scope": {
+        "countries": [
+          "INTL"
+        ],
+        "airports": [],
+        "carriers": [],
+        "baggage_scope": "both",
+        "route_types": [
+          "domestic",
+          "international",
+          "transit"
+        ]
+      },
+      "collected_date": "2026-12-23",
+      "review_interval_days": 30,
+      "version": "snapshot-2026-12-23",
+      "language": "en",
+      "file_path": "data/raw/collection/reference/international/incb-guide.html",
+      "official_url": "https://www.incb.org/incb/en/travellers/general-information.html",
+      "sha256": "59dfc782750d56143178ce7740155d00e479ec658907878265d9ef182432542c",
+      "page_count": 1,
+      "usage_rights": "restricted",
+      "verification_status": "unverified",
+      "notes": "Dùng để đối chiếu, cần căn cứ trực tiếp tại nơi áp dụng. Chỉ dẫn cách đối chiếu quy định quốc gia theo hoạt chất. Chờ rà soát hiệu lực và quyền sử dụng."
+    },
+    {
+      "source_id": "incb-meds",
+      "title": "Hướng dẫn xây dựng quy định thuốc kiểm soát cho khách quốc tế",
+      "publisher": "Liên Hợp Quốc và INCB",
+      "doc_category": "international_regulation",
+      "authority_tier": 4,
+      "scope": {
+        "countries": [
+          "INTL"
+        ],
+        "airports": [],
+        "carriers": [],
+        "baggage_scope": "both",
+        "route_types": [
+          "domestic",
+          "international",
+          "transit"
+        ]
+      },
+      "collected_date": "2026-12-23",
+      "review_interval_days": 30,
+      "version": "2012",
+      "language": "en",
+      "file_path": "data/raw/collection/reference/international/incb-meds.pdf",
+      "official_url": "https://www.incb.org/incb/uploads/documents/Psychotropics/guidelines/travel-regulations/Intl_guidelines_travell_study/12-57111_ENG_Ebook.pdf",
+      "sha256": "bd00458ecf542fcd54bcce3ee2c9615cf6339aae8550a3fc6d4e6f0a5702be9c",
+      "page_count": 28,
+      "usage_rights": "restricted",
+      "verification_status": "unverified",
+      "notes": "Dùng để đối chiếu, cần căn cứ trực tiếp tại nơi áp dụng. Tài liệu khung năm 2012, không dùng để cấp phép nhập thuốc. Chờ rà soát hiệu lực và quyền sử dụng."
+    },
+    {
+      "source_id": "kr-mofa-food-guide",
+      "title": "Hàn Quốc, động vật, thực phẩm và thực vật",
+      "publisher": "Bộ Ngoại giao Hàn Quốc",
+      "doc_category": "airport_customs",
+      "authority_tier": 4,
+      "scope": {
+        "countries": [
+          "KR"
+        ],
+        "airports": [],
+        "carriers": [],
+        "baggage_scope": "both",
+        "route_types": [
+          "international"
+        ]
+      },
+      "collected_date": "2026-12-23",
+      "review_interval_days": 30,
+      "version": "snapshot-2026-12-23",
+      "language": "en",
+      "file_path": "data/raw/collection/reference/kr/kr-mofa-food-guide.html",
+      "official_url": "https://overseas.mofa.go.kr/no-en/brd/m_25180/view.do?seq=3",
+      "sha256": "a089c34d6f1200c67956478b8d79a61625c98d1d99cdb22748674ec0b3b83a2c",
+      "page_count": 1,
+      "usage_rights": "restricted",
+      "verification_status": "unverified",
+      "notes": "Đối chiếu đúng điểm đến, điểm kiểm tra và đối tượng áp dụng. Hướng dẫn năm 2022 của đại sứ quán tại Na Uy. Chỉ tham khảo nguyên tắc chung, kiểm tra lại theo xuất xứ. Chờ rà soát hiệu lực và quyền sử dụng."
+    },
+    {
+      "source_id": "ae-ad",
+      "title": "Abu Dhabi, thủ tục hải quan hành khách 01/2020",
+      "publisher": "Abu Dhabi Customs",
+      "doc_category": "airport_customs",
+      "authority_tier": 4,
+      "scope": {
+        "countries": [
+          "AE"
+        ],
+        "airports": [
+          "AUH"
+        ],
+        "carriers": [],
+        "baggage_scope": "both",
+        "route_types": [
+          "international"
+        ]
+      },
+      "collected_date": "2026-12-23",
+      "review_interval_days": 30,
+      "version": "01/2020",
+      "language": "en",
+      "file_path": "data/raw/collection/reference/ae/ae-ad.pdf",
+      "official_url": "https://www.adcustoms.gov.ae/-/media/Project/ADCustom/ADCustom/Publications/Customs-Policies/Passengers-guide-and-regulation.pdf",
+      "sha256": "51fa778f1a2ed25e941f5f74baabc2f462e6ac125a168c09ef5d056a4dacf60f",
+      "page_count": 5,
+      "usage_rights": "restricted",
+      "verification_status": "unverified",
+      "notes": "Đối chiếu đúng điểm đến, điểm kiểm tra và đối tượng áp dụng. Đối chiếu thay đổi mới tại AUH. Chờ rà soát hiệu lực và quyền sử dụng."
+    },
+    {
+      "source_id": "qa-avsec",
+      "title": "An ninh hàng không Qatar năm 2019",
+      "publisher": "Qatar Civil Aviation Authority",
+      "doc_category": "airport_customs",
+      "authority_tier": 4,
+      "scope": {
+        "countries": [
+          "QA"
+        ],
+        "airports": [],
+        "carriers": [],
+        "baggage_scope": "both",
+        "route_types": [
+          "international",
+          "transit"
+        ]
+      },
+      "collected_date": "2026-12-23",
+      "review_interval_days": 30,
+      "version": "2019",
+      "language": "en",
+      "file_path": "data/raw/collection/reference/qa/qa-avsec.pdf",
+      "official_url": "https://caa.gov.qa/sites/default/files/2021-10/Civil%2520Aviation%2520Security%2520Regulations%2520-%25202019_0.pdf",
+      "sha256": "f87c0e60eab235638428bcc8b4429ae529196b81e77f22e5c28e0599a3bd831d",
+      "page_count": 41,
+      "usage_rights": "restricted",
+      "verification_status": "unverified",
+      "notes": "Đối chiếu đúng điểm đến, điểm kiểm tra và đối tượng áp dụng. Đối chiếu mục 27. Chưa có điều khoản trực tiếp về túi miễn thuế từ nơi khác tại DOH. Chờ rà soát hiệu lực và quyền sử dụng."
+    },
+    {
+      "source_id": "np-doc",
+      "title": "Nepal, thông báo về đồ mang theo người",
+      "publisher": "Hải quan Nepal",
+      "doc_category": "airport_customs",
+      "authority_tier": 4,
+      "scope": {
+        "countries": [
+          "NP"
+        ],
+        "airports": [],
+        "carriers": [],
+        "baggage_scope": "both",
+        "route_types": [
+          "international"
+        ]
+      },
+      "collected_date": "2026-12-23",
+      "review_interval_days": 30,
+      "version": "snapshot-2026-12-23",
+      "language": "ne",
+      "file_path": "data/raw/collection/reference/np/np-doc.pdf",
+      "official_url": "https://giwmscdnone.gov.np/media/pdf_upload/%E0%A4%AF%E0%A4%BE%E0%A4%A4%E0%A5%8D%E0%A4%B0%E0%A5%81%E0%A4%B2%E0%A5%87%20%E0%A4%86%E0%A4%AB%E0%A5%8D%E0%A4%A8%E0%A5%8B%20%E0%A4%B8%E0%A4%BE%E0%A4%A5%E0%A4%AE%E0%A4%BE%20%E0%A4%B2%E0%A5%8D%E0%A4%AF%E0%A4%BE%E0%A4%89%E0%A4%A8%E0%A5%87%20%E0%A4%B0%20%E0%A4%B2%E0%A5%88%E0%A4%9C%E0%A4%BE%E0%A4%A8%E0%A5%87%20%E0%A4%B5%E0%A4%B8%E0%A5%8D%E0%A4%A4%E0%A5%81%20%E0%A4%B8%E0%A4%AE%E0%A5%8D%E0%A4%AC%E0%A4%A8%E0%A5%8D%E0%A4%A7%E0%A5%80%20%E0%A4%B8%E0%A5%82%E0%A4%9A%E0%A4%A8%E0%A4%BE_khq4g7a.pdf",
+      "sha256": "1f87b58416f2fb3cde3c8a104fd3eb4684aaaf14491a3e1b64ff47d8869c566a",
+      "page_count": 12,
+      "usage_rights": "restricted",
+      "verification_status": "unverified",
+      "notes": "Đối chiếu đúng điểm đến, điểm kiểm tra và đối tượng áp dụng. Bản quét tiếng Nepal. Cần đối chiếu bản gốc và nhóm hành khách. Chờ rà soát hiệu lực và quyền sử dụng."
+    },
+    {
+      "source_id": "eaeu-law",
+      "title": "Bộ luật Hải quan EAEU, bản dịch tiếng Anh",
+      "publisher": "Ủy ban Kinh tế Á Âu",
+      "doc_category": "airport_customs",
+      "authority_tier": 4,
+      "scope": {
+        "countries": [
+          "RU",
+          "KZ",
+          "BY"
+        ],
+        "airports": [],
+        "carriers": [],
+        "baggage_scope": "both",
+        "route_types": [
+          "international"
+        ]
+      },
+      "collected_date": "2026-12-23",
+      "review_interval_days": 30,
+      "version": "snapshot-2026-12-23",
+      "language": "en",
+      "file_path": "data/raw/collection/reference/eaeu/eaeu-law.pdf",
+      "official_url": "https://eec.eaeunion.org/upload/medialibrary/9dd/Customs-Code-of-the-EAEU.pdf",
+      "sha256": "3e483032aead3edfe7143534db2e19370cc79af27d2c98731f7748ba0d9ea871",
+      "page_count": 1041,
+      "usage_rights": "restricted",
+      "verification_status": "unverified",
+      "notes": "Đối chiếu đúng điểm đến, điểm kiểm tra và đối tượng áp dụng. Bản dịch không chính thức. Đối chiếu bản gốc trước khi dùng. Chờ rà soát hiệu lực và quyền sử dụng."
+    },
+    {
+      "source_id": "wco-travellers",
+      "title": "Công ước Kyoto sửa đổi, Phụ lục riêng J, chương 1",
+      "publisher": "Tổ chức Hải quan Thế giới (WCO)",
+      "doc_category": "international_regulation",
+      "authority_tier": 4,
+      "scope": {
+        "countries": [
+          "INTL"
+        ],
+        "airports": [],
+        "carriers": [],
+        "baggage_scope": "both",
+        "route_types": [
+          "domestic",
+          "international",
+          "transit"
+        ]
+      },
+      "collected_date": "2026-12-23",
+      "review_interval_days": 30,
+      "version": "snapshot-2026-12-23",
+      "language": "en",
+      "file_path": "data/raw/collection/reference/international/wco-travellers.html",
+      "official_url": "https://www.wcoomd.org/en/topics/facilitation/instrument-and-tools/conventions/pf_revised_kyoto_conv/~/link.aspx?_id=EC3DBF4147D14CDE8FDD412AFA604551",
+      "sha256": "5088c5e81ae67a7ff3ea095bba236f86d5d820d555b8575ea536ba885b022744",
+      "page_count": 1,
+      "usage_rights": "restricted",
+      "verification_status": "unverified",
+      "notes": "Dùng để đối chiếu, cần căn cứ trực tiếp tại nơi áp dụng. Hành khách, vật dụng cá nhân và khai báo hai luồng. Xác minh việc áp dụng phụ lục và quy định nội địa. Chờ rà soát hiệu lực và quyền sử dụng."
+    },
+    {
+      "source_id": "ippc-plants",
+      "title": "Hướng dẫn kiểm tra nhập khẩu, mục 7.1 về hành lý",
+      "publisher": "Ban Thư ký IPPC và FAO",
+      "doc_category": "international_regulation",
+      "authority_tier": 4,
+      "scope": {
+        "countries": [
+          "INTL"
+        ],
+        "airports": [],
+        "carriers": [],
+        "baggage_scope": "both",
+        "route_types": [
+          "domestic",
+          "international",
+          "transit"
+        ]
+      },
+      "collected_date": "2026-12-23",
+      "review_interval_days": 30,
+      "version": "1.1-2015",
+      "language": "en",
+      "file_path": "data/raw/collection/reference/international/ippc-plants.pdf",
+      "official_url": "https://www.ippc.int/static/media/files/publication/en/2018/06/Import_Verification_Guide_Pr2Final_WEB.pdf",
+      "sha256": "39d54d1b532713c5d2c988b388de552f026c450505502b3309ea3e550eb3e357",
+      "page_count": 34,
+      "usage_rights": "restricted",
+      "verification_status": "unverified",
+      "notes": "Dùng để đối chiếu, cần căn cứ trực tiếp tại nơi áp dụng. Ấn bản 1.1 tháng 12/2015. Nguyên tắc kiểm dịch thực vật, tra từng mặt hàng tại cơ quan nước đến. Chờ rà soát hiệu lực và quyền sử dụng."
+    },
+    {
+      "source_id": "iata-tracking",
+      "title": "Nghị quyết 753, theo dõi hành lý ký gửi",
+      "publisher": "IATA",
+      "doc_category": "international_regulation",
+      "authority_tier": 4,
+      "scope": {
+        "countries": [
+          "INTL"
+        ],
+        "airports": [],
+        "carriers": [],
+        "baggage_scope": "checked",
+        "route_types": [
+          "domestic",
+          "international",
+          "transit"
+        ]
+      },
+      "collected_date": "2026-12-23",
+      "review_interval_days": 30,
+      "version": "snapshot-2026-12-23",
+      "language": "en",
+      "file_path": "data/raw/collection/reference/international/iata-tracking.html",
+      "official_url": "https://www.iata.org/en/programs/ops-infra/baggage/baggage-tracking",
+      "sha256": "eff55d78a33fe62277f5d98a372bb38793af9f54e28696da9133a447e2a66e36",
+      "page_count": 1,
+      "usage_rights": "restricted",
+      "verification_status": "unverified",
+      "notes": "Dùng để đối chiếu, cần căn cứ trực tiếp tại nơi áp dụng. Các điểm tiếp nhận, chất xếp, chuyển tiếp và giao trả. Không suy ra dịch vụ gửi thông chặng. Chờ rà soát hiệu lực và quyền sử dụng."
+    },
+    {
+      "source_id": "ae-dubai-customs-2014",
+      "title": "Dubai, cẩm nang hành khách 2014",
+      "publisher": "Dubai Customs",
+      "doc_category": "airport_customs",
+      "authority_tier": 4,
+      "scope": {
+        "countries": [
+          "AE"
+        ],
+        "airports": [
+          "DXB"
+        ],
+        "carriers": [],
+        "baggage_scope": "both",
+        "route_types": [
+          "international"
+        ]
+      },
+      "collected_date": "2026-12-23",
+      "review_interval_days": 30,
+      "version": "2014",
+      "language": "en",
+      "file_path": "data/raw/collection/reference/ae/ae-dubai-customs-2014.pdf",
+      "official_url": "https://assets.u.ae/api/public/content/8e7311ef1103402da2a5179cddcdf815?v=768e37bd",
+      "sha256": "44c56011823acf5ed90c547d6fd3bb7fd0fd009b16ee42d3a1e1e1ba00541f17",
+      "page_count": 7,
+      "usage_rights": "restricted",
+      "verification_status": "unverified",
+      "notes": "Dùng để đối chiếu, cần căn cứ trực tiếp tại nơi áp dụng. Bản lịch sử tại DXB. Cần đối chiếu ấn bản mới trước khi dùng. Chờ rà soát hiệu lực và quyền sử dụng. Chỉ lưu lịch sử, loại khỏi nguồn áp dụng."
+    },
+    {
+      "source_id": "ae-incb-2024",
+      "title": "Các Tiểu vương quốc Ả Rập Thống nhất, thuốc chứa chất kiểm soát (2024)",
+      "publisher": "INCB · Các Tiểu vương quốc Ả Rập Thống nhất",
+      "doc_category": "airport_customs",
+      "authority_tier": 4,
+      "scope": {
+        "countries": [
+          "AE"
+        ],
+        "airports": [],
+        "carriers": [],
+        "baggage_scope": "both",
+        "route_types": [
+          "international"
+        ]
+      },
+      "collected_date": "2026-12-23",
+      "review_interval_days": 30,
+      "version": "2024",
+      "language": "en",
+      "file_path": "data/raw/collection/reference/incb/ae-incb-2024.pdf",
+      "official_url": "https://www.incb.org/documents/Travellers/files/UAE_ENG_2024.pdf",
+      "sha256": "95a0f81d97af56f1b3ae59e307fad68303d51871fad6958e9bd53dfc4cb9846c",
+      "page_count": 1,
+      "usage_rights": "restricted",
+      "verification_status": "unverified",
+      "notes": "Dùng để đối chiếu, cần căn cứ trực tiếp tại nơi áp dụng. Thông tin quốc gia công bố qua INCB. Kiểm tra hoạt chất, giấy tờ, lượng, ngày và tình trạng hiệu lực tại nơi đến. Không dùng để suy ra quyền mang kim tiêm, túi gel hoặc thuốc thông thường. Chờ rà soát hiệu lực và quyền sử dụng."
+    },
+    {
+      "source_id": "au-incb-2025",
+      "title": "Úc, thuốc chứa chất kiểm soát (2025)",
+      "publisher": "INCB · Úc",
+      "doc_category": "airport_customs",
+      "authority_tier": 4,
+      "scope": {
+        "countries": [
+          "AU"
+        ],
+        "airports": [],
+        "carriers": [],
+        "baggage_scope": "both",
+        "route_types": [
+          "international"
+        ]
+      },
+      "collected_date": "2026-12-23",
+      "review_interval_days": 30,
+      "version": "2025",
+      "language": "en",
+      "file_path": "data/raw/collection/reference/incb/au-incb-2025.pdf",
+      "official_url": "https://www.incb.org/incb/uploads/documents/Travellers/files/AUL_ENG_2025.pdf",
+      "sha256": "df73342c313c06aab85717aae7929c46acbd4f5a5754a5d10a5f17dced6a8a4f",
+      "page_count": 1,
+      "usage_rights": "restricted",
+      "verification_status": "unverified",
+      "notes": "Dùng để đối chiếu, cần căn cứ trực tiếp tại nơi áp dụng. Thông tin quốc gia công bố qua INCB. Kiểm tra hoạt chất, giấy tờ, lượng, ngày và tình trạng hiệu lực tại nơi đến. Không dùng để suy ra quyền mang kim tiêm, túi gel hoặc thuốc thông thường. Chờ rà soát hiệu lực và quyền sử dụng."
+    },
+    {
+      "source_id": "bn-incb-2016",
+      "title": "Brunei, thuốc chứa chất kiểm soát (2016)",
+      "publisher": "INCB · Brunei",
+      "doc_category": "airport_customs",
+      "authority_tier": 4,
+      "scope": {
+        "countries": [
+          "BN"
+        ],
+        "airports": [],
+        "carriers": [],
+        "baggage_scope": "both",
+        "route_types": [
+          "international"
+        ]
+      },
+      "collected_date": "2026-12-23",
+      "review_interval_days": 30,
+      "version": "2016",
+      "language": "en",
+      "file_path": "data/raw/collection/reference/incb/bn-incb-2016.pdf",
+      "official_url": "https://www.incb.org/documents/Travellers/files/BRU_ENG_2016.pdf",
+      "sha256": "51d0b7b796dc5be344166383d75676ee742f8d9e9a08766072b9162ae1e120fa",
+      "page_count": 1,
+      "usage_rights": "restricted",
+      "verification_status": "unverified",
+      "notes": "Dùng để đối chiếu, cần căn cứ trực tiếp tại nơi áp dụng. Thông tin quốc gia công bố qua INCB. Kiểm tra hoạt chất, giấy tờ, lượng, ngày và tình trạng hiệu lực tại nơi đến. Không dùng để suy ra quyền mang kim tiêm, túi gel hoặc thuốc thông thường. Chờ rà soát hiệu lực và quyền sử dụng."
+    },
+    {
+      "source_id": "by-incb-2025",
+      "title": "Belarus, thuốc chứa chất kiểm soát (2025)",
+      "publisher": "INCB · Belarus",
+      "doc_category": "airport_customs",
+      "authority_tier": 4,
+      "scope": {
+        "countries": [
+          "BY"
+        ],
+        "airports": [],
+        "carriers": [],
+        "baggage_scope": "both",
+        "route_types": [
+          "international"
+        ]
+      },
+      "collected_date": "2026-12-23",
+      "review_interval_days": 30,
+      "version": "2025",
+      "language": "en",
+      "file_path": "data/raw/collection/reference/incb/by-incb-2025.pdf",
+      "official_url": "https://www.incb.org/documents/Travellers/files/BYE_ENG_2025.pdf",
+      "sha256": "e63b52ca5982b8f741a11ce8d969b61621dc3a8b32f571d81633c58beaab391e",
+      "page_count": 1,
+      "usage_rights": "restricted",
+      "verification_status": "unverified",
+      "notes": "Dùng để đối chiếu, cần căn cứ trực tiếp tại nơi áp dụng. Thông tin quốc gia công bố qua INCB. Kiểm tra hoạt chất, giấy tờ, lượng, ngày và tình trạng hiệu lực tại nơi đến. Không dùng để suy ra quyền mang kim tiêm, túi gel hoặc thuốc thông thường. Chờ rà soát hiệu lực và quyền sử dụng."
+    },
+    {
+      "source_id": "cn-incb-2024",
+      "title": "Trung Quốc đại lục, thuốc chứa chất kiểm soát (2024)",
+      "publisher": "INCB · Trung Quốc đại lục",
+      "doc_category": "airport_customs",
+      "authority_tier": 4,
+      "scope": {
+        "countries": [
+          "CN"
+        ],
+        "airports": [],
+        "carriers": [],
+        "baggage_scope": "both",
+        "route_types": [
+          "international"
+        ]
+      },
+      "collected_date": "2026-12-23",
+      "review_interval_days": 30,
+      "version": "2024",
+      "language": "en",
+      "file_path": "data/raw/collection/reference/incb/cn-incb-2024.pdf",
+      "official_url": "https://www.incb.org/documents/Travellers/files/CPR_ENG_2024.pdf",
+      "sha256": "cf040cfc5999b08df3129dce8a4a2bb09831634d8002ade9b289724e48df6215",
+      "page_count": 1,
+      "usage_rights": "restricted",
+      "verification_status": "unverified",
+      "notes": "Dùng để đối chiếu, cần căn cứ trực tiếp tại nơi áp dụng. Thông tin quốc gia công bố qua INCB. Kiểm tra hoạt chất, giấy tờ, lượng, ngày và tình trạng hiệu lực tại nơi đến. Không dùng để suy ra quyền mang kim tiêm, túi gel hoặc thuốc thông thường. Chờ rà soát hiệu lực và quyền sử dụng."
+    },
+    {
+      "source_id": "cz-incb-2013",
+      "title": "Séc, thuốc chứa chất kiểm soát (2013)",
+      "publisher": "INCB · Séc",
+      "doc_category": "airport_customs",
+      "authority_tier": 4,
+      "scope": {
+        "countries": [
+          "CZ"
+        ],
+        "airports": [],
+        "carriers": [],
+        "baggage_scope": "both",
+        "route_types": [
+          "international"
+        ]
+      },
+      "collected_date": "2026-12-23",
+      "review_interval_days": 30,
+      "version": "2013",
+      "language": "en",
+      "file_path": "data/raw/collection/reference/incb/cz-incb-2013.pdf",
+      "official_url": "https://www.incb.org/documents/Travellers/files/CZE_ENG_2013.pdf",
+      "sha256": "67fc03d61a4b05cba4b0548bfde398b413ba56430e6d88e89fec66a65ebbe790",
+      "page_count": 1,
+      "usage_rights": "restricted",
+      "verification_status": "unverified",
+      "notes": "Dùng để đối chiếu, cần căn cứ trực tiếp tại nơi áp dụng. Thông tin quốc gia công bố qua INCB. Kiểm tra hoạt chất, giấy tờ, lượng, ngày và tình trạng hiệu lực tại nơi đến. Không dùng để suy ra quyền mang kim tiêm, túi gel hoặc thuốc thông thường. Chờ rà soát hiệu lực và quyền sử dụng."
+    },
+    {
+      "source_id": "de-incb-2024",
+      "title": "Đức, thuốc chứa chất kiểm soát (2024)",
+      "publisher": "INCB · Đức",
+      "doc_category": "airport_customs",
+      "authority_tier": 4,
+      "scope": {
+        "countries": [
+          "DE"
+        ],
+        "airports": [],
+        "carriers": [],
+        "baggage_scope": "both",
+        "route_types": [
+          "international"
+        ]
+      },
+      "collected_date": "2026-12-23",
+      "review_interval_days": 30,
+      "version": "2024",
+      "language": "en",
+      "file_path": "data/raw/collection/reference/incb/de-incb-2024.pdf",
+      "official_url": "https://www.incb.org/documents/Travellers/files/GER_ENG_2024.pdf",
+      "sha256": "9727510f05d145b823b92e6833476a5dfe473c90bf634269474d873601e1216f",
+      "page_count": 1,
+      "usage_rights": "restricted",
+      "verification_status": "unverified",
+      "notes": "Dùng để đối chiếu, cần căn cứ trực tiếp tại nơi áp dụng. Thông tin quốc gia công bố qua INCB. Kiểm tra hoạt chất, giấy tờ, lượng, ngày và tình trạng hiệu lực tại nơi đến. Không dùng để suy ra quyền mang kim tiêm, túi gel hoặc thuốc thông thường. Chờ rà soát hiệu lực và quyền sử dụng."
+    },
+    {
+      "source_id": "dk-incb-2024",
+      "title": "Đan Mạch, thuốc chứa chất kiểm soát (2024)",
+      "publisher": "INCB · Đan Mạch",
+      "doc_category": "airport_customs",
+      "authority_tier": 4,
+      "scope": {
+        "countries": [
+          "DK"
+        ],
+        "airports": [],
+        "carriers": [],
+        "baggage_scope": "both",
+        "route_types": [
+          "international"
+        ]
+      },
+      "collected_date": "2026-12-23",
+      "review_interval_days": 30,
+      "version": "2024",
+      "language": "en",
+      "file_path": "data/raw/collection/reference/incb/dk-incb-2024.pdf",
+      "official_url": "https://www.incb.org/documents/Travellers/files/DEN_ENG_2024.pdf",
+      "sha256": "0ef2830006addb134ea0b038a9ff3f0010a53ddc08922a394313ff5e1cfee4b0",
+      "page_count": 1,
+      "usage_rights": "restricted",
+      "verification_status": "unverified",
+      "notes": "Dùng để đối chiếu, cần căn cứ trực tiếp tại nơi áp dụng. Thông tin quốc gia công bố qua INCB. Kiểm tra hoạt chất, giấy tờ, lượng, ngày và tình trạng hiệu lực tại nơi đến. Không dùng để suy ra quyền mang kim tiêm, túi gel hoặc thuốc thông thường. Chờ rà soát hiệu lực và quyền sử dụng."
+    },
+    {
+      "source_id": "fr-incb-2024",
+      "title": "Pháp, thuốc chứa chất kiểm soát (2024)",
+      "publisher": "INCB · Pháp",
+      "doc_category": "airport_customs",
+      "authority_tier": 4,
+      "scope": {
+        "countries": [
+          "FR"
+        ],
+        "airports": [],
+        "carriers": [],
+        "baggage_scope": "both",
+        "route_types": [
+          "international"
+        ]
+      },
+      "collected_date": "2026-12-23",
+      "review_interval_days": 30,
+      "version": "2024",
+      "language": "en",
+      "file_path": "data/raw/collection/reference/incb/fr-incb-2024.pdf",
+      "official_url": "https://www.incb.org/documents/Travellers/files/FRA_ENG_2024.pdf",
+      "sha256": "05d3b0e7afd3d297507a0dde97eb6381adbdc6bea3307a952551b7ace909239c",
+      "page_count": 1,
+      "usage_rights": "restricted",
+      "verification_status": "unverified",
+      "notes": "Dùng để đối chiếu, cần căn cứ trực tiếp tại nơi áp dụng. Thông tin quốc gia công bố qua INCB. Kiểm tra hoạt chất, giấy tờ, lượng, ngày và tình trạng hiệu lực tại nơi đến. Không dùng để suy ra quyền mang kim tiêm, túi gel hoặc thuốc thông thường. Chờ rà soát hiệu lực và quyền sử dụng."
+    },
+    {
+      "source_id": "gb-incb-2024",
+      "title": "Vương quốc Anh, thuốc chứa chất kiểm soát (2024)",
+      "publisher": "INCB · Vương quốc Anh",
+      "doc_category": "airport_customs",
+      "authority_tier": 4,
+      "scope": {
+        "countries": [
+          "GB"
+        ],
+        "airports": [],
+        "carriers": [],
+        "baggage_scope": "both",
+        "route_types": [
+          "international"
+        ]
+      },
+      "collected_date": "2026-12-23",
+      "review_interval_days": 30,
+      "version": "2024",
+      "language": "en",
+      "file_path": "data/raw/collection/reference/incb/gb-incb-2024.pdf",
+      "official_url": "https://www.incb.org/documents/Travellers/files/UK_ENG_2024.pdf",
+      "sha256": "1359e257f4ff2228735e7731cda0601806b6c5833d1a5ac1d362e3e5352a02a8",
+      "page_count": 1,
+      "usage_rights": "restricted",
+      "verification_status": "unverified",
+      "notes": "Dùng để đối chiếu, cần căn cứ trực tiếp tại nơi áp dụng. Thông tin quốc gia công bố qua INCB. Kiểm tra hoạt chất, giấy tờ, lượng, ngày và tình trạng hiệu lực tại nơi đến. Không dùng để suy ra quyền mang kim tiêm, túi gel hoặc thuốc thông thường. Chờ rà soát hiệu lực và quyền sử dụng."
+    },
+    {
+      "source_id": "hk-incb-2024",
+      "title": "Hồng Kông, thuốc chứa chất kiểm soát (2024)",
+      "publisher": "INCB · Hồng Kông",
+      "doc_category": "airport_customs",
+      "authority_tier": 4,
+      "scope": {
+        "countries": [
+          "HK"
+        ],
+        "airports": [],
+        "carriers": [],
+        "baggage_scope": "both",
+        "route_types": [
+          "international"
+        ]
+      },
+      "collected_date": "2026-12-23",
+      "review_interval_days": 30,
+      "version": "2024",
+      "language": "en",
+      "file_path": "data/raw/collection/reference/incb/hk-incb-2024.pdf",
+      "official_url": "https://www.incb.org/documents/Travellers/files/HOK_ENG_2024.pdf",
+      "sha256": "6986c7e4207ca42884ce2a1c0a659518ab47ee4035b243011aaf613c06b3bf22",
+      "page_count": 1,
+      "usage_rights": "restricted",
+      "verification_status": "unverified",
+      "notes": "Dùng để đối chiếu, cần căn cứ trực tiếp tại nơi áp dụng. Thông tin quốc gia công bố qua INCB. Kiểm tra hoạt chất, giấy tờ, lượng, ngày và tình trạng hiệu lực tại nơi đến. Không dùng để suy ra quyền mang kim tiêm, túi gel hoặc thuốc thông thường. Chờ rà soát hiệu lực và quyền sử dụng."
+    },
+    {
+      "source_id": "il-incb-2026",
+      "title": "Israel, thuốc chứa chất kiểm soát (2026)",
+      "publisher": "INCB · Israel",
+      "doc_category": "airport_customs",
+      "authority_tier": 4,
+      "scope": {
+        "countries": [
+          "IL"
+        ],
+        "airports": [],
+        "carriers": [],
+        "baggage_scope": "both",
+        "route_types": [
+          "international"
+        ]
+      },
+      "collected_date": "2026-12-23",
+      "review_interval_days": 30,
+      "version": "2026",
+      "language": "en",
+      "file_path": "data/raw/collection/reference/incb/il-incb-2026.pdf",
+      "official_url": "https://www.incb.org/incb/uploads/documents/Travellers/files/ISR_ENG_2026.pdf",
+      "sha256": "35e112eb60276e69763ac195208d02158142d52f95a225a5422f35c798a69de9",
+      "page_count": 1,
+      "usage_rights": "restricted",
+      "verification_status": "unverified",
+      "notes": "Dùng để đối chiếu, cần căn cứ trực tiếp tại nơi áp dụng. Thông tin quốc gia công bố qua INCB. Kiểm tra hoạt chất, giấy tờ, lượng, ngày và tình trạng hiệu lực tại nơi đến. Không dùng để suy ra quyền mang kim tiêm, túi gel hoặc thuốc thông thường. Chờ rà soát hiệu lực và quyền sử dụng."
+    },
+    {
+      "source_id": "ir-incb-2025",
+      "title": "Iran, thuốc chứa chất kiểm soát (2025)",
+      "publisher": "INCB · Iran",
+      "doc_category": "airport_customs",
+      "authority_tier": 4,
+      "scope": {
+        "countries": [
+          "IR"
+        ],
+        "airports": [],
+        "carriers": [],
+        "baggage_scope": "both",
+        "route_types": [
+          "international"
+        ]
+      },
+      "collected_date": "2026-12-23",
+      "review_interval_days": 30,
+      "version": "2025",
+      "language": "fr",
+      "file_path": "data/raw/collection/reference/incb/ir-incb-2025.pdf",
+      "official_url": "https://www.incb.org/documents/Travellers/files/IRA_2025_FRE.pdf",
+      "sha256": "c0cd374f9c34705db1e79318ee47a3985606b6fc530e3a842a4fd6e35a4db821",
+      "page_count": 1,
+      "usage_rights": "restricted",
+      "verification_status": "unverified",
+      "notes": "Dùng để đối chiếu, cần căn cứ trực tiếp tại nơi áp dụng. Thông tin quốc gia công bố qua INCB. Kiểm tra hoạt chất, giấy tờ, lượng, ngày và tình trạng hiệu lực tại nơi đến. Không dùng để suy ra quyền mang kim tiêm, túi gel hoặc thuốc thông thường. Chờ rà soát hiệu lực và quyền sử dụng."
+    },
+    {
+      "source_id": "it-incb-2026",
+      "title": "Ý, thuốc chứa chất kiểm soát (2026)",
+      "publisher": "INCB · Ý",
+      "doc_category": "airport_customs",
+      "authority_tier": 4,
+      "scope": {
+        "countries": [
+          "IT"
+        ],
+        "airports": [],
+        "carriers": [],
+        "baggage_scope": "both",
+        "route_types": [
+          "international"
+        ]
+      },
+      "collected_date": "2026-12-23",
+      "review_interval_days": 30,
+      "version": "2026",
+      "language": "en",
+      "file_path": "data/raw/collection/reference/incb/it-incb-2026.pdf",
+      "official_url": "https://www.incb.org/incb/uploads/documents/Travellers/files/ITA_ENG_2026.pdf",
+      "sha256": "dd3eb37a919f437c284c927ac249312f08ffb07ec0ee98c510f0f0512ea9881a",
+      "page_count": 1,
+      "usage_rights": "restricted",
+      "verification_status": "unverified",
+      "notes": "Dùng để đối chiếu, cần căn cứ trực tiếp tại nơi áp dụng. Thông tin quốc gia công bố qua INCB. Kiểm tra hoạt chất, giấy tờ, lượng, ngày và tình trạng hiệu lực tại nơi đến. Không dùng để suy ra quyền mang kim tiêm, túi gel hoặc thuốc thông thường. Chờ rà soát hiệu lực và quyền sử dụng."
+    },
+    {
+      "source_id": "jp-incb-2014",
+      "title": "Nhật Bản, thuốc chứa chất kiểm soát (2014)",
+      "publisher": "INCB · Nhật Bản",
+      "doc_category": "airport_customs",
+      "authority_tier": 4,
+      "scope": {
+        "countries": [
+          "JP"
+        ],
+        "airports": [],
+        "carriers": [],
+        "baggage_scope": "both",
+        "route_types": [
+          "international"
+        ]
+      },
+      "collected_date": "2026-12-23",
+      "review_interval_days": 30,
+      "version": "2014",
+      "language": "en",
+      "file_path": "data/raw/collection/reference/incb/jp-incb-2014.pdf",
+      "official_url": "https://www.incb.org/documents/Travellers/files/JPN_ENG_2014.pdf",
+      "sha256": "734372df7c1624f7839d194fc3d37ae03db36599fe56feb9424bb3a97720188f",
+      "page_count": 1,
+      "usage_rights": "restricted",
+      "verification_status": "unverified",
+      "notes": "Dùng để đối chiếu, cần căn cứ trực tiếp tại nơi áp dụng. Thông tin quốc gia công bố qua INCB. Kiểm tra hoạt chất, giấy tờ, lượng, ngày và tình trạng hiệu lực tại nơi đến. Không dùng để suy ra quyền mang kim tiêm, túi gel hoặc thuốc thông thường. Chờ rà soát hiệu lực và quyền sử dụng."
+    },
+    {
+      "source_id": "kr-incb-2025",
+      "title": "Hàn Quốc, thuốc chứa chất kiểm soát (2025)",
+      "publisher": "INCB · Hàn Quốc",
+      "doc_category": "airport_customs",
+      "authority_tier": 4,
+      "scope": {
+        "countries": [
+          "KR"
+        ],
+        "airports": [],
+        "carriers": [],
+        "baggage_scope": "both",
+        "route_types": [
+          "international"
+        ]
+      },
+      "collected_date": "2026-12-23",
+      "review_interval_days": 30,
+      "version": "2025",
+      "language": "en",
+      "file_path": "data/raw/collection/reference/incb/kr-incb-2025.pdf",
+      "official_url": "https://www.incb.org/documents/Travellers/files/ROK_ENG_2025.pdf",
+      "sha256": "35860f2edcb773182d0cd9acd0282080a38d48e3d5cd88705085d44884af9118",
+      "page_count": 1,
+      "usage_rights": "restricted",
+      "verification_status": "unverified",
+      "notes": "Dùng để đối chiếu, cần căn cứ trực tiếp tại nơi áp dụng. Thông tin quốc gia công bố qua INCB. Kiểm tra hoạt chất, giấy tờ, lượng, ngày và tình trạng hiệu lực tại nơi đến. Không dùng để suy ra quyền mang kim tiêm, túi gel hoặc thuốc thông thường. Chờ rà soát hiệu lực và quyền sử dụng."
+    },
+    {
+      "source_id": "kz-incb-2013",
+      "title": "Kazakhstan, thuốc chứa chất kiểm soát (2013)",
+      "publisher": "INCB · Kazakhstan",
+      "doc_category": "airport_customs",
+      "authority_tier": 4,
+      "scope": {
+        "countries": [
+          "KZ"
+        ],
+        "airports": [],
+        "carriers": [],
+        "baggage_scope": "both",
+        "route_types": [
+          "international"
+        ]
+      },
+      "collected_date": "2026-12-23",
+      "review_interval_days": 30,
+      "version": "2013",
+      "language": "en",
+      "file_path": "data/raw/collection/reference/incb/kz-incb-2013.pdf",
+      "official_url": "https://www.incb.org/documents/Travellers/files/KAZ_ENG_2013.pdf",
+      "sha256": "b00976be52d04a9cd7dc50de4c47bdf5c236f7a0ee02539c00f28423c2929f24",
+      "page_count": 1,
+      "usage_rights": "restricted",
+      "verification_status": "unverified",
+      "notes": "Dùng để đối chiếu, cần căn cứ trực tiếp tại nơi áp dụng. Thông tin quốc gia công bố qua INCB. Kiểm tra hoạt chất, giấy tờ, lượng, ngày và tình trạng hiệu lực tại nơi đến. Không dùng để suy ra quyền mang kim tiêm, túi gel hoặc thuốc thông thường. Chờ rà soát hiệu lực và quyền sử dụng."
+    },
+    {
+      "source_id": "la-incb-2014",
+      "title": "Lào, thuốc chứa chất kiểm soát (2014)",
+      "publisher": "INCB · Lào",
+      "doc_category": "airport_customs",
+      "authority_tier": 4,
+      "scope": {
+        "countries": [
+          "LA"
+        ],
+        "airports": [],
+        "carriers": [],
+        "baggage_scope": "both",
+        "route_types": [
+          "international"
+        ]
+      },
+      "collected_date": "2026-12-23",
+      "review_interval_days": 30,
+      "version": "2014",
+      "language": "en",
+      "file_path": "data/raw/collection/reference/incb/la-incb-2014.pdf",
+      "official_url": "https://www.incb.org/documents/Travellers/files/LAO_ENG_2014.pdf",
+      "sha256": "15fd7d043d0bbc3fd7029af8a66e1ee47836274fb53117f1d5641b3d440a03d7",
+      "page_count": 1,
+      "usage_rights": "restricted",
+      "verification_status": "unverified",
+      "notes": "Dùng để đối chiếu, cần căn cứ trực tiếp tại nơi áp dụng. Thông tin quốc gia công bố qua INCB. Kiểm tra hoạt chất, giấy tờ, lượng, ngày và tình trạng hiệu lực tại nơi đến. Không dùng để suy ra quyền mang kim tiêm, túi gel hoặc thuốc thông thường. Chờ rà soát hiệu lực và quyền sử dụng."
+    },
+    {
+      "source_id": "lk-incb-2014",
+      "title": "Sri Lanka, thuốc chứa chất kiểm soát (2014)",
+      "publisher": "INCB · Sri Lanka",
+      "doc_category": "airport_customs",
+      "authority_tier": 4,
+      "scope": {
+        "countries": [
+          "LK"
+        ],
+        "airports": [],
+        "carriers": [],
+        "baggage_scope": "both",
+        "route_types": [
+          "international"
+        ]
+      },
+      "collected_date": "2026-12-23",
+      "review_interval_days": 30,
+      "version": "2014",
+      "language": "en",
+      "file_path": "data/raw/collection/reference/incb/lk-incb-2014.pdf",
+      "official_url": "https://www.incb.org/documents/Travellers/files/SRL_ENG_2014.pdf",
+      "sha256": "ef1dcfdc1222c0754712b3e7d017e8fac123b92daaff2d3723e4cabbd2b2ace9",
+      "page_count": 1,
+      "usage_rights": "restricted",
+      "verification_status": "unverified",
+      "notes": "Dùng để đối chiếu, cần căn cứ trực tiếp tại nơi áp dụng. Thông tin quốc gia công bố qua INCB. Kiểm tra hoạt chất, giấy tờ, lượng, ngày và tình trạng hiệu lực tại nơi đến. Không dùng để suy ra quyền mang kim tiêm, túi gel hoặc thuốc thông thường. Chờ rà soát hiệu lực và quyền sử dụng."
+    },
+    {
+      "source_id": "mm-incb-2024",
+      "title": "Myanmar, thuốc chứa chất kiểm soát (2024)",
+      "publisher": "INCB · Myanmar",
+      "doc_category": "airport_customs",
+      "authority_tier": 4,
+      "scope": {
+        "countries": [
+          "MM"
+        ],
+        "airports": [],
+        "carriers": [],
+        "baggage_scope": "both",
+        "route_types": [
+          "international"
+        ]
+      },
+      "collected_date": "2026-12-23",
+      "review_interval_days": 30,
+      "version": "2024",
+      "language": "en",
+      "file_path": "data/raw/collection/reference/incb/mm-incb-2024.pdf",
+      "official_url": "https://www.incb.org/documents/Travellers/files/MYA_ENG_2024.pdf",
+      "sha256": "cb91c4a3e6e0be4e626a9e542715e855c95d17962d17e0daef57ecde38fd5a61",
+      "page_count": 1,
+      "usage_rights": "restricted",
+      "verification_status": "unverified",
+      "notes": "Dùng để đối chiếu, cần căn cứ trực tiếp tại nơi áp dụng. Thông tin quốc gia công bố qua INCB. Kiểm tra hoạt chất, giấy tờ, lượng, ngày và tình trạng hiệu lực tại nơi đến. Không dùng để suy ra quyền mang kim tiêm, túi gel hoặc thuốc thông thường. Chờ rà soát hiệu lực và quyền sử dụng."
+    },
+    {
+      "source_id": "mo-incb-2025",
+      "title": "Ma Cao, thuốc chứa chất kiểm soát (2025)",
+      "publisher": "INCB · Ma Cao",
+      "doc_category": "airport_customs",
+      "authority_tier": 4,
+      "scope": {
+        "countries": [
+          "MO"
+        ],
+        "airports": [],
+        "carriers": [],
+        "baggage_scope": "both",
+        "route_types": [
+          "international"
+        ]
+      },
+      "collected_date": "2026-12-23",
+      "review_interval_days": 30,
+      "version": "2025",
+      "language": "en",
+      "file_path": "data/raw/collection/reference/incb/mo-incb-2025.pdf",
+      "official_url": "https://www.incb.org/documents/Travellers/files/MAC_ENG_2025.pdf",
+      "sha256": "f68ce78946cc1a1b516a2cce6075db6872e28c4400a3db271315ed3579bac149",
+      "page_count": 1,
+      "usage_rights": "restricted",
+      "verification_status": "unverified",
+      "notes": "Dùng để đối chiếu, cần căn cứ trực tiếp tại nơi áp dụng. Thông tin quốc gia công bố qua INCB. Kiểm tra hoạt chất, giấy tờ, lượng, ngày và tình trạng hiệu lực tại nơi đến. Không dùng để suy ra quyền mang kim tiêm, túi gel hoặc thuốc thông thường. Chờ rà soát hiệu lực và quyền sử dụng."
+    },
+    {
+      "source_id": "my-incb-2024",
+      "title": "Malaysia, thuốc chứa chất kiểm soát (2024)",
+      "publisher": "INCB · Malaysia",
+      "doc_category": "airport_customs",
+      "authority_tier": 4,
+      "scope": {
+        "countries": [
+          "MY"
+        ],
+        "airports": [],
+        "carriers": [],
+        "baggage_scope": "both",
+        "route_types": [
+          "international"
+        ]
+      },
+      "collected_date": "2026-12-23",
+      "review_interval_days": 30,
+      "version": "2024",
+      "language": "en",
+      "file_path": "data/raw/collection/reference/incb/my-incb-2024.pdf",
+      "official_url": "https://www.incb.org/documents/Travellers/files/MAL_ENG_2024.pdf",
+      "sha256": "83ddede42f75bdaaea2e2fdea187b8b6bbe643bab4b2b962b8b4cac05bb33d11",
+      "page_count": 1,
+      "usage_rights": "restricted",
+      "verification_status": "unverified",
+      "notes": "Dùng để đối chiếu, cần căn cứ trực tiếp tại nơi áp dụng. Thông tin quốc gia công bố qua INCB. Kiểm tra hoạt chất, giấy tờ, lượng, ngày và tình trạng hiệu lực tại nơi đến. Không dùng để suy ra quyền mang kim tiêm, túi gel hoặc thuốc thông thường. Chờ rà soát hiệu lực và quyền sử dụng."
+    },
+    {
+      "source_id": "nl-incb-2023",
+      "title": "Hà Lan, thuốc chứa chất kiểm soát (2023)",
+      "publisher": "INCB · Hà Lan",
+      "doc_category": "airport_customs",
+      "authority_tier": 4,
+      "scope": {
+        "countries": [
+          "NL"
+        ],
+        "airports": [],
+        "carriers": [],
+        "baggage_scope": "both",
+        "route_types": [
+          "international"
+        ]
+      },
+      "collected_date": "2026-12-23",
+      "review_interval_days": 30,
+      "version": "2023",
+      "language": "en",
+      "file_path": "data/raw/collection/reference/incb/nl-incb-2023.pdf",
+      "official_url": "https://www.incb.org/documents/Travellers/files/NET_ENG_2023.2.pdf",
+      "sha256": "784a4b5990d21e04567e217c665f75425ec76714a41206151702f9432a8ccc18",
+      "page_count": 1,
+      "usage_rights": "restricted",
+      "verification_status": "unverified",
+      "notes": "Dùng để đối chiếu, cần căn cứ trực tiếp tại nơi áp dụng. Thông tin quốc gia công bố qua INCB. Kiểm tra hoạt chất, giấy tờ, lượng, ngày và tình trạng hiệu lực tại nơi đến. Không dùng để suy ra quyền mang kim tiêm, túi gel hoặc thuốc thông thường. Chờ rà soát hiệu lực và quyền sử dụng."
+    },
+    {
+      "source_id": "ph-incb-2025",
+      "title": "Philippines, thuốc chứa chất kiểm soát (2025)",
+      "publisher": "INCB · Philippines",
+      "doc_category": "airport_customs",
+      "authority_tier": 4,
+      "scope": {
+        "countries": [
+          "PH"
+        ],
+        "airports": [],
+        "carriers": [],
+        "baggage_scope": "both",
+        "route_types": [
+          "international"
+        ]
+      },
+      "collected_date": "2026-12-23",
+      "review_interval_days": 30,
+      "version": "2025",
+      "language": "en",
+      "file_path": "data/raw/collection/reference/incb/ph-incb-2025.pdf",
+      "official_url": "https://www.incb.org/incb/uploads/documents/Travellers/files/Revised-Guidelines-for-International-Travelers-Carrying-Dangerous-Drugs_13Jan2025.pdf",
+      "sha256": "028fd4e2330b41471ecd4e96217964d6d3bbdc8327d1092f538dd3b8ba13f5f8",
+      "page_count": 4,
+      "usage_rights": "restricted",
+      "verification_status": "unverified",
+      "notes": "Dùng để đối chiếu, cần căn cứ trực tiếp tại nơi áp dụng. Thông tin quốc gia công bố qua INCB. Kiểm tra hoạt chất, giấy tờ, lượng, ngày và tình trạng hiệu lực tại nơi đến. Không dùng để suy ra quyền mang kim tiêm, túi gel hoặc thuốc thông thường. Chờ rà soát hiệu lực và quyền sử dụng."
+    },
+    {
+      "source_id": "pl-incb-2024",
+      "title": "Ba Lan, thuốc chứa chất kiểm soát (2024)",
+      "publisher": "INCB · Ba Lan",
+      "doc_category": "airport_customs",
+      "authority_tier": 4,
+      "scope": {
+        "countries": [
+          "PL"
+        ],
+        "airports": [],
+        "carriers": [],
+        "baggage_scope": "both",
+        "route_types": [
+          "international"
+        ]
+      },
+      "collected_date": "2026-12-23",
+      "review_interval_days": 30,
+      "version": "2024",
+      "language": "en",
+      "file_path": "data/raw/collection/reference/incb/pl-incb-2024.pdf",
+      "official_url": "https://www.incb.org/documents/Travellers/files/POL_ENG_2024.pdf",
+      "sha256": "5fef141f9f4daf9df30f77ba524ccc63cf701495fd4efadd887d73a112ff2dab",
+      "page_count": 1,
+      "usage_rights": "restricted",
+      "verification_status": "unverified",
+      "notes": "Dùng để đối chiếu, cần căn cứ trực tiếp tại nơi áp dụng. Thông tin quốc gia công bố qua INCB. Kiểm tra hoạt chất, giấy tờ, lượng, ngày và tình trạng hiệu lực tại nơi đến. Không dùng để suy ra quyền mang kim tiêm, túi gel hoặc thuốc thông thường. Chờ rà soát hiệu lực và quyền sử dụng."
+    },
+    {
+      "source_id": "qa-incb-2013",
+      "title": "Qatar, thuốc chứa chất kiểm soát (2013)",
+      "publisher": "INCB · Qatar",
+      "doc_category": "airport_customs",
+      "authority_tier": 4,
+      "scope": {
+        "countries": [
+          "QA"
+        ],
+        "airports": [],
+        "carriers": [],
+        "baggage_scope": "both",
+        "route_types": [
+          "international"
+        ]
+      },
+      "collected_date": "2026-12-23",
+      "review_interval_days": 30,
+      "version": "2013",
+      "language": "en",
+      "file_path": "data/raw/collection/reference/incb/qa-incb-2013.pdf",
+      "official_url": "https://www.incb.org/documents/Travellers/files/QAT_ENG_2013.pdf",
+      "sha256": "a46e9208716895e40f083385b827fdd33784b1e0e0161f5598d05be5d4f613a2",
+      "page_count": 1,
+      "usage_rights": "restricted",
+      "verification_status": "unverified",
+      "notes": "Dùng để đối chiếu, cần căn cứ trực tiếp tại nơi áp dụng. Thông tin quốc gia công bố qua INCB. Kiểm tra hoạt chất, giấy tờ, lượng, ngày và tình trạng hiệu lực tại nơi đến. Không dùng để suy ra quyền mang kim tiêm, túi gel hoặc thuốc thông thường. Chờ rà soát hiệu lực và quyền sử dụng."
+    },
+    {
+      "source_id": "ru-incb-2024",
+      "title": "Nga, thuốc chứa chất kiểm soát (2024)",
+      "publisher": "INCB · Nga",
+      "doc_category": "airport_customs",
+      "authority_tier": 4,
+      "scope": {
+        "countries": [
+          "RU"
+        ],
+        "airports": [],
+        "carriers": [],
+        "baggage_scope": "both",
+        "route_types": [
+          "international"
+        ]
+      },
+      "collected_date": "2026-12-23",
+      "review_interval_days": 30,
+      "version": "2024",
+      "language": "en",
+      "file_path": "data/raw/collection/reference/incb/ru-incb-2024.pdf",
+      "official_url": "https://www.incb.org/documents/Travellers/files/RUS_ENG_2024.pdf",
+      "sha256": "5a89624f2fde47c51bae7fafd5b31ae37f3c310289b0fb804175f4f631629c96",
+      "page_count": 1,
+      "usage_rights": "restricted",
+      "verification_status": "unverified",
+      "notes": "Dùng để đối chiếu, cần căn cứ trực tiếp tại nơi áp dụng. Thông tin quốc gia công bố qua INCB. Kiểm tra hoạt chất, giấy tờ, lượng, ngày và tình trạng hiệu lực tại nơi đến. Không dùng để suy ra quyền mang kim tiêm, túi gel hoặc thuốc thông thường. Chờ rà soát hiệu lực và quyền sử dụng."
+    },
+    {
+      "source_id": "sg-incb-2026",
+      "title": "Singapore, thuốc chứa chất kiểm soát (2026)",
+      "publisher": "INCB · Singapore",
+      "doc_category": "airport_customs",
+      "authority_tier": 4,
+      "scope": {
+        "countries": [
+          "SG"
+        ],
+        "airports": [],
+        "carriers": [],
+        "baggage_scope": "both",
+        "route_types": [
+          "international"
+        ]
+      },
+      "collected_date": "2026-12-23",
+      "review_interval_days": 30,
+      "version": "2026",
+      "language": "en",
+      "file_path": "data/raw/collection/reference/incb/sg-incb-2026.pdf",
+      "official_url": "https://www.incb.org/incb/uploads/documents/Travellers/files/SIN_2026_ENG.pdf",
+      "sha256": "5f34ea7e6351ed532964836c26879c12c80b7e7d66fdd86c351d08ba59cfada7",
+      "page_count": 1,
+      "usage_rights": "restricted",
+      "verification_status": "unverified",
+      "notes": "Dùng để đối chiếu, cần căn cứ trực tiếp tại nơi áp dụng. Thông tin quốc gia công bố qua INCB. Kiểm tra hoạt chất, giấy tờ, lượng, ngày và tình trạng hiệu lực tại nơi đến. Không dùng để suy ra quyền mang kim tiêm, túi gel hoặc thuốc thông thường. Chờ rà soát hiệu lực và quyền sử dụng."
+    },
+    {
+      "source_id": "th-incb-2024",
+      "title": "Thái Lan, thuốc chứa chất kiểm soát (2024)",
+      "publisher": "INCB · Thái Lan",
+      "doc_category": "airport_customs",
+      "authority_tier": 4,
+      "scope": {
+        "countries": [
+          "TH"
+        ],
+        "airports": [],
+        "carriers": [],
+        "baggage_scope": "both",
+        "route_types": [
+          "international"
+        ]
+      },
+      "collected_date": "2026-12-23",
+      "review_interval_days": 30,
+      "version": "2024",
+      "language": "en",
+      "file_path": "data/raw/collection/reference/incb/th-incb-2024.pdf",
+      "official_url": "https://www.incb.org/documents/Travellers/files/THA_ENG_2024.pdf",
+      "sha256": "1059218843755e951d5b2643ed54ccbd4b8bb94fa59a47a173486674a1a495e0",
+      "page_count": 1,
+      "usage_rights": "restricted",
+      "verification_status": "unverified",
+      "notes": "Dùng để đối chiếu, cần căn cứ trực tiếp tại nơi áp dụng. Thông tin quốc gia công bố qua INCB. Kiểm tra hoạt chất, giấy tờ, lượng, ngày và tình trạng hiệu lực tại nơi đến. Không dùng để suy ra quyền mang kim tiêm, túi gel hoặc thuốc thông thường. Chờ rà soát hiệu lực và quyền sử dụng."
+    },
+    {
+      "source_id": "tr-incb-2017",
+      "title": "Thổ Nhĩ Kỳ, thuốc chứa chất kiểm soát (2017)",
+      "publisher": "INCB · Thổ Nhĩ Kỳ",
+      "doc_category": "airport_customs",
+      "authority_tier": 4,
+      "scope": {
+        "countries": [
+          "TR"
+        ],
+        "airports": [],
+        "carriers": [],
+        "baggage_scope": "both",
+        "route_types": [
+          "international"
+        ]
+      },
+      "collected_date": "2026-12-23",
+      "review_interval_days": 30,
+      "version": "2017",
+      "language": "en",
+      "file_path": "data/raw/collection/reference/incb/tr-incb-2017.pdf",
+      "official_url": "https://www.incb.org/documents/Travellers/files/TUR_ENG_2017.pdf",
+      "sha256": "de985adc9c881523882f7ae329a4f90367c64236dbb243e8a3ff6bd6fdc2b4fe",
+      "page_count": 2,
+      "usage_rights": "restricted",
+      "verification_status": "unverified",
+      "notes": "Dùng để đối chiếu, cần căn cứ trực tiếp tại nơi áp dụng. Thông tin quốc gia công bố qua INCB. Kiểm tra hoạt chất, giấy tờ, lượng, ngày và tình trạng hiệu lực tại nơi đến. Không dùng để suy ra quyền mang kim tiêm, túi gel hoặc thuốc thông thường. Chờ rà soát hiệu lực và quyền sử dụng."
+    },
+    {
+      "source_id": "us-incb-2014",
+      "title": "Hoa Kỳ, thuốc chứa chất kiểm soát (2014)",
+      "publisher": "INCB · Hoa Kỳ",
+      "doc_category": "airport_customs",
+      "authority_tier": 4,
+      "scope": {
+        "countries": [
+          "US"
+        ],
+        "airports": [],
+        "carriers": [],
+        "baggage_scope": "both",
+        "route_types": [
+          "international"
+        ]
+      },
+      "collected_date": "2026-12-23",
+      "review_interval_days": 30,
+      "version": "2014",
+      "language": "en",
+      "file_path": "data/raw/collection/reference/incb/us-incb-2014.pdf",
+      "official_url": "https://www.incb.org/documents/Travellers/files/USA_ENG_2014.pdf",
+      "sha256": "b49b2eeb820fcbddfe0fa687b57aab4bc123c0009020f3251f2f9c63e5ad9a26",
+      "page_count": 1,
+      "usage_rights": "restricted",
+      "verification_status": "unverified",
+      "notes": "Dùng để đối chiếu, cần căn cứ trực tiếp tại nơi áp dụng. Thông tin quốc gia công bố qua INCB. Kiểm tra hoạt chất, giấy tờ, lượng, ngày và tình trạng hiệu lực tại nơi đến. Không dùng để suy ra quyền mang kim tiêm, túi gel hoặc thuốc thông thường. Chờ rà soát hiệu lực và quyền sử dụng."
+    },
+    {
+      "source_id": "uz-incb-2024",
+      "title": "Uzbekistan, thuốc chứa chất kiểm soát (2024)",
+      "publisher": "INCB · Uzbekistan",
+      "doc_category": "airport_customs",
+      "authority_tier": 4,
+      "scope": {
+        "countries": [
+          "UZ"
+        ],
+        "airports": [],
+        "carriers": [],
+        "baggage_scope": "both",
+        "route_types": [
+          "international"
+        ]
+      },
+      "collected_date": "2026-12-23",
+      "review_interval_days": 30,
+      "version": "2024",
+      "language": "en",
+      "file_path": "data/raw/collection/reference/incb/uz-incb-2024.pdf",
+      "official_url": "https://www.incb.org/documents/Travellers/files/UZB_ENG_2024.pdf",
+      "sha256": "8d332fd927dbbe1c4056e423880ee023248271f128d9bb330ed2d1c0e308d5f5",
+      "page_count": 1,
+      "usage_rights": "restricted",
+      "verification_status": "unverified",
+      "notes": "Dùng để đối chiếu, cần căn cứ trực tiếp tại nơi áp dụng. Thông tin quốc gia công bố qua INCB. Kiểm tra hoạt chất, giấy tờ, lượng, ngày và tình trạng hiệu lực tại nơi đến. Không dùng để suy ra quyền mang kim tiêm, túi gel hoặc thuốc thông thường. Chờ rà soát hiệu lực và quyền sử dụng."
+    }
+  ]
+}

@@ -2,10 +2,13 @@
 
 from __future__ import annotations
 
+import hashlib
 import json
+import re
 from datetime import date
 from pathlib import Path
 from typing import Any, Literal
+from unicodedata import normalize
 
 from pydantic import BaseModel, ConfigDict, Field
 
@@ -19,7 +22,8 @@ from flight_baggage_agent.knowledge.metadata.schema import (
     VerificationStatus,
 )
 from flight_baggage_agent.knowledge.ontology.matcher import OntologyMatcher
-from flight_baggage_agent.knowledge.retrieval.bm25_index import BM25Index
+from flight_baggage_agent.knowledge.retrieval.bm25_index import BM25Index, content_hash
+from flight_baggage_agent.knowledge.retrieval.navigation import LEVELS, Navigation, public_document
 from flight_baggage_agent.knowledge.retrieval.query_encoder import QueryEncoder
 from flight_baggage_agent.knowledge.retrieval.vector_index import VectorIndex
 
@@ -29,13 +33,16 @@ class RetrievalQuery(BaseModel):
 
     query_text: str = Field(min_length=1)
     baggage_type: BaggageScope | None = None
-    carrier: str | None = Field(default=None, description="Mã IATA hãng khai thác, ví dụ 'VN' hoặc 'VJ'")
+    carrier: str | None = Field(
+        default=None, description="Mã IATA hãng khai thác, ví dụ 'VN' hoặc 'VJ'"
+    )
     country: str | None = Field(default=None, description="Mã quốc gia ISO alpha-2, ví dụ 'VN'")
     flight_date: date | None = None
     doc_categories: list[DocCategory] | None = None
     include_inactive: bool = False
     top_k: int = Field(default=5, ge=1, le=50)
     query_vector: list[float] | None = None
+    level: Literal["auto", "document", "section", "chunk"] = "chunk"
 
 
 class RetrievedHit(BaseModel):
@@ -47,6 +54,10 @@ class RetrievedHit(BaseModel):
     bm25_score: float = 0.0
     vector_score: float = 0.0
     contract_source: dict[str, Any]
+    match_level: str = "chunk"
+    section_id: str | None = None
+    section_title: str | None = None
+    level_scores: dict[str, float] = Field(default_factory=dict)
 
 
 class RetrievalResponse(BaseModel):
@@ -94,6 +105,31 @@ def _country_compatible(doc: SourceDocumentMetadata, requested_country: str | No
     return requested_country.upper() in [c.upper() for c in doc.scope.countries]
 
 
+_ARTICLE = re.compile(r"\b(?:điều|article)\s+(\d+[a-z]?)\b(?!\.\d)", re.IGNORECASE)
+
+
+def _ranks(scores):
+    return {key: i for i, key in enumerate(sorted(scores, key=lambda k: (-scores[k], k)), 1)}
+
+
+def _fuse(lexical, dense, *, navigation=False):
+    if not dense:
+        return lexical
+    if navigation:
+        # Heading and summary scores have few lexical matches. Retain cosine
+        # distances so common words cannot flatten a strong semantic match.
+        peak = max(lexical.values(), default=1.0)
+        return {
+            k: max(0.0, dense.get(k, 0.0)) + 0.12 * lexical.get(k, 0.0) / peak
+            for k in lexical.keys() | dense.keys()
+        }
+    bm, vec = _ranks(lexical), _ranks(dense)
+    return {
+        k: (0.4 / (60 + bm[k]) if k in bm else 0.0) + (0.6 / (60 + vec[k]) if k in vec else 0.0)
+        for k in bm.keys() | vec.keys()
+    }
+
+
 class KnowledgeRetriever:
     """Combines hard metadata filtering with Ontology-expanded BM25 & RRF Dense Vector search."""
 
@@ -106,12 +142,19 @@ class KnowledgeRetriever:
         vector_index: VectorIndex | None = None,
         ontology_matcher: OntologyMatcher | None = None,
         query_encoder: QueryEncoder | None = None,
+        navigation: Navigation | None = None,
+        indexes: dict[str, BM25Index] | None = None,
     ) -> None:
         self.catalog = catalog
         self.docs_by_id = catalog.by_id()
         self.chunks = chunks
         self.chunks_by_id = {c.chunk_id: c for c in chunks}
         self.bm25 = bm25_index or BM25Index.build(chunks)
+        self.navigation = navigation or Navigation(self.docs_by_id, chunks)
+        self.indexes = {"chunk": self.bm25, **(indexes or {})}
+        for level in ("document", "section"):
+            if level not in self.indexes and self.navigation.entries[level]:
+                self.indexes[level] = BM25Index.build_texts(self.navigation.texts(level))
         self.vector = vector_index or VectorIndex.empty()
         self.ontology = ontology_matcher
         self.query_encoder = query_encoder
@@ -127,6 +170,7 @@ class KnowledgeRetriever:
         index_manifest_path: Path | None = None,
         ontology_path: Path | None = None,
         query_encoder: QueryEncoder | None = None,
+        guides_path: Path | None = None,
     ) -> KnowledgeRetriever:
         catalog = SourceCatalog.model_validate_json(catalog_path.read_text(encoding="utf-8"))
         chunks = [
@@ -134,12 +178,37 @@ class KnowledgeRetriever:
             for line in chunks_path.read_text(encoding="utf-8").splitlines()
             if line.strip()
         ]
-        bm25 = BM25Index.load(bm25_path) if (bm25_path and bm25_path.is_file()) else BM25Index.build(chunks)
-        vector = (
-            VectorIndex.load(embeddings_path, index_manifest_path)
-            if embeddings_path is not None
-            else VectorIndex.empty()
+        nav = Navigation(
+            catalog.by_id(), chunks, guides_path or chunks_path.parent / "document_guides"
         )
+        indexes = {}
+        fingerprints = {}
+        for level in LEVELS:
+            items = nav.texts(level)
+            if not items:
+                continue
+            path = bm25_path
+            if path and level != "chunk":
+                path = path.with_name(f"bm25_{level}.json")
+            index = BM25Index.load(path) if path and path.is_file() else None
+            fingerprints[level] = content_hash(items)
+            if not index or index.chunks_sha256 != fingerprints[level]:
+                index = BM25Index.build_texts(items)
+            indexes[level] = index
+        vector = VectorIndex.empty()
+        if embeddings_path is not None:
+            vector = VectorIndex.load(embeddings_path, index_manifest_path)
+            if vector.is_available and "content_sha256" in vector.manifest:
+                expected = [key for level in LEVELS for key in nav.entries[level]]
+                if (
+                    vector.manifest["content_sha256"] != fingerprints
+                    or vector.chunk_ids != expected
+                    or vector.dimension != vector.manifest.get("dimension")
+                    or (query_encoder is not None and query_encoder.model_name != vector.model_name)
+                    or vector.manifest.get("npz_sha256")
+                    != hashlib.sha256(embeddings_path.read_bytes()).hexdigest()
+                ):
+                    raise ValueError("Chỉ mục vector đã cũ. Chạy build_search_indexes.py --embed.")
         ontology = (
             OntologyMatcher.from_json(ontology_path)
             if (ontology_path and ontology_path.is_file())
@@ -148,7 +217,9 @@ class KnowledgeRetriever:
         return cls(
             catalog=catalog,
             chunks=chunks,
-            bm25_index=bm25,
+            bm25_index=indexes.get("chunk"),
+            navigation=nav,
+            indexes=indexes,
             vector_index=vector,
             ontology_matcher=ontology,
             query_encoder=query_encoder,
@@ -160,7 +231,11 @@ class KnowledgeRetriever:
 
         for chunk in self.chunks:
             doc = self.docs_by_id.get(chunk.source_id)
-            if doc is None:
+            if (
+                doc is None
+                or not public_document(doc)
+                or chunk.chunk_id not in self.navigation.citable
+            ):
                 continue
 
             if query.doc_categories is not None and doc.doc_category not in query.doc_categories:
@@ -170,9 +245,13 @@ class KnowledgeRetriever:
                 outdated_excluded.add(doc.source_id)
                 continue
 
+            if not _baggage_compatible(doc.scope.baggage_scope, query.baggage_type):
+                continue
             if not _baggage_compatible(chunk.baggage_scope, query.baggage_type):
                 continue
 
+            if query.carrier and chunk.carriers and query.carrier.upper() not in chunk.carriers:
+                continue
             if not _carrier_compatible(doc, query.carrier):
                 continue
 
@@ -181,16 +260,39 @@ class KnowledgeRetriever:
 
             allowed_chunk_ids.add(chunk.chunk_id)
 
-        expanded_terms = (
-            self.ontology.expand_query_terms(query.query_text) if self.ontology else []
+        expanded_terms = self.ontology.expand_query_terms(query.query_text) if self.ontology else []
+        # Keep a separate candidate set per level. Only real, eligible chunks
+        # can leave the retriever as evidence, including for a metadata-only match.
+        nav = self.navigation
+        eligible = {"chunk": allowed_chunk_ids}
+        # When legacy embeddings lack newly split passages, let the guides
+        # nominate them too. Never override an explicitly requested level.
+        use_guides = query.level == "auto" or (
+            "level" not in query.model_fields_set
+            and bool(nav.summaries)
+            and (query.query_vector is not None or self.query_encoder is not None)
+            and self.vector.is_available
+            and not allowed_chunk_ids.issubset(self.vector.chunk_ids)
         )
-        bm25_scores = self.bm25.score_candidates(
-            query.query_text,
-            allowed_chunk_ids=allowed_chunk_ids,
-            extra_terms=expanded_terms,
-        )
-
-        vec_scores: dict[str, float] = {}
+        levels = LEVELS if use_guides else (query.level,)
+        for level in levels:
+            if level != "chunk":
+                eligible[level] = {
+                    key
+                    for key, entry in nav.entries[level].items()
+                    if any(c.chunk_id in allowed_chunk_ids for c in nav.group(entry))
+                }
+        # Also rank passages inside any document / section selected above.
+        lexical = {
+            level: (
+                self.indexes[level].score_candidates(
+                    query.query_text, allowed_chunk_ids=ids, extra_terms=expanded_terms
+                )
+                if level in self.indexes
+                else {}
+            )
+            for level, ids in eligible.items()
+        }
         retrieval_mode: Literal["hybrid", "bm25_only", "bm25_fallback"] = "bm25_only"
         fallback_reason: str | None = None
 
@@ -207,9 +309,8 @@ class KnowledgeRetriever:
         elif self.query_encoder is not None and self.vector.is_available:
             index_model = self.vector.model_name
             if (
-                (index_model is not None and index_model != self.query_encoder.model_name)
-                or self.vector.dimension != self.query_encoder.dimension
-            ):
+                index_model is not None and index_model != self.query_encoder.model_name
+            ) or self.vector.dimension != self.query_encoder.dimension:
                 retrieval_mode = "bm25_fallback"
                 fallback_reason = "vector_model_mismatch"
             else:
@@ -220,51 +321,83 @@ class KnowledgeRetriever:
                     retrieval_mode = "bm25_fallback"
                     fallback_reason = "query_encoder_unavailable"
 
+        elif self.query_encoder is not None:
+            retrieval_mode, fallback_reason = "bm25_fallback", "vector_index_unavailable"
+
+        dense = {}
         if active_query_vector is not None and self.vector.is_available:
-            vec_scores = self.vector.score_candidates(
-                active_query_vector,
-                allowed_chunk_ids=allowed_chunk_ids,
+            dense = self.vector.score_candidates(
+                active_query_vector, allowed_chunk_ids=set().union(*eligible.values())
             )
-            retrieval_mode = "hybrid"
+            if dense and any(key in dense for level in levels for key in eligible[level]):
+                retrieval_mode = "hybrid"
+                if any(key not in dense for level in levels for key in eligible[level]):
+                    fallback_reason = "partial_vector_coverage"
+            else:
+                retrieval_mode, fallback_reason = "bm25_fallback", "vector_level_unavailable"
 
-        # Reciprocal Rank Fusion (RRF, k=60) when dense vector scores exist; else BM25.
-        candidate_ids = set(bm25_scores) | set(vec_scores)
-        if not candidate_ids:
-            return RetrievalResponse(
-                query_text=query.query_text,
-                expanded_terms=expanded_terms,
-                hits=[],
-                filtered_outdated_sources=sorted(outdated_excluded),
-                retrieval_mode=retrieval_mode,
-                fallback_reason=fallback_reason,
-            )
-
-        bm25_ranks = {
-            cid: rank + 1
-            for rank, (cid, _) in enumerate(
-                sorted(bm25_scores.items(), key=lambda kv: kv[1], reverse=True)
-            )
-        }
-        vec_ranks = {
-            cid: rank + 1
-            for rank, (cid, _) in enumerate(
-                sorted(vec_scores.items(), key=lambda kv: kv[1], reverse=True)
-            )
-        }
+        scores = {}
+        for level, ids in eligible.items():
+            vs = {key: dense[key] for key in ids if key in dense}
+            scores[level] = _fuse(lexical[level], vs, navigation=level != "chunk")
+        # Document and heading scores steer the passage ranking. An explicit
+        # level returns one best eligible passage per matched navigation unit.
+        matched = {}
+        if use_guides:
+            ranked = {level: _ranks(values) for level, values in scores.items()}
+            # Let each navigation result nominate only its strongest eligible
+            # passage. Otherwise all chunks of a long source get the same bonus.
+            representatives = {}
+            for level in ("document", "section"):
+                for key in ranked[level]:
+                    ids = (
+                        c.chunk_id
+                        for c in nav.group(nav.entries[level][key])
+                        if c.chunk_id in allowed_chunk_ids
+                    )
+                    representatives[key] = max(ids, key=lambda cid: scores["chunk"].get(cid, 0.0))
+            for cid in allowed_chunk_ids:
+                chunk = self.chunks_by_id[cid]
+                unit = {
+                    "chunk": cid,
+                    "section": nav.section_for.get(cid),
+                    "document": chunk.source_id,
+                }
+                weights = {"chunk": 1.0, "section": 0.85, "document": 0.50}
+                parts = {
+                    level: weight / (5 + ranked[level][unit[level]])
+                    for level, weight in weights.items()
+                    if unit[level] in ranked[level]
+                    and (level == "chunk" or representatives[unit[level]] == cid)
+                }
+                if parts:
+                    winner = max(parts, key=parts.get)
+                    matched[cid] = (winner, unit[winner], sum(parts.values()), parts)
+        else:
+            level = query.level
+            for key, value in scores[level].items():
+                if level == "chunk":
+                    cid = key
+                else:
+                    group = nav.group(nav.entries[level][key])
+                    ids = (c.chunk_id for c in group if c.chunk_id in allowed_chunk_ids)
+                    cid = max(ids, key=lambda k: scores["chunk"].get(k, 0.0))
+                matched[cid] = (level, key, value, {level: value})
 
         scored: list[tuple[str, float, int]] = []
         tier_weight = {1: 1.05, 2: 1.0, 3: 0.96, 4: 0.92, 5: 0.72}
-        for cid in candidate_ids:
+        requested = set(_ARTICLE.findall(normalize("NFC", query.query_text).casefold()))
+        for cid, (_, _, base_score, _) in matched.items():
             chunk = self.chunks_by_id[cid]
-            if vec_ranks:
-                bm25_rrf = (1.0 / (60 + bm25_ranks[cid])) if cid in bm25_ranks else 0.0
-                vec_rrf = (1.0 / (60 + vec_ranks[cid])) if cid in vec_ranks else 0.0
-                base_score = 0.4 * bm25_rrf + 0.6 * vec_rrf
-            else:
-                base_score = bm25_scores.get(cid, 0.0)
             tier = int(chunk.authority_tier.value)
-            weighted_score = base_score * tier_weight.get(tier, 0.85)
-            scored.append((cid, weighted_score, tier))
+            # Prefer the named article to another passage that merely mentions it.
+            if requested:
+                section = nav.entries["section"].get(nav.section_for.get(cid))
+                heading = section.title if section else chunk.locator.section_title or ""
+                article = _ARTICLE.match(normalize("NFC", heading).casefold())
+                if article and article[1] in requested:
+                    base_score *= 1.1
+            scored.append((cid, base_score * tier_weight.get(tier, 0.85), tier))
 
         # Higher score first; lower authority_tier (1 = mandatory law) breaks ties.
         scored.sort(key=lambda item: (-item[1], item[2], item[0]))
@@ -303,13 +436,20 @@ class KnowledgeRetriever:
                 unverified_sources_set.add(doc.source_id)
             if doc.effective_status == EffectiveStatus.PARTIALLY_REPEALED:
                 partially_repealed_set.add(doc.source_id)
+            level, key, _, parts = matched[cid]
+            section_id = nav.section_for.get(cid)
+            section = nav.entries["section"].get(section_id)
             hits.append(
                 RetrievedHit(
+                    match_level=level,
+                    section_id=section_id,
+                    section_title=section.title if section else None,
+                    level_scores=parts,
                     chunk=chunk,
                     document=doc,
                     score=round(total_score, 6),
-                    bm25_score=round(bm25_scores.get(cid, 0.0), 6),
-                    vector_score=round(vec_scores.get(cid, 0.0), 6),
+                    bm25_score=round(lexical[level].get(key, 0.0), 6),
+                    vector_score=round(dense.get(key, 0.0), 6),
                     contract_source=chunk.to_contract_source(doc),
                 )
             )
@@ -319,9 +459,7 @@ class KnowledgeRetriever:
         partially_repealed_sources = sorted(partially_repealed_set)
         freshness_parts: list[str] = []
         if stale_sources:
-            freshness_parts.append(
-                f"quá hạn rà soát ({', '.join(stale_sources)})"
-            )
+            freshness_parts.append(f"quá hạn rà soát ({', '.join(stale_sources)})")
         if unverified_sources:
             freshness_parts.append(
                 f"chưa kiểm định pháp lý chính thức ({', '.join(unverified_sources)})"

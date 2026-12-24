@@ -1,0 +1,21 @@
+{
+  "version": "1.0.0",
+  "model": "deepseek/deepseek-v4-flash",
+  "source_id": "qa-customs",
+  "source_sha256": "2ba4b907950a32004c0968ba1fdf4cbb440064653c3aee4146bb1460d1786690",
+  "chunks_sha256": "0c6d3f4d5e6a0a417c9d55c23afccdf6a11cfe21594fc01c37cea028c87ca388",
+  "summary": "Tài liệu của Hải quan Qatar quy định về các vật phẩm được phép mang vào và miễn thuế hải quan dành cho hành khách nhập cảnh. Nội dung bao gồm điều kiện miễn thuế đối với hành lý cá nhân, quà tặng và các mặt hàng cụ thể như thuốc lá. Tài liệu phân biệt rõ các trang dẫn liên kết đến các chính sách khác với văn bản điều kiện chi tiết. Không đề cập đến thủ tục khai báo tiền tệ hay nhập khẩu hàng hóa thương mại.",
+  "outline": [
+    {
+      "section_id": "qa-customs-s001",
+      "title": "Điều kiện miễn thuế cho hành lý và quà tặng cá nhân",
+      "anchor": "Luggage, personal belongings and gifts that are brought in by passengers",
+      "page_start": 1,
+      "page_end": 1,
+      "chunk_start": 2,
+      "chunk_end": 2,
+      "first_chunk_id": "qa-customs-p01-c002-d82ed22d",
+      "last_chunk_id": "qa-customs-p01-c002-d82ed22d"
+    }
+  ]
+}

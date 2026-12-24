@@ -1,0 +1,65 @@
+{
+  "version": "1.0.0",
+  "model": "deepseek/deepseek-v4-flash",
+  "source_id": "eu-air-luggage-guide",
+  "source_sha256": "12270d84dcbee08b4031ef507b612cbf549c4360b614387e8a8fbc5236158a1c",
+  "chunks_sha256": "83b3d3ff2e03080043d5a0888a1ac2d647af7ca800c2a3feadd0a4713990375f",
+  "summary": "Tài liệu hướng dẫn hành khách đi máy bay từ sân bay EU về quy định hành lý xách tay và ký gửi, tập trung vào chất lỏng, hàng miễn thuế, vật sắc nhọn, chất nổ và vũ khí. Phạm vi bao gồm các hạn chế an ninh chung, không đi sâu vào chi tiết từng hãng bay hay danh sách đầy đủ vật phẩm cấm. Cần tra cứu thêm tại website sân bay hoặc hãng hàng không để biết quy định cụ thể.",
+  "outline": [
+    {
+      "section_id": "eu-air-luggage-guide-s001",
+      "title": "Hành lý xách tay và hành lý ký gửi",
+      "anchor": "When travelling by plane from an airport in the EU",
+      "page_start": 1,
+      "page_end": 1,
+      "chunk_start": 0,
+      "chunk_end": 0,
+      "first_chunk_id": "eu-air-luggage-guide-p01-c000-c063c6f6",
+      "last_chunk_id": "eu-air-luggage-guide-p01-c000-c063c6f6"
+    },
+    {
+      "section_id": "eu-air-luggage-guide-s002",
+      "title": "Chất lỏng trong cabin / Hàng miễn thuế dạng lỏng / Vật sắc nhọn / Giới hạn kích thước hành lý cabin / Chất nổ và chất dễ cháy",
+      "anchor": "Liquids carried in the aircraft cabin such as aerosols",
+      "page_start": 1,
+      "page_end": 1,
+      "chunk_start": 1,
+      "chunk_end": 1,
+      "first_chunk_id": "eu-air-luggage-guide-p01-c001-eace0b2e",
+      "last_chunk_id": "eu-air-luggage-guide-p01-c001-eace0b2e"
+    },
+    {
+      "section_id": "eu-air-luggage-guide-s003",
+      "title": "Vũ khí",
+      "anchor": "No weapons of any kind are allowed on board",
+      "page_start": 1,
+      "page_end": 1,
+      "chunk_start": 2,
+      "chunk_end": 2,
+      "first_chunk_id": "eu-air-luggage-guide-p01-c002-1f87977a",
+      "last_chunk_id": "eu-air-luggage-guide-p01-c002-1f87977a"
+    },
+    {
+      "section_id": "eu-air-luggage-guide-s004",
+      "title": "Cảnh báo và kiểm tra an ninh",
+      "anchor": "Check your airport's website for a detailed list",
+      "page_start": 1,
+      "page_end": 1,
+      "chunk_start": 3,
+      "chunk_end": 3,
+      "first_chunk_id": "eu-air-luggage-guide-p01-c003-e07185d1",
+      "last_chunk_id": "eu-air-luggage-guide-p01-c003-e07185d1"
+    },
+    {
+      "section_id": "eu-air-luggage-guide-s005",
+      "title": "Hỗ trợ từ dịch vụ trợ giúp",
+      "anchor": "Get in touch with specialised assistance services",
+      "page_start": 1,
+      "page_end": 1,
+      "chunk_start": 4,
+      "chunk_end": 4,
+      "first_chunk_id": "eu-air-luggage-guide-p01-c004-ed18498a",
+      "last_chunk_id": "eu-air-luggage-guide-p01-c004-ed18498a"
+    }
+  ]
+}

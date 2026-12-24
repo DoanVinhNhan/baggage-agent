@@ -1,0 +1,65 @@
+{
+  "version": "1.0.0",
+  "model": "deepseek/deepseek-v4-flash",
+  "source_id": "nl-food",
+  "source_sha256": "96b4176a2ad138cbcd5543d92ca3b791d6f11e09f9d62fe52457dd885aafc477",
+  "chunks_sha256": "b1ed7fee2d95abe8a63296fec8f57f9835acb99fe62631c4e271eaa7a2961bd4",
+  "summary": "Tài liệu của Hải quan Hà Lan hướng dẫn về nhập khẩu thực phẩm và sản phẩm động vật từ ngoài EU. Nêu rõ yêu cầu giấy chứng nhận sức khỏe, ngoại lệ cho cá và trứng cá muối, cũng như điều kiện nhập khẩu kẹo, sữa bột và thực phẩm đặc biệt. Không áp dụng cho hành khách nhập cảnh từ các nước EU.",
+  "outline": [
+    {
+      "section_id": "nl-food-s001",
+      "title": "Giới thiệu về sản phẩm động vật và thực phẩm",
+      "anchor": "Do not import any animal products into the Netherlands",
+      "page_start": 1,
+      "page_end": 1,
+      "chunk_start": 0,
+      "chunk_end": 0,
+      "first_chunk_id": "nl-food-p01-c000-289e579a",
+      "last_chunk_id": "nl-food-p01-c000-289e579a"
+    },
+    {
+      "section_id": "nl-food-s002",
+      "title": "Giấy chứng nhận sức khỏe",
+      "anchor": "The country of departure will issue the certificate",
+      "page_start": 1,
+      "page_end": 1,
+      "chunk_start": 1,
+      "chunk_end": 1,
+      "first_chunk_id": "nl-food-p01-c001-3d0d5885",
+      "last_chunk_id": "nl-food-p01-c001-3d0d5885"
+    },
+    {
+      "section_id": "nl-food-s003",
+      "title": "Ngoại lệ: cá và trứng cá muối",
+      "anchor": "You may take up to 20 kilos of fish",
+      "page_start": 1,
+      "page_end": 1,
+      "chunk_start": 2,
+      "chunk_end": 2,
+      "first_chunk_id": "nl-food-p01-c002-b9501cd3",
+      "last_chunk_id": "nl-food-p01-c002-b9501cd3"
+    },
+    {
+      "section_id": "nl-food-s004",
+      "title": "Kẹo, sữa bột hoặc thực phẩm đặc biệt",
+      "anchor": "Sometimes you do not need a health certificate",
+      "page_start": 1,
+      "page_end": 1,
+      "chunk_start": 3,
+      "chunk_end": 3,
+      "first_chunk_id": "nl-food-p01-c003-f82e6721",
+      "last_chunk_id": "nl-food-p01-c003-f82e6721"
+    },
+    {
+      "section_id": "nl-food-s005",
+      "title": "Thông tin thêm",
+      "anchor": "check the website of the Nederlandse voedsel- en warenautoriteit",
+      "page_start": 1,
+      "page_end": 1,
+      "chunk_start": 4,
+      "chunk_end": 5,
+      "first_chunk_id": "nl-food-p01-c004-964542cf",
+      "last_chunk_id": "nl-food-p01-c005-cd59c8b8"
+    }
+  ]
+}

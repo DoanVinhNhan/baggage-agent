@@ -1,0 +1,142 @@
+{
+  "version": "1.0.0",
+  "model": "deepseek/deepseek-v4-flash",
+  "source_id": "my-customs",
+  "source_sha256": "1eda9b05d3ec4dc6a223021fcae5d247d94c9a64d618533652fad2a9c2547c13",
+  "chunks_sha256": "9059b36c7c24333d19378b2b4b44aeaf393d0f4ec1fc32bf426d8b2e054c4a87",
+  "summary": "Tài liệu hướng dẫn hành khách nhập cảnh Malaysia của Hải quan Malaysia, bao quát các quy định về kê khai hàng hóa chịu thuế, tiền mặt và công cụ chuyển nhượng, cùng các miễn trừ thuế quan. Phạm vi áp dụng cho mọi hành khách nhập cảnh bằng đường bộ, đường biển và đường hàng không, với các điều kiện chi tiết cho từng phương thức vận chuyển. Cần tra cứu các mục về hàng miễn thuế, kê khai tiền mặt, hàng cấm/hạn chế, và các cơ sở pháp lý liên quan. Giới hạn quan trọng: tài liệu không áp dụng cho xe cơ giới, đồ uống có cồn, thuốc lá và lốp xe.",
+  "outline": [
+    {
+      "section_id": "my-customs-s001",
+      "title": "Giới thiệu và cơ sở pháp lý",
+      "anchor": "The Royal Malaysian Customs Department (RMCD) warmly welcomes",
+      "page_start": 1,
+      "page_end": 1,
+      "chunk_start": 2,
+      "chunk_end": 2,
+      "first_chunk_id": "my-customs-p01-c002-bcd12268",
+      "last_chunk_id": "my-customs-p01-c002-bcd12268"
+    },
+    {
+      "section_id": "my-customs-s002",
+      "title": "Nghĩa vụ kê khai và hậu quả pháp lý",
+      "anchor": "Under the provisions of the Customs Act 1967 (Amendment) 2019",
+      "page_start": 1,
+      "page_end": 1,
+      "chunk_start": 3,
+      "chunk_end": 3,
+      "first_chunk_id": "my-customs-p01-c003-4e33c4a5",
+      "last_chunk_id": "my-customs-p01-c003-4e33c4a5"
+    },
+    {
+      "section_id": "my-customs-s003",
+      "title": "Thuế suất hàng hóa chịu thuế",
+      "anchor": "The duty/tax rates for tourists or travellers are subject",
+      "page_start": 1,
+      "page_end": 1,
+      "chunk_start": 4,
+      "chunk_end": 4,
+      "first_chunk_id": "my-customs-p01-c004-956d13f9",
+      "last_chunk_id": "my-customs-p01-c004-956d13f9"
+    },
+    {
+      "section_id": "my-customs-s004",
+      "title": "Hàng miễn thuế (trừ đường hàng không)",
+      "anchor": "The following are goods exempted from customs duty/tax payment",
+      "page_start": 1,
+      "page_end": 1,
+      "chunk_start": 5,
+      "chunk_end": 5,
+      "first_chunk_id": "my-customs-p01-c005-fb839d28",
+      "last_chunk_id": "my-customs-p01-c005-fb839d28"
+    },
+    {
+      "section_id": "my-customs-s005",
+      "title": "Hàng miễn thuế (đường hàng không)",
+      "anchor": "Following is a list of goods exempted from customs duty/tax payment",
+      "page_start": 1,
+      "page_end": 1,
+      "chunk_start": 6,
+      "chunk_end": 6,
+      "first_chunk_id": "my-customs-p01-c006-67c62c32",
+      "last_chunk_id": "my-customs-p01-c006-67c62c32"
+    },
+    {
+      "section_id": "my-customs-s006",
+      "title": "Thanh toán thuế hành khách (đường hàng không) / Kê khai tiền mặt và công cụ chuyển nhượng (CBNI)",
+      "anchor": "For the purpose of passenger duty payment, payment can only",
+      "page_start": 1,
+      "page_end": 1,
+      "chunk_start": 7,
+      "chunk_end": 7,
+      "first_chunk_id": "my-customs-p01-c007-e3a5dc65",
+      "last_chunk_id": "my-customs-p01-c007-e3a5dc65"
+    },
+    {
+      "section_id": "my-customs-s007",
+      "title": "Hình phạt vi phạm kê khai CBNI",
+      "anchor": "Any person who violates these conditions commits an offense",
+      "page_start": 1,
+      "page_end": 1,
+      "chunk_start": 8,
+      "chunk_end": 8,
+      "first_chunk_id": "my-customs-p01-c008-a84a89e8",
+      "last_chunk_id": "my-customs-p01-c008-a84a89e8"
+    },
+    {
+      "section_id": "my-customs-s008",
+      "title": "Nhập/xuất khẩu Ringgit Malaysia / Hàng cấm/hạn chế nhập khẩu",
+      "anchor": "For tourists or travellers who import and export Malaysian Ringgit",
+      "page_start": 1,
+      "page_end": 1,
+      "chunk_start": 9,
+      "chunk_end": 9,
+      "first_chunk_id": "my-customs-p01-c009-6a57c5f8",
+      "last_chunk_id": "my-customs-p01-c009-6a57c5f8"
+    },
+    {
+      "section_id": "my-customs-s009",
+      "title": "Hàng cấm/hạn chế xuất khẩu / Quy định về ma túy",
+      "anchor": "The list of prohibited or restricted goods for export from Malaysia",
+      "page_start": 1,
+      "page_end": 1,
+      "chunk_start": 10,
+      "chunk_end": 10,
+      "first_chunk_id": "my-customs-p01-c010-fcaa68b0",
+      "last_chunk_id": "my-customs-p01-c010-fcaa68b0"
+    },
+    {
+      "section_id": "my-customs-s010",
+      "title": "Làn xanh / Làn đỏ / Bảo lãnh tạm nhập",
+      "anchor": "The Green Lane is a dedicated lane for travellers who are carrying",
+      "page_start": 1,
+      "page_end": 1,
+      "chunk_start": 11,
+      "chunk_end": 11,
+      "first_chunk_id": "my-customs-p01-c011-dc6ccf3b",
+      "last_chunk_id": "my-customs-p01-c011-dc6ccf3b"
+    },
+    {
+      "section_id": "my-customs-s011",
+      "title": "Giấy phép ATA Carnet / Cửa hàng miễn thuế",
+      "anchor": "The ATA Carnet is an internationally recognized customs document",
+      "page_start": 1,
+      "page_end": 1,
+      "chunk_start": 12,
+      "chunk_end": 12,
+      "first_chunk_id": "my-customs-p01-c012-82daa178",
+      "last_chunk_id": "my-customs-p01-c012-82daa178"
+    },
+    {
+      "section_id": "my-customs-s012",
+      "title": "Đạo luật Thương mại Chiến lược 2010 (STA)",
+      "anchor": "Tourists/travellers leaving Malaysia with strategic goods listed",
+      "page_start": 1,
+      "page_end": 1,
+      "chunk_start": 13,
+      "chunk_end": 18,
+      "first_chunk_id": "my-customs-p01-c013-d5ad60ec",
+      "last_chunk_id": "my-customs-p01-c018-c46eac61"
+    }
+  ]
+}

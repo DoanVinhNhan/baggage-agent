@@ -1,0 +1,32 @@
+{
+  "version": "1.0.0",
+  "model": "deepseek/deepseek-v4-flash",
+  "source_id": "vj-fare",
+  "source_sha256": "980db47c274095ea8ecee67a716219f6b85db874d301dc5439a7fe36cc958e69",
+  "chunks_sha256": "abc82508e4b64c2997c13210b668ce91724eb35e4e86c04e8e313df67b33500b",
+  "summary": "Tài liệu quy định điều kiện hạng vé và quyền lợi hành lý của Vietjet Air, áp dụng từ ngày 10/10/2023. Nội dung phân loại hành trình theo nhóm đường bay (nội địa/quốc tế dưới 7 tiếng và quốc tế từ 7 tiếng trở lên) và bốn hạng vé: Business, Skyboss, Deluxe, Eco. Tài liệu chi tiết các quyền lợi về hành lý xách tay, ký gửi, suất ăn, thay đổi vé, hoàn vé và các dịch vụ ưu tiên, có sự khác biệt rõ giữa các nhóm đường bay và hạng vé. Cần lưu ý rằng tài liệu chỉ đề cập đến điều kiện vé và quyền lợi hành lý, không bao gồm các quy định khác như chính sách vận chuyển hàng hóa hay an ninh.",
+  "outline": [
+    {
+      "section_id": "vj-fare-s001",
+      "title": "1. Điều kiện cơ bản về loại vé",
+      "anchor": "Thời gian áp dụng: Từ ngày 10/10/2023",
+      "page_start": 1,
+      "page_end": 1,
+      "chunk_start": 0,
+      "chunk_end": 5,
+      "first_chunk_id": "vj-fare-p01-c000-c473de61",
+      "last_chunk_id": "vj-fare-p01-c005-21b0a3ad"
+    },
+    {
+      "section_id": "vj-fare-s002",
+      "title": "2. Điều kiện 4 hạng vé",
+      "anchor": "Hành lý xách tay: 07kg.",
+      "page_start": 1,
+      "page_end": 1,
+      "chunk_start": 6,
+      "chunk_end": 8,
+      "first_chunk_id": "vj-fare-p01-c006-d8106a4f",
+      "last_chunk_id": "vj-fare-p01-c008-e0b18471"
+    }
+  ]
+}

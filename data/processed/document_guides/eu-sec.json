@@ -1,0 +1,87 @@
+{
+  "version": "1.0.0",
+  "model": "deepseek/deepseek-v4-flash",
+  "source_id": "eu-sec",
+  "source_sha256": "012ced75830f4f28e6942358c678f78b0b56ba4dbda84cd08141da7e27f9813f",
+  "chunks_sha256": "513c00597438cf1682b502d806ab75b39465bad5dc932068a2737e5613aad97e",
+  "summary": "Tài liệu hướng dẫn hành khách về các yêu cầu an ninh khi bay từ sân bay EU, bao gồm quy định về hành lý xách tay và ký gửi, danh sách vật phẩm bị cấm, hạn chế chất lỏng, và quy trình soi chiếu tại điểm kiểm tra an ninh. Phạm vi áp dụng cho các chuyến bay khởi hành từ EU, không bao gồm quy định chi tiết về miễn trừ hay ngoại lệ ngoài thuốc, thức ăn trẻ em và mua tại cửa hàng miễn thuế. Cần tra cứu danh sách vật phẩm bị cấm và hạn mức chất lỏng cụ thể, nhưng tài liệu không liệt kê chi tiết mà chỉ dẫn đến các trang liên kết.",
+  "outline": [
+    {
+      "section_id": "eu-sec-s001",
+      "title": "Yêu cầu an ninh chung khi bay từ sân bay EU",
+      "anchor": "When flying from an EU airport, you should keep in mind certain security requirements",
+      "page_start": 1,
+      "page_end": 1,
+      "chunk_start": 0,
+      "chunk_end": 0,
+      "first_chunk_id": "eu-sec-p01-c000-ec4aece2",
+      "last_chunk_id": "eu-sec-p01-c000-ec4aece2"
+    },
+    {
+      "section_id": "eu-sec-s002",
+      "title": "Chuẩn bị hành lý – Danh sách vật phẩm bị cấm trong hành lý xách tay",
+      "anchor": "For security reasons, the European Union has drawn up a list of prohibited articles",
+      "page_start": 1,
+      "page_end": 1,
+      "chunk_start": 1,
+      "chunk_end": 1,
+      "first_chunk_id": "eu-sec-p01-c001-e9e618c1",
+      "last_chunk_id": "eu-sec-p01-c001-e9e618c1"
+    },
+    {
+      "section_id": "eu-sec-s003",
+      "title": "Danh sách vật phẩm bị cấm trong hành lý ký gửi / Hạn chế chất lỏng trong hành lý xách tay / Ngoại lệ cho thuốc thiết yếu, thức ăn trẻ em và sữa",
+      "anchor": "List of prohibited articles in your hold luggage.",
+      "page_start": 1,
+      "page_end": 1,
+      "chunk_start": 2,
+      "chunk_end": 2,
+      "first_chunk_id": "eu-sec-p01-c002-ad93136f",
+      "last_chunk_id": "eu-sec-p01-c002-ad93136f"
+    },
+    {
+      "section_id": "eu-sec-s004",
+      "title": "Chất lỏng mua tại cửa hàng miễn thuế",
+      "anchor": "Duty free liquids can be carried as hand luggage provided the item and the receipt",
+      "page_start": 1,
+      "page_end": 1,
+      "chunk_start": 3,
+      "chunk_end": 3,
+      "first_chunk_id": "eu-sec-p01-c003-fefd7817",
+      "last_chunk_id": "eu-sec-p01-c003-fefd7817"
+    },
+    {
+      "section_id": "eu-sec-s005",
+      "title": "Chuẩn bị tại điểm kiểm tra an ninh – Quy trình soi chiếu",
+      "anchor": "At the security checkpoint you will be screened by walk-through metal detection equipment",
+      "page_start": 1,
+      "page_end": 1,
+      "chunk_start": 4,
+      "chunk_end": 4,
+      "first_chunk_id": "eu-sec-p01-c004-3a637c27",
+      "last_chunk_id": "eu-sec-p01-c004-3a637c27"
+    },
+    {
+      "section_id": "eu-sec-s006",
+      "title": "Thông tin thêm và liên kết đến cơ quan an ninh hàng không quốc gia",
+      "anchor": "All information on this website has been posted for general reference.",
+      "page_start": 1,
+      "page_end": 1,
+      "chunk_start": 5,
+      "chunk_end": 5,
+      "first_chunk_id": "eu-sec-p01-c005-1fbf765e",
+      "last_chunk_id": "eu-sec-p01-c005-1fbf765e"
+    },
+    {
+      "section_id": "eu-sec-s007",
+      "title": "Xem thêm – Quyền hành khách và Du lịch châu Âu",
+      "anchor": "Passenger rights Travelling in Europe",
+      "page_start": 1,
+      "page_end": 1,
+      "chunk_start": 6,
+      "chunk_end": 6,
+      "first_chunk_id": "eu-sec-p01-c006-7ed12252",
+      "last_chunk_id": "eu-sec-p01-c006-7ed12252"
+    }
+  ]
+}

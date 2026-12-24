@@ -1,0 +1,76 @@
+{
+  "version": "1.0.0",
+  "model": "deepseek/deepseek-v4-flash",
+  "source_id": "hk-faq",
+  "source_sha256": "ea6ea46fe752bc9c12c3a16807cdb8d9e5020a399326e6252c8f5ae52d94dedc",
+  "chunks_sha256": "d5230d2125f70713688e7088fff18a82d06fdb5d7f26b9649326b666db6269af",
+  "summary": "Tài liệu giải thích quy trình kiểm tra hải quan đối với hành khách tại Hồng Kông, bao gồm việc lựa chọn kiểm tra dựa trên rủi ro, quy định mang thực phẩm và hệ thống kênh Đỏ và Xanh. Nội dung nêu rõ nghĩa vụ khai báo hàng hóa bị cấm, kiểm soát, thuế và tiền mặt lớn, cùng các miễn trừ thuế đối với rượu và thuốc lá. Tài liệu phân biệt giữa trang dẫn liên kết đến thông tin chi tiết và văn bản có điều kiện cụ thể về khai báo và xử phạt.",
+  "outline": [
+    {
+      "section_id": "hk-faq-s001",
+      "title": "1. Kiểm tra hành khách và hành lý / 2. Cơ sở lựa chọn hành khách để kiểm tra / 3. Mang thực phẩm vào/ra Hồng Kông",
+      "anchor": "Customs officers are tasked with the duties to prevent",
+      "page_start": 1,
+      "page_end": 1,
+      "chunk_start": 0,
+      "chunk_end": 0,
+      "first_chunk_id": "hk-faq-p01-c000-7b4cbe21",
+      "last_chunk_id": "hk-faq-p01-c000-7b4cbe21"
+    },
+    {
+      "section_id": "hk-faq-s002",
+      "title": "4. Hạn chế nhập khẩu gạo và thực phẩm khác",
+      "anchor": "However, import and export of rice must be covered",
+      "page_start": 1,
+      "page_end": 1,
+      "chunk_start": 1,
+      "chunk_end": 1,
+      "first_chunk_id": "hk-faq-p01-c001-08082f70",
+      "last_chunk_id": "hk-faq-p01-c001-08082f70"
+    },
+    {
+      "section_id": "hk-faq-s003",
+      "title": "5. Hệ thống kênh Đỏ và Xanh: tra cứu thông tin / 6. Hành khách vào kênh Xanh nhưng có hàng phải khai báo / 7. Kiểm tra tại kênh Xanh",
+      "anchor": "Yes. The public can check the relevant information",
+      "page_start": 1,
+      "page_end": 1,
+      "chunk_start": 2,
+      "chunk_end": 2,
+      "first_chunk_id": "hk-faq-p01-c002-28bf0721",
+      "last_chunk_id": "hk-faq-p01-c002-28bf0721"
+    },
+    {
+      "section_id": "hk-faq-s004",
+      "title": "8. Ý nghĩa của việc chọn kênh Xanh / 9. Trách nhiệm khi khai báo hàng bị cấm/kiểm soát tại kênh Đỏ",
+      "anchor": "It is not necessary to do so. Under the Red & Green",
+      "page_start": 1,
+      "page_end": 1,
+      "chunk_start": 3,
+      "chunk_end": 3,
+      "first_chunk_id": "hk-faq-p01-c003-9038c734",
+      "last_chunk_id": "hk-faq-p01-c003-9038c734"
+    },
+    {
+      "section_id": "hk-faq-s005",
+      "title": "10. Khai báo tiền mặt và công cụ chuyển nhượng lớn / 11. Trường hợp phải chọn kênh Đỏ",
+      "anchor": "According to the Cross-boundary Movement of Physical Currency",
+      "page_start": 1,
+      "page_end": 1,
+      "chunk_start": 4,
+      "chunk_end": 5,
+      "first_chunk_id": "hk-faq-p01-c004-03129331",
+      "last_chunk_id": "hk-faq-p01-c005-4ae61292"
+    },
+    {
+      "section_id": "hk-faq-s006",
+      "title": "12. Miễn trừ thuế: rượu và thuốc lá / 13. Hậu quả khi mang hàng chịu thuế vượt quá miễn trừ mà không khai báo",
+      "anchor": "Please click here for details.",
+      "page_start": 1,
+      "page_end": 1,
+      "chunk_start": 6,
+      "chunk_end": 6,
+      "first_chunk_id": "hk-faq-p01-c006-7dd2ab63",
+      "last_chunk_id": "hk-faq-p01-c006-7dd2ab63"
+    }
+  ]
+}
