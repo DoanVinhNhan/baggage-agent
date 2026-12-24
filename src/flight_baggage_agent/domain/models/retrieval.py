@@ -17,6 +17,7 @@ DocumentCategory = Literal[
 
 class SearchQuery(DomainModel):
     query_id: Text
+    reliable_aliases_only: bool = False
     level: Literal["auto", "document", "section", "chunk"] = "chunk"
     query_text: Text
     baggage_type: BaggageType | None

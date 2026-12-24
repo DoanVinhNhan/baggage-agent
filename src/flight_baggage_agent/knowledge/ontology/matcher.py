@@ -191,12 +191,14 @@ class OntologyMatcher:
 
         return []
 
-    def expand_query_terms(self, query_text: str) -> list[str]:
+    def expand_query_terms(self, query_text: str, *, reliable_only: bool = False) -> list[str]:
         """Return canonical Vietnamese/English keywords to boost BM25 retrieval recall."""
         matches = self.match_text(query_text)
         terms: list[str] = []
         seen: set[str] = set()
         for m in matches:
+            if reliable_only and (m.needs_confirmation or m.match_type == "token_overlap"):
+                continue
             cat = self.get_category(m.category_id)
             if cat is None:
                 continue

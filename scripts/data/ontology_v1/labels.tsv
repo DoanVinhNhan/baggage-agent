@@ -1,0 +1,148 @@
+VG01	thực phẩm|thức ăn|đồ ăn|đặc sản|food|foods|foodstuffs|food products
+VG02	đồ uống|drink|beverages
+VG03	thuốc|thuốc tây|thuốc kê đơn|thuốc hen suyễn|эмийн|эмийг|藥物|thuốc chữa bệnh|vật tư y tế|thuốc y tế|medicine|medicines|medication|prescription drug|medical supplies|personal medication|medicinal products|insulin
+VG04	thiết bị y tế|thiết bị y tế cá nhân|thiết bị hỗ trợ di chuyển|mobility aid|medical equipment|medical devices|mobility aids
+VG05	mỹ phẩm|đồ trang điểm|cosmetics|makeup|toiletries
+VG06	pin|battery|batteries|pin lithium|lithium batteries
+VG07	thiết bị điện tử cầm tay|portable electronic device|portable electronic devices
+VG08	hành lý|багажа|багаже|行李物品|baggage|luggage|personal effects
+VG09	dụng cụ nghề nghiệp|dụng cụ lao động|tools
+VG10	dụng cụ thể thao|sports equipment|sporting equipment
+VG11	nhạc cụ|musical instruments|musical instrument
+VG12	hóa chất|chemicals
+VG13	thuốc lá và bật lửa|tobacco and lighters
+VG14	vũ khí|weapons|firearms
+VG15	động thực vật|plants and animals
+VG16	tài sản có giá trị|valuables
+V003	trái cây|hoa quả|rau củ|fruit|vegetables|fruits
+V004	肉類|thịt|meat|meat products
+V005	hải sản|tôm cua cá|thủy sản|seafood|fishery products
+V007	sữa|milk|dairy products
+V010	thức ăn cho trẻ nhỏ|thức ăn cho trẻ em|baby food|infant food
+V012	đồ uống không cồn|non-alcoholic beverages
+V013	đồ uống lên men|fermented beverages
+V014	rượu chưng cất|distilled beverages
+V018	inhaler|thuốc hít
+V019	vật tư tiêm|injection supplies
+V021	thiết bị hỗ trợ thở|oxygen concentrator
+V023	nhiệt kế|medical thermometer|thermometer
+V026	xe lăn|wheelchair|wheelchairs
+V029	đồ vệ sinh cá nhân|personal hygiene products
+V030	sản phẩm dưỡng da|skincare
+V031	cologne|fragrance
+V035	pin li-ion rời|pin sạc|rechargeable battery
+V038	máy tính|computer
+V039	thiết bị nghe nhìn|audiovisual equipment
+V044	túi xách|túi đeo|bags
+V048	xe đẩy|nôi|baby carriage
+V050	dao|con dao|knife|knives
+V051	vật có mũi nhọn|pointed objects
+V056	vợt|racket
+V068	gas cartridge|gas cartridges|bình áp suất|khí nén|small gas cylinders
+V070	nhiên liệu|fuel
+V074	vật liệu làm lạnh|coolants
+V076	тамхи|сигарет|香煙|tobacco|tobacco products
+V078	bật lửa|hộp quẹt|lighter|zippo|bật lửa zippo|lighters
+V079	diêm|matches|que diêm
+V084	đạn|ammunition
+V085	chất nổ|explosive materials
+V088	thú cưng|động vật sống|vật nuôi|pets|live animals
+V091	thực vật|plant products|plants|plant parts
+V092	giống cây|seeds
+V094	mẫu vật|biological samples
+V096	貨幣現鈔|货币现钞|現金|tiền|currency
+V097	trang sức|jewellery|jewelry
+V099	đồ cổ|antiques
+A001	mang theo người|trên người|on the person|on one's person
+A002	cabin luggage|xách tay|hành lý xách tay|carry-on baggage|carry-on|cabin baggage|hand luggage
+A003	ký gửi|kí gửi|hành lý ký gửi|gửi vali|checked baggage|checked luggage|hold baggage
+A004	mua ghế riêng|đặt trên ghế|extra seat
+A005	ký gửi tại cửa|gate checked
+A006	ăn trên chuyến bay|ăn trên khoang|food consumption on board
+A007	sử dụng thiết bị điện tử|use electronic devices
+A008	sạc điện|sạc trên máy bay|charging
+A012	miễn cước|free baggage allowance|baggage allowance
+A013	trọng lượng|kích thước|cân nặng|dimensions|weight limit
+A015	mua thêm hành lý|prepaid baggage|additional baggage
+A016	quá cân|quá khổ|excess baggage|overweight baggage|oversized baggage
+A019	đóng gói|bao gói|packaging|packing
+A022	chấp thuận|phê duyệt|approval
+A024	hỗ trợ đặc biệt|special assistance
+A025	soi chiếu|security screening
+A026	giới hạn chất lỏng|liquid restrictions
+A027	hàng miễn thuế niêm phong|security tamper-evident bag
+A029	liên danh|hãng khai thác|operating carrier|code share
+A030	thông chặng|through check
+A031	nối chuyến|gửi lại|re-check
+A032	soi chiếu lại|rescreening
+A035	гаалийн байгууллагад мэдүүлэх|海关书面申报|行李物品申报|大額現金申報|khai báo|khai báo hải quan|customs declaration|declare|declaration
+A036	định mức miễn thuế|duty-free allowance|duty free allowance
+A037	nộp thuế|customs duty
+A038	hàng cấm nhập khẩu|prohibited goods|restricted items|restricted goods|prohibited items
+A039	giấy phép nhập khẩu|import permit|import approval
+A041	植物檢疫|kiểm dịch thực vật|plant quarantine|phytosanitary certificate
+A042	kiểm dịch động vật|animal quarantine
+A043	kiểm dịch thủy sản|aquatic animal quarantine
+A044	giấy kiểm dịch|quarantine certificate
+A047	hành lý thất lạc|lost baggage|missing baggage
+A048	hành lý hư hỏng|damaged baggage
+A050	bồi thường|khiếu nại|compensation|baggage claims
+F01	chất lỏng|dung dịch|liquid|liquids|gel|kem|cream|lotion|liquids aerosols and gels
+F02	bình xịt|chai xịt|dạng xịt|xịt|spray|aerosol|aerosols|lăn xịt khử mùi
+F03	алкогольные напитки|酒精濃度|đồ uống có cồn|rượu|chai rượu|rượu nếp|nước có cồn|alcohol|alcoholic beverage|alcoholic beverages
+F04	vật sắc nhọn|vật sắc|sharp object|sharp objects
+F05	đá khô bảo quản thuốc|ướp lạnh|đông lạnh|frozen
+F06	có mùi|nặng mùi|strong odor|strong smell
+F07	sinh nhiệt|heat-producing|heat producing
+F08	dễ cháy|flammable
+F09	ăn mòn|corrosive
+F10	độc hại|toxic
+F11	dễ vỡ|fragile
+F12	niêm phong|sealed
+F13	pin gắn trong|installed battery|installed batteries
+F14	pin tháo rời|removable battery
+F15	pin không thể tháo rời|non-removable battery
+F16	hàng dễ hỏng|dễ hỏng|perishable
+A007	sử dụng thiết bị điện tử trên tàu bay|portable electronic devices may be used
+A010	hút thuốc|smoking|no smoking
+A011	ngăn hành lý|dưới chỗ ngồi|overhead compartment|under the seat
+A014	gộp hành lý|pooling of baggage|combined allowance
+A020	chống rò rỉ|rò rỉ|leakage|leak-proof
+A028	từ chối vận chuyển|refusal of carriage
+A033	chuyển nhà ga|terminal transfer
+A034	đổi chuyến bay|change of flight
+A045	vật phẩm trong hành lý ký gửi
+A046	quá nhiệt|overheating|bốc khói
+A049	bỏ quên|left on board
+V040	thiết bị theo dõi|tracking devices|cargo tracking devices|data loggers
+V020	in-vitro diagnostic products|diagnostic kits
+V073	pesticides|insecticides|thuốc trừ sâu
+V017	eye drops|topical medication
+V018	inhaler|thuốc hít|inhalers
+V037	chargers|power adapters
+V042	handheld appliances
+V067	instrument accessories
+V016	injectable medicines|injectable medication
+VG07	electronics
+VG09	công cụ
+VG12	chất hóa học|chemical
+VG14	guns
+V002	beans|nuts
+V003	vegetable
+V005	shellfish
+V006	eggs
+V009	spices|sauces
+V029	vệ sinh cá nhân
+V038	computers
+V046	clothing|textiles
+V049	clocks
+V050	cutters
+V053	khoan
+V056	bowling
+V080	gun
+V083	hơi cay
+V086	pháo
+V088	live animal
+V091	plant|flowers
+V092	seed
+F01	creams

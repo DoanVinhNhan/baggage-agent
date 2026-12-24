@@ -1,0 +1,51 @@
+nước mắm	has_feature	F01|F06
+nước mắm	related_to	V005|A020|A026
+mắm tôm	has_feature	F06
+mắm tôm	related_to	V005|A020
+sầu riêng	has_feature	F06
+sầu riêng	related_to	A041
+sữa rửa mặt	may_have_feature	F01
+sữa rửa mặt	related_to	V030
+nước hoa	may_have_feature	F01|F02
+mật ong	may_have_feature	F01
+đá khô	used_for	F05
+đá khô	related_to	A019|A020
+insulin tiêm	used_with	bút tiêm insulin|kim tiêm insulin
+kim tiêm insulin	related_to	insulin tiêm
+bút tiêm insulin	may_contain	insulin tiêm|kim tiêm insulin
+V019	may_have_feature	F04
+V016	related_to	A009|A023
+V021	related_to	A009|A023
+V026	may_contain	V035
+V026	related_to	A024
+V034	related_to	A008|A021|A045|A046
+V035	related_to	A021|A046
+V045	may_contain	V034|V035
+V045	may_have_feature	F14|F15
+V041	may_contain	V035
+V043	may_contain	V035
+máy uốn tóc	may_contain	V035|V068
+máy uốn tóc	has_feature	F07
+máy uốn tóc dùng gas	may_contain	V068
+ống khí CO₂	related_to	V057
+V056	related_to	A017
+V063	related_to	A004
+V063	may_have_feature	F11
+V010	related_to	A006|A026
+V003	related_to	A041
+V004	related_to	A042
+V005	related_to	A043
+V013	may_have_feature	F03
+V014	may_have_feature	F03
+V069	has_feature	F02
+V077	may_contain	V035
+V078	may_contain	V035|V070
+V011	related_to	A035
+V088	related_to	A042
+V091	related_to	A041
+V092	related_to	A041
+V096	related_to	A035
+A005	related_to	A021
+A030	related_to	A031
+A032	related_to	A027
+A045	related_to	A003

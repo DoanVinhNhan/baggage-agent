@@ -1,0 +1,151 @@
+id	axis	group_id	group	name
+V001	Vật phẩm	VG01	Thực phẩm	Bánh và món ăn chế biến sẵn
+V002	Vật phẩm	VG01	Thực phẩm	Ngũ cốc và hạt ăn được
+V003	Vật phẩm	VG01	Thực phẩm	Rau củ quả
+V004	Vật phẩm	VG01	Thực phẩm	Thịt và sản phẩm thịt
+V005	Vật phẩm	VG01	Thực phẩm	Thủy hải sản
+V006	Vật phẩm	VG01	Thực phẩm	Trứng và sản phẩm từ trứng
+V007	Vật phẩm	VG01	Thực phẩm	Sữa và sản phẩm từ sữa
+V008	Vật phẩm	VG01	Thực phẩm	Mật ong và sản phẩm ong
+V009	Vật phẩm	VG01	Thực phẩm	Gia vị và nước chấm
+V010	Vật phẩm	VG01	Thực phẩm	Thức ăn chuyên biệt cho trẻ nhỏ
+V011	Vật phẩm	VG01	Thực phẩm	Thực phẩm dinh dưỡng y tế và bổ sung
+V012	Vật phẩm	VG02	Đồ uống	Nước và đồ uống không cồn
+V013	Vật phẩm	VG02	Đồ uống	Bia và đồ uống lên men có cồn
+V014	Vật phẩm	VG02	Đồ uống	Rượu chưng cất và rượu pha
+V015	Vật phẩm	VG03	Thuốc và vật tư y tế	Thuốc uống
+V016	Vật phẩm	VG03	Thuốc và vật tư y tế	Thuốc tiêm
+V017	Vật phẩm	VG03	Thuốc và vật tư y tế	Thuốc bôi và nhỏ giọt
+V018	Vật phẩm	VG03	Thuốc và vật tư y tế	Thuốc hít và xịt
+V019	Vật phẩm	VG03	Thuốc và vật tư y tế	Vật tư tiêm và lấy mẫu
+V020	Vật phẩm	VG03	Thuốc và vật tư y tế	Vật tư xét nghiệm
+V021	Vật phẩm	VG04	Thiết bị y tế và trợ giúp	Thiết bị hỗ trợ hô hấp
+V022	Vật phẩm	VG04	Thiết bị y tế và trợ giúp	Bình khí y tế
+V023	Vật phẩm	VG04	Thiết bị y tế và trợ giúp	Thiết bị đo và theo dõi sức khỏe
+V024	Vật phẩm	VG04	Thiết bị y tế và trợ giúp	Thiết bị điều trị cầm tay
+V025	Vật phẩm	VG04	Thiết bị y tế và trợ giúp	Thiết bị cấy ghép và bộ phận giả
+V026	Vật phẩm	VG04	Thiết bị y tế và trợ giúp	Xe lăn và xe hỗ trợ di chuyển
+V027	Vật phẩm	VG04	Thiết bị y tế và trợ giúp	Dụng cụ trợ đi
+V028	Vật phẩm	VG04	Thiết bị y tế và trợ giúp	Dụng cụ hỗ trợ nghe nhìn
+V029	Vật phẩm	VG05	Mỹ phẩm và chăm sóc cá nhân	Sản phẩm vệ sinh
+V030	Vật phẩm	VG05	Mỹ phẩm và chăm sóc cá nhân	Sản phẩm dưỡng da và trang điểm
+V031	Vật phẩm	VG05	Mỹ phẩm và chăm sóc cá nhân	Nước hoa và sản phẩm khử mùi
+V032	Vật phẩm	VG05	Mỹ phẩm và chăm sóc cá nhân	Sản phẩm chăm sóc tóc và móng
+V033	Vật phẩm	VG05	Mỹ phẩm và chăm sóc cá nhân	Dụng cụ làm đẹp và tạo kiểu
+V034	Vật phẩm	VG06	Pin và nguồn điện	Sạc dự phòng
+V035	Vật phẩm	VG06	Pin và nguồn điện	Pin và ắc quy dùng cho thiết bị
+V036	Vật phẩm	VG06	Pin và nguồn điện	Pin nhiên liệu và hộp nhiên liệu
+V037	Vật phẩm	VG06	Pin và nguồn điện	Bộ cấp điện và phụ kiện sạc
+V038	Vật phẩm	VG07	Thiết bị điện và điện tử	Thiết bị liên lạc và máy tính
+V039	Vật phẩm	VG07	Thiết bị điện và điện tử	Thiết bị nghe nhìn và chụp ảnh
+V040	Vật phẩm	VG07	Thiết bị điện và điện tử	Thiết bị định vị và ghi dữ liệu
+V041	Vật phẩm	VG07	Thiết bị điện và điện tử	Thiết bị bay điều khiển từ xa
+V042	Vật phẩm	VG07	Thiết bị điện và điện tử	Thiết bị gia dụng cầm tay
+V043	Vật phẩm	VG07	Thiết bị điện và điện tử	Phương tiện cá nhân chạy điện
+V044	Vật phẩm	VG08	Hành lý và đồ dùng cá nhân	Vali và túi thông thường
+V045	Vật phẩm	VG08	Hành lý và đồ dùng cá nhân	Vali và túi thông minh
+V046	Vật phẩm	VG08	Hành lý và đồ dùng cá nhân	Quần áo và phụ kiện
+V047	Vật phẩm	VG08	Hành lý và đồ dùng cá nhân	Đồ dùng chăm sóc trẻ
+V048	Vật phẩm	VG08	Hành lý và đồ dùng cá nhân	Xe đẩy và nôi
+V049	Vật phẩm	VG08	Hành lý và đồ dùng cá nhân	Đồ dùng gia đình
+V050	Vật phẩm	VG09	Dụng cụ nghề nghiệp và sinh hoạt	Dao và lưỡi cắt
+V051	Vật phẩm	VG09	Dụng cụ nghề nghiệp và sinh hoạt	Kéo và dụng cụ có mũi nhọn
+V052	Vật phẩm	VG09	Dụng cụ nghề nghiệp và sinh hoạt	Dụng cụ cầm tay
+V053	Vật phẩm	VG09	Dụng cụ nghề nghiệp và sinh hoạt	Dụng cụ chạy động cơ
+V054	Vật phẩm	VG09	Dụng cụ nghề nghiệp và sinh hoạt	Thiết bị đo chuyên dụng
+V055	Vật phẩm	VG09	Dụng cụ nghề nghiệp và sinh hoạt	Động cơ và phụ tùng
+V056	Vật phẩm	VG10	Thể thao và hoạt động ngoài trời	Gậy / vợt và bóng
+V057	Vật phẩm	VG10	Thể thao và hoạt động ngoài trời	Xe đạp và phụ kiện
+V058	Vật phẩm	VG10	Thể thao và hoạt động ngoài trời	Đồ lặn và thể thao dưới nước
+V059	Vật phẩm	VG10	Thể thao và hoạt động ngoài trời	Đồ trượt tuyết và leo núi
+V060	Vật phẩm	VG10	Thể thao và hoạt động ngoài trời	Dụng cụ câu và bắn cung
+V061	Vật phẩm	VG10	Thể thao và hoạt động ngoài trời	Dụng cụ cắm trại
+V062	Vật phẩm	VG10	Thể thao và hoạt động ngoài trời	Thiết bị cứu sinh và cứu hộ
+V063	Vật phẩm	VG11	Nhạc cụ và thiết bị biểu diễn	Nhạc cụ dây
+V064	Vật phẩm	VG11	Nhạc cụ và thiết bị biểu diễn	Nhạc cụ hơi
+V065	Vật phẩm	VG11	Nhạc cụ và thiết bị biểu diễn	Nhạc cụ gõ
+V066	Vật phẩm	VG11	Nhạc cụ và thiết bị biểu diễn	Nhạc cụ phím
+V067	Vật phẩm	VG11	Nhạc cụ và thiết bị biểu diễn	Phụ kiện nhạc cụ
+V068	Vật phẩm	VG12	Khí, hóa chất và vật tư chuyên dụng	Bình và ống khí nén
+V069	Vật phẩm	VG12	Khí, hóa chất và vật tư chuyên dụng	Bình xịt gia dụng và kỹ thuật
+V070	Vật phẩm	VG12	Khí, hóa chất và vật tư chuyên dụng	Nhiên liệu và chất mồi lửa
+V071	Vật phẩm	VG12	Khí, hóa chất và vật tư chuyên dụng	Sơn và chất kết dính
+V072	Vật phẩm	VG12	Khí, hóa chất và vật tư chuyên dụng	Dung môi và hóa chất công nghiệp
+V073	Vật phẩm	VG12	Khí, hóa chất và vật tư chuyên dụng	Hóa chất tẩy rửa và diệt côn trùng
+V074	Vật phẩm	VG12	Khí, hóa chất và vật tư chuyên dụng	Chất và dụng cụ làm lạnh
+V075	Vật phẩm	VG12	Khí, hóa chất và vật tư chuyên dụng	Thiết bị chứa chất phóng xạ
+V076	Vật phẩm	VG13	Thuốc lá và dụng cụ châm lửa	Thuốc lá và sản phẩm chứa nicotine
+V077	Vật phẩm	VG13	Thuốc lá và dụng cụ châm lửa	Thiết bị hút điện tử và tinh dầu
+V078	Vật phẩm	VG13	Thuốc lá và dụng cụ châm lửa	Bật lửa
+V079	Vật phẩm	VG13	Thuốc lá và dụng cụ châm lửa	Diêm
+V080	Vật phẩm	VG14	Vũ khí và công cụ an ninh	Vũ khí phóng đạn
+V081	Vật phẩm	VG14	Vũ khí và công cụ an ninh	Vũ khí thô sơ
+V082	Vật phẩm	VG14	Vũ khí và công cụ an ninh	Vật mô phỏng vũ khí
+V083	Vật phẩm	VG14	Vũ khí và công cụ an ninh	Dụng cụ tự vệ và gây choáng
+V084	Vật phẩm	VG14	Vũ khí và công cụ an ninh	Đạn dược
+V085	Vật phẩm	VG14	Vũ khí và công cụ an ninh	Chất nổ và kíp nổ
+V086	Vật phẩm	VG14	Vũ khí và công cụ an ninh	Pháo và thiết bị phát tín hiệu
+V087	Vật phẩm	VG14	Vũ khí và công cụ an ninh	Vật chứa gắn cơ cấu an ninh
+V088	Vật phẩm	VG15	Động thực vật và mẫu sinh học	Thú cưng và động vật sống khác
+V089	Vật phẩm	VG15	Động thực vật và mẫu sinh học	Thức ăn vật nuôi
+V090	Vật phẩm	VG15	Động thực vật và mẫu sinh học	Sản phẩm động vật phi thực phẩm
+V091	Vật phẩm	VG15	Động thực vật và mẫu sinh học	Cây và bộ phận cây
+V092	Vật phẩm	VG15	Động thực vật và mẫu sinh học	Hạt giống và vật liệu nhân giống
+V093	Vật phẩm	VG15	Động thực vật và mẫu sinh học	Đất và giá thể
+V094	Vật phẩm	VG15	Động thực vật và mẫu sinh học	Mẫu sinh học
+V095	Vật phẩm	VG15	Động thực vật và mẫu sinh học	Sản phẩm từ động thực vật hoang dã
+V096	Vật phẩm	VG16	Tiền và tài sản đặc thù	Tiền và công cụ chuyển nhượng
+V097	Vật phẩm	VG16	Tiền và tài sản đặc thù	Kim loại quý và trang sức
+V098	Vật phẩm	VG16	Tiền và tài sản đặc thù	Giấy tờ và tài liệu có giá
+V099	Vật phẩm	VG16	Tiền và tài sản đặc thù	Cổ vật và tác phẩm nghệ thuật
+V100	Vật phẩm	VG16	Tiền và tài sản đặc thù	Đồ lưu niệm
+A001	Nghiệp vụ	AG01	Cách mang	Mang theo người
+A002	Nghiệp vụ	AG01	Cách mang	Xếp trong hành lý xách tay
+A003	Nghiệp vụ	AG01	Cách mang	Gửi trong khoang hàng
+A004	Nghiệp vụ	AG01	Cách mang	Vận chuyển trên ghế riêng
+A005	Nghiệp vụ	AG01	Cách mang	Chuyển xách tay sang ký gửi tại cửa
+A006	Nghiệp vụ	AG02	Sử dụng trên chuyến bay	Ăn uống đồ tự mang
+A007	Nghiệp vụ	AG02	Sử dụng trên chuyến bay	Dùng thiết bị điện tử
+A008	Nghiệp vụ	AG02	Sử dụng trên chuyến bay	Sạc hoặc cấp điện
+A009	Nghiệp vụ	AG02	Sử dụng trên chuyến bay	Dùng thuốc và thiết bị y tế
+A010	Nghiệp vụ	AG02	Sử dụng trên chuyến bay	Hút thuốc và dùng thiết bị hút
+A011	Nghiệp vụ	AG02	Sử dụng trên chuyến bay	Cất giữ đồ trong khoang
+A012	Nghiệp vụ	AG03	Hạn mức và phí	Kiện và phụ kiện miễn cước
+A013	Nghiệp vụ	AG03	Hạn mức và phí	Cân nặng và kích thước
+A014	Nghiệp vụ	AG03	Hạn mức và phí	Gộp hoặc chia hành lý
+A015	Nghiệp vụ	AG03	Hạn mức và phí	Mua thêm hành lý
+A016	Nghiệp vụ	AG03	Hạn mức và phí	Quá cân và quá khổ
+A017	Nghiệp vụ	AG03	Hạn mức và phí	Phí dịch vụ đặc biệt
+A018	Nghiệp vụ	AG03	Hạn mức và phí	Quyền lợi theo vé và hành khách
+A019	Nghiệp vụ	AG04	Chuẩn bị và chấp thuận	Đóng gói và ghi nhãn
+A020	Nghiệp vụ	AG04	Chuẩn bị và chấp thuận	Chống rò rỉ và bảo quản
+A021	Nghiệp vụ	AG04	Chuẩn bị và chấp thuận	Tháo pin và bảo vệ thiết bị
+A022	Nghiệp vụ	AG04	Chuẩn bị và chấp thuận	Đăng ký và xin chấp thuận
+A023	Nghiệp vụ	AG04	Chuẩn bị và chấp thuận	Chuẩn bị chứng từ y tế
+A024	Nghiệp vụ	AG04	Chuẩn bị và chấp thuận	Yêu cầu hỗ trợ đặc biệt
+A025	Nghiệp vụ	AG05	Soi chiếu an ninh	Kiểm tra vật phẩm tại điểm soi chiếu
+A026	Nghiệp vụ	AG05	Soi chiếu an ninh	Kiểm tra chất lỏng và ngoại lệ
+A027	Nghiệp vụ	AG05	Soi chiếu an ninh	Kiểm tra hàng miễn thuế niêm phong
+A028	Nghiệp vụ	AG05	Soi chiếu an ninh	Xử lý vật phẩm bị từ chối
+A029	Nghiệp vụ	AG06	Hành trình	Xác định hãng áp dụng trên chuyến liên danh
+A030	Nghiệp vụ	AG06	Hành trình	Gửi hành lý thông chặng
+A031	Nghiệp vụ	AG06	Hành trình	Nhận và gửi lại khi nối chuyến
+A032	Nghiệp vụ	AG06	Hành trình	Soi chiếu lại khi quá cảnh
+A033	Nghiệp vụ	AG06	Hành trình	Chuyển sân bay hoặc nhà ga
+A034	Nghiệp vụ	AG06	Hành trình	Đổi chuyến hoặc đổi hãng
+A035	Nghiệp vụ	AG07	Hải quan	Khai báo khi nhập hoặc xuất cảnh
+A036	Nghiệp vụ	AG07	Hải quan	Hạn mức miễn thuế
+A037	Nghiệp vụ	AG07	Hải quan	Tính thuế khi vượt định mức
+A038	Nghiệp vụ	AG07	Hải quan	Kiểm tra cấm hoặc hạn chế nhập xuất
+A039	Nghiệp vụ	AG07	Hải quan	Xin phép mang hàng kiểm soát
+A040	Nghiệp vụ	AG07	Hải quan	Tạm nhập và tái xuất
+A041	Nghiệp vụ	AG08	Kiểm dịch	Kiểm dịch thực vật
+A042	Nghiệp vụ	AG08	Kiểm dịch	Kiểm dịch động vật và sản phẩm
+A043	Nghiệp vụ	AG08	Kiểm dịch	Kiểm dịch thủy sản
+A044	Nghiệp vụ	AG08	Kiểm dịch	Giấy chứng nhận và xử lý tại cửa khẩu
+A045	Nghiệp vụ	AG09	Sự cố và khiếu nại	Phát hiện vật phẩm rủi ro sau khi gửi
+A046	Nghiệp vụ	AG09	Sự cố và khiếu nại	Sự cố pin hoặc thiết bị
+A047	Nghiệp vụ	AG09	Sự cố và khiếu nại	Hành lý đến chậm hoặc thất lạc
+A048	Nghiệp vụ	AG09	Sự cố và khiếu nại	Hư hỏng và mất đồ
+A049	Nghiệp vụ	AG09	Sự cố và khiếu nại	Bỏ quên hành lý
+A050	Nghiệp vụ	AG09	Sự cố và khiếu nại	Khiếu nại và bồi thường

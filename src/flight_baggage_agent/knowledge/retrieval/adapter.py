@@ -2,7 +2,7 @@
 
 from collections.abc import Callable
 
-from flight_baggage_agent.application.ports.retriever import SearchResponse
+from flight_baggage_agent.application.ports.retriever import ResearchBatch, SearchOptions, SearchResponse
 from flight_baggage_agent.domain.models.evidence import Evidence
 from flight_baggage_agent.domain.models.retrieval import SearchQuery
 
@@ -10,6 +10,8 @@ from ..metadata.schema import (
     DocumentChunk,
     SourceDocumentMetadata,
 )
+from .semantic_index import SemanticIndex
+from .semantic_search import resolve
 from .navigation import public_document
 from .retriever import KnowledgeRetriever, RetrievalQuery, RetrievalResponse, RetrievedHit
 
@@ -51,11 +53,50 @@ def _passage(doc: SourceDocumentMetadata, chunk: DocumentChunk) -> Evidence:
 class KnowledgeRetrievalAdapter:
     def __init__(self, retriever: KnowledgeRetriever):
         self.retriever = retriever
+        self.search_options = SearchOptions()
+        self.semantic_index: SemanticIndex | None = None
         self.on_retrieval: Callable[[SearchQuery, RetrievalResponse], None] | None = None
 
     def search(self, query: SearchQuery) -> SearchResponse:
+        return self._search(query, encode=True)
+
+    def search_many(self, queries: list[SearchQuery], options: SearchOptions) -> ResearchBatch:
+        # One batch always shares the same verified segment and filters.
+        index = self.semantic_index
+        if index is None or not queries:
+            raise ValueError("Chưa cấu hình chỉ mục ngữ nghĩa.")
+        encoder = self.retriever.query_encoder
+        dense = index.vectors.is_available
+        if dense and (
+            encoder is None or encoder.model_name != index.vectors.model_name
+            or encoder.dimension != index.vectors.dimension
+            or self.retriever.vector.model_name != index.vectors.model_name
+        ):
+            raise ValueError("Cần cùng model embedding cho tài liệu và Ontology.")
+        inputs, results = [], []
+        for query in queries:
+            vector = encoder.encode_query(query.query_text) if dense else None
+            inputs.append((query.query_text, vector))
+            results.append((query, self._search(query, vector, encode=not dense)))
+        directions = resolve(index, inputs, options)
+        for key, text in directions.expansions:
+            query = queries[0].model_copy(update={"query_id": "expanded/" + key, "query_text": text})
+            results.append((query, self._search(query, index.vector(key), encode=False, rerank=False)))
+        mode = "lexical"
+        if dense:
+            mode = "hybrid" if all(v is not None for _, v in inputs) else "degraded"
+        return ResearchBatch(
+            results=tuple(results), semantic_mode=mode,
+            concepts=directions.concepts if options.suggestions else (),
+            questions=directions.suggestions if options.suggestions else (),
+        )
+
+    def _search(self, query, vector=None, *, encode: bool, rerank=True):
         payload = query.model_dump(mode="json", exclude={"query_id"})
-        response = self.retriever.retrieve(RetrievalQuery.model_validate(payload))
+        response = self.retriever.retrieve(
+            RetrievalQuery.model_validate({**payload, "query_vector": vector}),
+            encode=encode, rerank=rerank,
+        )
         if self.on_retrieval is not None:
             self.on_retrieval(query, response)
         return SearchResponse(
@@ -76,6 +117,9 @@ class KnowledgeRetrievalAdapter:
                 for hit in response.hits
             },
             retrieval_mode=response.retrieval_mode,
+            rerank_model=response.rerank_model,
+            rerank_error=response.rerank_error,
+            rerank_cost_usd=response.rerank_cost_usd,
             fallback_reason=response.fallback_reason,
             freshness_warning=response.freshness_warning,
             conflict_warning=response.conflict_warning,

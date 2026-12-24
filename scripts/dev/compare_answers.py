@@ -10,6 +10,7 @@ from inspect_retrieval import (
     AgentInput,
     PlanningError,
     RetrievalPlanner,
+    agent_search,
     backend,
     build_answer_generator,
     build_normalizer,
@@ -30,6 +31,7 @@ from flight_baggage_agent.interfaces.cli.agent import (
     build_agent_model,
     research_options,
 )
+from flight_baggage_agent.knowledge.retrieval.openrouter_reranker import OpenRouterReranker
 
 CASES = DATA / "eval/domain/answer-comparison-v1.json"
 MODES = ("plain", "google", "legacy", "agent")
@@ -71,16 +73,27 @@ def measure(mode, text, args):
         ]
     else:
         models = [GeminiAgentModel.from_env()]
-    store = backend(args.backend) if mode in ("legacy", "agent") else None
+    store = backend(args.backend, agent_search(args)) if mode == "agent" else None
+    if mode == "legacy":
+        store = backend(args.backend)
+    if mode == "agent" and args.backend == "openrouter":
+        store.retriever.reranker = OpenRouterReranker.from_env()
     started = monotonic()
     try:
         if mode in ("plain", "google"):
             reply = direct(models[0], text, mode == "google")
         elif mode == "agent":
             agent = BaggageAgent(
-                models[0], store, top_k=args.top_k, strict=args.strict, **research_options(args)
+                models[0], store, top_k=args.top_k, strict=args.strict,
+                search_options=store.search_options, **research_options(args)
             )
-            reply = agent.ask(text).render()
+            answer = agent.ask(text)
+            reply = answer.render()
+            if store.retriever.reranker:
+                ranked = [s for s in answer.searches if s.get("rerank_model")]
+                missing = sum(s["rerank_cost_usd"] is None for s in ranked)
+                cost = sum(s["rerank_cost_usd"] or 0 for s in ranked)
+                print(f"Xếp hạng lại {len(ranked)} lượt · {cost:.8f} USD · {missing} lượt thiếu phí")
         else:
             plan = RetrievalPlanner(top_k=args.top_k).plan_turn(
                 AgentInput(conversation_id="eval", raw_text=text),
@@ -120,7 +133,7 @@ def main():
     parser.add_argument(
         "--strict", action="store_true", help="Kiểm tra chặt đầu ra của chế độ agent."
     )
-    parser.add_argument("--backend", choices=("gemini", "bm25"), default="bm25")
+    parser.add_argument("--backend", choices=("gemini", "bm25", "openrouter"), default="bm25")
     add_research_options(parser)
     parser.add_argument("--top-k", type=int, default=3, choices=range(1, 51))
     args = parser.parse_args()

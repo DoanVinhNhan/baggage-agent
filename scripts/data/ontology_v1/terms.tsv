@@ -1,0 +1,272 @@
+V001	bánh mì	bread	ổ bánh mì|bánh mỳ|bánh mì ổ|bread loaf
+V001	bánh mì kẹp	sandwich	bánh mì sandwich kẹp nhân
+V001	bắp rang	popcorn	bỏng ngô|bắp rang bơ|bỏng bắp
+V001	bánh quy	biscuits	cookies|bánh biscuit
+V001	cơm hộp	boxed meal	cơm mang theo|packed meal
+V001	bánh chưng	chung cake	bánh trưng
+V001	bánh tét	tet sticky rice cake
+V001	mì ăn liền	instant noodles	mì gói|mì tôm
+V002	hạt điều	cashew nuts	cashews
+V002	hạt mắc ca	macadamia nuts	mắc ca
+V002	cà phê hạt	coffee beans	hạt cà phê
+V003	sầu riêng	durian	trái sầu riêng|quả sầu riêng
+V003	mít	jackfruit
+V003	táo	apple	quả táo|trái táo|apples
+V003	xoài	mango	mangoes
+V003	vải thiều	lychee	quả vải
+V003	nho	grapes	grape
+V003	bưởi	pomelo
+V003	nhãn	longan	quả nhãn
+V003	thanh long	dragon fruit
+V003	ổi	guava
+V003	chuối	banana	bananas
+V003	trái cây tươi	fresh fruit	hoa quả tươi|fresh fruits
+V003	trái cây sấy	dried fruit	hoa quả sấy|trái cây khô
+V004	thịt bò khô	beef jerky	khô bò|bò khô
+V004	chả lụa	Vietnamese pork sausage	giò lụa
+V004	nem chua	fermented pork roll
+V004	thịt khô	dried meat	jerky
+V004	thịt heo	pork	thịt lợn
+V005	cá khô	dried fish	khô cá
+V005	mực khô	dried squid	khô mực
+V005	hải sản đông lạnh	frozen seafood
+V005	tôm	shrimp	tôm biển|prawns
+V007	sữa bò	cow's milk
+V007	sữa chua	yogurt	yoghurt|yaourt
+V008	mật ong	honey
+V009	nước mắm	fish sauce	mắm nước
+V009	mắm tôm	fermented shrimp paste	shrimp paste
+V009	dầu ăn	cooking oil
+V010	sữa công thức	infant formula	sữa em bé|sữa cho trẻ nhỏ|baby formula
+V010	cháo trẻ em	baby porridge	cháo cho bé
+V010	sữa mẹ	breast milk	sữa mẹ vắt ra|expressed breast milk
+V011	yến sào	edible bird's nest	tổ yến|bird nest|bird's nest
+V011	thực phẩm chức năng	dietary supplement	thực phẩm bổ sung|food supplement
+V012	nước uống	drinking water	nước lọc
+V012	nước khoáng	mineral water	nước suối
+V012	trà sữa	milk tea
+V013	bia	beer	lon bia|thùng bia
+V013	rượu vang	wine	vang|wines
+V014	rượu gạo	rice spirit
+V014	rượu mạnh	spirits	liquor|distilled spirits
+V015	siro ho	cough syrup	si rô ho|thuốc ho dạng siro
+V015	thuốc viên	tablets	viên thuốc
+V016	insulin tiêm	insulin injection	thuốc tiêm insulin|insulin dạng tiêm
+V017	thuốc nhỏ mắt	eye drops	thuốc tra mắt
+V018	thuốc xịt mũi	nasal spray
+V018	bình xịt hen	asthma inhaler	ống hít hen|bình xịt hen suyễn
+V019	bơm tiêm	syringe	ống tiêm|bơm kim tiêm
+V019	kim tiêm	injection needle	kim chích|hypodermic needle
+V019	kim tiêm insulin	insulin needle	kim tiêm tiểu đường|insulin needles
+V019	bút tiêm insulin	insulin pen	bút chích insulin
+V019	kim chích máu	lancet	lancets
+V021	máy trợ thở	ventilator	máy hỗ trợ thở|máy thở
+V021	máy thở áp lực dương liên tục	CPAP	máy CPAP|CPAP machine
+V021	máy tạo oxy cá nhân	portable oxygen concentrator	POC|máy làm giàu oxy|máy tạo oxy xách tay
+V021	máy khí dung	nebulizer	máy xông khí|máy phun khí dung
+V022	bình oxy y tế	medical oxygen cylinder	bình ôxy y tế|bình khí ôxy
+V023	nhiệt kế thủy ngân	mercury thermometer	nhiệt kế thuỷ ngân
+V023	nhiệt kế điện tử	digital thermometer
+V023	máy đo huyết áp	blood pressure monitor
+V024	máy khử rung tim tự động	automated external defibrillator	AED|máy khử rung tim
+V025	máy tạo nhịp tim	pacemaker	máy trợ tim
+V026	xe lăn tay	manual wheelchair	xe lăn thủ công
+V026	xe lăn điện	electric wheelchair	xe lăn chạy bằng pin|powered wheelchair|battery-powered wheelchair
+V026	xe hỗ trợ di chuyển	mobility scooter
+V027	nạng	crutches	nạng chống
+V028	máy trợ thính	hearing aid	hearing aids
+V029	sữa rửa mặt	facial cleanser	gel rửa mặt|face wash
+V029	sữa tắm	shower gel	body wash
+V029	gel rửa tay	hand sanitizer	gel sát khuẩn tay
+V030	nước tẩy trang	makeup remover
+V030	kem chống nắng	sunscreen	sunblock
+V030	kem dưỡng da	skin cream
+V030	xịt chống nắng	sunscreen spray
+V030	xịt khoáng	facial mist
+V030	son kem	liquid lipstick
+V030	nước cân bằng da	toner	nước hoa hồng
+V030	tinh chất dưỡng da	serum
+V031	nước hoa	perfume	chai nước hoa|lọ nước hoa|dầu thơm
+V031	xịt khử mùi	deodorant spray	chai xịt khử mùi
+V032	dầu gội	shampoo	dầu gội đầu
+V032	dầu xả	hair conditioner
+V032	sơn móng tay	nail polish
+V032	nước rửa móng tay	nail polish remover
+V032	keo xịt tóc	hairspray	hair spray
+V033	máy uốn tóc	hair curler	máy làm xoăn tóc|curling iron
+V033	máy uốn tóc dùng gas	gas-powered hair curler	máy uốn tóc có chứa khí hydrocarbon|máy uốn tóc dùng khí
+V033	máy sấy tóc	hair dryer
+V033	máy sấy tóc dùng pin	battery-powered hair dryer
+V034	pin dự phòng	power bank	sạc dự phòng|cục sạc dự phòng|cục pin dự phòng|pin sạc dự phòng|powerbank|portable charger|external battery|power banks
+V034	sạc dự phòng không dây	wireless power bank	pin dự phòng không dây
+V034	pin dự phòng năng lượng mặt trời	solar power bank	sạc dự phòng năng lượng mặt trời
+V035	pin rời	spare battery	pin thay thế|spare batteries
+V035	pin lithium rời	spare lithium battery	pin lithium dự phòng
+V035	pin lithium-ion	lithium-ion battery	pin Li-ion|lithium ion battery|lithium-ion batteries
+V035	pin lithium kim loại	lithium metal battery	lithium metal batteries
+V035	pin natri-ion	sodium-ion battery	sodium ion batteries|sodium-ion batteries
+V035	pin AA	AA battery	pin tiểu
+V035	pin AAA	AAA battery	pin đũa
+V035	pin máy ảnh rời	spare camera battery
+V035	pin flycam rời	spare drone battery
+V035	ắc quy ướt	wet battery
+V035	pin khô	dry cell battery
+V036	pin nhiên liệu	fuel cell	fuel cells
+V036	hộp pin nhiên liệu dự phòng	spare fuel cell cartridge	hộp nhiên liệu dự phòng
+V037	củ sạc	charging adapter	cục sạc điện thoại|bộ đổi nguồn
+V038	máy tính xách tay	laptop	laptops|laptop computer|máy tính laptop
+V038	điện thoại di động	mobile phone	mobile phones|điện thoại|điện thoại cầm tay|cell phone
+V038	điện thoại thông minh	smartphone	smart phone
+V038	máy tính bảng	tablet
+V039	máy ảnh	camera	cameras|máy chụp hình
+V039	máy quay phim	video camera	video cameras|máy quay video
+V039	loa Bluetooth	Bluetooth speaker	loa không dây bluetooth
+V039	tai nghe không dây	wireless headphones	tai nghe bluetooth
+V039	chân máy ảnh	tripod	chân máy ba chân|chân đế máy ảnh
+V039	gậy chụp ảnh	selfie stick	gậy tự sướng
+V040	thẻ định vị hành lý	baggage tracker	thiết bị theo dõi hành lý|luggage tracker
+V041	máy bay không người lái	drone	flycam|UAV|máy bay điều khiển từ xa
+V042	quạt cầm tay	handheld fan	quạt mini
+V043	xe điện tự cân bằng	hoverboard
+V044	va li	suitcase	vali|va-li
+V044	ba lô	backpack	balo|ba-lô
+V045	vali thông minh	smart luggage	va li thông minh|smart baggage
+V045	ba lô thông minh	smart backpack	balo thông minh
+V045	túi du lịch gắn pin	battery-equipped travel bag	túi gắn pin lithium
+V047	máy hút sữa	breast pump
+V048	xe đẩy trẻ em	stroller	xe đẩy em bé|xe đẩy cho bé|baby stroller|baby strollers|pushchair
+V048	xe nôi	pram
+V050	dao làm bếp	kitchen knife	dao bếp
+V050	dao gọt hoa quả	paring knife	dao gọt trái cây
+V050	dao rọc giấy	box cutter	dao trổ|utility knife
+V050	dao xếp	folding knife	dao gấp
+V050	dao lam	razor blade	lưỡi lam
+V050	dao cạo râu	razor
+V051	kéo	scissors	cây kéo
+V051	kéo cắt móng	nail scissors
+V051	kéo tỉa lông mày	eyebrow scissors
+V051	bấm móng tay	nail clipper	kềm bấm móng|đồ bấm móng
+V051	dũa móng tay	nail file	giũa móng tay
+V051	nhíp	tweezers
+V051	kim đan	knitting needle
+V052	tua vít	screwdriver	tuốc nơ vít|screwdrivers|tô vít|tuốc-nơ-vít
+V052	búa	hammer
+V052	cờ lê	wrench	cờ-lê|spanner|wrenches
+V052	mỏ lết	adjustable wrench
+V052	kìm	pliers	kềm
+V052	cưa tay	hand saw	cưa cầm tay
+V053	máy khoan cầm tay	power drill	khoan điện
+V054	khí áp kế thủy ngân	mercury barometer
+V054	thiết bị thẩm thấu	permeation device
+V055	động cơ đốt trong	internal combustion engine
+V056	vợt cầu lông	badminton racket	vợt cầu
+V056	vợt tennis	tennis racket	vợt quần vợt|tennis racquets
+V056	gậy golf	golf club	gậy đánh golf|gậy đánh gôn|golf clubs
+V056	gậy bóng chày	baseball bat	baseball bats|gậy đánh bóng chày
+V057	xe đạp	bicycle	bicycles
+V058	bình khí lặn	scuba tank	bình lặn
+V059	gậy leo núi	trekking pole
+V059	ba lô cứu hộ tuyết lở	avalanche rescue backpack
+V062	áo phao tự thổi	inflatable life jacket	áo phao tự phồng
+V063	đàn violin	violin	vĩ cầm|đàn vĩ cầm|violon|đàn vi-ô-lông
+V063	đàn ghi-ta	guitar	đàn guitar|ghi ta|ghi-ta
+V063	đàn cello	cello	đàn vi-ô-lông xen-lô
+V068	bình khí nén	compressed gas cylinder	pressurized cylinder
+V068	ống khí CO₂	CO2 cartridge	ống khí CO2|bình CO₂ mini|bình khí CO2 bơm xe đạp
+V068	bình gas mini	portable gas canister	bình ga mini
+V069	bình xịt côn trùng	insecticide spray	xịt côn trùng|bình xịt chống côn trùng
+V069	bình xịt sơn	spray paint	sơn xịt
+V070	xăng bật lửa	lighter fluid	xăng zippo|bình xăng bật lửa
+V070	cồn khô	solid alcohol fuel
+V074	đá khô	dry ice	đá CO2|carbon dioxide solid
+V074	túi gel giữ lạnh	ice gel pack	túi chườm lạnh
+V074	bao bì cách nhiệt chứa nitơ lỏng	dry shipper	bình bảo quản nitơ lỏng
+V075	thiết bị giám sát tác nhân hóa học	chemical agent monitor	máy giám sát tác nhân hóa học
+V075	thiết bị phát hiện phóng xạ	radiation detector	thiết bị báo động phóng xạ
+V076	thuốc lá điếu	cigarettes	thuốc lá|cigarette
+V077	thuốc lá điện tử	e-cigarette	vape|e-cigarettes|electronic cigarette
+V078	bật lửa gas	gas lighter	quẹt gas|bật lửa ga
+V078	bật lửa khò	torch lighter	blue flame lighter
+V078	bật lửa điện	electric lighter	bật lửa điện tử
+V079	diêm an toàn	safety matches	que diêm an toàn|bao diêm an toàn
+V079	diêm quẹt mọi bề mặt	strike-anywhere matches	diêm ma sát|diêm không an toàn
+V079	hộp diêm	matchbox	bao diêm
+V080	súng ngắn	handgun
+V080	súng trường	rifle
+V080	súng săn	hunting gun
+V080	súng hơi	air gun
+V081	dao găm	dagger
+V081	kiếm	sword	swords
+V082	súng đồ chơi	toy gun
+V082	súng mô hình	replica firearm	súng giả
+V083	bình xịt hơi cay	pepper spray	xịt hơi cay
+V083	dùi cui điện	stun baton
+V084	đạn thể thao	sporting ammunition
+V084	đạn súng săn	hunting ammunition
+V085	thuốc nổ	explosives
+V085	kíp nổ	detonator
+V086	pháo hoa	fireworks
+V087	cặp an ninh	security attaché case	va-li ngoại giao có báo động
+V087	túi đựng tiền có gắn thiết bị báo động	security cash bag
+V088	chó dẫn đường	guide dog	chó hỗ trợ dẫn đường
+V091	hoa cắt cành	cut flowers
+V092	hạt giống	seeds for planting
+V093	đất trồng	soil	đất trồng cây
+V094	mẫu sinh học không lây nhiễm	non-infectious specimen	mẫu vật phẩm không lây nhiễm
+V096	tiền mặt	cash
+V097	vàng miếng	gold bullion
+V098	hộ chiếu	passport
+V099	tranh sơn dầu	oil painting
+V100	quà lưu niệm	souvenir	đồ lưu niệm
+V052	xà beng	crowbar
+V052	cuốc	hoe
+V052	thuổng	spade
+V052	xẻng	shovel
+V052	liềm	sickle
+V052	đục	chisel
+V052	cuốc chim	pickaxe
+V052	mũi khoan	drill bit
+V052	lưỡi cưa	saw blade
+V052	đèn khò	blowtorch
+V053	súng bắn đinh	nail gun	dụng cụ bắn đinh
+V053	máy bắn vít	power screwdriver	dụng cụ bắn vít
+V056	gậy khúc côn cầu	hockey stick	hockey sticks|gậy chơi khúc côn cầu
+V056	gậy bi-a	billiard cue	gậy chơi bi-a
+V059	gậy trượt tuyết	ski pole	ski poles
+V070	xăng	gasoline	petrol
+V070	nhiên liệu nạp cho bật lửa	lighter refill
+V077	tẩu điện tử	electronic pipe
+V077	xì gà điện tử	electronic cigar
+V080	súng phóng lao	speargun
+V080	súng cao su	slingshot
+V080	súng bắn đạn ghém	shotgun
+V080	súng bắn đạn bi	BB gun
+V080	súng tự chế	improvised firearm
+V081	giáo	spear	spears
+V081	mã tấu	machete
+V081	lưỡi lê	bayonet
+V081	quả chùy	mace
+V081	quả đấm	knuckle duster	brass knuckles
+V083	dùi cui cao su	rubber baton
+V083	dùi cui kim loại	metal baton
+V083	dùi cui gỗ	wooden baton
+V084	đạn khói	smoke ammunition
+V085	ngòi nổ	fuse
+V085	dây cháy chậm	safety fuse
+V085	lựu đạn	grenade
+V085	mìn	landmine
+V085	thuốc súng	gunpowder
+V086	pháo sáng	flare
+V086	pháo hiệu	signal flare
+V086	pháo nổ	firecracker
+V069	bình xịt khử khuẩn	disinfectant spray
+V098	chứng minh thư	identity card
+V050	dao phay	cleaver
+V052	rìu	axe
+V007	sữa bột	powdered milk	milk powder
+V007	kem lạnh	ice cream	kem ăn
+V088	chó	dog	dogs
+V088	mèo	cat	cats
+V076	xì gà	cigar	cigars|雪茄|сигар
+V076	thuốc lá sợi	loose tobacco	煙葉
+V013	bia lên men	fermented beer	шар айраг

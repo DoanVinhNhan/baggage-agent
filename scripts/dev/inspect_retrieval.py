@@ -25,6 +25,7 @@ from flight_baggage_agent.interfaces.cli.agent import (
     add_research_options,
     agent_provider,
     run_agent,
+    search_options,
 )
 from flight_baggage_agent.interfaces.cli.answer import (
     build_answer_generator,
@@ -39,7 +40,10 @@ from flight_baggage_agent.knowledge.retrieval import (
     KnowledgeRetriever,
     OpenRouterEncoder,
 )
+from flight_baggage_agent.application.ports.retriever import SearchOptions
+from flight_baggage_agent.knowledge.retrieval.semantic_index import SemanticIndex
 from flight_baggage_agent.knowledge.retrieval.adapter import KnowledgeRetrievalAdapter
+from flight_baggage_agent.knowledge.retrieval.openrouter_reranker import OpenRouterReranker
 
 ROOT = Path(__file__).resolve().parents[2]
 DATA = ROOT / "data"
@@ -79,7 +83,11 @@ def turns(path: Path | None, text: str | None) -> Iterator[AgentInput]:
         yield AgentInput(conversation_id=case["id"], raw_text=case["text"])
 
 
-def backend(mode: str) -> KnowledgeRetrievalAdapter | None:
+def agent_search(args):
+    return search_options(args, default="v4" if args.backend == "openrouter" else "baseline")
+
+
+def backend(mode: str, options: SearchOptions = SearchOptions()) -> KnowledgeRetrievalAdapter | None:
     if mode == "plan":
         return None
     embeddings = manifest = encoder = None
@@ -99,7 +107,7 @@ def backend(mode: str) -> KnowledgeRetrievalAdapter | None:
         if not os.environ.get("GEMINI_API_KEY"):
             raise ValueError("Chưa đặt GEMINI_API_KEY.")
         encoder = GeminiQueryEncoder()
-    return KnowledgeRetrievalAdapter(
+    adapter = KnowledgeRetrievalAdapter(
         KnowledgeRetriever.from_paths(
             catalog_path=DATA / "raw/catalog.json",
             chunks_path=DATA / "processed/chunks.jsonl",
@@ -110,6 +118,14 @@ def backend(mode: str) -> KnowledgeRetrievalAdapter | None:
             query_encoder=encoder,
         )
     )
+    adapter.search_options = options
+    if options.doc2query and mode != "openrouter":
+        raise ValueError("Doc2Query cần --backend openrouter để dùng BGE-M3.")
+    if options.semantic:
+        adapter.semantic_index = SemanticIndex.load(
+            DATA, dense=mode == "openrouter", questions=options.doc2query,
+        )
+    return adapter
 
 
 def report(
@@ -241,6 +257,8 @@ def main() -> None:
         args.chat or args.web or args.trace or args.flight or args.strict
         or args.max_requests != DEFAULT_MAX_REQUESTS
         or args.compact_results is not None or args.document_context is not None
+        or args.search_tool is not None or args.retrieval is not None
+        or any(getattr(args, key) is not None for key in SearchOptions.model_fields)
     ) and not single:
         parser.error("Các tùy chọn Agent cần --answer --text, --answer --cases hoặc --chat.")
     if single and args.broaden_empty:
@@ -272,8 +290,10 @@ def main() -> None:
             args.backend = args.backend or "bm25"
         if args.backend is None:
             args.backend = "gemini" if args.answer else "plan"
-        adapter = backend(args.backend)
+        adapter = backend(args.backend, agent_search(args) if single else SearchOptions())
         if single:
+            if args.backend == "openrouter":
+                adapter.retriever.reranker = OpenRouterReranker.from_env()
             questions = (
                 (t.raw_text for t in turns(args.path, args.text)) if args.path or args.text else ()
             )

@@ -119,7 +119,7 @@ def test_read_tools_are_called_by_the_agent_and_only_original_passages_create_re
 
         def step(self, question, results, *, tool_choice):
             if question:
-                return [Call("search_knowledge", {"queries": [TEXT]})]
+                return [Call("research", {"questions": [TEXT]})]
             if "matches" in results[0]:
                 row = results[0]["matches"][0]
                 assert row["source_id"] == SID and "Điều 49" in row["section_title"]

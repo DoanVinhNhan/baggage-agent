@@ -61,6 +61,10 @@ class VectorIndex:
             manifest = json.loads(manifest_path.read_text(encoding="utf-8"))
         return cls(chunk_ids=chunk_ids, vectors=vectors, manifest=manifest)
 
+    def vector_for(self, key: str) -> list[float] | None:
+        pos = self._id_to_pos.get(key)
+        return self._matrix[pos].tolist() if pos is not None else None
+
     def score_candidates(
         self,
         query_vector: Sequence[float] | np.ndarray,

@@ -28,8 +28,10 @@ from flight_baggage_agent.interfaces.cli.agent import (
     build_agent_model,
     clean_trace,
     research_options,
+    search_options,
 )
 from flight_baggage_agent.knowledge.retrieval import GeminiQueryEncoder, OpenRouterEncoder
+from flight_baggage_agent.knowledge.retrieval.openrouter_reranker import OpenRouterReranker
 
 QUESTIONS = DATA / "eval/domain/independent-baggage-questions-30.txt"
 RUNS = ROOT / "tmp/bench"
@@ -145,6 +147,7 @@ class Trace:
                 "chunk_id": h.chunk.chunk_id,
                 "source_id": h.chunk.source_id,
                 "score": h.score,
+                "rerank_score": h.rerank_score,
                 "match_level": h.match_level,
                 "section_id": h.section_id,
                 "section_title": h.section_title,
@@ -188,6 +191,8 @@ def run_case(path, question, number, mode, adapter, config):
             trace=trace.emit,
             compact_results=config["compact_results"],
             document_context=config["document_context"],
+            search_tool=config["search_tool"],
+            search_options=adapter.search_options,
         )
         try:
             answer = agent.ask(question)
@@ -209,6 +214,7 @@ def run_case(path, question, number, mode, adapter, config):
         else {}
     )
     modes = [q["retrieval_mode"] for q in trace.searches]
+    ranked = [q for q in trace.searches if q.get("rerank_model")]
     result = {
         "case": number,
         "backend": mode,
@@ -223,6 +229,10 @@ def run_case(path, question, number, mode, adapter, config):
         "generation_requests": model.requests_sent,
         "embedding_requests": getattr(encoder, "requests_sent", 0),
         "embedding_cost_usd": getattr(encoder, "cost", 0.0),
+        "rerank_requests": len(ranked),
+        "rerank_failures": sum(bool(q["rerank_error"]) for q in ranked),
+        "rerank_cost_usd": math.fsum(q["rerank_cost_usd"] or 0 for q in ranked),
+        "rerank_unknown_cost": sum(q["rerank_cost_usd"] is None for q in ranked),
         "tokens": model.total_tokens,
         "token_usage_complete": len(trace.responses) == model.requests_sent
         and all(
@@ -267,6 +277,10 @@ def summarize(folder, attempts, config):
         "embedding_cost_usd": round(
             math.fsum(r.get("embedding_cost_usd", 0.0) for r in attempts), 12
         ),
+        **{
+            key: sum(r.get(key, 0) for r in attempts)
+            for key in ("rerank_requests", "rerank_failures", "rerank_cost_usd", "rerank_unknown_cost")
+        },
         "unknown_token_attempts": sum(not r["token_usage_complete"] for r in attempts),
         "unknown_cost_attempts": sum(not r["cost_complete"] for r in attempts),
         **{
@@ -286,6 +300,10 @@ def summarize(folder, attempts, config):
         "generation_requests",
         "embedding_requests",
         "embedding_cost_usd",
+        "rerank_requests",
+        "rerank_failures",
+        "rerank_cost_usd",
+        "rerank_unknown_cost",
         "tokens",
         "token_usage_complete",
         "reported_cost_usd",
@@ -312,6 +330,12 @@ def summarize(folder, attempts, config):
         f"Chi phí tạo câu trả lời do nhà cung cấp báo · {cost}. Có {totals['unknown_cost_attempts']} lần thử thiếu số liệu. Chi phí embedding ghi nhận riêng {totals['embedding_cost_usd']:.8f} USD.",
         "Kết quả là bản thử nghiệm chưa chấm độ chính xác. Thống kê tính cả những lần thử lại.",
     ]
+    if totals["rerank_requests"]:
+        lines.append(
+            f"Xếp hạng lại {totals['rerank_requests']} lượt, lỗi {totals['rerank_failures']} lượt. "
+            f"Chi phí ghi nhận {totals['rerank_cost_usd']:.8f} USD, "
+            f"còn {totals['rerank_unknown_cost']} lượt thiếu số liệu."
+        )
     if totals["changed_questions"]:
         changed = ", ".join(str(n) for n in totals["changed_questions"])
         lines.append(f"Nội dung gửi cho model khác câu gốc ở câu {changed}. Xem hai bản bên dưới.")
@@ -354,9 +378,16 @@ def setup(args):
     if len(questions) != 30 or len(set(questions)) != 30:
         raise ValueError("Cần đúng 30 câu hỏi khác nhau, mỗi câu một dòng.")
     prior = read_json(args.resume / "manifest.json")["config"] if args.resume else {}
+    if prior:
+        prior.setdefault("search_tool", "search_knowledge")
+        prior.setdefault("reranker", None)
+        prior.setdefault("search_options", search_options(argparse.Namespace()).model_dump())
     modes = prior.get("backends", ["bm25"])
     if args.backend:
         modes = ["bm25", "gemini"] if args.backend == "both" else [args.backend]
+    options = search_options(args, prior.get("search_options"))
+    if options.doc2query and modes != ["openrouter"]:
+        raise ValueError("Doc2Query cần --backend openrouter để dùng BGE-M3.")
     files = [
         QUESTIONS,
         DATA / "raw/catalog.json",
@@ -366,6 +397,12 @@ def setup(args):
     ]
     files.extend(sorted((DATA / "processed/document_guides").glob("*.json")))
     files.extend([DATA / "indexes/bm25_document.json", DATA / "indexes/bm25_section.json"])
+    if options.semantic:
+        files.append(DATA / "processed/ontology/ontology_v1.json")
+        if options.doc2query:
+            files.append(DATA / "processed/ontology/doc2query_v1.json")
+        if "openrouter" in modes:
+            files.append(DATA / "indexes/semantic_v1/embeddings_openrouter.npz")
     if "openrouter" in modes:
         files.extend(
             [
@@ -379,8 +416,13 @@ def setup(args):
         )
     provider = agent_provider()
     model = build_agent_model()
+    reranker = OpenRouterReranker.from_env() if "openrouter" in modes else None
     config = {
         "backends": modes,
+        "search_options": options.model_dump(),
+        "reranker": (
+            {"model": reranker.model, "candidates": reranker.candidates} if reranker else None
+        ),
         **research_options(args, prior),
         "provider": provider,
         "model": model.model,
@@ -408,7 +450,9 @@ def setup(args):
         raise ValueError("Cần 1–30 câu, top-k từ 1–50 và ít nhất 1 lượt gọi.")
     if args.resume and config != prior:
         raise ValueError("Cấu hình, bộ câu hỏi hoặc kho dữ liệu đã thay đổi. Hãy tạo lần chạy mới.")
-    adapters = {mode: backend(mode) for mode in modes}
+    adapters = {mode: backend(mode, options) for mode in modes}
+    if reranker:
+        adapters["openrouter"].retriever.reranker = reranker
     for mode, adapter in adapters.items():
         if mode == "bm25":
             continue
@@ -432,6 +476,8 @@ def bench(args):
         else []
     )
     done = {(r["case"], r["backend"]) for r in attempts if r["status"] == "ok"}
+    if config["reranker"]:
+        print("Bật xếp hạng lại qua OpenRouter · có phí riêng.")
     todo = [
         (n, mode, q)
         for n, q in enumerate(questions, 1)
@@ -444,6 +490,7 @@ def bench(args):
     print(
         f"{len(questions)} câu độc lập · còn {len(todo)} lần chạy · tối đa {len(todo) * config['max_requests']} lượt gọi model, chưa tính embedding."
     )
+    print("Tra cứu", config["search_options"])
     if args.dry_run:
         print("Đã kiểm tra cấu hình và chỉ mục ngoại tuyến. Chưa gọi API.")
         return 0

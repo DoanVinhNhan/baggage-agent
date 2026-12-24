@@ -12,6 +12,7 @@ from pydantic_core import to_jsonable_python
 
 from flight_baggage_agent.application.ports.agent import AgentModel, Library, ToolChoice, WebSearch
 from flight_baggage_agent.application.ports.language_model import ModelError
+from flight_baggage_agent.application.ports.retriever import SearchOptions
 from flight_baggage_agent.application.queries.agent_sources import (
     Citation,
     SourceMemory,
@@ -39,6 +40,7 @@ from flight_baggage_agent.domain.models.trip import Trip
 from flight_baggage_agent.domain.services.packing import Limits, Piece, assess
 
 DEFAULT_MAX_REQUESTS = 8
+DEFAULT_SEARCH_TOOL = "research"
 
 
 @dataclass
@@ -263,11 +265,17 @@ class BaggageAgent:
         strict: bool = True,
         compact_results: bool = False,
         document_context: bool = True,
+        search_tool: str = DEFAULT_SEARCH_TOOL,
+        search_options: SearchOptions = SearchOptions(),
     ):
         if not 1 <= top_k <= 50 or max_requests < 1 or (strict and max_requests > 8):
             raise ValueError("Giới hạn gọi hoặc số đoạn không hợp lệ.")
         self.strict = strict
         self.compact_results = compact_results
+        if search_tool not in ("search_knowledge", "research"):
+            raise ValueError("Công cụ tra cứu không hợp lệ.")
+        self.search_tool = search_tool
+        self.search_options = search_options
         self.document_context = document_context
         self.trace = trace
         self.model = model
@@ -283,6 +291,7 @@ class BaggageAgent:
         sources = Sources(
             self.library, session.trip, self.top_k, self.web,
             document_context=self.document_context, memory=session.memory,
+            question=question, options=self.search_options,
         )
         recalled = sources.restore()
         turn = Turn(session, sources)
@@ -305,7 +314,8 @@ class BaggageAgent:
         declarations = {
             name: declaration(name, segments=segments)
             for name in TOOLS
-            if (self.web or name != "search_web")
+            if (name not in ("search_knowledge", "research") or name == self.search_tool)
+            and (self.web or name != "search_web")
             and (self.strict or name != "finish")
             and (name != "get_flight_context" or turn.trip != Trip())
         }
@@ -325,6 +335,14 @@ class BaggageAgent:
             )
 
         history = tuple((redact(q), prior_answer(a)) for q, a in session.history[-5:])
+        # The model sees today's date in the system message. A date filter must
+        # have a basis in passenger turns, not in that message or a past answer.
+        passenger_text = "\n".join([q for q, _ in history] + [question])
+        has_date_hint = re.search(
+            r"\b(?:\d{1,2}[/.-]\d{1,2}(?:[/.-]\d{2,4})?|\d{4}-\d{2}-\d{2}|"
+            r"(?:ngày|tháng|mùng|hôm|tuần|thứ)\s+(?:\d+|sau|tới|này|nay|hai|ba|tư|năm|sáu|bảy)|"
+            r"mai|mốt|nay|tomorrow|today|chủ nhật)\b", passenger_text, re.I,
+        )
         chat = self.model.start(instructions, functions, history=history)
         text = redact(question)
 
@@ -449,7 +467,12 @@ class BaggageAgent:
                     continue
                 turn.actions.append(call.name)
                 try:
-                    args = TOOLS[call.name].model_validate(call.args)
+                    params = call.args
+                    if call.name == "research" and not has_date_hint and "flight_date" in params:
+                        params = {k: v for k, v in params.items() if k != "flight_date"}
+                        if self.trace:
+                            self.trace({"ignored_filter": "flight_date", "reason": "no_date_hint"})
+                    args = TOOLS[call.name].model_validate(params)
                     if isinstance(args, Finish):
                         if len(calls) != 1:
                             raise ValueError("Hãy xem kết quả công cụ rồi gọi finish riêng.")

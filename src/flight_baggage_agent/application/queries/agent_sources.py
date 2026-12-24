@@ -4,9 +4,12 @@ import json
 import re
 from dataclasses import dataclass, field, replace
 from datetime import date
+from unicodedata import normalize
 
 from flight_baggage_agent.application.ports.agent import Library, WebSearch
-from flight_baggage_agent.application.queries.agent_tools import Outline, Query, Read, Summary
+from flight_baggage_agent.application.ports.retriever import ResearchBatch, SearchOptions
+from flight_baggage_agent.application.queries.fusion import combine, passage_key
+from flight_baggage_agent.application.queries.agent_tools import Outline, Query, Read, Research, Summary
 from flight_baggage_agent.domain.models.evidence import Evidence
 from flight_baggage_agent.domain.models.retrieval import SearchQuery
 from flight_baggage_agent.domain.models.trip import FlightSegment, Trip
@@ -158,10 +161,41 @@ class SourceMemory:
     trip: Trip = field(default_factory=Trip)
 
 
+_CARRIER_NAMES = {"VN": r"Vietnam Airlines", "VJ": r"Vietjet(?: Air)?"}
+_SUBSCRIPTS = str.maketrans("₀₁₂₃₄₅₆₇₈₉", "0123456789")
+
+
+def _focus(question: str, scope: SearchQuery) -> str:
+    """Keep amounts and negation. Only simplify a carrier or date already used as a filter."""
+    text = " ".join(normalize("NFC", question).translate(_SUBSCRIPTS).split())
+    name = _CARRIER_NAMES.get(scope.carrier)
+    if name and not any(
+        re.search(rf"\b{other}\b", text, re.I)
+        for code, other in _CARRIER_NAMES.items() if code != scope.carrier
+    ):
+        # Keep the subject in questions such as "Vietjet có hỗ trợ ...?".
+        text = re.sub(rf"\b(máy bay|ký gửi|hãng) {name}\b", r"\1", text, flags=re.I)
+        text = re.sub(rf"\b(?:trên|của|khi bay)\s+{name}\b", "", text, flags=re.I)
+        text = re.sub(rf"^{name}\b", "Hãng", text, flags=re.I)
+        text = re.sub(rf"\b{name}\b", "hãng", text, flags=re.I)
+    if day := scope.flight_date:
+        date_text = rf"(?:{day.isoformat()}|0?{day.day}/0?{day.month}/{day.year})"
+        # Preserve comparisons, purchase dates and effective dates.
+        if len(re.findall(r"\d{4}-\d\d-\d\d|\d{1,2}/\d{1,2}/\d{4}", text)) == 1:
+            text = re.sub(rf"\b(bay) (?:vào )?ngày {date_text}\b", r"\1", text, flags=re.I)
+    text = re.sub(r"\s+([?.!,])", r"\1", " ".join(text.split()))
+    if not any(c.isalnum() for c in text):
+        return question
+    if redact(text) != text:
+        raise ValueError("Không đưa thông tin định danh vào câu hỏi.")
+    return text
+
+
 class Sources:
     def __init__(
         self, library: Library, trip: Trip, k: int, web: WebSearch | None, *,
         document_context: bool = True, memory: SourceMemory | None = None,
+        question: str = "", options: SearchOptions = SearchOptions(),
     ):
         self.document_context = document_context
         self.summarized: set[str] = set()
@@ -185,6 +219,12 @@ class Sources:
         self.archived: dict[str, Citation] = {}
         self.links: dict[str, Outline | Read] = {}
         self.cache = {}
+        self.options = options
+        # Do not send URLs, identifiers, attached context, or old messages to the encoder.
+        self.original = re.sub(r"(?i)(?:https?://|www\.)\S+", "…", redact(question)).strip()
+        self.original_key = None
+        self.sent_hints = set()
+        self.batch_refs = {}
         self.remaining = 60000
         self.trace = []
 
@@ -388,6 +428,7 @@ class Sources:
             query_id="agent",
             level=request.level,
             query_text=request.queries[0],
+            reliable_aliases_only=isinstance(request, Research),
             baggage_type=request.baggage_type,
             carrier=resolve(leg and leg.operating_carrier, request.carrier),
             country=resolve(point and point.country, request.country),
@@ -395,20 +436,26 @@ class Sources:
             top_k=self.k,
             **({"doc_categories": SCOPES[request.scope]} if request.scope in SCOPES else {}),
         )
-        queries = [
-            template.model_copy(update={"query_text": term})
-            for term in dict.fromkeys(request.queries)
-        ]
+        queries = {}
+        for term in request.queries:
+            text = _focus(term, template) if isinstance(request, Research) else term
+            queries[term] = template.model_copy(update={"query_text": text})
+        if self.options.original or self.options.semantic:
+            return self._research(queries, request, template, leg)
         skipped_queries = []
         matches = {}
         by_query = {}
         modes = set()
         skipped = False
-        for query in queries:
-            key = (query, request.segment_id)
+        for term, query in queries.items():
+            cache_query = query
+            if isinstance(request, Research):
+                canonical = query.query_text.rstrip("?.! ").casefold() or query.query_text
+                cache_query = query.model_copy(update={"query_text": canonical})
+            key = (cache_query, request.segment_id)
             if key not in self.cache:
                 if len(self.cache) >= 8:
-                    skipped_queries.append(query.query_text)
+                    skipped_queries.append(term)
                     continue
                 rows, mode = self._lookup(query, leg, key)
                 modes.add(mode)
@@ -417,7 +464,7 @@ class Sources:
                         matches.setdefault(row["ref"], row)
                     else:
                         skipped = True
-            by_query[query.query_text] = self.cache[key]
+            by_query[term] = self.cache[key]
 
         mapping = {"by_query": by_query} if len(queries) > 1 else {}
         if skipped_queries:
@@ -439,9 +486,92 @@ class Sources:
             self._add_context(result)
         return result
 
+    def _research(self, queries, request, template, leg):
+        """Plan one batched lookup per tool call. The original is free and scoped once."""
+        def cache_key(query):
+            text = " ".join(normalize("NFC", query.query_text).casefold().split()).rstrip("?.! ")
+            return (template.model_copy(update={"query_text": text}), request.segment_id)
+
+        pending, keys, skipped = {}, {}, []
+        origin = self.original_key
+        if self.options.original and origin is None and any(c.isalnum() for c in self.original):
+            original = template.model_copy(update={"query_text": self.original, "query_id": "user"})
+            origin = cache_key(original)
+            pending[origin] = original
+
+        for term, query in queries.items():
+            key = cache_key(query)
+            if key not in self.cache and key not in pending:
+                if len(self.cache) + len(pending) >= 8 + int(origin is not None):
+                    skipped.append(term)
+                    continue
+                pending[key] = query
+            keys[term] = key
+
+        extra = {}
+        if skipped:
+            extra.update(skipped_queries=skipped, notice="Đã dùng hết 8 truy vấn mới cho câu hỏi này.")
+        if not keys and not pending:
+            return {"matches": [], **extra}
+        matches = []
+        batch_key = frozenset(keys.values())
+        if pending:
+            batch = (
+                self.library.search_many(list(pending.values()), self.options)
+                if self.options.semantic else
+                ResearchBatch(results=tuple((q, self.library.search(q)) for q in pending.values()))
+            )
+            for query, result, hit in combine(
+                batch.results, lambda e, q: applicable(e, q, leg, self.trip), self.chunk_refs, self.k
+            ):
+                matches.extend(self._passages((hit,), query, leg, result))
+            self.original_key = origin
+            for query, result in batch.results:
+                refs = list(dict.fromkeys(
+                    self.chunk_refs[passage_key(hit)] for hit in result.hits
+                    if passage_key(hit) in self.chunk_refs and applicable(hit, query, leg, self.trip)
+                ))
+                if not query.query_id.startswith("expanded/"):
+                    self.cache[cache_key(query)] = refs
+                self._record(query, result, refs, batch.semantic_mode)
+            # Keep the actual reference set of each query. Shared references
+            # from the expansion belong to this batch, not to a different intent.
+            if len(keys) > 1:
+                extra["by_query"] = {term: self.cache[key] for term, key in keys.items()}
+            self.batch_refs[batch_key] = [row["ref"] for row in matches if "ref" in row]
+            if self.options.suggestions:
+                hints = {"navigation_only": True}
+                for name, values in (("concepts", batch.concepts), ("questions", batch.questions)):
+                    for item in values:
+                        if item not in self.sent_hints and len(item) <= self.remaining:
+                            hints.setdefault(name, []).append(item)
+                            self.sent_hints.add(item)
+                            self.remaining -= len(item)
+                if len(hints) > 1:
+                    extra["research_hints"] = hints
+        refs = list(dict.fromkeys([
+            *self.batch_refs.get(batch_key, []),
+            *(ref for k in keys.values() for ref in self.cache[k]),
+        ]))
+        if refs and not skipped and all(row.get("already_shown") for row in matches):
+            extra["notice"] = _repeat_notice(len(refs))
+        if not pending:
+            return {"repeated": True, "refs": refs, **extra}
+        modes = {r.retrieval_mode for _, r in batch.results}
+        result = {"matches": matches, "mode": modes.pop() if len(modes) == 1 else "mixed", **extra}
+        if self.document_context:
+            self._add_context(result)
+        return result
+
     def _lookup(self, query, leg, key):
         result = self.library.search(query)
-        rows = self.add(result.hits, query, leg)
+        rows = self._passages(result.hits, query, leg, result)
+        self.cache[key] = [r["ref"] for r in rows if "ref" in r]
+        self._record(query, result, self.cache[key])
+        return rows, result.retrieval_mode
+
+    def _passages(self, hits, query, leg, result):
+        rows = self.add(hits, query, leg)
         for row in rows:
             if "chunk_id" in row:
                 meta = result.navigation.get(row["chunk_id"], {})
@@ -452,17 +582,25 @@ class Sources:
                         section_title=meta.get("section_title", ""),
                     )
                 self._navigation(row)
-        self.cache[key] = [r["ref"] for r in rows if "ref" in r]
+        return rows
+
+    def _record(self, query, result, refs, semantic_mode=""):
         self.trace.append(
             {
                 "query": query.query_text,
                 "level": query.level,
                 "mode": result.retrieval_mode,
-                "refs": self.cache[key],
+                "refs": refs,
+                **({"origin": query.query_id} if self.options.original or self.options.semantic else {}),
+                **({"semantic_mode": semantic_mode} if semantic_mode else {}),
                 "fallback_reason": result.fallback_reason,
+                **({
+                    "rerank_model": result.rerank_model,
+                    "rerank_error": result.rerank_error,
+                    "rerank_cost_usd": result.rerank_cost_usd,
+                } if result.rerank_model else {}),
             }
         )
-        return rows, result.retrieval_mode
 
     def _add_context(self, result):
         # Add navigation only after allocating the budget for all original passages.

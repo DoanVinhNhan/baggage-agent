@@ -39,6 +39,20 @@ class Query(DomainModel):
         return data
 
 
+class Research(Query):
+    """Nghiên cứu từng vấn đề hành khách cần giải đáp. Tách riêng từng vật phẩm và từng hành động, kể cả mang theo và sử dụng. Chỉ lọc theo dữ kiện đã biết."""
+
+    queries: tuple[Annotated[Text, Field(max_length=512)], ...] = Field(
+        alias="questions", min_length=1, max_length=8,
+        description="1–8 câu hỏi độc lập. Mỗi câu giữ đặc điểm, số đo và mục đích. Để tên hãng và ngày bay ở bộ lọc.",
+    )
+    carrier: CarrierCode | None = Field(None, description="Mã hãng khai thác, 2 ký tự.")
+    country: CountryCode | None = Field(
+        None, description="Mã nước áp dụng chung, 2 ký tự. Tách riêng câu hỏi về nhập cảnh nước đến."
+    )
+    flight_date: date | None = Field(None, description="Chỉ điền khi khách cho biết ngày bay.")
+
+
 class Summary(DomainModel):
     """Xem tóm tắt của tài liệu theo ref."""
 
@@ -112,6 +126,7 @@ class Finish(DomainModel):
 
 TOOLS = {
     "search_knowledge": Query,
+    "research": Research,
     "read_summary": Summary,
     "read_outline": Outline,
     "read_document": Read,

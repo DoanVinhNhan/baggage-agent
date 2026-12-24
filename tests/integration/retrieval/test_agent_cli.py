@@ -64,16 +64,16 @@ def test_single_model_keeps_question_sources_and_signatures(monkeypatch, capsys,
         if len(requests) == 1:
             return response(
                 (
-                    "search_knowledge",
+                    "research",
                     {
-                        "query": "Food brought by passengers for on-board consumption",
+                        "questions": ["Food brought by passengers for on-board consumption"],
                         "baggage_type": "cabin",
                         "scope": "airline",
                     },
                 ),
                 (
-                    "search_knowledge",
-                    {"query": "Thực phẩm trong hành lý xách tay", "baggage_type": "cabin"},
+                    "research",
+                    {"questions": ["Thực phẩm trong hành lý xách tay"], "baggage_type": "cabin"},
                 ),
             )
         history = body["contents"]
@@ -116,9 +116,9 @@ def test_read_document_real_adjacent_chunks(monkeypatch, capsys):
         if len(h) == 1:
             return response(
                 (
-                    "search_knowledge",
+                    "research",
                     {
-                        "query": "Food brought by passengers for on-board consumption",
+                        "questions": ["Food brought by passengers for on-board consumption"],
                         "baggage_type": "cabin",
                         "scope": "airline",
                         "carrier": "VJ",
@@ -304,13 +304,13 @@ def test_follow_up_payload_includes_violin_passage_once_and_resets(monkeypatch, 
     messages = iter(["Em muốn mang lên khoang ạ.", "/reset", "Câu mới", "/exit"])
     monkeypatch.setattr("builtins.input", lambda _: next(messages))
     query = {
-        "queries": ["Nhạc cụ đặt trên ghế hành khách Vietnam Airlines"],
+        "questions": ["Nhạc cụ đặt trên ghế hành khách Vietnam Airlines"],
         "carrier": "VN", "country": "VN", "baggage_type": "cabin",
     }
     calls = iter([
-        ("search_knowledge", query),
+        ("research", query),
         ("finish", {"kind": "clarify", "answer": "Bạn muốn để đàn ở đâu?"}),
-        ("search_knowledge", query),
+        ("research", query),
         ("finish", {"kind": "policy", "answer": "Xem điều kiện [S1]."}),
         ("finish", {"kind": "clarify", "answer": "Bạn muốn mang gì?"}),
     ])
@@ -399,10 +399,10 @@ def test_openrouter_uses_real_index_with_optional_gemini_embeddings(monkeypatch,
         assert "sk-or-v1-accidental" not in str(history)
         if len(history) == 2:
             return router_response(
-                "search_knowledge",
-                {"query": "Thực phẩm trong hành lý xách tay", "baggage_type": "cabin"},
+                "research",
+                {"questions": ["Thực phẩm trong hành lý xách tay"], "baggage_type": "cabin"},
             )
-        assert history[-1]["tool_call_id"] == "id_search_knowledge"
+        assert history[-1]["tool_call_id"] == "id_research"
         assert json.loads(history[-1]["content"])["matches"][0]["text"]
         return router_response("finish", {"kind": "policy", "answer": "Đối chiếu thử [S1]."})
 
@@ -483,8 +483,8 @@ def test_model_input_contains_only_one_copy_of_each_chunk(monkeypatch, provider)
             ]
         requests.append(results)
         if not results:
-            name = "search_knowledge"
-            args = {"queries": ["Điều 49 mang chất lỏng chuyến bay quốc tế"], "country": "VN",
+            name = "research"
+            args = {"questions": ["Điều 49 mang chất lỏng chuyến bay quốc tế"], "country": "VN",
                     "scope": "regulation", "baggage_type": "cabin"}
         else:
             row = results[0]["matches"][0]
@@ -515,9 +515,9 @@ def test_openrouter_preview_eighth_step_keeps_evidence_without_advertising_tools
     raw = "Câu trả lời thử chưa có trích dẫn."
     stub = Mock(
         side_effect=[
-            router_response("search_knowledge", {"query": "thực phẩm", "baggage_type": "cabin"}),
+            router_response("research", {"questions": ["thực phẩm"], "baggage_type": "cabin"}),
             *(router_response("read_document", {"ref": "S1"}) for _ in range(5)),
-            router_response("search_knowledge", {"query": "đồ ăn", "baggage_type": "cabin"}),
+            router_response("research", {"questions": ["đồ ăn"], "baggage_type": "cabin"}),
             router_text(raw),
         ]
     )
@@ -540,7 +540,7 @@ def test_openrouter_preview_eighth_step_keeps_evidence_without_advertising_tools
     assert "tool_calls" in str(bodies[-2]["messages"]) and "test-private-state" in str(bodies[-2])
     assert all(s not in str(final) for s in (
         "tool_calls", "tool_call_id", "test-private-state", "reasoning_details",
-        "read_document", "search_knowledge", "Đọc thêm khi", "công cụ", "section_ref", "pages_ref",
+        "read_document", "research", "search_knowledge", "Đọc thêm khi", "công cụ", "section_ref", "pages_ref",
     ))
     assert "bằng văn bản" in final[0]["content"] and "Chỉ trích dẫn đoạn gốc" in final[0]["content"]
     question, payload = final[1]["content"].split("\n\nDữ liệu phiên: ")
@@ -578,7 +578,7 @@ def test_gemini_preview_uses_final_text_only_and_hides_internal_parts(monkeypatc
     ]
     stub = Mock(
         side_effect=[
-            response(("search_knowledge", {"query": "thực phẩm", "baggage_type": "cabin"})),
+            response(("research", {"questions": ["thực phẩm"], "baggage_type": "cabin"})),
             httpx.Response(
                 200, json={"candidates": [{"content": {"parts": parts}, "finishReason": "STOP"}]}
             ),

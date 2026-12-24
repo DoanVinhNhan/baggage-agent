@@ -3,8 +3,9 @@
 from dataclasses import dataclass
 from typing import Literal, Protocol
 
-from flight_baggage_agent.application.ports.retriever import Retriever
+from flight_baggage_agent.application.ports.retriever import ResearchBatch, Retriever, SearchOptions
 from flight_baggage_agent.domain.models.evidence import Evidence
+from flight_baggage_agent.domain.models.retrieval import SearchQuery
 
 
 @dataclass(frozen=True)
@@ -40,6 +41,8 @@ class AgentModel(Protocol):
 
 
 class Library(Retriever, Protocol):
+    def search_many(self, queries: list[SearchQuery], options: SearchOptions) -> ResearchBatch: ...
+
     def read_summary(self, chunk_id: str) -> dict: ...
 
     def read_outline(self, chunk_id: str) -> list[dict]: ...

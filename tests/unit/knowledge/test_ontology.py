@@ -77,3 +77,11 @@ def test_matcher_handles_diacritics_no_diacritics_and_multi_item_sentences() -> 
 
     # Unknown item returns empty without fabricating a category
     assert matcher.match_text("đồ vật lạ xyz123") == []
+
+
+def test_reliable_expansion_excludes_ambiguous_overlap_but_keeps_aliases():
+    matcher = OntologyMatcher.from_json(ONTOLOGY_PATH)
+    assert matcher.match_text("pin phòng")[0].match_type == "token_overlap"
+    assert matcher.expand_query_terms("pin phòng")
+    assert matcher.expand_query_terms("pin phòng", reliable_only=True) == []
+    assert "pin dự phòng" in matcher.expand_query_terms("sạc dự phòng", reliable_only=True)

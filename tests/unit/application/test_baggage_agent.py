@@ -53,8 +53,8 @@ def finish(answer="Xem điều kiện [S1].", kind="policy", **args):
     return [Call("finish", {"kind": kind, "answer": answer, **args})]
 
 
-def search(**args):
-    return Call("search_knowledge", {"query": "power bank", "baggage_type": "cabin", **args})
+def search(query="power bank", **args):
+    return Call("research", {"questions": [query], "baggage_type": "cabin", **args})
 
 
 def hit(**changes):
@@ -181,7 +181,7 @@ def test_multi_leg_filters_and_conflicting_arguments():
     m = Fake([search(), search(carrier="VN", segment_id="b"), search(segment_id="b")], finish())
     lib = library(hit())
     BaggageAgent(m, lib).ask("Kiểm tra", Session(trip))
-    spec = next(f for f in m.functions if f["name"] == "search_knowledge")
+    spec = next(f for f in m.functions if f["name"] == "research")
     schema = spec["parametersJsonSchema"]
     assert schema["properties"]["segment_id"]["enum"] == ["a", "b"]
     assert "segment_id" in schema["required"]
@@ -539,7 +539,7 @@ def test_preview_unexpected_last_tool_reports_name_without_side_effects():
     first = Call("update_baggage", {"name": "A", "baggage_type": "checked"})
     lib = library()
     model = Fake([first], [search()])
-    with pytest.raises(ModelError, match="Lượt 2.*search_knowledge"):
+    with pytest.raises(ModelError, match="Lượt 2.*research"):
         BaggageAgent(model, lib, strict=False, max_requests=2).ask("Thử", session)
     assert model.choices == ["auto", "none"]
     assert not session.pieces and not session.history
@@ -563,7 +563,7 @@ def test_preview_keeps_diagnostics_out_of_final_evidence():
 
 def test_agent_exposes_one_read_argument_and_no_manual_navigation_in_prompt():
     model = Fake("Đã xem.")
-    BaggageAgent(model, library(), strict=False).ask("Tra quy định")
+    BaggageAgent(model, library(), strict=False, search_tool="search_knowledge").ask("Tra quy định")
     schemas = {f["name"]: f["parametersJsonSchema"] for f in model.functions}
     assert "search_web" not in schemas
     assert "web" not in model.prompt and "search_knowledge" not in model.prompt
@@ -592,7 +592,7 @@ def test_query_without_baggage_kind_keeps_scopes_separate():
         hit(chunk_id="c", baggage_scope="not_applicable"),
         hit(chunk_id="d", public_for_llm=False),
     )
-    model = Fake([Call("search_knowledge", {"query": "pin"})], finish())
+    model = Fake([Call("research", {"questions": ["pin"]})], finish())
     BaggageAgent(model, lib).ask("Mang pin sao cho đúng?")
     query = lib.search.call_args.args[0]
     assert query.baggage_type is None and query.level == "auto"
@@ -619,7 +619,7 @@ def test_batch_preserves_rank_per_query_and_reuses_refs():
         SearchResponse(hits=(hit(chunk_id="b"), hit(chunk_id="c")), retrieval_mode="bm25_only"),
     ]
     terms = ["bánh mì", "thực phẩm", "bánh mì"]
-    call = Call("search_knowledge", {"queries": terms, "carrier": "VJ"})
+    call = Call("research", {"questions": terms, "carrier": "VJ"})
     model = Fake([call], [call], finish())
     answer = BaggageAgent(model, lib, top_k=2).ask("Vietjet cho mang bánh mì không?")
     assert [q["query"] for q in answer.searches] == terms[:2]
@@ -666,7 +666,7 @@ def test_empty_search_is_not_reported_as_already_seen():
 def test_reject_entire_bad_batch_before_search(terms):
     lib = library()
     model = Fake([Call("search_knowledge", {"queries": terms})], "Đã dừng.")
-    BaggageAgent(model, lib, strict=False).ask("Tra pin")
+    BaggageAgent(model, lib, strict=False, search_tool="search_knowledge").ask("Tra pin")
     assert "error" in model.turns[1][1][0]
     lib.search.assert_not_called()
 
@@ -807,7 +807,7 @@ def test_read_handle_and_query_budget_survive_independently():
         (hit(chunk_id="b", excerpt="B"),) if kwargs.get("section_id") == "ch1" else (hit(),)
     )
     def batch(prefix):
-        return Call("search_knowledge", {"queries": [f"{prefix} {i}" for i in range(8)]})
+        return Call("research", {"questions": [f"{prefix} {i}" for i in range(8)]})
 
     model = Fake(
         [batch("một")], finish(),
@@ -1001,3 +1001,145 @@ def test_context_with_summary_only_and_no_remaining_budget():
     result = sources.search(Query(queries=["pin"]))
     assert result["matches"][0]["text"] == hit().excerpt
     assert "documents" not in result and sources.remaining == 0
+
+
+def test_default_research_only_advertises_questions_and_preserves_per_question_results():
+    one = "Bình CO₂ 16 g có được ký gửi trên Vietnam Airlines không?"
+    two = "Có được sử dụng bình CO2 16 g không?"
+    args = {"questions": [one, two], "carrier": "VN", "country": "VN"}
+    model = Fake([Call("research", args)], finish())
+    lib = library(hit())
+    agent = BaggageAgent(model, lib, top_k=3)
+    agent.ask("Tôi đi Vietnam Airlines và có hai bình CO₂.")
+    schemas = {f["name"]: f["parametersJsonSchema"] for f in model.functions}
+    assert "search_knowledge" not in schemas
+    schema = schemas["research"]
+    assert schema["required"] == ["questions"]
+    assert "queries" not in schema["properties"]
+    assert "segment_id" not in schema["properties"]
+    assert "segment_id" in declaration("research", segments=("A", "B"))["parametersJsonSchema"]["required"]
+    q1, q2 = (call.args[0] for call in lib.search.call_args_list)
+    assert q1.query_text == "Bình CO2 16 g có được ký gửi không?"
+    assert q2.query_text == two
+    assert all(q.top_k == 3 and q.carrier == q.country == "VN" for q in (q1, q2))
+    assert q1.reliable_aliases_only
+    result = model.turns[1][1][0]
+    assert result["by_query"] == {one: ["S1"], two: ["S1"]}
+    assert len(result["matches"]) == 1
+
+
+def test_research_cache_keeps_filters_and_qualifiers_distinct():
+    lib = library(hit())
+    question = "Bình CO₂ 16 g có được ký gửi không?"
+    same = "BÌNH CO2 16 g có được ký gửi không."
+    different = "Bình CO2 16 g không có van có được ký gửi không?"
+    terms = [question, same, different]
+    model = Fake(
+        [Call("research", {"questions": terms, "carrier": "VN"})],
+        [Call("research", {"questions": [same], "carrier": "VN"})],
+        [Call("research", {"questions": [question], "carrier": "VJ"})],
+        finish(),
+    )
+    BaggageAgent(model, lib, search_tool="research").ask("Tôi muốn kiểm tra hai hãng.")
+    assert [c.args[0].carrier for c in lib.search.call_args_list] == ["VN", "VN", "VJ"]
+    assert model.turns[2][1][0]["repeated"]
+    assert lib.search.call_args_list[1].args[0].query_text == different
+
+
+@pytest.mark.parametrize("args", [
+    {"queries": ["Được ký gửi không?"]},
+    {"query": "Được ký gửi không?"},
+    {"questions": []},
+    {"questions": ["a"] * 9},
+    {"questions": ["a" * 513]},
+    {"questions": ["abc", "PNR ABC123"]},
+    {"questions": ["abc", "https://example.org"]},
+])
+def test_research_invalid_input_never_reaches_library(args):
+    lib = library()
+    model = Fake([Call("research", args)], finish("Chưa rõ.", "insufficient"))
+    BaggageAgent(model, lib, search_tool="research").ask("Có mang được không?")
+    assert "error" in model.turns[1][1][0]
+    lib.search.assert_not_called()
+
+
+def test_research_never_executes_unadvertised_tool_or_silently_drops_scope():
+    lib = library()
+    model = Fake([Call("search_knowledge", {"queries": ["pin"]})])
+    with pytest.raises(ModelError):
+        BaggageAgent(model, lib).ask("Thử")
+    lib.search.assert_not_called()
+    with pytest.raises(ValueError):
+        BaggageAgent(model, lib, search_tool="invalid")
+
+
+def test_research_retains_comparisons_unfiltered_carriers_and_booking_dates():
+    items = [
+        "Vietnam Airlines và Vietjet có cho mang nhạc cụ không?",
+        "Vé mua ngày 10/1/2027 có được đổi hạn mức không?",
+        "Hành khách bay ngày 10/1/2027 có được mang nhạc cụ không?",
+        "Loại nào được miễn phí trên Vietjet?",
+    ]
+    lib = library(hit())
+    model = Fake(
+        [Call("research", {"questions": items[:3], "flight_date": "2027-01-10", "carrier": "VN"})],
+        [Call("research", {"questions": items[3:]})],
+        finish(),
+    )
+    BaggageAgent(model, lib, search_tool="research").ask("Tôi bay ngày 10/1/2027.")
+    queries = [c.args[0] for c in lib.search.call_args_list]
+    assert [q.query_text for q in queries] == [
+        *items[:2], "Hành khách bay có được mang nhạc cụ không?", items[3]
+    ]
+    assert queries[2].flight_date == date(2027, 1, 10)
+    assert queries[3].carrier is None
+
+
+def test_research_does_not_repeat_carrier_noun():
+    lib = library(hit())
+    call = Call("research", {
+        "questions": ["Hai vé riêng cùng hãng Vietjet có được chuyển thẳng không?"],
+        "carrier": "VJ",
+    })
+    BaggageAgent(Fake([call], finish()), lib, search_tool="research").ask("Vietjet")
+    assert lib.search.call_args.args[0].query_text == "Hai vé riêng cùng hãng có được chuyển thẳng không?"
+
+
+def test_research_never_relaxes_a_known_segment_or_mixes_arrival_country():
+    lib = library(hit())
+    trip = Trip.model_validate({"segments": [{
+        "segment_id": "leg", "origin": {"country": "VN"}, "destination": {"country": "TW"},
+        "operating_carrier": "VN",
+    }]})
+    model = Fake(
+        [Call("research", {"questions": ["Được ký gửi không?"], "country": "TW"})],
+        [Call("research", {"questions": ["Được ký gửi không?"], "scope": "regulation"}),
+         Call("research", {"questions": ["Có cần khai báo không?"], "scope": "customs"})],
+        finish(),
+    )
+    BaggageAgent(model, lib, search_tool="research").ask("Tôi bay đi Đài Bắc.", Session(trip=trip))
+    assert "error" in model.turns[1][1][0]
+    assert [c.args[0].country for c in lib.search.call_args_list] == ["VN", "TW"]
+
+
+@pytest.mark.parametrize("date_arg", ["2026", "2030-01-11"])
+def test_research_ignores_invented_date_and_preserves_ticket_date(date_arg):
+    call = Call("research", {"questions": ["Gộp ký gửi được không?"], "flight_date": date_arg})
+    for trip, day in [
+        (Trip(), None),
+        (Trip.model_validate({"segments": [{"segment_id": "A", "departure_date": "2027-03-01"}]}),
+         date(2027, 3, 1)),
+    ]:
+        lib = library(hit())
+        session = Session(trip=trip, history=[("Tôi đi ba người.", "Bạn bay ngày 11/1/2030?")])
+        model = Fake([call], finish())
+        BaggageAgent(model, lib, search_tool="research").ask("Vietjet, mỗi người 20 kg", session)
+        assert lib.search.call_args.args[0].flight_date == day
+
+
+def test_research_accepts_date_from_earlier_passenger_turn():
+    lib = library(hit())
+    call = Call("research", {"questions": ["Gộp ký gửi được không?"], "flight_date": "2027-04-05"})
+    session = Session(history=[("Bay ngày 5/4/2027.", "Hãng nào ạ?")])
+    BaggageAgent(Fake([call], finish()), lib, search_tool="research").ask("Vietjet", session)
+    assert lib.search.call_args.args[0].flight_date == date(2027, 4, 5)

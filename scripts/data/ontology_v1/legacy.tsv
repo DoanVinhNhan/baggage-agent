@@ -1,0 +1,12 @@
+power_bank_spare_battery	V034	V035	V035	V035
+battery_powered_electronics	V038	V038	V039	V041	V077	V045
+liquids_gels_creams	V012	V029|F01	V010|V007	V009|F01
+perfume_cosmetics	V031	V030	V032
+aerosols_pressurized	V029|V031|F02	V083|F02	V068
+alcoholic_beverages	V013	V013	V014|F03	V014|F03
+sharp_objects	V050	V050	V051	V050|V051
+medicines_medical_supplies	VG03	VG03|F01	V019	V023
+lighters_fuel	V078	V078	V078	V079	V070
+food_biological	VG01|F06	V004|V005	VG01	V074
+sports_work_equipment	V056	V056	V039	V052	V053
+mobility_personal_medical_devices	V026	V026	V021	V048

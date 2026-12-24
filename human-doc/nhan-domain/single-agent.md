@@ -32,9 +32,49 @@ Thêm `--trace` với dữ liệu thử để xem số lượt gọi, token và 
 
 ### Tra cứu tài liệu
 
-`--backend bm25` tìm tại máy và là mặc định khi dùng OpenRouter. `--backend gemini` kết hợp BM25 với embedding Gemini và là mặc định khi dùng Agent qua Gemini. Khi chọn cách tra cứu này, cần `GEMINI_API_KEY` kể cả khi model trả lời chạy trên OpenRouter. Mỗi truy vấn chưa có trong bộ nhớ đệm có thể cần một lượt embedding riêng. `--top-k` tính riêng cho từng truy vấn.
+`--backend bm25` tìm tại máy và là mặc định khi dùng OpenRouter. `--backend gemini` kết hợp BM25 với embedding Gemini và là mặc định khi dùng Agent qua Gemini. Khi chọn cách tra cứu này, cần `GEMINI_API_KEY` kể cả khi model trả lời chạy trên OpenRouter. Mỗi truy vấn chưa có trong bộ nhớ đệm có thể cần một lượt embedding riêng. Ở chế độ `baseline`, `--top-k` tính riêng cho từng truy vấn.
 
-Mỗi truy vấn phải là một câu hoàn chỉnh, đủ nghĩa khi đọc riêng. Nêu rõ đối tượng, hành động và điều kiện cần kiểm chứng. Có thể dùng từ đồng nghĩa hoặc tên loại vật phẩm trong các câu khác nhau. Agent nhận danh sách mã đoạn theo từng truy vấn. Các câu trùng nhau với cùng bộ lọc chỉ tính một lần trong ngân sách tám truy vấn mỗi câu hỏi.
+Mỗi truy vấn phải là một câu hoàn chỉnh, đủ nghĩa khi đọc riêng. Nêu rõ đối tượng, hành động và điều kiện cần kiểm chứng. Có thể dùng từ đồng nghĩa hoặc tên loại vật phẩm trong các câu khác nhau. Các câu trùng nhau với cùng bộ lọc chỉ tính một lần trong ngân sách tám truy vấn mỗi câu hỏi.
+
+### Câu gốc, Ontology và Doc2Query
+
+Khi dùng `inspect_retrieval.py --answer --backend openrouter` hoặc `--chat --backend openrouter`, mặc định là `v4`. Với bench, chọn rõ `--backend openrouter --retrieval v4` để chuyển từ chế độ đối chứng sang luồng này.
+
+| `--retrieval` | Thành phần bổ sung so với dòng trước |
+| --- | --- |
+| `baseline` | Tìm theo câu Agent gửi |
+| `v1` | Thêm lời hành khách sau khi che dữ liệu định danh, một lần khi Agent bắt đầu tìm trong lượt hỏi |
+| `v2` | Tìm và mở rộng theo cây vật phẩm, cây nghiệp vụ |
+| `v3` | Dùng BGE-M3 đối chiếu với các câu đại diện của từng nút |
+| `v4` | Gửi đường dẫn đầy đủ của các nút và câu hỏi gợi ý cho Agent |
+
+Từ `v1`, mỗi lần tìm trả tối đa `--top-k` đoạn sau khi gộp và lọc theo phạm vi. Ba nhóm gồm câu gốc, câu Agent và câu mở rộng. Mỗi nhóm chỉ đóng góp thứ hạng tốt nhất cho mỗi đoạn. Các câu tự động thêm không chiếm ngân sách tám truy vấn của Agent.
+
+Câu đại diện của vật phẩm giúp chọn nút. Để dùng câu đó làm truy vấn mở rộng, hệ thống kiểm tra cả dấu hiệu nghiệp vụ đã nhận diện trong đầu vào. Cách nói gián tiếp có thể chưa khớp tên hoặc từ đồng nghĩa. Tìm kiếm trực tiếp vẫn chạy độc lập. Chỉ đoạn gốc được cấp mã trích dẫn.
+
+Mặc định `--nodes-per-axis 3` giới hạn riêng từng cây. Mỗi đường dẫn từ gốc đến nút được chọn tính một lần. `--expansions 3` giới hạn truy vấn mở rộng và `--hints 3` giới hạn câu gợi ý. Dùng `--trace` để xem nguồn gốc của từng truy vấn. Có thể tắt riêng bằng `--no-original`, `--no-ontology`, `--no-doc2query` hoặc `--no-suggestions`.
+
+Chạy `uv run python scripts/data/build_semantic_indexes.py` để kiểm tra cây tại máy. Khi dữ liệu thay đổi, dùng `uv run --env-file .env python scripts/data/build_semantic_indexes.py --embed` để cập nhật vector BGE-M3 qua OpenRouter. Dịch vụ có tính phí.
+
+### Tra cứu theo câu hỏi
+
+Mặc định Agent dùng `research` để tra cứu theo câu hỏi trên mọi backend. Model đặt câu hỏi cho từng vấn đề. Hệ thống chuẩn hóa cách ghi như CO₂ và CO2, giữ số đo và tách tên hãng trùng bộ lọc ra khỏi câu khi có thể. BGE-M3 nhận câu hỏi đã xử lý. BM25 dùng thêm tên gọi trong danh mục khi khớp đủ tin cậy. Cả hai chỉ tìm trong phạm vi đã lọc.
+
+Các câu hỏi trong một lần gọi dùng chung bộ lọc. Nếu không tìm thấy dấu hiệu ngày trong lời hành khách, `research` bỏ qua ngày do model tự điền và vẫn dùng ngày có trong hồ sơ chuyến bay nếu có. Khi nơi xuất phát và nơi nhập cảnh có quy định riêng, cần tra cứu riêng từng phạm vi. Nếu đã có thông tin chặng bay, hệ thống đối chiếu với nước đến cho phạm vi nhập cảnh và nước đi cho quy định vận chuyển.
+
+Để đối chứng với công cụ cũ, dùng `--search-tool search_knowledge`. Mỗi lần model chỉ nhận một công cụ tìm kiếm trong kho. Cấu hình `--retrieval` độc lập với lựa chọn này. Bench lưu lựa chọn trong `manifest.json` và giữ lại khi chạy tiếp.
+
+```bash
+uv run --env-file .env python scripts/dev/inspect_retrieval.py \
+  --answer --backend openrouter --search-tool research --top-k 3 \
+  --text 'Tôi bay Vietjet và muốn mang bánh mì lên ăn, có được không?'
+```
+
+### Xếp hạng lại qua OpenRouter
+
+Mặc định tắt. Với Agent dùng `--backend openrouter`, đặt `RERANK_ENABLED=true` trong `.env` để gửi từng câu hỏi đã xử lý cùng tối đa `RERANK_CANDIDATES` đoạn công khai đã qua bộ lọc cho `RERANK_MODEL`. Mặc định là 20 đoạn và `cohere/rerank-5-fast`. Dịch vụ tính phí riêng. Kết quả cuối giữ tối đa `--top-k` đoạn cho mỗi câu hỏi. Nếu dịch vụ lỗi hoặc trả thiếu đoạn, hệ thống giữ thứ tự ban đầu.
+
+Trong kết quả bench, `score` là điểm tìm kiếm gốc và `rerank_score` là điểm xếp hạng lại. Xem `rerank_failures`, `rerank_cost_usd` và `rerank_unknown_cost` để phân biệt chi phí đã ghi nhận với số lượt thiếu thông tin phí. Khi chạy tiếp, giữ nguyên cấu hình xếp hạng.
 
 ### Đối chiếu cách trình bày kết quả
 
@@ -66,6 +106,7 @@ Trong chế độ `--chat`, phiên giữ danh sách kiện, năm lượt hội t
 
 | Công cụ | Dữ liệu và hành vi |
 | --- | --- |
+| `research` | Nhận 1–8 câu hỏi độc lập trong `questions`, mỗi câu tối đa 512 ký tự. Dùng chung hạn mức 8 câu hỏi mới cho mỗi lượt hành khách. |
 | `search_knowledge` | Nhận danh sách `queries` gồm 1–8 câu hoàn chỉnh, tìm trên cả ba cấp và gộp các đoạn trùng nhau. Lọc theo dữ kiện đã biết và chọn chặng khi có nhiều chặng. |
 | `read_summary`, `read_outline` | Xem tóm tắt hoặc mục lục để định hướng. |
 | `read_document` | Đọc đoạn lân cận, đề mục hoặc trang theo mã đã nhận. Giữ phạm vi của truy vấn gốc. |

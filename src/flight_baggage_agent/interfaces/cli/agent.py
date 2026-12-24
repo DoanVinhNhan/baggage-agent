@@ -10,9 +10,11 @@ from time import monotonic
 from pydantic import ValidationError
 
 from flight_baggage_agent.application.orchestrators.baggage_agent import (
+    DEFAULT_SEARCH_TOOL,
     BaggageAgent,
     Session,
 )
+from flight_baggage_agent.application.ports.retriever import SearchOptions
 from flight_baggage_agent.application.queries.agent_sources import redact
 from flight_baggage_agent.domain.models.trip import Trip
 from flight_baggage_agent.infrastructure.llm.agent import GeminiAgentModel
@@ -21,6 +23,24 @@ from flight_baggage_agent.infrastructure.llm.openrouter import OpenRouterModel
 
 
 def add_research_options(parser):
+    parser.add_argument(
+        "--retrieval", choices=("baseline", "v1", "v2", "v3", "v4"),
+        help="V1 thêm câu gốc, V2 thêm Ontology, V3 thêm Doc2Query, V4 kèm gợi ý.",
+    )
+    for flag, label in (
+        ("original", "câu gốc của hành khách"),
+        ("ontology", "tìm theo nút Ontology v1"),
+        ("doc2query", "tìm các câu Doc2Query bằng BGE-M3"),
+        ("suggestions", "gửi gợi ý cho agent"),
+    ):
+        parser.add_argument("--" + flag, action=argparse.BooleanOptionalAction, help=label)
+    parser.add_argument("--nodes-per-axis", type=int, help="Số nút mỗi cây, mặc định 3.")
+    parser.add_argument("--expansions", type=int, help="Số truy vấn mở rộng mỗi lần tìm, mặc định 3.")
+    parser.add_argument("--hints", type=int, help="Số câu gợi ý, mặc định 3.")
+    parser.add_argument(
+        "--search-tool", choices=("search_knowledge", "research"),
+        help=f"Mặc định dùng {DEFAULT_SEARCH_TOOL} để tra cứu theo câu hỏi. Chọn search_knowledge để đối chứng.",
+    )
     parser.add_argument(
         "--compact-results", action=argparse.BooleanOptionalAction,
         help="Ẩn metadata kỹ thuật trong kết quả gửi model. Mặc định tắt.",
@@ -31,11 +51,25 @@ def add_research_options(parser):
     )
 
 
+def search_options(args, prior=None, *, default="baseline"):
+    selected = getattr(args, "retrieval", None)
+    overrides = {
+        key: getattr(args, key) for key in SearchOptions.model_fields
+        if getattr(args, key, None) is not None
+    }
+    if prior and not selected:
+        return SearchOptions(**{**prior, **overrides})
+    return SearchOptions.profile(selected or default, **overrides)
+
+
 def research_options(args, prior=None):
     prior = prior or {}
     return {
-        key: prior.get(key, default) if getattr(args, key) is None else getattr(args, key)
-        for key, default in (("compact_results", False), ("document_context", True))
+        key: prior.get(key, default) if getattr(args, key, None) is None else getattr(args, key)
+        for key, default in (
+            ("compact_results", False), ("document_context", True),
+            ("search_tool", DEFAULT_SEARCH_TOOL),
+        )
     }
 
 
@@ -101,6 +135,7 @@ def run_agent(args, adapter, questions):
         strict=args.strict,
         web=web,
         trace=trace if args.trace else None,
+        search_options=adapter.search_options,
         **research_options(args),
     )
     shared = Session(trip=trip) if args.chat else None
@@ -116,6 +151,8 @@ def run_agent(args, adapter, questions):
             print("Một số truy vấn chỉ dùng BM25 vì không lấy được embedding.", file=sys.stderr)
         if any(s.get("fallback_reason") == "partial_vector_coverage" for s in answer.searches):
             print("Chỉ mục vector chỉ bao phủ một phần kho. Các phần còn lại dùng BM25.", file=sys.stderr)
+        if any(s.get("rerank_error") for s in answer.searches):
+            print("Xếp hạng lại gặp lỗi. Đã giữ thứ tự tìm kiếm ban đầu.", file=sys.stderr)
         print(answer.render())
         if args.trace:
             trace(

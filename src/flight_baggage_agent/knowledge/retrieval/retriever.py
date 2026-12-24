@@ -24,6 +24,7 @@ from flight_baggage_agent.knowledge.metadata.schema import (
 from flight_baggage_agent.knowledge.ontology.matcher import OntologyMatcher
 from flight_baggage_agent.knowledge.retrieval.bm25_index import BM25Index, content_hash
 from flight_baggage_agent.knowledge.retrieval.navigation import LEVELS, Navigation, public_document
+from flight_baggage_agent.knowledge.retrieval.openrouter_reranker import OpenRouterReranker
 from flight_baggage_agent.knowledge.retrieval.query_encoder import QueryEncoder
 from flight_baggage_agent.knowledge.retrieval.vector_index import VectorIndex
 
@@ -32,6 +33,7 @@ class RetrievalQuery(BaseModel):
     model_config = ConfigDict(frozen=True)
 
     query_text: str = Field(min_length=1)
+    reliable_aliases_only: bool = False
     baggage_type: BaggageScope | None = None
     carrier: str | None = Field(
         default=None, description="Mã IATA hãng khai thác, ví dụ 'VN' hoặc 'VJ'"
@@ -51,6 +53,7 @@ class RetrievedHit(BaseModel):
     chunk: DocumentChunk
     document: SourceDocumentMetadata
     score: float
+    rerank_score: float | None = None
     bm25_score: float = 0.0
     vector_score: float = 0.0
     contract_source: dict[str, Any]
@@ -64,6 +67,9 @@ class RetrievalResponse(BaseModel):
     model_config = ConfigDict(frozen=True)
 
     query_text: str
+    rerank_model: str | None = None
+    rerank_error: str | None = None
+    rerank_cost_usd: float | None = None
     expanded_terms: list[str] = Field(default_factory=list)
     hits: list[RetrievedHit] = Field(default_factory=list)
     filtered_outdated_sources: list[str] = Field(default_factory=list)
@@ -158,6 +164,7 @@ class KnowledgeRetriever:
         self.vector = vector_index or VectorIndex.empty()
         self.ontology = ontology_matcher
         self.query_encoder = query_encoder
+        self.reranker: OpenRouterReranker | None = None
 
     @classmethod
     def from_paths(
@@ -225,7 +232,9 @@ class KnowledgeRetriever:
             query_encoder=query_encoder,
         )
 
-    def retrieve(self, query: RetrievalQuery) -> RetrievalResponse:
+    def retrieve(
+        self, query: RetrievalQuery, *, encode: bool = True, rerank: bool = True
+    ) -> RetrievalResponse:
         allowed_chunk_ids: set[str] = set()
         outdated_excluded: set[str] = set()
 
@@ -260,7 +269,11 @@ class KnowledgeRetriever:
 
             allowed_chunk_ids.add(chunk.chunk_id)
 
-        expanded_terms = self.ontology.expand_query_terms(query.query_text) if self.ontology else []
+        expanded_terms = []
+        if self.ontology and self.indexes:
+            expanded_terms = self.ontology.expand_query_terms(
+                query.query_text, reliable_only=query.reliable_aliases_only
+            )
         # Keep a separate candidate set per level. Only real, eligible chunks
         # can leave the retriever as evidence, including for a metadata-only match.
         nav = self.navigation
@@ -314,7 +327,7 @@ class KnowledgeRetriever:
                 retrieval_mode = "bm25_fallback"
                 fallback_reason = "vector_model_mismatch"
             else:
-                encoded = self.query_encoder.encode_query(query.query_text)
+                encoded = self.query_encoder.encode_query(query.query_text) if encode else None
                 if encoded is not None and len(encoded) == self.vector.dimension:
                     active_query_vector = encoded
                 else:
@@ -415,7 +428,24 @@ class KnowledgeRetriever:
             else:
                 deferred.append(item)
 
-        top_items = (selected + deferred)[: query.top_k]
+        ordered = selected + deferred
+        ranker = self.reranker if rerank else None
+        ranking = None
+        rerank_scores = {}
+        if ranker and min(len(ordered), ranker.candidates) > 1:
+            # Keep the original tail if top_k exceeds the paid shortlist size.
+            pool = ordered[:ranker.candidates]
+            ranking = ranker.rank(
+                query.query_text, [self.chunks_by_id[cid].text for cid, _, _ in pool]
+            )
+            if not ranking.error:
+                rerank_scores = {
+                    cid: ranking.scores[i] for i, (cid, _, _) in enumerate(pool)
+                }
+                ordered[:len(pool)] = sorted(
+                    pool, key=lambda row: -rerank_scores[row[0]]
+                )
+        top_items = ordered[:query.top_k]
 
         hits: list[RetrievedHit] = []
         tiers_seen: set[int] = set()
@@ -448,6 +478,7 @@ class KnowledgeRetriever:
                     chunk=chunk,
                     document=doc,
                     score=round(total_score, 6),
+                    rerank_score=rerank_scores.get(cid),
                     bm25_score=round(lexical[level].get(key, 0.0), 6),
                     vector_score=round(dense.get(key, 0.0), 6),
                     contract_source=chunk.to_contract_source(doc),
@@ -487,6 +518,9 @@ class KnowledgeRetriever:
         return RetrievalResponse(
             query_text=query.query_text,
             expanded_terms=expanded_terms,
+            rerank_model=ranker.model if ranking else None,
+            rerank_error=ranking.error if ranking else None,
+            rerank_cost_usd=ranking.cost_usd if ranking else None,
             hits=hits,
             filtered_outdated_sources=sorted(outdated_excluded),
             has_multi_tier_sources=has_multi_tier,

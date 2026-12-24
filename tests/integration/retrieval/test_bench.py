@@ -23,6 +23,7 @@ def runner(tmp_path, monkeypatch):
     monkeypatch.setenv("OPENROUTER_API_KEY", "router-test-secret")
     monkeypatch.setenv("LLM_MODEL", "example/model")
     monkeypatch.delenv("GEMINI_API_KEY", raising=False)
+    monkeypatch.delenv("RERANK_ENABLED", raising=False)
     monkeypatch.setattr(httpx.Client, "send", Mock(side_effect=AssertionError("No network")))
     bench.RUNS = tmp_path
 
@@ -33,7 +34,7 @@ def runner(tmp_path, monkeypatch):
     return run
 
 
-def reply(search=False):
+def reply(search=False, *, research=True):
     message = {
         "role": "assistant",
         "reasoning_details": [{"data": "private-details"}],
@@ -47,8 +48,10 @@ def reply(search=False):
                     "type": "function",
                     "id": "id_1",
                     "function": {
-                        "name": "search_knowledge",
+                        "name": "research" if research else "search_knowledge",
                         "arguments": json.dumps(
+                            {"questions": ["Có được mang đồ ăn trong hành lý xách tay không?"]}
+                            if research else
                             {"query": "Thực phẩm trong hành lý xách tay", "baggage_type": "cabin"}
                         ),
                     },
@@ -118,7 +121,7 @@ def test_independent_questions_and_trace(runner, monkeypatch, tmp_path):
     assert trace[1]["input"]["question"] == cases[0]
     assert trace[2]["generation"]["usage"]["prompt_tokens"] == 72
     assert trace[2]["generation"]["id"] == "gen-1797562201-xyz123"
-    assert trace[3]["calls"][0]["name"] == "search_knowledge"
+    assert trace[3]["calls"][0]["name"] == "research"
     search = trace[4]["retrieval"]
     assert search["retrieval_mode"] == "bm25_only" and len(search["hits"]) == 3
     assert search["hits"][0]["bm25_score"] > 0 and "expanded_terms" in search
@@ -212,7 +215,9 @@ def test_openrouter_embedding_bench_separates_cost_and_navigation(runner, monkey
                 },
             )
         assert url.endswith("/chat/completions")
-        return reply(search=len(kwargs["json"]["messages"]) == 2)
+        names = {t["function"]["name"] for t in kwargs["json"]["tools"]}
+        assert "research" in names and "search_knowledge" not in names
+        return reply(search=len(kwargs["json"]["messages"]) == 2, research=True)
 
     monkeypatch.setattr(httpx, "post", post)
     assert runner("--backend", "openrouter", "--limit", "1") == 0
@@ -241,3 +246,36 @@ def test_compact_bench_records_full_and_visible_inputs(runner, monkeypatch, tmp_
     assert runner("--resume", folder) == 0
     assert runner("--resume", folder, "--no-compact-results") == 2
     assert post.call_count == 2
+
+
+def test_rerank_is_optional_costed_and_locked_on_resume(runner, monkeypatch, tmp_path):
+    monkeypatch.setenv("RERANK_ENABLED", "true")
+    monkeypatch.setenv("RERANK_CANDIDATES", "5")
+    monkeypatch.setenv("RERANK_MODEL", "test/rank")
+
+    def post(url, **kwargs):
+        payload = kwargs["json"]
+        if url.endswith("/embeddings"):
+            return httpx.Response(200, json={"data": [{"index": 0, "embedding": [1.0] * 1024}]})
+        if url.endswith("/rerank"):
+            assert len(payload["documents"]) == payload["top_n"] == 5
+            assert payload["model"] == "test/rank"
+            return httpx.Response(200, json={
+                "results": [{"index": i, "relevance_score": i / 10} for i in reversed(range(5))],
+                "usage": {"cost": 0.0002},
+            })
+        names = [s["function"]["name"] for s in payload["tools"]]
+        assert "search_knowledge" in names and "research" not in names
+        return reply(search=len(payload["messages"]) == 2, research=False)
+
+    monkeypatch.setattr(httpx, "post", post)
+    assert runner("--backend", "openrouter", "--search-tool", "search_knowledge", "--limit", "1") == 0
+    (folder,) = tmp_path.iterdir()
+    totals = json.loads((folder / "summary.json").read_text())
+    assert totals["rerank_requests"] == 1 and totals["rerank_failures"] == 0
+    assert totals["rerank_cost_usd"] == 0.0002 and totals["rerank_unknown_cost"] == 0
+    (row,) = lines(folder / "results.jsonl")
+    assert [h["rerank_score"] for h in row["retrievals"][0]["hits"]] == [0.4, 0.3, 0.2]
+    assert runner("--resume", folder) == 0
+    monkeypatch.setenv("RERANK_ENABLED", "false")
+    assert runner("--resume", folder) != 0

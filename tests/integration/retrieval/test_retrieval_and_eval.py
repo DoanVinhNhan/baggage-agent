@@ -213,3 +213,38 @@ def test_hybrid_rrf_with_colab_npz_vector_index(tmp_path: Path) -> None:
     assert "syn-checked-pb-01" not in hit_ids
     assert resp.hits[0].chunk.chunk_id == "syn-vna-cabin-01"
     assert resp.hits[0].vector_score > 0.99
+
+
+def test_rerank_only_eligible_text_before_top_k_and_fallback() -> None:
+    from unittest.mock import Mock
+
+    import httpx
+
+    from flight_baggage_agent.knowledge.retrieval.openrouter_reranker import OpenRouterReranker
+
+    catalog, chunks = _load_synthetic_fixture()
+    retriever = KnowledgeRetriever(catalog=catalog, chunks=chunks)
+    query = RetrievalQuery(
+        query_text="sac du phong", carrier="VN", baggage_type=BaggageScope.CABIN,
+        flight_date=date(2026, 12, 20), top_k=1,
+    )
+    initial = retriever.retrieve(query.model_copy(update={"top_k": 2}))
+    a, b = initial.hits
+    assert {a.chunk.chunk_id, b.chunk.chunk_id} == {"syn-cabin-pb-01", "syn-vna-cabin-01"}
+    http = Mock(side_effect=[
+        httpx.Response(200, json={"results": [
+            {"index": 1, "relevance_score": 0.99}, {"index": 0, "relevance_score": 0.1}
+        ]}),
+        httpx.Response(429),
+    ])
+    retriever.reranker = OpenRouterReranker(api_key="test", candidates=2, http_post=http)
+    best = retriever.retrieve(query)
+    payload = http.call_args.args[2]
+    assert payload["documents"] == [a.chunk.text, b.chunk.text]
+    assert len(best.hits) == 1 and best.hits[0].chunk == b.chunk
+    assert best.hits[0].rerank_score == 0.99 and not best.has_multi_tier_sources
+    fallback = retriever.retrieve(query)
+    assert fallback.hits == [a] and fallback.rerank_error == "http_429"
+    assert "syn-expired-2019" in fallback.filtered_outdated_sources
+    retriever.retrieve(query.model_copy(update={"query_text": "zzzzzzzz"}))
+    assert http.call_count == 2
