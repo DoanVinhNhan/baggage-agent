@@ -2,6 +2,8 @@
 
 Một LLM đọc câu hỏi gốc, tự chọn công cụ, đọc các kết quả rồi viết câu trả lời hoàn chỉnh bằng tiếng Việt. Khi dùng cùng một phiên, Agent có thể đọc lại các đoạn gốc từ những lượt trước. Mỗi câu hỏi có thể cần nhiều lần gọi cùng một model.
 
+Tài liệu này mô tả luồng mặc định `--pipeline single`. Xem [nghiên cứu song song](parallel-research.md) để đối chiếu từng vấn đề bằng cùng một model.
+
 ## Hỏi một câu
 
 Chạy từ thư mục gốc. Có thể đặt khóa và tên model trong `.env` rồi chạy `uv run --env-file .env python ...`. Giữ khóa bên ngoài Git.

@@ -279,3 +279,77 @@ def test_rerank_is_optional_costed_and_locked_on_resume(runner, monkeypatch, tmp
     assert runner("--resume", folder) == 0
     monkeypatch.setenv("RERANK_ENABLED", "false")
     assert runner("--resume", folder) != 0
+
+
+def test_parallel_bench_uses_real_hybrid_indexes_and_isolated_transcripts(
+    runner, monkeypatch, tmp_path
+):
+    from flight_baggage_agent.knowledge.retrieval.semantic_index import SemanticIndex
+
+    monkeypatch.setenv("LLM_MODEL", "deepseek/deepseek-v4-flash")
+    index = SemanticIndex.load(ROOT / "data", dense=True, questions=True)
+    questions = [
+        "Tôi có được mang bánh mì trong hành lý xách tay không?",
+        "Tôi có được ăn bánh mì tự mang trên chuyến bay không?",
+    ]
+    vectors = {text: index.vector(key) for key, text in index.vocab.questions.items()
+               if text in questions}
+    assert set(vectors) == set(questions)
+    payloads = []
+    encoded = []
+
+    def post(url, **kwargs):
+        request = kwargs["json"]
+        if url.endswith("/embeddings"):
+            text, = request["input"]
+            encoded.append(text)
+            vector = vectors.get(text)
+            if vector is None:  # first test question is not present in the embedding archive
+                return httpx.Response(503)
+            return httpx.Response(200, json={
+                "model": "baai/bge-m3", "data": [{"index": 0, "embedding": vector}],
+            })
+        payloads.append(request)
+        system = request["messages"][0]["content"]
+        data = json.loads(request["messages"][-1]["content"])
+        if "Chọn hướng" in system:
+            output = {"route": "research", "focus": "Kiểm tra hai hành động"}
+        elif "Tách các" in system:
+            assert "bánh mì" in system.casefold()
+            output = {"issues": [{"question": q, "nodes": []} for q in questions]}
+        elif "Lập đúng" in system:
+            output = {"searches": [{"questions": [q]} for q in questions]}
+        elif "Đối chiếu các vấn đề" in system:
+            assert len(data["issues"]) == 1
+            output = "Đã xem."
+        elif "Kiểm tra từng nhận định" in system:
+            assert len(data["issues"]) == 2
+            assert data["passages"]
+            output = {"synthesis": "Đã gộp."}
+        else:
+            assert request["reasoning"] == {"enabled": False}
+            assert "tools" not in request and "tool_choice" not in request
+            assert "assessment" in data and "issues" not in data
+            output = "Đã xem [S1]."
+        return httpx.Response(200, json={
+            "choices": [{"finish_reason": "stop", "message": {
+                "role": "assistant",
+                "content": output if isinstance(output, str) else json.dumps(output),
+            }}],
+            "usage": {"total_tokens": 50, "cost": 0.001},
+        })
+
+    monkeypatch.setattr(httpx, "post", post)
+    assert runner("--pipeline", "parallel", "--backend", "openrouter", "--limit", "1") == 0
+    (folder,) = tmp_path.iterdir()
+    (row,) = lines(folder / "results.jsonl")
+    assert row["generation_requests"] == len(payloads) == 7
+    assert row["tokens"] == 350 and row["reported_cost_usd"] == pytest.approx(0.007)
+    assert row["shown_count"] and row["citation_count"] == 1
+    assert all(req["reasoning"] == {"effort": "high"} for req in payloads[:-1])
+    assert encoded == [row["question"], *questions]
+    assert any(r["query"]["query_id"].startswith("expanded/") for r in row["retrievals"])
+    assert "hybrid" in row["modes"]
+    manifest = json.loads((folder / "manifest.json").read_text())
+    assert manifest["config"]["pipeline"] == "parallel"
+    assert manifest["config"]["max_requests"] == 12

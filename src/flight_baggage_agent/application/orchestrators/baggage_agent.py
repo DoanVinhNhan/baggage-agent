@@ -10,6 +10,10 @@ from importlib.resources import files
 from pydantic import ValidationError
 from pydantic_core import to_jsonable_python
 
+from flight_baggage_agent.application.orchestrators.parallel_research import (
+    PARALLEL_REQUESTS,
+    ParallelResearch,
+)
 from flight_baggage_agent.application.ports.agent import AgentModel, Library, ToolChoice, WebSearch
 from flight_baggage_agent.application.ports.language_model import ModelError
 from flight_baggage_agent.application.ports.retriever import SearchOptions
@@ -142,7 +146,7 @@ class Turn:
             },
         )
 
-    def execute(self, args):
+    def execute(self, args, *, visible: set[str] | None = None):
         if isinstance(args, (Web, Query)):
             terms = args.queries if isinstance(args, Query) else (args.query,)
             if any(
@@ -154,7 +158,7 @@ class Turn:
                 raise ValueError("Không đưa thông tin định danh hoặc URL vào truy vấn.")
             if isinstance(args, Web):
                 return self.sources.online(args.query)
-            return self.sources.search(args)
+            return self.sources.search(args, visible=visible)
         if isinstance(args, (Summary, Outline, Read)):
             return self.sources.read(args)
         if isinstance(args, GetFlight):
@@ -259,16 +263,35 @@ class BaggageAgent:
         library: Library,
         *,
         top_k: int = 3,
-        max_requests: int = DEFAULT_MAX_REQUESTS,
+        max_requests: int | None = None,
+        pipeline: str = "single",
         web: WebSearch | None = None,
         trace=None,
         strict: bool = True,
         compact_results: bool = False,
         document_context: bool = True,
         search_tool: str = DEFAULT_SEARCH_TOOL,
-        search_options: SearchOptions = SearchOptions(),
+        search_options: SearchOptions | None = None,
     ):
-        if not 1 <= top_k <= 50 or max_requests < 1 or (strict and max_requests > 8):
+        if pipeline not in ("single", "parallel"):
+            raise ValueError("Luồng xử lý không hợp lệ.")
+        self.pipeline = pipeline
+        if search_options is None:
+            search_options = SearchOptions()
+            if pipeline == "parallel":
+                search_options = getattr(library, "search_options", None) or SearchOptions.profile("v2")
+        if max_requests is None:
+            max_requests = PARALLEL_REQUESTS if pipeline == "parallel" else DEFAULT_MAX_REQUESTS
+        if pipeline == "parallel":
+            if not 6 <= max_requests <= 24:
+                raise ValueError("Luồng parallel cần từ 6 đến 24 lượt gọi.")
+            if web or search_tool != "research":
+                raise ValueError("Luồng parallel dùng research trong kho và không dùng web.")
+            if not search_options.ontology or not search_options.original:
+                raise ValueError("Luồng parallel cần câu gốc và Ontology. Dùng --retrieval v2, v3 hoặc v4.")
+        if not 1 <= top_k <= 50 or max_requests < 1 or (
+            pipeline == "single" and strict and max_requests > DEFAULT_MAX_REQUESTS
+        ):
             raise ValueError("Giới hạn gọi hoặc số đoạn không hợp lệ.")
         self.strict = strict
         self.compact_results = compact_results
@@ -343,7 +366,6 @@ class BaggageAgent:
             r"(?:ngày|tháng|mùng|hôm|tuần|thứ)\s+(?:\d+|sau|tới|này|nay|hai|ba|tư|năm|sáu|bảy)|"
             r"mai|mốt|nay|tomorrow|today|chủ nhật)\b", passenger_text, re.I,
         )
-        chat = self.model.start(instructions, functions, history=history)
         text = redact(question)
 
         def research_input():
@@ -359,10 +381,6 @@ class BaggageAgent:
                 prompt += "\n\nDữ liệu phiên: " + json.dumps(context, ensure_ascii=False)
             return prompt, context
 
-        prompt, context = research_input()
-        if self.trace:
-            self.trace({"instructions": instructions, "functions": functions})
-
         def commit(answer: Answer) -> Answer:
             session.pieces = tuple(turn.bags.values())
             # Some draft responses include raw provider markup in their text.
@@ -374,6 +392,18 @@ class BaggageAgent:
             session.memory = sources.snapshot(answer.citations)
             return answer
 
+        if self.pipeline == "parallel":
+            flow = ParallelResearch(
+                turn, self.model, history=history, text=text, has_date=bool(has_date_hint),
+                budget=self.max_requests, strict=self.strict, compact=self.compact_results,
+                trace=self.trace, common=common, functions=declarations,
+            )
+            return commit(flow.run())
+
+        chat = self.model.start(instructions, functions, history=history)
+        prompt, context = research_input()
+        if self.trace:
+            self.trace({"instructions": instructions, "functions": functions})
         results = []
         research_results = []
         for count in range(1, self.max_requests + 1):

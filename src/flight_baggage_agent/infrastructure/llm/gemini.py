@@ -4,6 +4,7 @@ import os
 import socket
 import ssl
 from collections.abc import Callable
+from threading import Lock
 
 import httpx
 
@@ -142,6 +143,7 @@ class GeminiLanguageModel:
             raise ModelError("GEMINI_API_KEY có ký tự không hợp lệ.")
         if not model or any(not (c.isascii() and (c.isalnum() or c in "-._")) for c in model):
             raise ModelError("Tên model Gemini không hợp lệ.")
+        self._usage_lock = Lock()
         self.requests_sent = 0
         self.on_response: Callable[[httpx.Response], None] | None = None
         self.total_tokens = 0
@@ -192,7 +194,8 @@ class GeminiLanguageModel:
             raise ModelError("Model đã chọn không hỗ trợ generateContent.")
 
     def request(self, payload: dict) -> dict:
-        self.requests_sent += 1
+        with self._usage_lock:
+            self.requests_sent += 1
         try:
             response = httpx.post(
                 f"{MODELS}/{self.model}:generateContent",
@@ -203,15 +206,17 @@ class GeminiLanguageModel:
             )
         except httpx.HTTPError as exc:
             raise ModelError(_network_error(exc)) from None
-        if self.on_response is not None:
-            self.on_response(response)
+        with self._usage_lock:
+            if self.on_response is not None:
+                self.on_response(response)
         _check_status(response, self._model_env, self.model)
         try:
             body = response.json()
             candidate = body["candidates"][0]
             tokens = (body.get("usageMetadata") or {}).get("totalTokenCount")
             if isinstance(tokens, int):
-                self.total_tokens += tokens
+                with self._usage_lock:
+                    self.total_tokens += tokens
             if candidate["finishReason"] != "STOP":
                 raise ModelError("Gemini không hoàn thành phản hồi.")
             return candidate

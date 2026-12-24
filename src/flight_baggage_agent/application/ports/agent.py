@@ -19,6 +19,12 @@ ToolChoice = Literal["required", "auto", "none"]
 
 
 class Chat(Protocol):
+    def fork(
+        self, instructions: str, functions: list[dict], *, history: tuple[tuple[str, str], ...] = ()
+    ) -> "Chat":
+        """New isolated transcript, same model and accounting for this passenger turn."""
+        ...
+
     def reset_context(self, instructions: str, history: tuple[tuple[str, str], ...]) -> None:
         """Keep the current turn's usage, replacing model messages with dialogue only."""
         ...
@@ -40,7 +46,15 @@ class AgentModel(Protocol):
     ) -> Chat: ...
 
 
+@dataclass(frozen=True)
+class Topic:
+    path: tuple[str, ...]
+    questions: tuple[str, ...] = ()
+
+
 class Library(Retriever, Protocol):
+    def topics(self) -> tuple[Topic, ...]: ...
+
     def search_many(self, queries: list[SearchQuery], options: SearchOptions) -> ResearchBatch: ...
 
     def read_summary(self, chunk_id: str) -> dict: ...

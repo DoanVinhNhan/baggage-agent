@@ -10,7 +10,6 @@ from pathlib import Path
 from flight_baggage_agent.application.orchestrators.answer_generator import (
     AnswerGenerator,
 )
-from flight_baggage_agent.application.orchestrators.baggage_agent import DEFAULT_MAX_REQUESTS
 from flight_baggage_agent.application.orchestrators.retrieval_executor import (
     execute_plan,
 )
@@ -241,8 +240,8 @@ def main() -> None:
     )
     parser.add_argument("--flight", type=Path, help="Tệp Trip của hành trình đã biết.")
     parser.add_argument(
-        "--max-requests", type=int, default=DEFAULT_MAX_REQUESTS,
-        help="Giới hạn lượt sinh của một câu hỏi (mặc định %(default)s)."
+        "--max-requests", type=int,
+        help="Giới hạn lượt sinh của một câu hỏi (single 8, parallel 12)."
     )
     parser.add_argument(
         "--web", action="store_true", help="Bật tìm web trên trang chính thức qua Brave Search."
@@ -255,9 +254,9 @@ def main() -> None:
     )
     if (
         args.chat or args.web or args.trace or args.flight or args.strict
-        or args.max_requests != DEFAULT_MAX_REQUESTS
+        or args.max_requests is not None
         or args.compact_results is not None or args.document_context is not None
-        or args.search_tool is not None or args.retrieval is not None
+        or args.search_tool is not None or args.retrieval is not None or args.pipeline is not None
         or any(getattr(args, key) is not None for key in SearchOptions.model_fields)
     ) and not single:
         parser.error("Các tùy chọn Agent cần --answer --text, --answer --cases hoặc --chat.")

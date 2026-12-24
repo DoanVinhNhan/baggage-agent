@@ -19,6 +19,7 @@ from pydantic_core import to_jsonable_python
 
 from flight_baggage_agent.application.orchestrators.baggage_agent import (
     DEFAULT_MAX_REQUESTS,
+    PARALLEL_REQUESTS,
     BaggageAgent,
 )
 from flight_baggage_agent.application.ports.language_model import ModelError
@@ -100,12 +101,17 @@ class Trace:
         self.prompt = None
 
     def emit(self, event):
+        if event.get("stage") == "lookup":
+            for row in event["result"].get("matches", ()):
+                if "chunk_id" in row:
+                    self.shown[row["ref"]] = row["chunk_id"]
         if "request" in event:
             self.request_start = monotonic()
             if event["request"] == 1:
                 self.prompt = event["input"]["question"]
             else:
-                for result in event["input"]:
+                inputs = event["input"]
+                for result in [inputs] if isinstance(inputs, dict) else inputs:
                     for key in ("matches", "neighbours", "passages"):
                         for row in result.get(key, []):
                             if "chunk_id" in row:
@@ -192,6 +198,7 @@ def run_case(path, question, number, mode, adapter, config):
             compact_results=config["compact_results"],
             document_context=config["document_context"],
             search_tool=config["search_tool"],
+            pipeline=config.get("pipeline", "single"),
             search_options=adapter.search_options,
         )
         try:
@@ -380,6 +387,7 @@ def setup(args):
     prior = read_json(args.resume / "manifest.json")["config"] if args.resume else {}
     if prior:
         prior.setdefault("search_tool", "search_knowledge")
+        prior.setdefault("pipeline", "single")
         prior.setdefault("reranker", None)
         prior.setdefault("search_options", search_options(argparse.Namespace()).model_dump())
     modes = prior.get("backends", ["bm25"])
@@ -417,6 +425,8 @@ def setup(args):
     provider = agent_provider()
     model = build_agent_model()
     reranker = OpenRouterReranker.from_env() if "openrouter" in modes else None
+    pipeline = research_options(args, prior)["pipeline"]
+    default_limit = PARALLEL_REQUESTS if pipeline == "parallel" else DEFAULT_MAX_REQUESTS
     config = {
         "backends": modes,
         "search_options": options.model_dump(),
@@ -431,7 +441,7 @@ def setup(args):
         "max_requests": (
             args.max_requests
             if args.max_requests is not None
-            else prior.get("max_requests", DEFAULT_MAX_REQUESTS)
+            else prior.get("max_requests", default_limit)
         ),
         "strict": False,
         "embedding_model": (
@@ -448,6 +458,11 @@ def setup(args):
         1 <= config["limit"] <= 30 and 1 <= config["top_k"] <= 50 and 1 <= config["max_requests"]
     ):
         raise ValueError("Cần 1–30 câu, top-k từ 1–50 và ít nhất 1 lượt gọi.")
+    if pipeline == "parallel":
+        if not 6 <= config["max_requests"] <= 24:
+            raise ValueError("Luồng parallel cần từ 6 đến 24 lượt gọi.")
+        if config["search_tool"] != "research" or not options.ontology or not options.original:
+            raise ValueError("Luồng parallel cần research, câu gốc và Ontology.")
     if args.resume and config != prior:
         raise ValueError("Cấu hình, bộ câu hỏi hoặc kho dữ liệu đã thay đổi. Hãy tạo lần chạy mới.")
     adapters = {mode: backend(mode, options) for mode in modes}
@@ -485,7 +500,8 @@ def bench(args):
         if (n, mode) not in done
     ]
     print(
-        f"{config['provider']} · {config['model']} · {', '.join(adapters)} · top-k {config['top_k']}"
+        f"{config['provider']} · {config['model']} · {config['pipeline']} · "
+        f"{', '.join(adapters)} · top-k {config['top_k']}"
     )
     print(
         f"{len(questions)} câu độc lập · còn {len(todo)} lần chạy · tối đa {len(todo) * config['max_requests']} lượt gọi model, chưa tính embedding."
@@ -543,7 +559,7 @@ def main():
     parser.add_argument("--top-k", type=int, help="Số đoạn mỗi truy vấn, mặc định 3.")
     parser.add_argument(
         "--max-requests", type=int,
-        help=f"Giới hạn lượt gọi model mỗi câu, mặc định {DEFAULT_MAX_REQUESTS}."
+        help=f"Lượt gọi mỗi câu, mặc định single {DEFAULT_MAX_REQUESTS}, parallel {PARALLEL_REQUESTS}."
     )
     parser.add_argument(
         "--resume", type=Path, help="Thư mục lần chạy trước. Chỉ thử lại câu lỗi hoặc chưa xong."

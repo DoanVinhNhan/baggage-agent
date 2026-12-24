@@ -415,7 +415,7 @@ class Sources:
             )
         return rows
 
-    def search(self, request: Query):
+    def search(self, request: Query, *, visible: set[str] | None = None):
         leg = segment(self.trip, request.segment_id)
         point = (leg.destination if request.scope == "customs" else leg.origin) if leg else None
 
@@ -441,7 +441,7 @@ class Sources:
             text = _focus(term, template) if isinstance(request, Research) else term
             queries[term] = template.model_copy(update={"query_text": text})
         if self.options.original or self.options.semantic:
-            return self._research(queries, request, template, leg)
+            return self._research(queries, request, template, leg, visible)
         skipped_queries = []
         matches = {}
         by_query = {}
@@ -486,7 +486,7 @@ class Sources:
             self._add_context(result)
         return result
 
-    def _research(self, queries, request, template, leg):
+    def _research(self, queries, request, template, leg, visible):
         """Plan one batched lookup per tool call. The original is free and scoped once."""
         def cache_key(query):
             text = " ".join(normalize("NFC", query.query_text).casefold().split()).rstrip("?.! ")
@@ -521,8 +521,13 @@ class Sources:
                 if self.options.semantic else
                 ResearchBatch(results=tuple((q, self.library.search(q)) for q in pending.values()))
             )
+            # Another branch may have seen the best hit. Only de-prioritise
+            # passages in the transcript of the branch that is actually asking.
+            shown = self.chunk_refs if visible is None else {
+                key for key, ref in self.chunk_refs.items() if ref in visible
+            }
             for query, result, hit in combine(
-                batch.results, lambda e, q: applicable(e, q, leg, self.trip), self.chunk_refs, self.k
+                batch.results, lambda e, q: applicable(e, q, leg, self.trip), shown, self.k
             ):
                 matches.extend(self._passages((hit,), query, leg, result))
             self.original_key = origin

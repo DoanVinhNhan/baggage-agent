@@ -24,6 +24,10 @@ from flight_baggage_agent.infrastructure.llm.openrouter import OpenRouterModel
 
 def add_research_options(parser):
     parser.add_argument(
+        "--pipeline", choices=("single", "parallel"),
+        help="Chọn luồng hiện tại (single) hoặc nghiên cứu song song theo vấn đề (parallel).",
+    )
+    parser.add_argument(
         "--retrieval", choices=("baseline", "v1", "v2", "v3", "v4"),
         help="V1 thêm câu gốc, V2 thêm Ontology, V3 thêm Doc2Query, V4 kèm gợi ý.",
     )
@@ -53,6 +57,8 @@ def add_research_options(parser):
 
 def search_options(args, prior=None, *, default="baseline"):
     selected = getattr(args, "retrieval", None)
+    if getattr(args, "pipeline", None) == "parallel":
+        default = "v4" if getattr(args, "backend", None) == "openrouter" else "v2"
     overrides = {
         key: getattr(args, key) for key in SearchOptions.model_fields
         if getattr(args, key, None) is not None
@@ -68,7 +74,7 @@ def research_options(args, prior=None):
         key: prior.get(key, default) if getattr(args, key, None) is None else getattr(args, key)
         for key, default in (
             ("compact_results", False), ("document_context", True),
-            ("search_tool", DEFAULT_SEARCH_TOOL),
+            ("search_tool", DEFAULT_SEARCH_TOOL), ("pipeline", "single"),
         )
     }
 

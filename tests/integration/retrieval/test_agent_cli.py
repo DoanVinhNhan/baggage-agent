@@ -611,3 +611,30 @@ def test_gemini_preview_uses_final_text_only_and_hides_internal_parts(monkeypatc
     prompt = final["contents"][0]["parts"][0]["text"]
     question, evidence = prompt.split("\n\nDữ liệu phiên: ")
     assert question == QUESTION and json.loads(evidence)["passages"][0]["ref"] == "S1"
+
+
+def test_gemini_parallel_clarification_has_no_research_or_final_tools(monkeypatch, capsys):
+    sent = []
+
+    def post(url, **kwargs):
+        body = kwargs["json"]
+        sent.append(body)
+        content = (
+            '{"route":"clarify","focus":"Chưa biết vật phẩm"}'
+            if len(sent) == 1 else "Bạn muốn mang vật gì?"
+        )
+        return httpx.Response(200, json={
+            "candidates": [{"content": {"role": "model", "parts": [{"text": content}]},
+                            "finishReason": "STOP"}],
+            "usageMetadata": {"totalTokenCount": 17},
+        })
+
+    monkeypatch.setattr(httpx, "post", post)
+    run(monkeypatch, "--answer", "--backend", "bm25", "--pipeline", "parallel",
+        "--trace", "--text", "Cái này mang lên được chứ?")
+    output = capsys.readouterr()
+    assert "Bạn muốn mang vật gì?" in output.out and len(sent) == 2
+    assert "tools" not in sent[-1] and "toolConfig" not in sent[-1]
+    assert len(sent[-1]["contents"]) == 1
+    metrics = json.loads(output.err.splitlines()[-1])
+    assert metrics["tokens"] == 34 and not metrics["searches"]

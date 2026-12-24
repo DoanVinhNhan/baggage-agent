@@ -5,6 +5,7 @@ import math
 import os
 import re
 from collections.abc import Callable
+from threading import Lock
 
 import httpx
 
@@ -40,6 +41,7 @@ class OpenRouterModel:
         if not re.fullmatch(r"[\w.-]+/[\w.:-]+", model, re.ASCII):
             raise ModelError("LLM_MODEL cần có dạng nhà-cung-cấp/tên-model của OpenRouter.")
         self.model = model
+        self._usage_lock = Lock()
         self.requests_sent = 0
         self.on_response: Callable[[httpx.Response], None] | None = None
         self.total_tokens = 0
@@ -75,7 +77,7 @@ class OpenRouterModel:
             "messages": messages,
             "provider": {"require_parameters": True},
         }
-        if tool_choice != "none":
+        if tools and tool_choice != "none":
             payload.update(tools=tools, tool_choice=tool_choice)
         # Reserve reasoning for Flash research. The final text step and forced
         # tool calls stay non-thinking (DeepSeek V4 rejects forced tools otherwise).
@@ -83,7 +85,8 @@ class OpenRouterModel:
             payload["reasoning"] = {"effort": "high"}
         elif self.model.startswith("deepseek/deepseek-v4-"):
             payload["reasoning"] = {"enabled": False}
-        self.requests_sent += 1
+        with self._usage_lock:
+            self.requests_sent += 1
         try:
             response = httpx.post(
                 ENDPOINT,
@@ -96,13 +99,15 @@ class OpenRouterModel:
             raise ModelError("Hết thời gian chờ OpenRouter.") from None
         except httpx.HTTPError:
             raise ModelError("Không kết nối được tới OpenRouter.") from None
-        if self.on_response is not None:
-            self.on_response(response)
+        with self._usage_lock:
+            if self.on_response is not None:
+                self.on_response(response)
         if not response.is_success:
             raise _api_error(response.status_code)
         try:
             body = response.json()
-            self._record_usage(body.get("usage") or {})
+            with self._usage_lock:
+                self._record_usage(body.get("usage") or {})
             if "error" in body:
                 code = body["error"].get("code")
                 if type(code) is int and 400 <= code <= 599:
@@ -152,6 +157,9 @@ class OpenRouterChat:
         self.model = model
         self.reset_context(instructions, history)
         self.set_functions(functions)
+
+    def fork(self, instructions, functions, *, history=()):
+        return type(self)(self.model, instructions, functions, history)
 
     def reset_context(self, instructions: str, history: tuple[tuple[str, str], ...]) -> None:
         self.calls: list[Call] = []

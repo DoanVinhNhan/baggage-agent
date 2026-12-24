@@ -1,7 +1,9 @@
 """Map focused domain queries to the existing BM25/hybrid knowledge stack."""
 
+from collections import defaultdict
 from collections.abc import Callable
 
+from flight_baggage_agent.application.ports.agent import Topic
 from flight_baggage_agent.application.ports.retriever import ResearchBatch, SearchOptions, SearchResponse
 from flight_baggage_agent.domain.models.evidence import Evidence
 from flight_baggage_agent.domain.models.retrieval import SearchQuery
@@ -56,6 +58,18 @@ class KnowledgeRetrievalAdapter:
         self.search_options = SearchOptions()
         self.semantic_index: SemanticIndex | None = None
         self.on_retrieval: Callable[[SearchQuery, RetrievalResponse], None] | None = None
+
+    def topics(self) -> tuple[Topic, ...]:
+        if self.semantic_index is None:
+            return ()
+        vocab = self.semantic_index.vocab
+        questions = defaultdict(list)
+        for qid, owner in vocab.owners.items():
+            questions[owner].append(vocab.questions[qid])
+        return tuple(
+            Topic(node.labels, tuple(questions[node.key]))
+            for node in sorted(vocab.nodes.values(), key=lambda n: n.path)
+        )
 
     def search(self, query: SearchQuery) -> SearchResponse:
         return self._search(query, encode=True)

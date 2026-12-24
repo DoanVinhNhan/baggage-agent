@@ -30,6 +30,9 @@ class GeminiChat:
         self.reset_context(instructions, history)
         self.set_functions(functions)
 
+    def fork(self, instructions, functions, *, history=()):
+        return type(self)(self.model, instructions, functions, history)
+
     def reset_context(self, instructions: str, history: tuple[tuple[str, str], ...]) -> None:
         self.calls: list[Call] = []
         self.settings["systemInstruction"] = {"parts": [{"text": instructions}]}
@@ -64,7 +67,7 @@ class GeminiChat:
             ]
         self.history.append({"role": "user", "parts": parts})
         payload = {**self.settings, "contents": list(self.history)}
-        if tool_choice == "none":
+        if tool_choice == "none" or not payload["tools"][0]["functionDeclarations"]:
             payload.pop("tools", None)
         else:
             mode = "ANY" if tool_choice == "required" else "AUTO"
