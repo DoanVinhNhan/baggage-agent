@@ -20,6 +20,7 @@ from flight_baggage_agent.domain.models.trip import Trip
 from flight_baggage_agent.infrastructure.llm.agent import GeminiAgentModel
 from flight_baggage_agent.infrastructure.llm.official_search import OfficialSearch
 from flight_baggage_agent.infrastructure.llm.openrouter import OpenRouterModel
+from flight_baggage_agent.interfaces.cli.diagnostic import Diagnostic
 
 
 def add_research_options(parser):
@@ -133,6 +134,14 @@ def run_agent(args, adapter, questions):
         trip = Trip.model_validate_json(args.flight.read_bytes()) if args.flight else Trip()
     except ValidationError:
         raise ValueError("Tệp hành trình không hợp lệ. Kiểm tra định dạng Trip.") from None
+    diagnostic = Diagnostic() if getattr(args, "diagnostic", False) else None
+
+    def observe(event):
+        if diagnostic:
+            diagnostic(clean_trace(event))
+        if args.trace:
+            trace(event)
+
     agent = BaggageAgent(
         model,
         adapter,
@@ -140,7 +149,7 @@ def run_agent(args, adapter, questions):
         max_requests=args.max_requests,
         strict=args.strict,
         web=web,
-        trace=trace if args.trace else None,
+        trace=observe if args.trace or diagnostic else None,
         search_options=adapter.search_options,
         **research_options(args),
     )
@@ -152,32 +161,41 @@ def run_agent(args, adapter, questions):
         encoder = adapter.retriever.query_encoder
         before = getattr(encoder, "requests_sent", 0)
         cost_before = getattr(encoder, "cost", 0.0)
-        answer = agent.ask(question, shared or Session(trip=trip))
+        sent = model.requests_sent
+        if diagnostic:
+            diagnostic.begin(clean_trace(question), agent.pipeline, model.model, agent.max_requests)
+
+        def metrics():
+            return {
+                "provider": agent_provider(),
+                "model": model.model,
+                **({"cost_usd": model.turn_cost_usd} if isinstance(model, OpenRouterModel) else {}),
+                "generation_requests": model.requests_sent - sent,
+                "tokens": model.total_tokens - tokens,
+                "embedding_requests": getattr(encoder, "requests_sent", 0) - before,
+                "embedding_cost_usd": getattr(encoder, "cost", 0.0) - cost_before,
+                "seconds": round(monotonic() - started, 2),
+            }
+
+        try:
+            answer = agent.ask(question, shared or Session(trip=trip))
+        except (Exception, KeyboardInterrupt):
+            if diagnostic:
+                diagnostic.end(metrics(), failed=True)
+            raise
         if any(s["mode"] == "bm25_fallback" for s in answer.searches):
             print("Một số truy vấn chỉ dùng BM25 vì không lấy được embedding.", file=sys.stderr)
         if any(s.get("fallback_reason") == "partial_vector_coverage" for s in answer.searches):
             print("Chỉ mục vector chỉ bao phủ một phần kho. Các phần còn lại dùng BM25.", file=sys.stderr)
         if any(s.get("rerank_error") for s in answer.searches):
             print("Xếp hạng lại gặp lỗi. Đã giữ thứ tự tìm kiếm ban đầu.", file=sys.stderr)
-        print(answer.render())
+        if diagnostic:
+            if agent.pipeline == "single":
+                diagnostic.search(clean_trace(answer.searches))
+            diagnostic.end(metrics())
+        print(answer.render(), flush=True)
         if args.trace:
-            trace(
-                {
-                    "provider": agent_provider(),
-                    "model": model.model,
-                    **(
-                        {"cost_usd": model.turn_cost_usd}
-                        if isinstance(model, OpenRouterModel)
-                        else {}
-                    ),
-                    "generation_requests": answer.requests,
-                    "tokens": model.total_tokens - tokens,
-                    "embedding_requests": getattr(encoder, "requests_sent", 0) - before,
-                    "embedding_cost_usd": getattr(encoder, "cost", 0.0) - cost_before,
-                    "searches": answer.searches,
-                    "seconds": round(monotonic() - started, 2),
-                }
-            )
+            trace({**metrics(), "generation_requests": answer.requests, "searches": answer.searches})
 
     for text in questions:
         ask(text)

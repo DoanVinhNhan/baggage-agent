@@ -4,6 +4,7 @@ import argparse
 import csv
 import hashlib
 import io
+from contextlib import ExitStack
 import json
 import math
 import os
@@ -31,6 +32,7 @@ from flight_baggage_agent.interfaces.cli.agent import (
     research_options,
     search_options,
 )
+from flight_baggage_agent.interfaces.cli.diagnostic import Diagnostic
 from flight_baggage_agent.knowledge.retrieval import GeminiQueryEncoder, OpenRouterEncoder
 from flight_baggage_agent.knowledge.retrieval.openrouter_reranker import OpenRouterReranker
 
@@ -92,7 +94,8 @@ def metadata(response):
 
 
 class Trace:
-    def __init__(self, stream):
+    def __init__(self, stream, diagnostic=None):
+        self.diagnostic = diagnostic
         self.stream = stream
         self.start = self.request_start = monotonic()
         self.responses = []
@@ -122,6 +125,8 @@ class Trace:
             **clean_trace(event),
         }
         print(as_json(line), file=self.stream, flush=True)
+        if self.diagnostic:
+            self.diagnostic(line)
 
     def generation(self, response):
         metrics = metadata(response)
@@ -174,14 +179,20 @@ class Trace:
         self.emit({"retrieval": search})
 
 
-def run_case(path, question, number, mode, adapter, config):
+def run_case(path, question, number, mode, adapter, config, *, diagnostic=False):
     path.mkdir(parents=True)
     model = build_agent_model()
     answer = None
     status, error = "ok", None
     started = now().isoformat()
-    with (path / "trace.jsonl").open("x", encoding="utf-8") as stream:
-        trace = Trace(stream)
+    with ExitStack() as stack:
+        stream = stack.enter_context((path / "trace.jsonl").open("x", encoding="utf-8"))
+        report = None
+        if diagnostic:
+            out = stack.enter_context((path / "diagnostic.txt").open("x", encoding="utf-8"))
+            report = Diagnostic(out)
+            report.begin(clean_trace(question), config["pipeline"], model.model, config["max_requests"])
+        trace = Trace(stream, report)
         model.on_response = trace.generation
         adapter.on_retrieval = trace.retrieval
         # A shared read-only index, but no shared conversation, query cache or counters.
@@ -212,6 +223,19 @@ def run_case(path, question, number, mode, adapter, config):
             status, error = "error", type(exc).__name__
         if error:
             trace.emit({"error": error})
+        if report:
+            if config["pipeline"] == "single" and answer:
+                report.search(clean_trace(answer.searches))
+            report.end({
+                "seconds": monotonic() - trace.start,
+                "generation_requests": model.requests_sent,
+                "tokens": model.total_tokens,
+                "embedding_requests": getattr(encoder, "requests_sent", 0),
+                "embedding_cost_usd": getattr(encoder, "cost", 0.0),
+                "cost_usd": getattr(model, "turn_cost_usd", None),
+            }, failed=bool(error))
+            if answer:
+                report.line("\n" + clean_trace(answer.render()))
     costs = [m.get("usage", {}).get("cost") for m in trace.responses]
     reported = [v for v in costs if v is not None and v >= 0]
     total = round(math.fsum(reported), 12) if reported else None
@@ -529,7 +553,9 @@ def bench(args):
         case = folder / f"{number:02d}" / mode
         path = case / f"try-{len(list(case.glob('try-*'))) + 1:03d}"
         print(f"[{number:02d}/{len(questions)} · {mode}] {question}", flush=True)
-        result = run_case(path, question, number, mode, adapters[mode], config)
+        result = run_case(
+            path, question, number, mode, adapters[mode], config, diagnostic=args.diagnostic,
+        )
         attempts.append(result)
         totals = summarize(folder, attempts, config)
         print(
@@ -556,6 +582,10 @@ def main():
     )
     parser.add_argument("--limit", type=int, help="Chạy N câu đầu tiên.")
     add_research_options(parser)
+    parser.add_argument(
+        "--diagnostic", action="store_true",
+        help="Ghi báo cáo dễ đọc vào diagnostic.txt cho từng câu.",
+    )
     parser.add_argument("--top-k", type=int, help="Số đoạn mỗi truy vấn, mặc định 3.")
     parser.add_argument(
         "--max-requests", type=int,

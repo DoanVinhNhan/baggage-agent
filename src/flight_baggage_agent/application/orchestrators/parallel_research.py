@@ -171,6 +171,7 @@ class ParallelResearch:
             self.emit(stage="conversation", request=self.count, input=results, tool_choice="auto")
             decision = self.root.step(None, results, tool_choice="auto")
         route = parse(Decision, decision)
+        self.emit(stage="conversation", route=route.route, focus=route.focus)
         if route.route != "research":
             return self.respond({"decision": route})
 
@@ -318,13 +319,19 @@ class ParallelResearch:
                     args = request.model_dump(
                         mode="json", by_alias=True, exclude_none=True, exclude_defaults=True,
                     )
+                    start = len(self.sources.trace)
+                    self.emit(stage="lookup_start", wave=wave, issue=i, questions=args["questions"])
                     result = self.execute(Call("research", args), {"research"}, reader.visible)
                     inputs[i] = {
                         "question": tasks[i]["question"], "paths": tasks[i]["paths"],
                         "search": args,
                         "result": compact_result(result) if self.compact else result,
                     }
-                    self.emit(stage="lookup", wave=wave, issue=i, search=args, result=result)
+                    self.emit(
+                        stage="lookup", wave=wave, issue=i, search=args, result=result,
+                        searches=self.sources.trace[start:],
+                        delivered=[r["ref"] for r in result.get("matches", ()) if "text" in r],
+                    )
                 data = {**self.context(), "issues": inputs}
                 if review:
                     data["previous_review"] = review.synthesis
@@ -356,7 +363,9 @@ class ParallelResearch:
             data = {**self.evidence(), "issues": summaries}
             if review:
                 data["previous_review"] = review.synthesis
+            self.emit(stage="merge_input", summaries=summaries, retry=retry)
             review = parse(Review, self.call("review", chat, data))
+            self.emit(stage="review", wave=wave, synthesis=review.synthesis, revisit=review.revisit)
             pending = {}
             if retry:
                 for gap in review.revisit:
@@ -405,7 +414,8 @@ class ParallelResearch:
                         result = job.result()
                     except ModelError:
                         reader.note = "Lỗi khi đối chiếu. Cần kiểm tra lại đoạn gốc."
-                        self.emit(stage="evidence", issues=reader.issues, error=reader.note)
+                        self.emit(stage="evidence", issues=reader.issues, finding=reader.note,
+                                  stopped="Lỗi model")
                         continue
                     if isinstance(result, str):
                         cited = set(re.findall(r"\[(S\d+)\]", result))
@@ -416,12 +426,25 @@ class ParallelResearch:
                         continue
                     if len(active) >= spare or not result or len(result) > 8:
                         reader.note = "Chưa đối chiếu xong. Kiểm tra trực tiếp đoạn gốc."
+                        self.emit(
+                            stage="evidence", issues=reader.issues, finding=reader.note,
+                            stopped="Hết lượt dành cho nhánh" if len(active) >= spare
+                            else "Số thao tác không hợp lệ",
+                            skipped=[c.name for c in result],
+                        )
                         continue
                     reader.prompt = None
+                    start = len(self.sources.trace)
+                    self.emit(stage="evidence", issues=reader.issues, calls=decision_to_trace(result))
                     reader.results = [
                         self.execute(call, READER_TOOLS, reader.visible) for call in result
                     ]
-                    self.emit(stage="evidence", issues=reader.issues, calls=decision_to_trace(result))
+                    self.emit(
+                        stage="supplement", issues=reader.issues, searches=self.sources.trace[start:],
+                        delivered=[r["ref"] for result in reader.results
+                                   for k in ("matches", "passages", "neighbours")
+                                   for r in result.get(k, ()) if "text" in r],
+                    )
                     active.append(reader)
 
 

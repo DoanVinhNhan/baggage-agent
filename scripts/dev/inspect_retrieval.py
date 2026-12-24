@@ -238,6 +238,10 @@ def main() -> None:
         action="store_true",
         help="In ngữ cảnh công cụ ra stderr. Chỉ dùng với dữ liệu thử.",
     )
+    parser.add_argument(
+        "--diagnostic", action="store_true",
+        help="In các bước, nguồn, kết quả từng nhánh và số liệu ra stderr.",
+    )
     parser.add_argument("--flight", type=Path, help="Tệp Trip của hành trình đã biết.")
     parser.add_argument(
         "--max-requests", type=int,
@@ -253,7 +257,7 @@ def main() -> None:
         args.legacy or args.replay or args.input_reply or (args.path and not args.cases)
     )
     if (
-        args.chat or args.web or args.trace or args.flight or args.strict
+        args.chat or args.web or args.trace or args.diagnostic or args.flight or args.strict
         or args.max_requests is not None
         or args.compact_results is not None or args.document_context is not None
         or args.search_tool is not None or args.retrieval is not None or args.pipeline is not None

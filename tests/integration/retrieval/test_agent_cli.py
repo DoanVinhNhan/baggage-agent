@@ -631,10 +631,10 @@ def test_gemini_parallel_clarification_has_no_research_or_final_tools(monkeypatc
 
     monkeypatch.setattr(httpx, "post", post)
     run(monkeypatch, "--answer", "--backend", "bm25", "--pipeline", "parallel",
-        "--trace", "--text", "Cái này mang lên được chứ?")
+        "--diagnostic", "--text", "Cái này mang lên được chứ?")
     output = capsys.readouterr()
     assert "Bạn muốn mang vật gì?" in output.out and len(sent) == 2
     assert "tools" not in sent[-1] and "toolConfig" not in sent[-1]
     assert len(sent[-1]["contents"]) == 1
-    metrics = json.loads(output.err.splitlines()[-1])
-    assert metrics["tokens"] == 34 and not metrics["searches"]
+    assert "34 token" in output.err and "0 lượt embedding" in output.err
+    assert "Hội thoại" in output.err and "Lập kế hoạch" not in output.err

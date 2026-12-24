@@ -263,3 +263,37 @@ def test_invalid_settings_rejected_before_any_provider_calls(kwargs):
     with pytest.raises(ValueError):
         agent(model, **kwargs)
     assert model.starts == 0
+
+
+def test_diagnostic_links_ontology_to_search_and_prints_shared_text_once():
+    from io import StringIO
+
+    from flight_baggage_agent.interfaces.cli.agent import clean_trace
+    from flight_baggage_agent.interfaces.cli.diagnostic import Diagnostic
+
+    buffer = StringIO()
+    report = Diagnostic(buffer)
+    report.begin(TEXT, "parallel", "test", 12)
+    model = Script(*prefix(), "Một [S1].", "Hai [S1].", {"synthesis": "Gộp [S1]."}, "Xong.")
+    agent(model, trace=lambda event: report(clean_trace(event))).ask(TEXT)
+    text = buffer.getvalue()
+    assert "Đồ ăn › Bánh mì" in text and "Doc2Query · Câu gợi ý" in text
+    assert text.count("Cấp cho nhánh · [S1]") == 2
+    assert text.count("Trích đoạn A") == 1 and "Gộp [S1]." in text
+    assert "Một [S1]." in text and "Hai [S1]." in text
+    assert "flight_date" not in text and "carrier=VJ" in text
+    assert "user · hybrid" in text and "Đánh giá và gộp" in text
+
+
+def test_diagnostic_explains_why_branch_has_no_finding():
+    from io import StringIO
+
+    from flight_baggage_agent.interfaces.cli.diagnostic import Diagnostic
+
+    buffer = StringIO()
+    model = Script(*prefix(1), [Call("read_document", {"ref": "S1"})],
+                   {"synthesis": "Thiếu căn cứ."}, "Cần làm rõ.")
+    agent(model, max_requests=6, trace=Diagnostic(buffer)).ask(TEXT)
+    text = buffer.getvalue()
+    assert "Hết lượt dành cho nhánh" in text
+    assert "Bỏ qua · read_document" in text and "Không còn vòng nghiên cứu thêm" in text

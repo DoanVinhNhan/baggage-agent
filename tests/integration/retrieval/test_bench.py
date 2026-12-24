@@ -340,7 +340,7 @@ def test_parallel_bench_uses_real_hybrid_indexes_and_isolated_transcripts(
         })
 
     monkeypatch.setattr(httpx, "post", post)
-    assert runner("--pipeline", "parallel", "--backend", "openrouter", "--limit", "1") == 0
+    assert runner("--diagnostic", "--pipeline", "parallel", "--backend", "openrouter", "--limit", "1") == 0
     (folder,) = tmp_path.iterdir()
     (row,) = lines(folder / "results.jsonl")
     assert row["generation_requests"] == len(payloads) == 7
@@ -353,3 +353,8 @@ def test_parallel_bench_uses_real_hybrid_indexes_and_isolated_transcripts(
     manifest = json.loads((folder / "manifest.json").read_text())
     assert manifest["config"]["pipeline"] == "parallel"
     assert manifest["config"]["max_requests"] == 12
+    diagnostic = (folder / row["trace"]).with_name("diagnostic.txt").read_text()
+    for expected in ("Lập kế hoạch tra cứu", "Đánh giá và gộp", "7 lượt sinh",
+                     "Cấp cho nhánh", "Đã gộp.", "Đã xem [S1].", "hybrid"):
+        assert expected in diagnostic
+    assert "router-test-secret" not in diagnostic and "reasoning_details" not in diagnostic

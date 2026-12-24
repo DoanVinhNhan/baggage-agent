@@ -63,3 +63,9 @@ Ngân sách mặc định là 12 lượt sinh cho mỗi tin nhắn, có thể đ
 Một đoạn có thể cần xuất hiện ở nhiều nhánh độc lập. Mỗi nhánh nhận văn bản một lần và bước gộp giữ một bản cho mỗi mã nguồn. Khi một nhánh gặp lỗi model, bước đánh giá vẫn nhận đoạn gốc và trạng thái chưa đối chiếu. Lỗi định dạng ở các bước điều phối bắt buộc làm dừng lượt hiện tại. Phiên chỉ cập nhật sau khi hoàn tất phản hồi.
 
 Mã điều phối nằm ở [parallel_research.py](../../src/flight_baggage_agent/application/orchestrators/parallel_research.py). Kiểm thử ngoại tuyến nằm ở [test_parallel_research.py](../../tests/unit/application/test_parallel_research.py) và [test_bench.py](../../tests/integration/retrieval/test_bench.py).
+
+## Đọc chẩn đoán
+
+Thêm `--diagnostic` khi chạy `inspect_retrieval.py` để in diễn tiến ra stderr. Phản hồi hành khách vẫn nằm ở stdout. Báo cáo bắt đầu ở mỗi yêu cầu, gồm thời gian từ lúc nhận câu hỏi, hướng xử lý, đường dẫn Ontology, câu Doc2Query gợi ý, bộ lọc, truy vấn thực thi, đoạn cấp cho từng nhánh, nhận định và đánh giá chung. Cùng một đoạn gốc chỉ in nguyên văn một lần trong báo cáo. Khi một bước không thành công, xem tên bước cuối cùng và thông báo lỗi.
+
+Với `bench.sh --diagnostic`, mở `diagnostic.txt` trong thư mục từng lần chạy, cạnh `result.json`. Tệp này gồm cả câu trả lời cuối. Chế độ này mặc định tắt. Dùng dữ liệu thử vì báo cáo có nội dung hội thoại và trích đoạn từ nguồn.
