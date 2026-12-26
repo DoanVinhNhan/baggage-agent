@@ -1,11 +1,27 @@
 """Boundaries for a single conversation. Provider history stays opaque to the domain."""
 
-from dataclasses import dataclass
+from dataclasses import dataclass, field
 from typing import Callable, Literal, Protocol
 
 from flight_baggage_agent.application.ports.retriever import ResearchBatch, Retriever, SearchOptions
 from flight_baggage_agent.domain.models.evidence import Evidence
 from flight_baggage_agent.domain.models.retrieval import SearchQuery
+
+
+@dataclass(frozen=True)
+class InputImage:
+    """Original passenger image, without a local filename or remote URL."""
+
+    media_type: Literal["image/jpeg", "image/png", "image/webp"]
+    data: bytes = field(repr=False)
+
+    def __post_init__(self):
+        if self.media_type not in ("image/jpeg", "image/png", "image/webp") or not self.data:
+            raise ValueError("Cần ảnh JPEG, PNG hoặc WebP có nội dung.")
+
+
+# Same order as the passenger messages, with the current turn last.
+ImageTurns = tuple[tuple[InputImage, ...], ...]
 
 
 @dataclass(frozen=True)
@@ -47,7 +63,8 @@ class Chat(Protocol):
 
 class AgentModel(Protocol):
     def start(
-        self, instructions: str, functions: list[dict], *, history: tuple[tuple[str, str], ...] = ()
+        self, instructions: str, functions: list[dict], *,
+        history: tuple[tuple[str, str], ...] = (), images: ImageTurns = (),
     ) -> Chat: ...
 
 

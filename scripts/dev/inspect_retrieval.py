@@ -186,7 +186,7 @@ def main() -> None:
         args.legacy or args.replay or args.input_reply or (args.path and not args.cases)
     )
     if (
-        args.chat or args.web or args.trace or args.diagnostic or args.flight or args.strict
+        args.chat or args.web or args.trace or args.diagnostic or args.flight or args.strict or args.image
         or args.max_requests is not None
         or args.compact_results is not None or args.document_context is not None
         or args.search_tool is not None or args.retrieval is not None or args.pipeline is not None

@@ -14,7 +14,9 @@ from flight_baggage_agent.application.orchestrators.parallel_research import (
     PARALLEL_REQUESTS,
     ParallelResearch,
 )
-from flight_baggage_agent.application.ports.agent import AgentModel, Library, ToolChoice, WebSearch
+from flight_baggage_agent.application.ports.agent import (
+    AgentModel, ImageTurns, InputImage, Library, ToolChoice, WebSearch,
+)
 from flight_baggage_agent.application.ports.language_model import ModelError
 from flight_baggage_agent.application.ports.retriever import CandidateThresholds, SearchOptions
 from flight_baggage_agent.application.queries.agent_sources import (
@@ -44,6 +46,7 @@ from flight_baggage_agent.domain.models.base import unique_ids
 from flight_baggage_agent.domain.models.trip import Trip
 from flight_baggage_agent.domain.services.packing import Limits, Piece, assess
 
+HISTORY_TURNS = 5
 DEFAULT_MAX_REQUESTS = 8
 DEFAULT_SEARCH_TOOL = "research"
 
@@ -54,9 +57,12 @@ class Session:
     pieces: tuple[Piece, ...] = ()
     history: list[tuple[str, str]] = field(default_factory=list)
     memory: SourceMemory = field(default_factory=SourceMemory, repr=False)
+    image_history: ImageTurns = field(default=(), repr=False)
 
     def __post_init__(self):
         unique_ids(tuple(p.name for p in self.pieces), "name")
+        if self.image_history and len(self.image_history) != len(self.history):
+            raise ValueError("Ảnh phải gắn đúng lượt hội thoại.")
 
 
 @dataclass(frozen=True)
@@ -296,7 +302,9 @@ class BaggageAgent:
         self.max_requests = None if no_request_limit else max_requests
         self.web = web
 
-    def ask(self, question: str, session: Session | None = None) -> Answer:
+    def ask(
+        self, question: str, session: Session | None = None, *, images: tuple[InputImage, ...] = (),
+    ) -> Answer:
         if not question.strip() or len(question) > 12000:
             raise ValueError("Câu hỏi cần từ 1 đến 12000 ký tự.")
         session = session or Session()
@@ -348,7 +356,11 @@ class BaggageAgent:
             valid = sources.citations(answer)
             return REFERENCE_MARK.sub(lambda m: m[0] if m[1] in valid else "", redact(answer))
 
-        history = tuple((redact(q), prior_answer(a)) for q, a in session.history[-5:])
+        history = tuple((redact(q), prior_answer(a)) for q, a in session.history[-HISTORY_TURNS:])
+        prior_images = session.image_history[-HISTORY_TURNS:] or ((),) * len(history)
+        image_turns = (*prior_images, tuple(images))
+        if any(image_turns) and self.trace:
+            self.trace({"image_counts": [len(group) for group in image_turns]})
         # The model sees today's date in the system message. A date filter must
         # have a basis in passenger turns, not in that message or a past answer.
         passenger_text = "\n".join([q for q, _ in history] + [question])
@@ -376,19 +388,24 @@ class BaggageAgent:
             # Some draft responses include raw provider markup in their text.
             previous = redact(answer.text.split("<｜DSML｜", 1)[0].rstrip())
             previous = REFERENCE_MARK.sub(lambda m: m[0] if m[1] in answer.citations else "", previous)
-            session.history = (session.history + [(text, previous)])[-5:]
+            session.history = (session.history + [(text, previous)])[-HISTORY_TURNS:]
+            retained = image_turns[-HISTORY_TURNS:]
+            session.image_history = retained if any(retained) else ()
             session.memory = sources.snapshot(answer.citations)
             return answer
 
         if self.pipeline == "parallel":
             flow = ParallelResearch(
                 turn, self.model, history=history, text=text, has_date=bool(has_date_hint),
+                images=image_turns if any(image_turns) else (),
                 budget=self.max_requests, strict=self.strict, compact=self.compact_results,
                 trace=self.trace, common=common, functions=declarations,
             )
             return commit(flow.run())
 
-        chat = self.model.start(instructions, functions, history=history)
+        chat = self.model.start(
+            instructions, functions, history=history, **({"images": image_turns} if any(image_turns) else {}),
+        )
         prompt, context = research_input()
         if self.trace:
             self.trace({"instructions": instructions, "functions": functions})

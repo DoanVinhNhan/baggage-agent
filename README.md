@@ -17,6 +17,15 @@ uv run --env-file .env flight-baggage-agent --diagnostic \
   --text 'Mình bay Vietjet từ Hà Nội vào Đà Nẵng, mang bánh mì lên ăn được không?'
 ```
 
+Để hỏi kèm ảnh JPEG, PNG hoặc WebP, thêm `--image` cho từng ảnh. Trong phiên chat, gõ `/image đường-dẫn-ảnh` trước câu hỏi tiếp theo.
+
+```bash
+uv run --env-file .env flight-baggage-agent --chat \
+  --image "nhãn pin.jpg" --text 'Cục pin này để trong vali ký gửi được không?'
+```
+
+Với cấu hình OpenRouter mặc định, agent dùng DeepSeek V4.1 Flash khi có ảnh trong câu hỏi hoặc lịch sử. Có thể chọn model nhận ảnh khác bằng `LLM_VISION_MODEL`. Mỗi lần gọi model đều gửi lại ảnh gốc còn trong ngữ cảnh, nên một câu hỏi có thể phát sinh phí xử lý ảnh nhiều lần. Phiên giữ tối đa 5 lượt trước. `/reset` xóa lịch sử và ảnh chờ gửi. BGE-M3 chỉ nhận văn bản. Diagnostic ghi số ảnh và có thể chứa chi tiết model đọc được từ ảnh.
+
 Lệnh chính mặc định [nghiên cứu song song](human-doc/nhan-domain/parallel-research.md). Agent tra cứu và lọc một lần, đọc tài liệu theo từng vấn đề, rồi đối chiếu các căn cứ với đoạn gốc và trả lời. Mỗi lượt hành khách có tối đa 12 lần gọi model. `--no-request-limit` bỏ giới hạn này và có thể làm tăng phí API. `--diagnostic` ghi diễn biến ra stderr. Chỉ dùng với dữ liệu thử.
 
 Chọn [luồng đối chứng](human-doc/nhan-domain/single-agent.md) bằng `--pipeline single`. Các lệnh trong `scripts/dev/` vẫn dùng `single` nếu không chỉ định luồng. Cả hai luồng hiển thị phản hồi thử nghiệm của model theo mặc định. Thêm `--strict` để kiểm tra cấu trúc và trích dẫn.

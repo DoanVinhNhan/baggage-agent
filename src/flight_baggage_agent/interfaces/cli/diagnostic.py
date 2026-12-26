@@ -77,6 +77,9 @@ class Diagnostic:
                 self.line(f"  Dự phòng · {row['fallback_reason']}")
 
     def __call__(self, event):
+        if "image_counts" in event:
+            *prior, current = event["image_counts"]
+            self.line(f"  Ảnh · {current} mới · {sum(prior)} trong lịch sử")
         stage = event.get("stage")
         if event.get("recovery"):
             self.line(f"  Khôi phục · {LABELS.get(stage, stage)} · {event['recovery']}")

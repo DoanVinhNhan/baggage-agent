@@ -9,11 +9,14 @@ from threading import Lock
 
 import httpx
 
-from flight_baggage_agent.application.ports.agent import Call, ToolChoice
+from flight_baggage_agent.application.ports.agent import Call, ImageTurns, ToolChoice
 from flight_baggage_agent.application.ports.language_model import InvalidExtraction, ModelError
+
+from .images import PassengerImages
 
 ENDPOINT = "https://openrouter.ai/api/v1/chat/completions"
 DEFAULT_MODEL = "deepseek/deepseek-v4-flash"
+DEFAULT_VISION_MODEL = "deepseek/deepseek-v4.1-flash"
 
 
 def _api_error(code: int) -> ModelError:
@@ -32,7 +35,7 @@ def _api_error(code: int) -> ModelError:
 
 
 class OpenRouterModel:
-    def __init__(self, *, api_key: str, model: str = DEFAULT_MODEL):
+    def __init__(self, *, api_key: str, model: str = DEFAULT_MODEL, vision_model: str | None = None):
         self._key = api_key.strip()
         if not self._key:
             raise ModelError("Thiếu OPENROUTER_API_KEY.")
@@ -41,6 +44,11 @@ class OpenRouterModel:
         if not re.fullmatch(r"[\w.-]+/[\w.:-]+", model, re.ASCII):
             raise ModelError("LLM_MODEL cần có dạng nhà-cung-cấp/tên-model của OpenRouter.")
         self.model = model
+        self.vision_model = vision_model or (
+            DEFAULT_VISION_MODEL if model.partition(":")[0] == DEFAULT_MODEL else model
+        )
+        if not re.fullmatch(r"[\w.-]+/[\w.:-]+", self.vision_model, re.ASCII):
+            raise ModelError("LLM_VISION_MODEL cần có dạng nhà-cung-cấp/tên-model của OpenRouter.")
         self._usage_lock = Lock()
         self.requests_sent = 0
         self.on_response: Callable[[httpx.Response], None] | None = None
@@ -52,13 +60,15 @@ class OpenRouterModel:
         return cls(
             api_key=os.getenv("OPENROUTER_API_KEY", ""),
             model=os.getenv("LLM_MODEL") or DEFAULT_MODEL,
+            vision_model=os.getenv("LLM_VISION_MODEL"),
         )
 
     def start(
-        self, instructions: str, functions: list[dict], *, history: tuple[tuple[str, str], ...] = ()
+        self, instructions: str, functions: list[dict], *, history: tuple[tuple[str, str], ...] = (),
+        images: ImageTurns = (),
     ) -> "OpenRouterChat":
         self.turn_cost_usd = 0.0
-        return OpenRouterChat(self, instructions, functions, history)
+        return OpenRouterChat(self, instructions, functions, history, PassengerImages(images))
 
     def _record_usage(self, usage: dict) -> None:
         tokens = usage.get("total_tokens")
@@ -75,8 +85,10 @@ class OpenRouterModel:
         self, messages: list[dict], tools: list[dict], *, tool_choice: ToolChoice,
         json_output: bool = False,
     ) -> dict:
+        has_images = any(m["role"] == "user" and isinstance(m["content"], list) for m in messages)
+        model = self.vision_model if has_images else self.model
         payload = {
-            "model": self.model,
+            "model": model,
             "messages": messages,
             "provider": {"require_parameters": True},
         }
@@ -86,9 +98,9 @@ class OpenRouterModel:
             payload.update(tools=tools, tool_choice=tool_choice)
         # Reserve reasoning for Flash research. The final text step and forced
         # tool calls stay non-thinking (DeepSeek V4 rejects forced tools otherwise).
-        if self.model.partition(":")[0] == "deepseek/deepseek-v4-flash" and tool_choice == "auto":
+        if model.partition(":")[0] == "deepseek/deepseek-v4-flash" and tool_choice == "auto":
             payload["reasoning"] = {"effort": "high"}
-        elif self.model.startswith("deepseek/deepseek-v4-"):
+        elif model.startswith("deepseek/deepseek-v4-"):
             payload["reasoning"] = {"enabled": False}
         with self._usage_lock:
             self.requests_sent += 1
@@ -158,25 +170,29 @@ def _parse_calls(message: dict) -> list[Call]:
 
 
 class OpenRouterChat:
-    def __init__(self, model: OpenRouterModel, instructions: str, functions: list[dict], history=()):
+    def __init__(
+        self, model: OpenRouterModel, instructions: str, functions: list[dict],
+        history=(), images: PassengerImages | None = None,
+    ):
+        self.images = images or PassengerImages()
         self.model = model
         self.reset_context(instructions, history)
         self.set_functions(functions)
 
     def fork(self, instructions, functions, *, history=()):
-        return type(self)(self.model, instructions, functions, history)
+        return type(self)(self.model, instructions, functions, history, self.images)
 
     def reset_context(self, instructions: str, history: tuple[tuple[str, str], ...]) -> None:
         self.calls: list[Call] = []
-        self.history = [{"role": "system", "content": instructions}]
-        for question, answer in history:
-            self.history.append({"role": "user", "content": question})
+        self.history = [{"role": "system", "content": self.images.instructions(instructions)}]
+        for index, (question, answer) in enumerate(history):
+            self.history.append({"role": "user", "content": self.images.openrouter(question, index)})
             self.history.append({"role": "assistant", "content": answer})
 
         self.question_index = len(self.history)
 
     def replace_question(self, question: str) -> None:
-        self.history[self.question_index] = {"role": "user", "content": question}
+        self.history[self.question_index] = {"role": "user", "content": self.images.openrouter(question)}
 
     def map_tool_results(self, project: Callable[[dict], dict]) -> None:
         for i, message in enumerate(self.history):
@@ -204,7 +220,7 @@ class OpenRouterChat:
         if (question is None) != bool(self.calls) or len(results) != len(self.calls):
             raise ModelError("Kết quả không khớp với lượt gọi công cụ của OpenRouter.")
         if question is not None:
-            self.history.append({"role": "user", "content": question})
+            self.history.append({"role": "user", "content": self.images.openrouter(question)})
         else:
             for call, result in zip(self.calls, results, strict=True):
                 self.history.append(

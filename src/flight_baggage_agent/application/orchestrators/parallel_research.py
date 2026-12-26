@@ -14,7 +14,7 @@ from unicodedata import normalize
 from pydantic import Field, ValidationError
 from pydantic_core import to_jsonable_python
 
-from flight_baggage_agent.application.ports.agent import AgentModel, Call, Chat, Topic
+from flight_baggage_agent.application.ports.agent import AgentModel, Call, Chat, ImageTurns, Topic
 from flight_baggage_agent.application.ports.language_model import InvalidExtraction, ModelError
 from flight_baggage_agent.application.queries.agent_sources import deduplicate_summaries, model_result
 from flight_baggage_agent.application.queries.agent_tools import TOOLS, BranchSearch, Finish, Read
@@ -154,11 +154,12 @@ def tree(topics: tuple[Topic, ...]) -> str:
 class ParallelResearch:
     def __init__(
         self, turn: Turn, model: AgentModel, *, history, text, has_date, budget, strict,
-        compact, trace, common, functions,
+        compact, trace, common, functions, images: ImageTurns = (),
     ):
         self.turn = turn
         self.sources = turn.sources
         self.history = history
+        self.images = images
         self.text = text
         self.has_date = has_date
         self.budget = float("inf") if budget is None else budget
@@ -192,7 +193,9 @@ class ParallelResearch:
         dialogue = self.history
         self.emit(stage=name, instructions=instructions, functions=functions, history=dialogue)
         if name == "conversation":
-            return self.model.start(instructions, functions, history=dialogue)
+            return self.model.start(
+                instructions, functions, history=dialogue, **({"images": self.images} if self.images else {}),
+            )
         return self.root.fork(instructions, functions, history=dialogue)
 
     def context(self):

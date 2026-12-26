@@ -5,9 +5,11 @@ import json
 import os
 import re
 import sys
+from io import BytesIO
 from pathlib import Path
 from time import monotonic
 
+from PIL import Image
 from pydantic import ValidationError
 
 from flight_baggage_agent.application.orchestrators.baggage_agent import (
@@ -15,6 +17,7 @@ from flight_baggage_agent.application.orchestrators.baggage_agent import (
     BaggageAgent,
     Session,
 )
+from flight_baggage_agent.application.ports.agent import InputImage
 from flight_baggage_agent.application.ports.retriever import CandidateThresholds, SearchOptions
 from flight_baggage_agent.application.queries.agent_sources import redact
 from flight_baggage_agent.domain.models.trip import Trip
@@ -61,7 +64,26 @@ def add_research_options(parser):
     )
 
 
+def read_image(path: Path) -> InputImage:
+    """Check the file itself and keep its original bytes, including the label text."""
+    path = path.expanduser()
+    if not path.is_file():
+        raise ValueError(f"Không tìm thấy tệp ảnh {path}.")
+    data = path.read_bytes()
+    try:
+        with Image.open(BytesIO(data), formats=("JPEG", "PNG", "WEBP")) as image:
+            mime = Image.MIME[image.format]
+            image.load()
+    except (OSError, SyntaxError, ValueError, Image.DecompressionBombError) as exc:
+        raise ValueError("Không đọc được ảnh. Hãy dùng tệp JPEG, PNG hoặc WebP hợp lệ.") from exc
+    return InputImage(mime, data)
+
+
 def add_agent_arguments(parser):
+    parser.add_argument(
+        "--image", type=Path, action="append", default=[], metavar="FILE",
+        help="Đính kèm ảnh JPEG, PNG hoặc WebP cho câu đầu. Lặp --image để gửi nhiều ảnh.",
+    )
     parser.add_argument(
         "--strict", action="store_true", help="Kiểm tra cấu trúc và trích dẫn của phản hồi cuối."
     )
@@ -90,6 +112,8 @@ def add_agent_arguments(parser):
 
 
 def validate_agent_arguments(parser, args):
+    if args.image and getattr(args, "cases", False):
+        parser.error("--image chỉ dùng cho một câu hỏi hoặc phiên trò chuyện.")
     if args.no_request_limit and (args.pipeline != "parallel" or args.max_requests is not None):
         parser.error("--no-request-limit cần --pipeline parallel và không dùng cùng --max-requests.")
     if args.pipeline == "parallel" and args.top_k is not None:
@@ -176,6 +200,7 @@ def trace(event):
 
 
 def run_agent(args, adapter, questions):
+    pending = [read_image(path) for path in args.image]
     model = build_agent_model()
     web = None
     if args.web:
@@ -210,6 +235,10 @@ def run_agent(args, adapter, questions):
     shared = Session(trip=trip) if args.chat else None
 
     def ask(question):
+        session = shared or Session(trip=trip)
+        images = tuple(pending)
+        has_images = bool(images or session.image_history)
+        model_name = model.vision_model if has_images and isinstance(model, OpenRouterModel) else model.model
         started = monotonic()
         tokens = model.total_tokens
         encoder = adapter.retriever.query_encoder
@@ -217,12 +246,12 @@ def run_agent(args, adapter, questions):
         cost_before = getattr(encoder, "cost", 0.0)
         sent = model.requests_sent
         if diagnostic:
-            diagnostic.begin(clean_trace(question), agent.pipeline, model.model, agent.max_requests)
+            diagnostic.begin(clean_trace(question), agent.pipeline, model_name, agent.max_requests)
 
         def metrics():
             return {
                 "provider": agent_provider(),
-                "model": model.model,
+                "model": model_name,
                 **({"cost_usd": model.turn_cost_usd} if isinstance(model, OpenRouterModel) else {}),
                 "generation_requests": model.requests_sent - sent,
                 "tokens": model.total_tokens - tokens,
@@ -232,7 +261,8 @@ def run_agent(args, adapter, questions):
             }
 
         try:
-            answer = agent.ask(question, shared or Session(trip=trip))
+            answer = agent.ask(question, session, images=images)
+            pending.clear()
         except (Exception, KeyboardInterrupt):
             if diagnostic:
                 diagnostic.end(metrics(), failed=True)
@@ -255,12 +285,26 @@ def run_agent(args, adapter, questions):
         ask(text)
     while args.chat:
         try:
-            text = input("Bạn › ").strip()
+            prefix = f"[{len(pending)} ảnh] " if pending else ""
+            text = input(prefix + "Bạn › ").strip()
         except (EOFError, KeyboardInterrupt):
             break
         if text in ("/exit", "/quit"):
             break
+        if text == "/image" or text.startswith("/image "):
+            path = text[len("/image"):].strip()
+            if not path:
+                print("Dùng /image đường-dẫn-ảnh để đính kèm ảnh cho câu tiếp theo.")
+                continue
+            if path[0] in ("'", '"') and path[-1] == path[0]:
+                path = path[1:-1]
+            try:
+                pending.append(read_image(Path(path)))
+            except (OSError, ValueError) as exc:
+                print(exc, file=sys.stderr)
+            continue
         if text == "/reset":
+            pending.clear()
             shared = Session(trip=trip)
             print("Đã bắt đầu phiên mới.")
         elif text:

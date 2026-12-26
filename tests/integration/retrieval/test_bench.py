@@ -1,5 +1,6 @@
 """Exercise the live benchmark path against real indexes and offline HTTP replies."""
 
+import base64
 import csv
 import importlib.util
 import json
@@ -288,12 +289,19 @@ def test_rerank_is_optional_costed_and_locked_on_resume(runner, monkeypatch, tmp
     assert runner("--resume", folder) != 0
 
 
-@pytest.mark.parametrize("entrypoint", ["bench", "assistant"])
+@pytest.mark.parametrize("entrypoint", ["bench", "assistant", "image"])
 def test_parallel_bench_uses_real_hybrid_indexes_and_isolated_transcripts(
     runner, monkeypatch, tmp_path, entrypoint, capsys
 ):
     from flight_baggage_agent.knowledge.retrieval.semantic_index import SemanticIndex
 
+    from PIL import Image
+
+    photo = tmp_path / "attachment.png"
+    if entrypoint == "image":
+        Image.new("RGB", (4, 4)).save(photo)
+        encoded_image = base64.b64encode(photo.read_bytes()).decode("ascii")
+        monkeypatch.delenv("LLM_VISION_MODEL", raising=False)
     monkeypatch.setenv("LLM_MODEL", "deepseek/deepseek-v4-flash")
     index = SemanticIndex.load(ROOT / "data", dense=True, questions=True)
     questions = [
@@ -321,7 +329,16 @@ def test_parallel_bench_uses_real_hybrid_indexes_and_isolated_transcripts(
             })
         payloads.append(request)
         system = request["messages"][0]["content"]
-        data = json.loads(request["messages"][-1]["content"])
+        content = request["messages"][-1]["content"]
+        if entrypoint == "image":
+            assert request["model"] == "deepseek/deepseek-v4.1-flash"
+            user, = (m for m in request["messages"] if m["role"] == "user")
+            text, part = user["content"]
+            assert part == {"type": "image_url", "image_url": {"url": "data:image/png;base64," + encoded_image}}
+            assert text["type"] == "text" and json.dumps(request).count(encoded_image) == 1
+            if request["messages"][-1]["role"] == "user":
+                content = text["text"]
+        data = json.loads(content)
         if "Chọn hướng" in system:
             output = {"route": "research", "focus": "Kiểm tra hai hành động"}
         elif "Cây Ontology kèm số nút" in system:
@@ -381,7 +398,7 @@ def test_parallel_bench_uses_real_hybrid_indexes_and_isolated_transcripts(
         })
 
     monkeypatch.setattr(httpx, "post", post)
-    if entrypoint == "assistant":
+    if entrypoint in ("assistant", "image"):
         from flight_baggage_agent.__main__ import main
 
         question = (ROOT / "data/eval/domain/independent-baggage-questions-30.txt").read_text(
@@ -389,14 +406,20 @@ def test_parallel_bench_uses_real_hybrid_indexes_and_isolated_transcripts(
         ).splitlines()[0]
         monkeypatch.delenv("LLM_MODEL")
         monkeypatch.delenv("LLM_PROVIDER")
-        monkeypatch.setattr(sys, "argv", ["flight-baggage-agent", "--diagnostic", "--text", question])
+        options = ["--image", str(photo), "--trace"] if entrypoint == "image" else []
+        monkeypatch.setattr(sys, "argv", ["flight-baggage-agent", "--diagnostic", "--text", question, *options])
         main()
         output = capsys.readouterr()
         assert "Đã xem [D" in output.out and "Nguồn đối chiếu" in output.out
-        assert "parallel · deepseek/deepseek-v4-flash · tối đa 12 lượt" in output.err
+        if entrypoint == "image":
+            assert "parallel · deepseek/deepseek-v4.1-flash · tối đa 12 lượt" in output.err
+            assert encoded_image not in output.err + output.out
+            assert str(photo) not in output.err + output.out
+        else:
+            assert "parallel · deepseek/deepseek-v4-flash · tối đa 12 lượt" in output.err
+            assert all(req["reasoning"] == {"effort": "high"} for req in payloads)
         assert "Đánh giá và trả lời" in output.err and "hybrid" in output.err
         assert len(payloads) == 9
-        assert all(req["reasoning"] == {"effort": "high"} for req in payloads)
         assert encoded == [question, *(v for pair in zip(questions, specific) for v in pair)]
         return
     assert runner("--diagnostic", "--pipeline", "parallel", "--backend", "openrouter", "--limit", "1") == 0

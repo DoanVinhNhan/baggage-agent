@@ -2,10 +2,11 @@
 
 import os
 
-from flight_baggage_agent.application.ports.agent import Call, ToolChoice
+from flight_baggage_agent.application.ports.agent import Call, ImageTurns, ToolChoice
 from flight_baggage_agent.application.ports.language_model import InvalidExtraction
 
 from .gemini import GeminiLanguageModel, answer_model_name
+from .images import PassengerImages
 
 
 class GeminiAgentModel(GeminiLanguageModel):
@@ -18,33 +19,35 @@ class GeminiAgentModel(GeminiLanguageModel):
         )
 
     def start(
-        self, instructions: str, functions: list[dict], *, history: tuple[tuple[str, str], ...] = ()
+        self, instructions: str, functions: list[dict], *, history: tuple[tuple[str, str], ...] = (),
+        images: ImageTurns = (),
     ):
-        return GeminiChat(self, instructions, functions, history)
+        return GeminiChat(self, instructions, functions, history, PassengerImages(images))
 
 
 class GeminiChat:
-    def __init__(self, model, instructions, functions, history=()):
+    def __init__(self, model, instructions, functions, history=(), images=None):
+        self.images = images or PassengerImages()
         self.model = model
         self.settings = {}
         self.reset_context(instructions, history)
         self.set_functions(functions)
 
     def fork(self, instructions, functions, *, history=()):
-        return type(self)(self.model, instructions, functions, history)
+        return type(self)(self.model, instructions, functions, history, self.images)
 
     def reset_context(self, instructions: str, history: tuple[tuple[str, str], ...]) -> None:
         self.calls: list[Call] = []
-        self.settings["systemInstruction"] = {"parts": [{"text": instructions}]}
+        self.settings["systemInstruction"] = {"parts": [{"text": self.images.instructions(instructions)}]}
         self.history = []
-        for question, answer in history:
-            self.history.append({"role": "user", "parts": [{"text": question}]})
+        for index, (question, answer) in enumerate(history):
+            self.history.append({"role": "user", "parts": self.images.gemini(question, index)})
             self.history.append({"role": "model", "parts": [{"text": answer}]})
 
         self.question_index = len(self.history)
 
     def replace_question(self, question: str) -> None:
-        self.history[self.question_index] = {"role": "user", "parts": [{"text": question}]}
+        self.history[self.question_index] = {"role": "user", "parts": self.images.gemini(question)}
 
     def map_tool_results(self, project) -> None:
         for i, message in enumerate(self.history):
@@ -68,7 +71,7 @@ class GeminiChat:
         json_output: bool = False,
     ) -> list[Call] | str:
         if question is not None:
-            parts = [{"text": question}]
+            parts = self.images.gemini(question)
         else:
             parts = [
                 {
