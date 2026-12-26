@@ -1,0 +1,21 @@
+{
+  "version": "1.0.0",
+  "model": "deepseek/deepseek-v4-flash",
+  "source_id": "vna-app-checkin-baggage",
+  "source_sha256": "593386fc7e91b9f1e0ead0b55e9fe08eee6c4d3778322dd79ea12dbfaea38cdb",
+  "chunks_sha256": "8f5619d0910fe36323a39289adb5cf18ae126572ec7f74398bed06b557ee4fe9",
+  "summary": "Tài liệu hướng dẫn hành khách làm thủ tục trực tuyến trên ứng dụng Vietnam Airlines, bao gồm các bước xác thực danh tính (eKYC), chọn chuyến bay và điền thông tin giấy tờ tùy thân. Sau khi làm thủ tục thành công, hành khách có thể mua dịch vụ bổ trợ như hành lý và suất ăn thông qua tùy chọn 'Lựa chọn khác'. Tài liệu tập trung vào quy trình thao tác trên ứng dụng, không đề cập chi tiết về hạn mức hành lý hay điều kiện nhập cảnh.",
+  "outline": [
+    {
+      "section_id": "vna-app-checkin-baggage-s001",
+      "title": "Hướng dẫn làm thủ tục trực tuyến trên app Vietnam Airlines / Hướng dẫn làm thủ tục qua ứng dụng Vietnam Airlines và xác thực danh tính (eKYC)",
+      "anchor": "# Hướng dẫn làm thủ tục trực tuyến trên app Vietnam Airlines",
+      "page_start": 1,
+      "page_end": 1,
+      "chunk_start": 0,
+      "chunk_end": 0,
+      "first_chunk_id": "vna-app-checkin-baggage-p01-c000-251dfd8d",
+      "last_chunk_id": "vna-app-checkin-baggage-p01-c000-251dfd8d"
+    }
+  ]
+}

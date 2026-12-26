@@ -1,15 +1,14 @@
 """Expose only in-scope passages, with stable handles for one conversation."""
 
-import json
 import re
 from dataclasses import dataclass, field, replace
 from datetime import date
 from unicodedata import normalize
 
 from flight_baggage_agent.application.ports.agent import Library, WebSearch
-from flight_baggage_agent.application.ports.retriever import ResearchBatch, SearchOptions
+from flight_baggage_agent.application.ports.retriever import ResearchBatch, SearchOptions, SearchResponse
 from flight_baggage_agent.application.queries.fusion import combine, passage_key
-from flight_baggage_agent.application.queries.agent_tools import Outline, Query, Read, Research, Summary
+from flight_baggage_agent.application.queries.agent_tools import Query, Read, Research
 from flight_baggage_agent.domain.models.evidence import Evidence
 from flight_baggage_agent.domain.models.retrieval import SearchQuery
 from flight_baggage_agent.domain.models.trip import FlightSegment, Trip
@@ -48,6 +47,41 @@ def redact(text: str) -> str:
     return PRIVATE.sub("…", IDENTIFIER.sub(_mask_identifier, text))
 
 
+def validate_terms(terms):
+    if any(
+        redact(term) != term
+        or not term.isprintable()
+        or any(x in term.lower() for x in ("://", "@", "site:", "www."))
+        for term in terms
+    ):
+        raise ValueError("Không đưa thông tin định danh hoặc URL vào truy vấn.")
+
+
+# A label is issued only for a delivered original. Bare D/H/C handles are never labels.
+CITATION = re.compile(r"\[(D[1-9]\d*, tr\. [1-9]\d*(?:–[1-9]\d*)?|W[1-9]\d*)\]")
+REFERENCE_MARK = re.compile(r"\[([DHCSPRW]\d+(?:[^\]\n]*)?)\]")
+
+
+def page_location(locator):
+    # Page numbers are citation metadata. They can never become tool handles.
+    match = re.match(r"Trang (\d+)(?:[-–](\d+))?\b", locator)
+    if match:
+        return {"page_start": int(match[1]), "page_end": int(match[2] or match[1])}
+    return None
+
+
+def deduplicate_summaries(row, known):
+    for parent in ("doc", "section"):
+        key = parent + "_summary"
+        if key not in row:
+            continue
+        ref = row[parent + "_ref"]
+        if ref in known:
+            del row[key]
+        else:
+            known.add(ref)
+
+
 def _compact_passage(row: dict) -> dict:
     if "chunk_id" not in row:
         return row
@@ -64,7 +98,9 @@ def _compact_passage(row: dict) -> dict:
         scope.append(f"từ {row['effective_from']}")
     if row.get("effective_to"):
         scope.append(f"đến {row['effective_to']}")
-    optional = ("advisory", "review_overdue", "section_title", "section_ref", "pages_ref", "segment_id")
+    optional = ("advisory", "review_overdue", "section_title", "section_ref", "doc_ref",
+                "pages_ref", "segment_id", "doc_summary", "section_summary",
+                "previous", "next", "citation")
     return {
         "ref": row["ref"],
         "source": source,
@@ -75,12 +111,24 @@ def _compact_passage(row: dict) -> dict:
     }
 
 
-def compact_result(result: dict) -> dict:
+def _model_passage(row: dict, compact: bool) -> dict:
+    # Enclose scope and original text together. Keep excerpts and citation IDs verbatim.
+    if "chunk_id" not in row or "text" not in row:
+        return row
+    ref = row["ref"]
+    return {
+        "begin": rf"<\beginchunk{{{ref}}}>",
+        **(_compact_passage(row) if compact else row),
+        "end": f"</endchunk{{{ref}}}>",
+    }
+
+
+def model_result(result: dict, compact: bool) -> dict:
     """Project passages for the model only. Keep the full rows for traces and citations."""
     visible = result.copy()
     for field in ("matches", "neighbours", "passages"):
         if field in result:
-            visible[field] = [_compact_passage(row) for row in result[field]]
+            visible[field] = [_model_passage(row, compact) for row in result[field]]
     return visible
 
 
@@ -115,6 +163,17 @@ class Citation:
     # Rank during follow-up only. Cited passages precede explicit reads and search hits.
     cited: bool = False
     opened: bool = False
+    pages_ref: dict[str, int] | None = None
+    doc_ref: str = ""
+    chunk_ids: tuple[str, ...] = ()
+
+    @property
+    def label(self):
+        if not self.pages_ref:
+            return self.doc_ref if self.doc_ref.startswith("W") else ""
+        first, last = self.pages_ref["page_start"], self.pages_ref["page_end"]
+        pages = str(first) if first == last else f"{first}–{last}"
+        return f"{self.doc_ref}, tr. {pages}"
 
 
 def applicable(e: Evidence, q: SearchQuery, leg: FlightSegment | None, trip: Trip) -> bool:
@@ -151,13 +210,10 @@ def _location(q: SearchQuery, leg: FlightSegment | None, trip: Trip):
 
 @dataclass(frozen=True)
 class SourceMemory:
-    """Session-local identifiers and locators only. Never persist tool responses."""
+    """Remember opened originals by their catalog identity, never by search rank."""
 
-    ids: dict[tuple[str, str, str], str] = field(default_factory=dict)
-    serial: int = 0
-    link_serial: int = 0
+    web_serial: int = 0
     turns: tuple[dict[str, Citation], ...] = ()
-    links: dict[str, Outline | Read] = field(default_factory=dict)
     trip: Trip = field(default_factory=Trip)
 
 
@@ -191,6 +247,21 @@ def _focus(question: str, scope: SearchQuery) -> str:
     return text
 
 
+@dataclass(frozen=True)
+class Candidate:
+    hit: Evidence
+    query: SearchQuery
+    leg: FlightSegment | None
+    result: SearchResponse
+
+    def summary(self, ref):
+        e = self.hit
+        meta = self.result.navigation.get(e.chunk_id, {})
+        section = meta.get("section_title")
+        source = " · ".join(dict.fromkeys(s for s in (e.title, section, e.locator) if s))
+        return {"ref": ref, "source": source, "summary": meta.get("summary") or section or e.title}
+
+
 class Sources:
     def __init__(
         self, library: Library, trip: Trip, k: int, web: WebSearch | None, *,
@@ -198,18 +269,18 @@ class Sources:
         question: str = "", options: SearchOptions = SearchOptions(),
     ):
         self.document_context = document_context
-        self.summarized: set[str] = set()
-        self.outlines: dict[str, list[dict]] = {}
-        self.shown_sections: set[tuple[str, str, SearchQuery | None, str | None]] = set()
+        self._metadata = {}
+        self.issue_scopes = {}
+        self._guide_summaries = {}
+        self._doc_summaries = {}
+        self._outlines = {}
         self.library = library
         self.trip = trip
         self.k = k
         self.web = web
         # Stage changes locally. A failed answer must leave the session untouched.
         self.memory = memory or SourceMemory()
-        self.ids = self.memory.ids.copy()
-        self.serial = self.memory.serial
-        self.link_serial = self.memory.link_serial
+        self.web_serial = self.memory.web_serial
         self.used: dict[str, None] = {}
         self.opened: dict[str, None] = {}
         self.refs: dict[str, Citation] = {}
@@ -217,40 +288,53 @@ class Sources:
         self.chunk_refs: dict[tuple[str, str, str], str] = {}
         self.recalled: list[dict] = []
         self.archived: dict[str, Citation] = {}
-        self.links: dict[str, Outline | Read] = {}
         self.cache = {}
         self.options = options
+        self.query_limit = 8
         # Do not send URLs, identifiers, attached context, or old messages to the encoder.
         self.original = re.sub(r"(?i)(?:https?://|www\.)\S+", "…", redact(question)).strip()
         self.original_key = None
         self.sent_hints = set()
         self.batch_refs = {}
+        self.candidates: dict[str, Candidate] = {}
+        self.guides: dict[str, Citation] = {}  # D/H are never citations.
         self.remaining = 60000
         self.trace = []
 
-    def _new_ref(self) -> str:
-        self.serial += 1
-        return f"S{self.serial}"
+    def citations(self, prose):
+        """Combine passages at one page address, preserving all supporting chunk IDs."""
+        by_label = {}
+        for source in self.refs.values():
+            label = source.label
+            if not label:
+                continue
+            old = by_label.get(label)
+            if old:
+                by_label[label] = replace(
+                    old, advisory=old.advisory or source.advisory,
+                    chunk_ids=old.chunk_ids + (source.chunk_id,),
+                )
+            else:
+                by_label[label] = replace(source, chunk_ids=(source.chunk_id,) if source.chunk_id else ())
+        return {label: by_label[label] for label in CITATION.findall(prose) if label in by_label}
 
     def snapshot(self, cited: dict[str, Citation]) -> SourceMemory:
         # Replaying a passage alone does not extend its life in the conversation.
+        cited_refs = {ref for ref, source in self.refs.items() if source.label in cited}
         active = {
-            ref: replace(self.refs[ref], cited=ref in cited, opened=ref in self.opened)
-            for ref in dict.fromkeys((*cited, *self.opened, *self.used))
+            ref: replace(self.refs[ref], cited=ref in cited_refs, opened=ref in self.opened)
+            for ref in dict.fromkeys((*self.opened, *self.used, *sorted(cited_refs)))
             if ref in self.refs and self.refs[ref].chunk_id
         }
         turns = (*self.memory.turns, active)[-5:]
-        retained = {ref for turn in turns for ref in turn}
         return SourceMemory(
-            ids=self.ids, serial=self.serial, link_serial=self.link_serial, turns=turns,
-            links={key: link for key, link in self.links.items() if link.ref in retained},
+            web_serial=self.web_serial, turns=turns,
             trip=self.trip,
         )
 
     def restore(self) -> list[dict]:
         """Reopen original passages by ID in the current catalog, without a search."""
         # A changed itinerary invalidates the old selection and its navigation.
-        # Stable S identifiers remain available if a fresh lookup finds the same source.
         if self.memory.trip != self.trip:
             self.memory = SourceMemory()
             return []
@@ -265,13 +349,16 @@ class Sources:
             seen.add(ref)
             try:
                 hits = self.library.read_document(
-                    old.chunk_id, section_id=None, page_radius=None, chunk_radius=0
+                    old.chunk_id, section_id=None, chunk_radius=0
                 )
             except (KeyError, ValueError):
                 continue
             for e in hits:
-                key = (e.source_id, e.version, e.chunk_id)
-                if self.ids.get(key) != ref or not applicable(e, old.query, old.leg, self.trip):
+                if (passage_key(e) != (old.source_id, old.version, old.chunk_id)
+                        or self.library.reference("C", e.chunk_id) != ref
+                        or self.library.reference("D", e.source_id) != old.doc_ref
+                        or page_location(e.locator) != old.pages_ref
+                        or not applicable(e, old.query, old.leg, self.trip)):
                     continue
                 self.archived[ref] = old
                 # Leave some room at the start. New evidence can reclaim more later.
@@ -282,16 +369,12 @@ class Sources:
                     rows.append(row)
                 break
         self.used.clear()
-        self.links = {
-            key: link for key, link in self.memory.links.items()
-            if link.ref in self.refs or link.ref in self.archived
-        }
         for row in rows:
             self._navigation(row)
         self.recalled = rows
         return rows
 
-    def _make_room(self, size: int, *, slots: int = 1) -> bool:
+    def _make_room(self, size: int, *, slots: int = 1, check_only: bool = False) -> bool:
         """Only evict replayed material. Never remove a passage used in this turn."""
         free = self.remaining
         victims = []
@@ -305,6 +388,8 @@ class Sources:
             free += len(row["text"])
         if len(self.refs) + slots - len(victims) > 40 or size > free:
             return False
+        if check_only:
+            return True
         for row in victims:
             ref = row["ref"]
             old = self.archived[ref] = self.refs.pop(ref)
@@ -313,23 +398,92 @@ class Sources:
         self.remaining = free
         return True
 
-    def _navigation(self, row):
-        ref = row["ref"]
-        source = self.refs[ref]
-        if source.section_id:
-            row["section_title"] = source.section_title
-            row["section_ref"] = self._link(Read(ref=ref, section_id=source.section_id))
-        row["pages_ref"] = self._link(Read(ref=ref, page_radius=1))
+    def _info(self, chunk_id):
+        if chunk_id not in self._metadata:
+            lookup = getattr(self.library, "chunk_info", None)
+            try:
+                meta = lookup(chunk_id) if lookup else None
+            except ValueError:
+                meta = None
+            self._metadata[chunk_id] = dict(meta) if isinstance(meta, dict) else {}
+        return self._metadata[chunk_id]
 
-    def _link(self, target: Outline | Read) -> str:
-        # Only self.refs can be cited.
-        for ref, existing in self.links.items():
-            if existing == target:
-                return ref
-        self.link_serial += 1
-        ref = f"R{self.link_serial}"
-        self.links[ref] = target
+    def _doc_summary(self, source):
+        key = source.source_id, source.version
+        if key not in self._doc_summaries:
+            text = self._info(source.chunk_id).get("doc_summary")
+            if not text:
+                try:
+                    text = self.library.read_summary(source.chunk_id).get("summary")
+                except ValueError:
+                    text = None
+            self._doc_summaries[key] = text if isinstance(text, str) else ""
+        return self._doc_summaries[key]
+
+    def _outline(self, source):
+        key = source.source_id, source.version
+        if key not in self._outlines:
+            try:
+                rows = self.library.read_outline(source.chunk_id)
+            except ValueError:
+                rows = []
+            self._outlines[key] = rows if isinstance(rows, (list, tuple)) else []
+        return self._outlines[key]
+
+    def _guide(self, source, section_id="", title="", summary=""):
+        ref = (self.library.reference("H", section_id) if section_id
+               else self.library.reference("D", source.source_id))
+        self.guides.setdefault(ref, replace(source, section_id=section_id, section_title=title))
+        if summary:
+            self._guide_summaries[ref] = summary
         return ref
+
+    def _parents(self, source):
+        meta = self._info(source.chunk_id)
+        section_id = meta.get("section_id") or source.section_id
+        result = {"doc_ref": self._guide(source)}
+        if loc := page_location(source.locator):
+            result["pages_ref"] = loc
+        if self.document_context and (text := self._doc_summary(source)):
+            result["doc_summary"] = text
+        if section_id:
+            title = meta.get("section_title") or source.section_title
+            summary = meta.get("section_summary", "")
+            ref = self._guide(source, section_id, title, summary)
+            result.update(section_ref=ref, section_title=title)
+            if self.document_context and (summary := self._guide_summaries.get(ref)):
+                result["section_summary"] = summary
+        return result
+
+    def _navigation(self, row):
+        source = self.refs[row["ref"]]
+        row.update(self._parents(source))
+        if source.label:
+            row["citation"] = f"[{source.label}]"
+        self.attach_neighbours(row, source)
+
+    @staticmethod
+    def _anchor(hit, query, leg, meta):
+        scope = query.model_copy(update={"query_text": "context", "level": "chunk"})
+        return Citation(
+            hit.title, hit.locator, str(hit.url or ""), False, hit.chunk_id,
+            scope, leg, hit.version, hit.source_id,
+            section_id=meta.get("section_id", ""), section_title=meta.get("section_title", ""),
+        )
+
+    def describe(self, row):
+        """Attach navigation after keep, so the filter never sees unoffered parent handles."""
+        ref = row["ref"]
+        if ref in self.candidates:
+            item = self.candidates[ref]
+            meta = item.result.navigation.get(item.hit.chunk_id, {})
+            if meta:
+                self._info(item.hit.chunk_id).update(meta)
+            return {**row, **self._parents(self._anchor(item.hit, item.query, item.leg, meta))}
+        if ref in self.guides and ref.startswith("H"):
+            source = self.guides[ref]
+            return {**row, "doc_ref": self._guide(source), "doc_summary": self._doc_summary(source)}
+        return row
 
     def add(self, hits, q, leg):
         rows = []
@@ -361,9 +515,7 @@ class Sources:
                 rows.append({"skipped": "Giới hạn ngữ cảnh."})
                 continue
             self.remaining -= len(e.excerpt)
-            if key not in self.ids:
-                self.ids[key] = self._new_ref()
-            ref = self.ids[key]
+            ref = self.library.reference("C", e.chunk_id)
             self.used[ref] = None
             self.chunk_refs[key] = ref
             old = self.archived.pop(ref, None)
@@ -384,6 +536,7 @@ class Sources:
                 section_title=old.section_title if old else "",
                 cited=bool(old and old.cited),
                 opened=bool(old and old.opened),
+                pages_ref=page_location(e.locator), doc_ref=self.library.reference("D", e.source_id),
             )
             rows.append(
                 {
@@ -415,7 +568,7 @@ class Sources:
             )
         return rows
 
-    def search(self, request: Query, *, visible: set[str] | None = None):
+    def _prepare(self, request: Query):
         leg = segment(self.trip, request.segment_id)
         point = (leg.destination if request.scope == "customs" else leg.origin) if leg else None
 
@@ -440,8 +593,14 @@ class Sources:
         for term in request.queries:
             text = _focus(term, template) if isinstance(request, Research) else term
             queries[term] = template.model_copy(update={"query_text": text})
+        return leg, template, queries
+
+    def search(self, request: Query, *, visible: set[str] | None = None):
+        if self.options.thresholds is not None:
+            return self.research_plan({1: request})[1]
+        leg, template, queries = self._prepare(request)
         if self.options.original or self.options.semantic:
-            return self._research(queries, request, template, leg, visible)
+            return self._research(queries, request, template, leg)
         skipped_queries = []
         matches = {}
         by_query = {}
@@ -486,7 +645,7 @@ class Sources:
             self._add_context(result)
         return result
 
-    def _research(self, queries, request, template, leg, visible):
+    def _research(self, queries, request, template, leg):
         """Plan one batched lookup per tool call. The original is free and scoped once."""
         def cache_key(query):
             text = " ".join(normalize("NFC", query.query_text).casefold().split()).rstrip("?.! ")
@@ -502,7 +661,7 @@ class Sources:
         for term, query in queries.items():
             key = cache_key(query)
             if key not in self.cache and key not in pending:
-                if len(self.cache) + len(pending) >= 8 + int(origin is not None):
+                if len(self.cache) + len(pending) >= self.query_limit + int(origin is not None):
                     skipped.append(term)
                     continue
                 pending[key] = query
@@ -515,19 +674,16 @@ class Sources:
             return {"matches": [], **extra}
         matches = []
         batch_key = frozenset(keys.values())
+        batch = None
         if pending:
             batch = (
                 self.library.search_many(list(pending.values()), self.options)
                 if self.options.semantic else
                 ResearchBatch(results=tuple((q, self.library.search(q)) for q in pending.values()))
             )
-            # Another branch may have seen the best hit. Only de-prioritise
-            # passages in the transcript of the branch that is actually asking.
-            shown = self.chunk_refs if visible is None else {
-                key for key, ref in self.chunk_refs.items() if ref in visible
-            }
+        if batch is not None:
             for query, result, hit in combine(
-                batch.results, lambda e, q: applicable(e, q, leg, self.trip), shown, self.k
+                batch.results, lambda e, q: applicable(e, q, leg, self.trip), self.chunk_refs, self.k
             ):
                 matches.extend(self._passages((hit,), query, leg, result))
             self.original_key = origin
@@ -568,6 +724,132 @@ class Sources:
             self._add_context(result)
         return result
 
+    def research_plan(self, requests: dict[int, Research]) -> dict[int, dict]:
+        """Execute one plan. Deduplicate questions within a scope, never across flight legs."""
+        pending, owners, prepared, results = {}, {}, {}, {}
+
+        def register(query, issue):
+            leg, scope, _ = prepared[issue]
+            text = " ".join(normalize("NFC", query.query_text).casefold().split()).rstrip("?.! ")
+            key = scope, leg.segment_id if leg else None, text
+            actual = pending.setdefault(key, query)
+            owners.setdefault(actual, {})[issue] = None
+
+        for i, request in requests.items():
+            try:
+                validate_terms(request.queries)
+                leg, template, queries = self._prepare(request)
+            except ValueError as error:
+                results[i] = {"error": str(error)}
+                continue
+            scope = template.model_copy(update={"query_text": "scope"})
+            prepared[i] = leg, scope, queries
+            self.issue_scopes[i] = (scope, leg)
+        if not prepared:
+            return results
+
+        if self.options.original and any(c.isalnum() for c in self.original):
+            first = next(iter(prepared))
+            leg, scope, _ = prepared[first]
+            original = scope.model_copy(update={"query_text": self.original, "query_id": "user"})
+            for i, (other_leg, other_scope, _) in prepared.items():
+                if (other_leg, other_scope) == (leg, scope):
+                    register(original, i)
+        for i, (_, _, queries) in prepared.items():
+            for query in queries.values():
+                register(query, i)
+
+        # Multiple legs may share the identical backend request. Check each leg
+        # independently below, including its airport and route type.
+        batch = self.library.search_many(list(owners), self.options)
+        offered = {i: {} for i in prepared}
+        for query, result in batch.results:
+            if query not in owners:
+                continue
+            refs = {}
+            groups = {}
+            for i in owners[query]:
+                leg, scope, _ = prepared[i]
+                groups.setdefault(leg, []).append(i)
+            for leg, issues in groups.items():
+                scope = prepared[issues[0]][1]
+                for row in self._candidates(result, scope, leg):
+                    refs[row["ref"]] = None
+                    for i in issues:
+                        offered[i][row["ref"]] = row
+            self._record(query, result, list(refs), batch.semantic_mode, issues=owners[query])
+        for i, rows in offered.items():
+            results[i] = {"candidates": list(rows.values()), "available": len(rows)}
+        return results
+
+    def _candidate(self, hit, scope, leg, result):
+        scope = scope.model_copy(update={"query_text": "context", "level": "chunk"})
+        ref = self.library.reference("C", hit.chunk_id)
+        self.candidates.setdefault(ref, Candidate(hit, scope, leg, result))
+        return self.candidates[ref].summary(ref)
+
+    def _candidates(self, result, scope, leg):
+        for hit in result.hits:
+            if result.navigation.get(hit.chunk_id, {}).get("match_level", "chunk") != "chunk":
+                continue
+            if applicable(hit, scope, leg, self.trip):
+                yield self._candidate(hit, scope, leg, result)
+        for guide in result.guides:
+            anchor = guide.anchor
+            if not applicable(anchor, scope, leg, self.trip):
+                continue
+            source = self._anchor(anchor, scope, leg, {})
+            ref = self._guide(source, guide.section_id or "", guide.title, guide.summary)
+            yield {
+                "ref": ref, "source": anchor.title, "navigation_only": True,
+                "title": guide.title, "summary": guide.summary or guide.title,
+            }
+
+    def _open_chunk(self, ref, scopes):
+        if ref in self.archived and ref not in self.candidates:
+            source = self.archived[ref]
+            hits = self.library.read_document(source.chunk_id, section_id=None, chunk_radius=0)
+            for hit in hits:
+                if passage_key(hit) == (source.source_id, source.version, source.chunk_id):
+                    self._register_summary(hit, source)
+        item = self.candidates.get(ref)
+        if not item:
+            raise ValueError("Chưa nhận được mã đoạn này.")
+        query, leg = next(iter(scopes), (item.query, item.leg))
+        rows = self._passages((item.hit,), query, leg, item.result)
+        if not rows:
+            raise ValueError("Đoạn nằm ngoài phạm vi tra cứu.")
+        row, = rows
+        if "ref" in row:
+            self.opened[ref] = None
+        return row
+
+    def read(self, request: Read, *, offered=None, scopes=None):
+        refs = dict.fromkeys(request.refs)
+        if offered is None:
+            offered = self.readable()
+        if not refs.keys() <= set(offered):
+            raise ValueError("Chỉ đọc mã D, H hoặc C đã nhận.")
+        result = {}
+        for ref in refs:
+            contexts = (scopes or {}).get(ref, ())
+            if ref.startswith("D"):
+                result.setdefault("documents", []).append(self.document(ref))
+            elif ref.startswith("H"):
+                result.setdefault("sections", []).append(self.section(ref, contexts))
+            else:
+                row = self._open_chunk(ref, contexts)
+                if "ref" in row:
+                    result.setdefault("matches", []).append(row)
+                else:
+                    result.setdefault("skipped_candidates", []).append(ref)
+        if self.document_context:
+            self._add_context(result)
+        return result
+
+    def readable(self):
+        return set(self.guides) | set(self.archived) | (self.candidates.keys() - self.refs.keys())
+
     def _lookup(self, query, leg, key):
         result = self.library.search(query)
         rows = self._passages(result.hits, query, leg, result)
@@ -580,6 +862,8 @@ class Sources:
         for row in rows:
             if "chunk_id" in row:
                 meta = result.navigation.get(row["chunk_id"], {})
+                if meta:
+                    self._info(row["chunk_id"]).update(meta)
                 ref = row["ref"]
                 if meta.get("section_id"):
                     self.refs[ref] = replace(
@@ -589,13 +873,14 @@ class Sources:
                 self._navigation(row)
         return rows
 
-    def _record(self, query, result, refs, semantic_mode=""):
+    def _record(self, query, result, refs, semantic_mode="", *, issues=()):
         self.trace.append(
             {
                 "query": query.query_text,
                 "level": query.level,
                 "mode": result.retrieval_mode,
                 "refs": refs,
+                **({"issues": list(issues)} if issues else {}),
                 **({"origin": query.query_id} if self.options.original or self.options.semantic else {}),
                 **({"semantic_mode": semantic_mode} if semantic_mode else {}),
                 "fallback_reason": result.fallback_reason,
@@ -608,144 +893,62 @@ class Sources:
         )
 
     def _add_context(self, result):
-        # Add navigation only after allocating the budget for all original passages.
-        documents = {}
-        for row in result["matches"]:
-            if "chunk_id" not in row:
-                continue
-            source = row["source_id"]
-            ref = row["ref"]
-            doc = documents.setdefault(source, {"refs": [], "navigation_only": True})
-            doc["refs"].append(ref)
-            if source not in self.summarized:
-                self.summarized.add(source)
-                try:
-                    summary = self.library.read_summary(row["chunk_id"])["summary"]
-                except ValueError:
-                    summary = ""
-                if summary and len(summary) <= self.remaining:
-                    doc["summary"] = summary
-                    self.remaining -= len(summary)
-            if "section_ref" not in row:
-                continue
-            if source not in self.outlines:
-                try:
-                    self.outlines[source] = self.library.read_outline(row["chunk_id"])
-                except ValueError:
-                    self.outlines[source] = []
-            sections = self.outlines[source]
-            section = self.links[row["section_ref"]].section_id
-            center = next((i for i, s in enumerate(sections) if s["section_id"] == section), None)
-            if center is None:
-                continue
-            citation = self.refs[ref]
-            segment_id = citation.leg.segment_id if citation.leg else None
-            for entry in sections[max(0, center - 1) : center + 2]:
-                key = (source, entry["section_id"], citation.query, segment_id)
-                if key in self.shown_sections or len(entry["title"]) > self.remaining:
-                    continue
-                self.shown_sections.add(key)
-                self.remaining -= len(entry["title"])
-                doc.setdefault("outline", []).append(
-                    {
-                        "ref": self._link(Read(ref=ref, section_id=entry["section_id"])),
-                        "title": entry["title"],
-                    }
-                )
-        context = [d for d in documents.values() if "summary" in d or "outline" in d]
-        if context:
-            result["documents"] = context
+        # One summary per handle within the result, even for batches of chunks.
+        known = set()
+        for row in result.get("matches", ()):
+            deduplicate_summaries(row, known)
 
-    def read(self, request: Summary | Outline | Read):
-        target = self.links.get(request.ref)
-        if target:
-            if isinstance(request, Summary):
-                request = Summary(ref=target.ref)
-            elif isinstance(request, Outline) and isinstance(target, Read):
-                request = Outline(ref=target.ref)
-            elif type(request) is type(target):
-                request = target
-            else:
-                raise ValueError("Dùng read_outline với mã mục lục này.")
-        source = self.refs.get(request.ref) or self.archived.get(request.ref)
-        if not source or not source.query or not source.chunk_id:
-            raise ValueError("Chỉ mở được mã đoạn đang có trong ngữ cảnh.")
-        self.opened[request.ref] = None
-        if isinstance(request, (Summary, Outline)):
-            result = {"ref": request.ref, "navigation_only": True}
-            if isinstance(request, Summary):
-                result.update(self.library.read_summary(source.chunk_id))
-            else:
-                sections = self.library.read_outline(source.chunk_id)
-                start = request.offset
-                if start is None:
-                    current = next((i for i, entry in enumerate(sections) if entry["current"]), 0)
-                    start = current // 20 * 20
-                if start >= len(sections):
-                    raise ValueError("Vị trí mục lục không hợp lệ.")
-                end = start + 20
-                result["outline"] = [
-                    {
-                        "ref": self._link(Read(ref=request.ref, section_id=entry["section_id"])),
-                        "title": entry["title"],
-                        "page_start": entry["page_start"],
-                        "page_end": entry["page_end"],
-                        "current": entry["current"],
-                    }
-                    for entry in sections[start:end]
-                ]
-                if start:
-                    result["previous_ref"] = self._link(
-                        Outline(ref=request.ref, offset=max(0, start - 20))
-                    )
-                if end < len(sections):
-                    result["next_ref"] = self._link(Outline(ref=request.ref, offset=end))
-            size = len(json.dumps(result, ensure_ascii=False))
-            if not self._make_room(size, slots=0):
-                raise ValueError("Giới hạn ngữ cảnh.")
-            self.remaining -= size
-            return result
-
-        adjacent = (
-            request.section_id is None
-            and request.page_radius is None
-            and request.chunk_radius is None
-        )
-        hits = (
-            self.library.neighbours(source.chunk_id)
-            if adjacent
-            else self.library.read_document(
-                source.chunk_id,
-                section_id=request.section_id,
-                page_radius=request.page_radius,
-                chunk_radius=request.chunk_radius,
-            )
-        )
-        if adjacent and request.ref in self.archived:
-            # neighbours() normally excludes the centre because it was already visible.
-            center = self.library.read_document(
-                source.chunk_id, section_id=None, page_radius=None, chunk_radius=0
-            )
-            hits = [*(e for e in center if e.chunk_id == source.chunk_id), *hits]
-        passages = [
-            e
-            for e in hits
-            if e.source_id == source.source_id and e.version == source.version
-            and applicable(e, source.query, source.leg, self.trip)
+    def document(self, ref):
+        source = self.guides[ref]
+        outline = [
+            {"ref": self._guide(source, s["section_id"], s["title"], s.get("summary", "")),
+             "title": s["title"]}
+            for s in self._outline(source)
         ]
-        if request.offset and request.offset >= len(passages):
-            raise ValueError("Vị trí đọc không hợp lệ.")
-        end = request.offset + 8
-        rows = self.add(passages[request.offset : end], source.query, source.leg)
-        for row in rows:
-            if "chunk_id" in row:
-                self.opened[row["ref"]] = None
-        result = {"ref": request.ref, "neighbours" if adjacent else "passages": rows}
-        if rows and all(row.get("already_shown") for row in rows):
-            result["notice"] = _repeat_notice(len({row["ref"] for row in rows}))
-        if end < len(passages) and not any("skipped" in r for r in rows):
-            result["next_ref"] = self._link(request.model_copy(update={"offset": end}))
-        return result
+        return {"ref": ref, "title": source.title, "navigation_only": True,
+                "summary": self._guide_summaries.get(ref) or self._doc_summary(source),
+                "outline": outline}
+
+    def section(self, ref, scopes=()):
+        source = self.guides[ref]
+        chunks = []
+        for hit in self.library.read_document(
+            source.chunk_id, section_id=source.section_id, chunk_radius=None
+        ):
+            if hit.source_id != source.source_id or hit.version != source.version:
+                continue
+            for query, leg in scopes or ((source.query, source.leg),):
+                if applicable(hit, query, leg, self.trip):
+                    chunks.append(self._register_summary(hit, replace(source, query=query, leg=leg)))
+                    break
+        return {"ref": ref, "title": source.section_title, "navigation_only": True,
+                "summary": self._guide_summaries.get(ref, source.section_title),
+                "doc_ref": self._guide(source), "doc_summary": self._doc_summary(source),
+                "chunks": chunks}
+
+    def _register_summary(self, hit, source):
+        meta = self._info(hit.chunk_id)
+        result = SearchResponse(hits=(hit,), retrieval_mode="navigation", navigation={hit.chunk_id: meta})
+        item = self._candidate(hit, source.query, source.leg, result)
+        row = {"ref": item["ref"], "summary": item["summary"]}
+        if loc := page_location(hit.locator):
+            row["pages_ref"] = loc
+        return row
+
+    def attach_neighbours(self, row, source, scopes=()):
+        # Regenerate for each reader. Never copy another reader's scope or original text.
+        row.pop("previous", None)
+        row.pop("next", None)
+        adjacent = self.library.neighbours(source.chunk_id)
+        for side, hit in adjacent.items():
+            if side not in ("previous", "next") or hit.chunk_id == source.chunk_id:
+                continue
+            if hit.source_id != source.source_id or hit.version != source.version:
+                continue
+            for query, leg in scopes or ((source.query, source.leg),):
+                if applicable(hit, query, leg, self.trip):
+                    row[side] = self._register_summary(hit, replace(source, query=query, leg=leg))
+                    break
 
     def online(self, query: str):
         if not self.web:
@@ -759,8 +962,10 @@ class Sources:
             if not self._make_room(len(hit.excerpt)):
                 break
             self.remaining -= len(hit.excerpt)
-            ref = self._new_ref()
-            self.refs[ref] = Citation(hit.title, "Trích đoạn tìm kiếm web", hit.url, True)
-            rows.append({"ref": ref, "title": hit.title, "text": hit.excerpt, "advisory": True})
+            self.web_serial += 1
+            ref = f"W{self.web_serial}"
+            self.refs[ref] = Citation(hit.title, "Trích đoạn tìm kiếm web", hit.url, True, doc_ref=ref)
+            rows.append({"ref": ref, "title": hit.title, "text": hit.excerpt,
+                         "citation": f"[{ref}]", "advisory": True})
         event["refs"] = [r["ref"] for r in rows]
         return {"matches": rows}

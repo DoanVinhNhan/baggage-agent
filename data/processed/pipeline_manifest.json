@@ -1,15 +1,15 @@
 {
   "pipeline_version": "0.1.0",
-  "document_count": 113,
-  "page_count": 660,
-  "chunk_count": 2403,
+  "document_count": 190,
+  "page_count": 737,
+  "chunk_count": 2610,
   "ocr_page_count": 9,
-  "chunks_sha256": "d6c9d4553a7beeca4dd30b11f5fbddf018ee9e5134de2e84bd8e956599dd52e2",
+  "chunks_sha256": "0457eca24b472b55fbbbe7d8dd9f4f14d58bcd1526fc1219820a20a711b8d971",
   "valid_locator_rate": 1.0,
   "validation_errors": 0,
   "validation_warnings": 0,
   "ocr_mode": "never",
-  "generated_at_utc": "2026-12-24T13:34:04+00:00",
+  "generated_at_utc": "2026-12-26T05:50:09+00:00",
   "documents": [
     {
       "source_id": "iata-lithium-battery-guidance",
@@ -687,6 +687,468 @@
       "source_id": "ae-medicine-service",
       "pages": 1,
       "chunks": 11,
+      "ocr_pages": 0
+    },
+    {
+      "source_id": "vj-booking-add-services",
+      "pages": 1,
+      "chunks": 3,
+      "ocr_pages": 0
+    },
+    {
+      "source_id": "vna-booking-add-services",
+      "pages": 1,
+      "chunks": 2,
+      "ocr_pages": 0
+    },
+    {
+      "source_id": "vj-connecting-separate-tickets",
+      "pages": 1,
+      "chunks": 4,
+      "ocr_pages": 0
+    },
+    {
+      "source_id": "vj-additional-services-faq",
+      "pages": 1,
+      "chunks": 4,
+      "ocr_pages": 0
+    },
+    {
+      "source_id": "vj-airport-check-in",
+      "pages": 1,
+      "chunks": 4,
+      "ocr_pages": 0
+    },
+    {
+      "source_id": "vna-airport-check-in",
+      "pages": 1,
+      "chunks": 3,
+      "ocr_pages": 0
+    },
+    {
+      "source_id": "vna-cabin-allowance-details",
+      "pages": 1,
+      "chunks": 4,
+      "ocr_pages": 0
+    },
+    {
+      "source_id": "vj-stroller-faq",
+      "pages": 1,
+      "chunks": 1,
+      "ocr_pages": 0
+    },
+    {
+      "source_id": "vj-laptop-guide",
+      "pages": 1,
+      "chunks": 5,
+      "ocr_pages": 0
+    },
+    {
+      "source_id": "vj-alcohol-packaging",
+      "pages": 1,
+      "chunks": 1,
+      "ocr_pages": 0
+    },
+    {
+      "source_id": "vj-perfume-duty-free",
+      "pages": 1,
+      "chunks": 2,
+      "ocr_pages": 0
+    },
+    {
+      "source_id": "vj-cosmetics-guide",
+      "pages": 1,
+      "chunks": 2,
+      "ocr_pages": 0
+    },
+    {
+      "source_id": "vj-lost-baggage-guide",
+      "pages": 1,
+      "chunks": 8,
+      "ocr_pages": 0
+    },
+    {
+      "source_id": "vj-checked-guide",
+      "pages": 1,
+      "chunks": 5,
+      "ocr_pages": 0
+    },
+    {
+      "source_id": "vj-baggage-at-booking",
+      "pages": 1,
+      "chunks": 1,
+      "ocr_pages": 0
+    },
+    {
+      "source_id": "vj-codeshare-vi",
+      "pages": 1,
+      "chunks": 2,
+      "ocr_pages": 0
+    },
+    {
+      "source_id": "vj-cabin-practical",
+      "pages": 1,
+      "chunks": 5,
+      "ocr_pages": 0
+    },
+    {
+      "source_id": "vj-international-liquids",
+      "pages": 1,
+      "chunks": 3,
+      "ocr_pages": 0
+    },
+    {
+      "source_id": "vj-sky-pet",
+      "pages": 1,
+      "chunks": 4,
+      "ocr_pages": 0
+    },
+    {
+      "source_id": "vj-sharp-objects",
+      "pages": 1,
+      "chunks": 3,
+      "ocr_pages": 0
+    },
+    {
+      "source_id": "vj-lost-found-airports",
+      "pages": 1,
+      "chunks": 8,
+      "ocr_pages": 0
+    },
+    {
+      "source_id": "vna-upgrade-baggage",
+      "pages": 1,
+      "chunks": 1,
+      "ocr_pages": 0
+    },
+    {
+      "source_id": "vna-last-minute-baggage",
+      "pages": 1,
+      "chunks": 1,
+      "ocr_pages": 0
+    },
+    {
+      "source_id": "vna-rebook-baggage",
+      "pages": 1,
+      "chunks": 2,
+      "ocr_pages": 0
+    },
+    {
+      "source_id": "vna-add-baggage-at-booking",
+      "pages": 1,
+      "chunks": 1,
+      "ocr_pages": 0
+    },
+    {
+      "source_id": "vna-lotusmiles-allowance",
+      "pages": 1,
+      "chunks": 1,
+      "ocr_pages": 0
+    },
+    {
+      "source_id": "vna-baggage-awards",
+      "pages": 1,
+      "chunks": 4,
+      "ocr_pages": 0
+    },
+    {
+      "source_id": "vna-baggage-miles-howto",
+      "pages": 1,
+      "chunks": 4,
+      "ocr_pages": 0
+    },
+    {
+      "source_id": "vna-baggage-cash-miles",
+      "pages": 1,
+      "chunks": 1,
+      "ocr_pages": 0
+    },
+    {
+      "source_id": "vna-customer-plan-baggage",
+      "pages": 1,
+      "chunks": 1,
+      "ocr_pages": 0
+    },
+    {
+      "source_id": "vna-skypriority-baggage",
+      "pages": 1,
+      "chunks": 2,
+      "ocr_pages": 0
+    },
+    {
+      "source_id": "vna-allowance-calculator",
+      "pages": 1,
+      "chunks": 1,
+      "ocr_pages": 0
+    },
+    {
+      "source_id": "vna-baggage-support",
+      "pages": 1,
+      "chunks": 7,
+      "ocr_pages": 0
+    },
+    {
+      "source_id": "vna-airport-baggage-terms",
+      "pages": 1,
+      "chunks": 6,
+      "ocr_pages": 0
+    },
+    {
+      "source_id": "vna-prepaid-terms",
+      "pages": 1,
+      "chunks": 6,
+      "ocr_pages": 0
+    },
+    {
+      "source_id": "vna-ashes-remains",
+      "pages": 1,
+      "chunks": 1,
+      "ocr_pages": 0
+    },
+    {
+      "source_id": "vna-cash",
+      "pages": 1,
+      "chunks": 1,
+      "ocr_pages": 0
+    },
+    {
+      "source_id": "vna-smoking-devices",
+      "pages": 1,
+      "chunks": 1,
+      "ocr_pages": 0
+    },
+    {
+      "source_id": "vna-bulky-bike",
+      "pages": 1,
+      "chunks": 3,
+      "ocr_pages": 0
+    },
+    {
+      "source_id": "vna-bulky-bike-fees",
+      "pages": 1,
+      "chunks": 9,
+      "ocr_pages": 0
+    },
+    {
+      "source_id": "vna-strollers-wheelchairs",
+      "pages": 1,
+      "chunks": 1,
+      "ocr_pages": 0
+    },
+    {
+      "source_id": "vna-kiosk-bag-drop",
+      "pages": 1,
+      "chunks": 3,
+      "ocr_pages": 0
+    },
+    {
+      "source_id": "vna-kiosk-baggage-payment",
+      "pages": 1,
+      "chunks": 2,
+      "ocr_pages": 0
+    },
+    {
+      "source_id": "vna-online-bag-drop",
+      "pages": 1,
+      "chunks": 2,
+      "ocr_pages": 0
+    },
+    {
+      "source_id": "vna-app-checkin-baggage",
+      "pages": 1,
+      "chunks": 1,
+      "ocr_pages": 0
+    },
+    {
+      "source_id": "vna-extra-seat-allowance",
+      "pages": 1,
+      "chunks": 3,
+      "ocr_pages": 0
+    },
+    {
+      "source_id": "vna-infant-seat-allowance",
+      "pages": 1,
+      "chunks": 2,
+      "ocr_pages": 0
+    },
+    {
+      "source_id": "vna-pets",
+      "pages": 1,
+      "chunks": 21,
+      "ocr_pages": 0
+    },
+    {
+      "source_id": "vna-pets-checked-fees",
+      "pages": 1,
+      "chunks": 2,
+      "ocr_pages": 0
+    },
+    {
+      "source_id": "vna-pets-cabin-fees",
+      "pages": 1,
+      "chunks": 1,
+      "ocr_pages": 0
+    },
+    {
+      "source_id": "vna-baggage-claim",
+      "pages": 1,
+      "chunks": 2,
+      "ocr_pages": 0
+    },
+    {
+      "source_id": "vna-oversize-instruments",
+      "pages": 1,
+      "chunks": 1,
+      "ocr_pages": 0
+    },
+    {
+      "source_id": "vna-sports-booking",
+      "pages": 1,
+      "chunks": 2,
+      "ocr_pages": 0
+    },
+    {
+      "source_id": "vna-cabin-classes",
+      "pages": 1,
+      "chunks": 1,
+      "ocr_pages": 0
+    },
+    {
+      "source_id": "vna-prepaid-fees",
+      "pages": 1,
+      "chunks": 4,
+      "ocr_pages": 0
+    },
+    {
+      "source_id": "vna-cabin-weighing",
+      "pages": 1,
+      "chunks": 1,
+      "ocr_pages": 0
+    },
+    {
+      "source_id": "vna-cabin-routes",
+      "pages": 1,
+      "chunks": 1,
+      "ocr_pages": 0
+    },
+    {
+      "source_id": "vna-cabin-accessories",
+      "pages": 1,
+      "chunks": 1,
+      "ocr_pages": 0
+    },
+    {
+      "source_id": "vna-cabin-excess",
+      "pages": 1,
+      "chunks": 1,
+      "ocr_pages": 0
+    },
+    {
+      "source_id": "vna-cabin-issue-date",
+      "pages": 1,
+      "chunks": 1,
+      "ocr_pages": 0
+    },
+    {
+      "source_id": "vj-thailand-baggage-check",
+      "pages": 1,
+      "chunks": 2,
+      "ocr_pages": 0
+    },
+    {
+      "source_id": "vna-box-packing",
+      "pages": 1,
+      "chunks": 2,
+      "ocr_pages": 0
+    },
+    {
+      "source_id": "vj-almaty-transit-baggage",
+      "pages": 1,
+      "chunks": 4,
+      "ocr_pages": 0
+    },
+    {
+      "source_id": "vj-online-checkin-bags",
+      "pages": 1,
+      "chunks": 1,
+      "ocr_pages": 0
+    },
+    {
+      "source_id": "vj-skyboss-baggage",
+      "pages": 1,
+      "chunks": 1,
+      "ocr_pages": 0
+    },
+    {
+      "source_id": "vj-business-baggage",
+      "pages": 1,
+      "chunks": 1,
+      "ocr_pages": 0
+    },
+    {
+      "source_id": "vj-baggage-insurance",
+      "pages": 1,
+      "chunks": 2,
+      "ocr_pages": 0
+    },
+    {
+      "source_id": "vna-advance-upgrade-baggage",
+      "pages": 1,
+      "chunks": 1,
+      "ocr_pages": 0
+    },
+    {
+      "source_id": "vna-million-miler-baggage",
+      "pages": 1,
+      "chunks": 2,
+      "ocr_pages": 0
+    },
+    {
+      "source_id": "vna-gold-baggage",
+      "pages": 1,
+      "chunks": 1,
+      "ocr_pages": 0
+    },
+    {
+      "source_id": "vna-platinum-baggage",
+      "pages": 1,
+      "chunks": 1,
+      "ocr_pages": 0
+    },
+    {
+      "source_id": "vna-titanium-baggage",
+      "pages": 1,
+      "chunks": 1,
+      "ocr_pages": 0
+    },
+    {
+      "source_id": "vna-miles-upgrade-baggage",
+      "pages": 1,
+      "chunks": 3,
+      "ocr_pages": 0
+    },
+    {
+      "source_id": "vna-web-checkin-baggage",
+      "pages": 1,
+      "chunks": 1,
+      "ocr_pages": 0
+    },
+    {
+      "source_id": "vna-self-prepared-meal",
+      "pages": 1,
+      "chunks": 1,
+      "ocr_pages": 0
+    },
+    {
+      "source_id": "vna-special-service-baggage",
+      "pages": 1,
+      "chunks": 2,
+      "ocr_pages": 0
+    },
+    {
+      "source_id": "vna-unaccompanied-child-baggage",
+      "pages": 1,
+      "chunks": 1,
       "ocr_pages": 0
     }
   ]

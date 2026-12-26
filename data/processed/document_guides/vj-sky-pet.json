@@ -1,0 +1,32 @@
+{
+  "version": "1.0.0",
+  "model": "deepseek/deepseek-v4-flash",
+  "source_id": "vj-sky-pet",
+  "source_sha256": "0842f1046e86c4b686b7878e7044474b9ff85c20f0e7b19c01ba1635d8e29063",
+  "chunks_sha256": "9189dbf5a4f926858daf1b1b614d386e5e990f311d38134261fe87b089d8a683",
+  "summary": "Tài liệu hướng dẫn dịch vụ Sky Pet của Vietjet Air, áp dụng cho chuyến bay nội địa, cho phép hành khách mang chó hoặc mèo lên khoang hành khách. Nội dung bao gồm điều kiện vận chuyển, quy cách lồng, phí dịch vụ và các lưu ý quan trọng. Cần tra cứu các mục về đường bay, hạng vé, thời gian đặt, điều kiện chuyên chở và lưu ý khi đi cùng thú cưng. Giới hạn quan trọng: không áp dụng cho khoang Business, trọng lượng tối đa 7kg, mỗi hành khách chỉ một lồng.",
+  "outline": [
+    {
+      "section_id": "vj-sky-pet-s001",
+      "title": "Đường bay áp dụng / Hạng vé áp dụng / Kênh đặt dịch vụ / Thời gian đặt dịch vụ / Điều kiện chuyên chở",
+      "anchor": "_**1\\. Đường bay áp dụng:**_",
+      "page_start": 1,
+      "page_end": 1,
+      "chunk_start": 0,
+      "chunk_end": 1,
+      "first_chunk_id": "vj-sky-pet-p01-c000-0917187e",
+      "last_chunk_id": "vj-sky-pet-p01-c001-9af20c5d"
+    },
+    {
+      "section_id": "vj-sky-pet-s002",
+      "title": "Phí dịch vụ / Lưu ý",
+      "anchor": "_**6\\. Phí dịch vụ: 4.000.000 VNĐ/ lồng/ thú cưng**_",
+      "page_start": 1,
+      "page_end": 1,
+      "chunk_start": 2,
+      "chunk_end": 3,
+      "first_chunk_id": "vj-sky-pet-p01-c002-b0614ddb",
+      "last_chunk_id": "vj-sky-pet-p01-c003-224265b0"
+    }
+  ]
+}

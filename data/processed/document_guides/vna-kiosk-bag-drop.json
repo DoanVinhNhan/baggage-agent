@@ -1,0 +1,43 @@
+{
+  "version": "1.0.0",
+  "model": "deepseek/deepseek-v4-flash",
+  "source_id": "vna-kiosk-bag-drop",
+  "source_sha256": "a5c714c0846c25574ed957c75d89315590be025e9f6b58c2d53e881f05817c44",
+  "chunks_sha256": "3f9601bd6f0a0ceab648514ae4a45bc45f47f8a6f25f2c3eb3e2ccff40dd61f2",
+  "summary": "Tài liệu hướng dẫn hành khách tự làm thủ tục tại kiosk của Vietnam Airlines, bao gồm các bước mua thêm hành lý, in thẻ, và thời gian làm thủ tục. Phạm vi áp dụng cho các sân bay nội địa và quốc tế cụ thể, với lưu ý về đối tượng không được sử dụng dịch vụ này. Cần tra cứu các mục chính về hướng dẫn, thời gian và lưu ý khi làm thủ tục.",
+  "outline": [
+    {
+      "section_id": "vna-kiosk-bag-drop-s001",
+      "title": "Hướng dẫn làm thủ tục tại kiosk",
+      "anchor": "# Làm thủ tục tại kiosk",
+      "page_start": 1,
+      "page_end": 1,
+      "chunk_start": 0,
+      "chunk_end": 0,
+      "first_chunk_id": "vna-kiosk-bag-drop-p01-c000-c8e0db95",
+      "last_chunk_id": "vna-kiosk-bag-drop-p01-c000-c8e0db95"
+    },
+    {
+      "section_id": "vna-kiosk-bag-drop-s002",
+      "title": "Thời gian làm thủ tục tại kiosk",
+      "anchor": "## Thời gian làm thủ tục tại kiosk",
+      "page_start": 1,
+      "page_end": 1,
+      "chunk_start": 1,
+      "chunk_end": 1,
+      "first_chunk_id": "vna-kiosk-bag-drop-p01-c001-f114d78a",
+      "last_chunk_id": "vna-kiosk-bag-drop-p01-c001-f114d78a"
+    },
+    {
+      "section_id": "vna-kiosk-bag-drop-s003",
+      "title": "Một số lưu ý khi làm thủ tục tại kiosk",
+      "anchor": "## Một số lưu ý khi làm thủ tục tại kiosk",
+      "page_start": 1,
+      "page_end": 1,
+      "chunk_start": 2,
+      "chunk_end": 2,
+      "first_chunk_id": "vna-kiosk-bag-drop-p01-c002-b320644a",
+      "last_chunk_id": "vna-kiosk-bag-drop-p01-c002-b320644a"
+    }
+  ]
+}

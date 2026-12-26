@@ -2,7 +2,7 @@
 
 Một LLM đọc câu hỏi gốc, tự chọn công cụ, đọc các kết quả rồi viết câu trả lời hoàn chỉnh bằng tiếng Việt. Khi dùng cùng một phiên, Agent có thể đọc lại các đoạn gốc từ những lượt trước. Mỗi câu hỏi có thể cần nhiều lần gọi cùng một model.
 
-Tài liệu này mô tả luồng mặc định `--pipeline single`. Xem [nghiên cứu song song](parallel-research.md) để đối chiếu từng vấn đề bằng cùng một model.
+Tài liệu này mô tả luồng `--pipeline single`, mặc định của các công cụ trong `scripts/dev/`. Lệnh chính `flight-baggage-agent` mặc định dùng `parallel`. Xem [nghiên cứu song song](parallel-research.md) để đối chiếu từng vấn đề bằng cùng một model.
 
 ## Hỏi một câu
 
@@ -85,7 +85,7 @@ Dùng hai tùy chọn độc lập với `inspect_retrieval.py`, `bench.sh` ho�
 | Tùy chọn | Mặc định | Tác dụng |
 | --- | --- | --- |
 | `--compact-results` hoặc `--no-compact-results` | Tắt | Rút gọn thông tin kỹ thuật gửi model. Giữ nguyên văn, phạm vi áp dụng, cảnh báo và mã đọc tiếp. |
-| `--document-context` hoặc `--no-document-context` | Bật | Kèm tóm tắt một lần cho mỗi tài liệu trong lượt hỏi và đề mục hiện tại cùng các mục liền kề nếu có. |
+| `--document-context` hoặc `--no-document-context` | Bật | Kèm tóm tắt của tài liệu và đề mục khi trả đoạn. Mỗi nhóm kết quả chỉ kèm một bản cho mỗi mã. |
 
 Để so sánh hai cách trình bày, giữ nguyên cờ ngữ cảnh và thay đổi cờ rút gọn. Trong trace, `input` giữ đủ dữ liệu để đối chiếu và `model_input` ghi bản gửi model khi đã rút gọn. Bench lưu cả hai lựa chọn trong `manifest.json`.
 
@@ -110,8 +110,9 @@ Trong chế độ `--chat`, phiên giữ danh sách kiện, năm lượt hội t
 | --- | --- |
 | `research` | Nhận 1–8 câu hỏi độc lập trong `questions`, mỗi câu tối đa 512 ký tự. Dùng chung hạn mức 8 câu hỏi mới cho mỗi lượt hành khách. |
 | `search_knowledge` | Nhận danh sách `queries` gồm 1–8 câu hoàn chỉnh, tìm trên cả ba cấp và gộp các đoạn trùng nhau. Lọc theo dữ kiện đã biết và chọn chặng khi có nhiều chặng. |
-| `read_summary`, `read_outline` | Xem tóm tắt hoặc mục lục để định hướng. |
-| `read_document` | Đọc đoạn lân cận, đề mục hoặc trang theo mã đã nhận. Giữ phạm vi của truy vấn gốc. |
+| `read(refs=["D1"])` | Tóm tắt tài liệu và mục lục kèm mã H của từng đề mục. |
+| `read(refs=["H2"])` | Tóm tắt đề mục, mã C và tóm tắt từng đoạn. |
+| `read(refs=["C3"])` | Nguyên văn đoạn được chọn, trường `citation` và tóm tắt đoạn ngay trước và sau nếu có. |
 | `get_flight_context` | Chỉ hiện khi hồ sơ chuyến bay có hãng, loại hành trình hoặc ít nhất một chặng. |
 | `get_baggage` | Đọc các kiện đã lưu. Chỉ hiện khi phiên còn ít nhất một kiện. |
 | `update_baggage` | Thêm, sửa hoặc xóa theo tên kiện duy nhất trong phiên. Đổi đồ bên trong mà chưa có số cân mới sẽ xóa số cân cũ. |
@@ -121,11 +122,11 @@ Trong chế độ `--chat`, phiên giữ danh sách kiện, năm lượt hội t
 
 Mỗi câu hỏi có ngân sách 8 truy vấn mới. Công cụ thực hiện theo thứ tự nhận, dùng lại kết quả cũ khi cả câu và bộ lọc trùng nhau. Nếu hết lượt, công cụ vẫn trả các kết quả đã có và liệt kê các câu chưa chạy trong `skipped_queries`.
 
-Khi khách trả lời câu hỏi làm rõ, ứng dụng mở lại các đoạn gốc trong kho theo mã đã lưu và kiểm tra phiên bản, quyền chia sẻ, phạm vi và hiệu lực. Mỗi đoạn chỉ xuất hiện nguyên văn một lần trong mỗi đầu vào. Nếu công cụ tìm lại đoạn đã có, nó trả mã `S` cũ kèm `already_shown`. Khi mọi đoạn tìm được hoặc đọc lại đều đã có trong ngữ cảnh, công cụ thông báo số đoạn khác nhau và cho biết không có nội dung mới. Agent vẫn có thể tra cứu tiếp. Đọc lại theo mã không dùng lượt tìm kiếm, nhưng nội dung vẫn tính vào số token đầu vào.
+Khi khách trả lời câu hỏi làm rõ, ứng dụng mở lại các đoạn gốc trong kho theo mã đã lưu và kiểm tra phiên bản, quyền chia sẻ, phạm vi và hiệu lực. Mỗi đoạn chỉ xuất hiện nguyên văn một lần trong mỗi đầu vào. Nếu công cụ tìm lại đoạn đã có, nó trả mã `C` cũ kèm `already_shown`. Khi mọi đoạn tìm được hoặc đọc lại đều đã có trong ngữ cảnh, công cụ thông báo số đoạn khác nhau và cho biết không có nội dung mới. Agent vẫn có thể tra cứu tiếp. Đọc lại theo mã không dùng lượt tìm kiếm, nhưng nội dung vẫn tính vào số token đầu vào.
 
 Ứng dụng xét năm lượt gần nhất, ưu tiên lượt mới, rồi đến đoạn được trích dẫn hoặc mở trực tiếp trong mỗi lượt. Tối đa 32 đoạn cũ và 45.000 ký tự được đưa vào lượt mới để dành chỗ tra cứu thêm. Việc tự động đưa lại một đoạn vào ngữ cảnh không kéo dài thời gian lưu. Kết quả web không được đưa lại. Khi dữ liệu `Trip` thay đổi, ứng dụng bỏ lựa chọn tài liệu cũ. Nếu hành khách chỉ đổi thông tin trong lời nhắn, Agent phải đối chiếu lại phạm vi áp dụng theo lời nhắn mới.
 
-Các công cụ đọc cùng nhận `ref`. Chỉ mã `S` của đoạn gốc dùng được trong trích dẫn. Xem [cách tra cứu và đọc tài liệu](../huy-data/document-guides.md), [nguyên tắc hội thoại](../../src/flight_baggage_agent/application/skills/agent.md) và [nguyên tắc nghiên cứu](../../src/flight_baggage_agent/application/skills/research.md).
+Công cụ `read` nhận danh sách `refs`. D, H, C được đánh số toàn kho theo từng loại. Khi trích dẫn, chép trường `citation` của đoạn gốc, ví dụ `[D12, tr. 4–5]`. Xem [cách tra cứu và đọc tài liệu](../huy-data/document-guides.md), [nguyên tắc hội thoại](../../src/flight_baggage_agent/application/skills/agent.md) và [nguyên tắc nghiên cứu](../../src/flight_baggage_agent/application/skills/research.md).
 
 Mỗi tin nhắn của hành khách có tối đa 8 lượt gọi model theo mặc định, gồm cả lượt trả lời. Với `inspect_retrieval.py` và `bench.py`, có thể thay đổi bằng `--max-requests` với số nguyên dương. Chế độ `--strict` cho phép tối đa 8 lượt. Ở chế độ thử, model có thể trả lời sớm. Nếu đến lượt cuối, Agent yêu cầu trả lời bằng văn bản từ dữ liệu hiện có. Đặt `--max-requests 1` ở chế độ thử sẽ bỏ qua tra cứu công cụ. Bộ điều phối giới hạn tám truy vấn trong kho, 16 thao tác kể cả kết thúc, 40 đoạn và 60.000 ký tự trích đoạn. Nhiều công cụ có thể dùng chung một lượt sinh. Ứng dụng thực thi chúng theo thứ tự nhận được. Nếu hết ngân sách hoặc API báo lỗi, các thay đổi tạm của câu đó không được ghi vào phiên.
 

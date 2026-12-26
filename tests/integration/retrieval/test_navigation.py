@@ -14,7 +14,9 @@ from pydantic import ValidationError
 from flight_baggage_agent.application.orchestrators.baggage_agent import BaggageAgent
 from flight_baggage_agent.application.ports.agent import Call
 from flight_baggage_agent.application.queries.agent_sources import Sources
-from flight_baggage_agent.application.queries.agent_tools import Outline, Query, Read, Summary
+from flight_baggage_agent.application.queries.agent_tools import Query, Read
+from flight_baggage_agent.application.queries.reader_navigation import ReaderNavigation
+from flight_baggage_agent.domain.models.retrieval import SearchQuery
 from flight_baggage_agent.domain.models.trip import Trip
 from flight_baggage_agent.knowledge.retrieval.adapter import KnowledgeRetrievalAdapter
 from flight_baggage_agent.knowledge.retrieval.openrouter_encoder import OpenRouterEncoder
@@ -42,6 +44,78 @@ def adapter():
 @pytest.fixture
 def sources(adapter):
     return Sources(adapter, Trip(), 1, None)
+
+
+def test_sections_have_stable_identifiers_and_summaries_across_the_library(adapter):
+    nav = adapter.retriever.navigation
+    assert set(nav.reading_section) == set(nav.entries["chunk"])
+    assert set(nav.section_summaries) == {
+        key for key, entry in nav.sections.items() if entry.start != entry.end
+    }
+    for sid, doc in nav.by_document.items():
+        guide = json.loads((DATA / "processed/document_guides" / f"{sid}.json").read_bytes())
+        assert [e.key for e in doc if e.key in nav.entries["section"]] == [
+            row["section_id"] for row in guide["outline"]
+        ]
+        for entry in doc:
+            summary = nav.section_summary(entry)
+            assert summary
+            for chunk in nav.group(entry):
+                info = adapter.chunk_info(chunk.chunk_id)
+                assert info["section_id"] == entry.key and info["section_summary"] == summary
+                assert info["summary"] and info["doc_summary"] == guide["summary"]
+                if entry.start == entry.end:
+                    assert summary == info["summary"]
+
+
+def test_parallel_document_and_chunk_link_to_same_heading(adapter, sources):
+    doc = adapter.retriever.navigation.by_source["vj-terms"]
+    query = SearchQuery(query_id="test", query_text="Ăn trên máy bay", carrier="VJ", baggage_type=None)
+    item = next(c for c in doc if "12.4." in c.text and "Điều 12" in
+                adapter.chunk_info(c.chunk_id).get("section_title", ""))
+    original = adapter.read_document(item.chunk_id, chunk_radius=0)
+    row, = sources.add(original, query, None)
+    sources._navigation(row)
+    nav = ReaderNavigation(sources, set())
+    nav.grant(row, [(query, None)])
+    nav.observe({"matches": [row]})
+
+    def open_ref(ref, group):
+        result = nav.read(Read(refs=[ref]), set(nav.options()["read"]))
+        nav.observe(result)
+        return result[group][0]
+
+    guide = open_ref(row["doc_ref"], "documents")
+    heading = next(h for h in guide["outline"] if h["title"].startswith("Điều 12."))
+    assert heading["ref"] == row["section_ref"] and heading["ref"].startswith("H")
+    assert sources.guides[heading["ref"]].section_id == adapter.chunk_info(item.chunk_id)["section_id"]
+    listing = open_ref(heading["ref"], "sections")
+    assert row["section_summary"] == listing["summary"]
+    assert "passages" not in listing and item.text not in str(listing)
+    assert not {row["ref"], guide["ref"], heading["ref"]}.intersection(nav.options()["read"])
+    chosen = next(c["ref"] for c in listing["chunks"] if c["ref"] != row["ref"])
+    passage = open_ref(chosen, "matches")
+    assert passage["section_ref"] == heading["ref"] and passage["doc_ref"] == guide["ref"]
+    assert passage["text"] == sources.candidates[chosen].hit.excerpt
+
+    source = sources.refs[row["ref"]]
+    for origin, carrier in [("user", "VJ"), ("agent", None)]:
+        other = query.model_copy(update={"query_id": origin, "query_text": "Thực phẩm", "carrier": carrier})
+        anchor = sources._anchor(original[0], other, source.leg, adapter.chunk_info(item.chunk_id))
+        parent = sources._parents(anchor)
+        assert parent["section_ref"] == heading["ref"]
+        assert parent["doc_ref"] == guide["ref"]
+        assert row["ref"] == adapter.reference("C", item.chunk_id)
+
+
+def test_reference_numbers_are_global_and_independent_of_lookup_order(adapter):
+    store = adapter.retriever
+    again = KnowledgeRetrievalAdapter(store)
+    for kind, keys in [("D", store.docs_by_id), ("H", store.navigation.sections),
+                       ("C", store.chunks_by_id)]:
+        assigned = {key: adapter.reference(kind, key) for key in keys}
+        assert set(assigned.values()) == {f"{kind}{i}" for i in range(1, len(keys) + 1)}
+        assert assigned == {key: again.reference(kind, key) for key in reversed(list(keys))}
 
 
 def test_dangerous_goods_table_rows_keep_seven_columns_in_the_search_index(adapter):
@@ -113,9 +187,12 @@ def test_bm25_and_dense_reach_original_passages_across_levels(adapter, level):
 def test_read_tools_are_called_by_the_agent_and_only_original_passages_create_refs(adapter):
     class Model:
         def start(self, instructions, functions, *, history):
-            names = {f["name"] for f in functions}
-            assert {"read_summary", "read_outline", "read_document"} <= names
+            assert not any(f["name"].startswith("read_") for f in functions)
             return self
+
+        def set_functions(self, functions):
+            names = {f["name"] for f in functions}
+            assert "read" in names and not {"read_document", "read_section", "read_neighbours"} & names
 
         def step(self, question, results, *, tool_choice):
             if question:
@@ -124,65 +201,55 @@ def test_read_tools_are_called_by_the_agent_and_only_original_passages_create_re
                 row = results[0]["matches"][0]
                 assert row["source_id"] == SID and "Điều 49" in row["section_title"]
                 assert "Điều 49" in row["text"]
-                (doc,) = results[0]["documents"]
-                assert doc["navigation_only"] and doc["summary"] and doc["refs"] == ["S1"]
-                assert row["section_ref"] in {s["ref"] for s in doc["outline"]}
-                return [
-                    Call("read_summary", {"ref": "S1"}),
-                    Call("read_outline", {"ref": "S1"}),
-                ]
-            if "summary" in results[0]:
-                assert all(row["navigation_only"] and row["ref"] == "S1" for row in results)
-                current = next(row for row in results[1]["outline"] if row["current"])
-                assert current["page_start"] == 46
-                assert "section_id" not in current
-                return [Call("read_document", {"ref": current["ref"]})]
-            (row,) = results[0]["passages"]
-            assert row == {"ref": "S1", "already_shown": True}
-            return [Call("finish", {"kind": "policy", "answer": "Xem nội dung trích dẫn [S1]."})]
+                assert row["doc_summary"] and row["section_summary"]
+                self.section_ref = row["section_ref"]
+                self.citation = row["citation"]
+                return [Call("read", {"refs": [row["doc_ref"]]})]
+            if "documents" in results[0]:
+                doc, = results[0]["documents"]
+                assert doc["summary"]
+                current = next(h for h in doc["outline"] if h["ref"] == self.section_ref)
+                assert "Điều 49" in current["title"]
+                return [Call("read", {"refs": [current["ref"]]})]
+            row, = results[0]["sections"][0]["chunks"]
+            assert row["summary"] and "text" not in row and row["ref"].startswith("C")
+            return [Call("finish", {"kind": "policy", "answer": f"Xem nội dung trích dẫn {self.citation}."})]
 
     answer = BaggageAgent(Model(), adapter, top_k=1).ask(TEXT)
-    assert answer.requests == 4 and list(answer.citations) == ["S1"]
-    assert answer.citations["S1"].chunk_id.startswith(SID + "-p46-c133-")
+    assert answer.requests == 4 and len(answer.citations) == 1
+    assert next(iter(answer.citations.values())).chunk_id.startswith(SID + "-p46-c133-")
 
 
-def test_scope_pagination_and_physical_pages(sources, adapter):
+def test_only_chunks_can_be_opened_and_physical_pages_are_citation_metadata(sources, adapter):
     row = sources.search(Query(**ARGS))["matches"][0]
     assert row["source_id"] == SID
-    first = sources.read(Outline(ref="S1"))
-    current = next(entry for entry in first["outline"] if entry["current"])
-    assert current["ref"] == row["section_ref"]
-    assert "next_offset" not in first
-    previous = sources.read(Outline(ref=first["previous_ref"]))
-    assert sources.read(Outline(ref=previous["next_ref"]))["outline"] == first["outline"]
+    assert row["pages_ref"] == {"page_start": 46, "page_end": 46}
+    assert sources.refs[row["ref"]].pages_ref == row["pages_ref"]
+    doc = sources.read(Read(refs=[row["doc_ref"]]))["documents"][0]
+    assert row["section_ref"] in {entry["ref"] for entry in doc["outline"]}
+    section = sources.read(Read(refs=[row["section_ref"]]))["sections"][0]
+    assert section["chunks"][0]["pages_ref"] == row["pages_ref"]
+    assert section["doc_ref"] == doc["ref"]
     assert len(sources.refs) == 1
-    pages = sources.read(Read(ref=row["pages_ref"]))
     chunks = adapter.retriever.chunks_by_id
-    rows = pages["passages"]
-    assert {"ref": "S1", "already_shown": True} in rows
-    assert all(sources.refs[r["ref"]].source_id == SID for r in rows)
-    assert {chunks[sources.refs[r["ref"]].chunk_id].locator.page_start for r in rows} == {45, 46, 47}
-    neighbours = sources.read(Read(ref="S1", chunk_radius=2))["passages"]
-    indexes = [chunks[sources.refs[r["ref"]].chunk_id].chunk_index for r in neighbours]
-    assert indexes == list(range(131, 136))
-    assert sources.read(Read(ref="S1", chunk_radius=0))["passages"] == [
-        {"ref": "S1", "already_shown": True}
-    ]
-    with pytest.raises(ValueError):
-        sources.read(Read(ref="S1", section_id="vna-cabin-seat-baggage-s001"))
-    with pytest.raises(ValueError):
-        sources.read(Summary(ref="S888"))
-    with pytest.raises(ValueError):
-        sources.read(Outline(ref="S1", offset=500))
-    sources.remaining = 1
-    with pytest.raises(ValueError):
-        sources.read(Summary(ref="S1"))
+    adjacent = [row["previous"], row["next"]]
+    assert [chunks[sources.candidates[r["ref"]].hit.chunk_id].chunk_index for r in adjacent] == [132, 134]
+    assert all(r["summary"] and "text" not in r and "citation" not in r for r in adjacent)
+    assert row["citation"] == f'[{row["doc_ref"]}, tr. 46]'
+    assert len(sources.refs) == 1
+    with pytest.raises(TypeError):
+        adapter.read_document(row["chunk_id"], page_radius=1)
+    for ref in ["S1", "P46", "D1-P46", "C0"]:
+        with pytest.raises(ValidationError):
+            Read(refs=[ref])
 
 
 @pytest.mark.parametrize(
     "bad",
     [
         {"page_radius": -1},
+        {"page_radius": 0},
+        {"page_radius": 1},
         {"page_radius": 4},
         {"chunk_radius": True},
         {"section_id": "test", "page_radius": 1},
@@ -191,7 +258,7 @@ def test_scope_pagination_and_physical_pages(sources, adapter):
 )
 def test_read_rejects_bad_ranges(bad):
     with pytest.raises(ValidationError):
-        Read(ref="S1", **bad)
+        Read(refs=["C1"], **bad)
 
 
 def test_one_embedding_for_all_levels_and_fallback(adapter, monkeypatch):
@@ -257,7 +324,7 @@ def test_extended_read_excludes_cross_source_and_opposite_scope(sources, adapter
     from flight_baggage_agent.knowledge.retrieval.adapter import _passage
 
     sources.search(Query(**ARGS))
-    chunk = adapter.retriever.chunks_by_id[sources.refs["S1"].chunk_id]
+    chunk = adapter.retriever.chunks_by_id[next(iter(sources.refs.values())).chunk_id]
     original = _passage(adapter.retriever.docs_by_id[SID], chunk)
     invalid = [
         original.model_copy(update={**change, "excerpt": "restricted text"})
@@ -270,8 +337,9 @@ def test_extended_read_excludes_cross_source_and_opposite_scope(sources, adapter
         )
     ]
     monkeypatch.setattr(adapter, "read_document", lambda *args, **kwargs: (*invalid, original))
-    result = sources.read(Read(ref="S1", page_radius=1))
-    assert len(result["passages"]) == 1 and "restricted text" not in str(result)
+    result = sources.read(Read(refs=[next(r for r in sources.guides if r.startswith("H"))]))["sections"][0]
+    assert len(result["chunks"]) == 1 and "restricted text" not in str(result)
+    assert sources.candidates[result["chunks"][0]["ref"]].hit == original
 
 
 def test_index_reuse_invalidates_changed_text_and_reorders_ids(tmp_path, monkeypatch):
@@ -311,26 +379,26 @@ def test_related_heading_never_returns_as_evidence(adapter):
     }
 
 
-def test_section_continuation_preserves_scope_and_cannot_be_cited(sources, adapter, monkeypatch):
+def test_section_listing_preserves_scope_and_cannot_be_cited(sources, adapter, monkeypatch):
     row = sources.search(Query(**ARGS))["matches"][0]
     original = adapter.read_document(row["chunk_id"], chunk_radius=0)[0]
     valid = [
         original.model_copy(update={"chunk_id": f"c{i}", "excerpt": str(i)})
         for i in range(11)
     ]
+    for i, chunk in enumerate(valid):
+        monkeypatch.setitem(adapter._references["C"], chunk.chunk_id, f"C{10000+i}")
     wrong = original.model_copy(update={"baggage_scope": "checked", "excerpt": "wrong"})
     read = Mock(return_value=[*valid[:8], wrong, *valid[8:]])
     monkeypatch.setattr(adapter, "read_document", read)
-    first = sources.read(Read(ref=row["section_ref"]))
-    assert len(first["passages"]) == 8 and "next_offset" not in first
-    last = sources.read(Read(ref=first["next_ref"]))
-    assert [r["text"] for r in last["passages"]] == ["8", "9", "10"]
-    assert read.call_args_list[0] == read.call_args_list[1]
-    assert read.call_args.kwargs["section_id"]
-    assert "next_ref" not in last
-    assert first["next_ref"] not in sources.refs and row["section_ref"] not in sources.refs
+    listing = sources.read(Read(refs=[row["section_ref"]]))["sections"][0]
+    assert len(listing["chunks"]) == 11 and "next_ref" not in listing
+    assert all("text" not in c and c["summary"] for c in listing["chunks"])
+    assert [sources.candidates[c["ref"]].hit for c in listing["chunks"]] == valid
+    assert read.call_args.kwargs["section_id"] and read.call_count == 1
+    assert list(sources.refs) == [row["ref"]]
     with pytest.raises(ValueError):
-        Sources(adapter, Trip(), 1, None).read(Read(ref=first["next_ref"]))
+        Sources(adapter, Trip(), 1, None).read(Read(refs=[row["section_ref"]]))["sections"][0]
 
 
 def test_multi_query_cabin_search_preserves_scope_and_read_handles(adapter):
@@ -343,14 +411,14 @@ def test_multi_query_cabin_search_preserves_scope_and_read_handles(adapter):
     assert len({r["ref"] for r in rows}) == len(rows)
     assert all(r["baggage_scope"] in {"both", "cabin"} for r in rows)
     assert all(not r["carriers"] or "VJ" in r["carriers"] for r in rows)
-    linked = next(d["outline"][0]["ref"] for d in result["documents"] if d.get("outline"))
-    assert linked.startswith("R")
-    data = sources.read(Read(ref=linked))
-    chunks = adapter.retriever.chunks_by_id
-    for passage in data["passages"]:
-        cid = sources.refs[passage["ref"]].chunk_id
-        assert chunks[cid].baggage_scope.value in {"both", "cabin"}
-        assert ("text" in passage) == (cid not in {r["chunk_id"] for r in rows})
+    linked = rows[0]["section_ref"]
+    assert linked.startswith("H")
+    data = sources.read(Read(refs=[linked]))["sections"][0]
+    assert data["chunks"] and "passages" not in data
+    for candidate in data["chunks"]:
+        hit = sources.candidates[candidate["ref"]].hit
+        assert hit.baggage_scope in {"both", "cabin"}
+        assert "text" not in candidate and candidate["summary"]
 
 
 @pytest.mark.parametrize(("source", "title", "needle"), [
@@ -383,3 +451,51 @@ def test_read_document_preserves_tail_in_correct_section(adapter, source, title,
 
     assert any(needle in t for t in excerpts(idx))
     assert not any(needle in t for t in excerpts(idx + 1))
+
+
+def test_document_and_section_scores_never_offer_their_children(adapter, monkeypatch):
+    from flight_baggage_agent.application.ports.retriever import CandidateThresholds, SearchOptions
+
+    retriever = adapter.retriever
+    nav = retriever.navigation
+    section = next(entry for entry in nav.entries["section"].values()
+                   if entry.source_id == SID and any(c.chunk_id in nav.citable for c in nav.group(entry)))
+    monkeypatch.setattr(retriever, "ontology", Mock())
+    monkeypatch.setattr(retriever.vector, "score_candidates", lambda *a, **k: {SID: .9, section.key: .9})
+    monkeypatch.setattr("flight_baggage_agent.knowledge.retrieval.adapter.resolve",
+                        Mock(side_effect=AssertionError("no second ontology pass")))
+    encoder = Mock(model_name=retriever.vector.model_name, dimension=retriever.vector.dimension)
+    encoder.encode_query.return_value = retriever.vector.vector_for(nav.by_source[SID][5].chunk_id)
+    monkeypatch.setattr(retriever, "query_encoder", encoder)
+    query = SearchQuery(query_id="agent", level="auto", query_text="zz_not_in_catalog_xx", baggage_type=None)
+    batch = adapter.search_many([query], SearchOptions.profile("v4", thresholds=CandidateThresholds()))
+    (_, result), = batch.results
+    assert not result.hits
+    assert [item.section_id for item in result.guides] == [None, section.key]
+    assert result.guides[0].summary == nav.summaries[SID]
+    assert result.guides[1].title == section.title
+    retriever.ontology.expand_query_terms.assert_not_called()
+    encoder.encode_query.assert_called_once_with(query.query_text)
+
+
+def test_branch_thresholds_apply_before_ranking_without_top_k(adapter, monkeypatch):
+    from flight_baggage_agent.application.ports.retriever import CandidateThresholds
+
+    retriever = adapter.retriever
+    target = retriever.navigation.by_source[SID][5].chunk_id
+    query = RetrievalQuery(
+        level="chunk", top_k=1, query_text="zz_not_in_catalog_xx",
+        query_vector=retriever.vector.vector_for(target),
+    )
+    monkeypatch.setattr(retriever, "_rank", Mock(side_effect=AssertionError("no ranking")))
+    gates = CandidateThresholds(min_cosine=.1, min_bm25=1)
+    result = retriever.retrieve(query, thresholds=gates)
+    assert len(result.hits) > 50
+    assert target in {h.chunk.chunk_id for h in result.hits}
+    assert not retriever.retrieve(
+        query.model_copy(update={"query_vector": None}), thresholds=gates
+    ).hits
+    assert retriever.retrieve(
+        query.model_copy(update={"query_vector": None, "query_text": TEXT}),
+        thresholds=CandidateThresholds(min_bm25=.3),
+    ).hits

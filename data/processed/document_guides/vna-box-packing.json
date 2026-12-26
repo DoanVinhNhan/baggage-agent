@@ -1,0 +1,21 @@
+{
+  "version": "1.0.0",
+  "model": "deepseek/deepseek-v4-flash",
+  "source_id": "vna-box-packing",
+  "source_sha256": "86f750d9342025af35206b57a74d9ae835c06e4d68fda7c02ed836d4efefe25a",
+  "chunks_sha256": "ec8fdbecdd01edfc25aa3a25a950dbb281e321f84063840d5bf3fa55bb964e34",
+  "summary": "Tài liệu hướng dẫn hành khách về quy định đóng gói thùng carton khi đi máy bay quốc tế của Vietnam Airlines. Nội dung bao gồm các lưu ý về chọn thùng, kiểm tra quy định hãng, sắp xếp hành lý, cân đo trước chuyến bay và xử lý hàng dễ vỡ. Tài liệu tập trung vào khía cạnh đóng gói và vận chuyển, không đề cập chi tiết đến hạn mức kích thước, trọng lượng cụ thể hay quy trình nhập cảnh.",
+  "outline": [
+    {
+      "section_id": "vna-box-packing-s001",
+      "title": "Quy định kích thước hành lý đi máy bay quốc tế mới nhất bạn cần biết / 5 lưu ý khi mang thùng đi máy bay quốc tế",
+      "anchor": "# Quy định kích thước hành lý đi máy bay quốc tế mới nhất bạn cần biết",
+      "page_start": 1,
+      "page_end": 1,
+      "chunk_start": 0,
+      "chunk_end": 1,
+      "first_chunk_id": "vna-box-packing-p01-c000-f6f84e4e",
+      "last_chunk_id": "vna-box-packing-p01-c001-509ee68c"
+    }
+  ]
+}

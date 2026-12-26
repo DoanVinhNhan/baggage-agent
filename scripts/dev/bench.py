@@ -15,7 +15,6 @@ from pathlib import Path
 from time import monotonic
 
 import httpx
-from inspect_retrieval import DATA, ONTOLOGY, ROOT, backend
 from pydantic_core import to_jsonable_python
 
 from flight_baggage_agent.application.orchestrators.baggage_agent import (
@@ -33,6 +32,7 @@ from flight_baggage_agent.interfaces.cli.agent import (
     search_options,
 )
 from flight_baggage_agent.interfaces.cli.diagnostic import Diagnostic
+from flight_baggage_agent.interfaces.cli.retrieval import DATA, ONTOLOGY, ROOT, backend
 from flight_baggage_agent.knowledge.retrieval import GeminiQueryEncoder, OpenRouterEncoder
 from flight_baggage_agent.knowledge.retrieval.openrouter_reranker import OpenRouterReranker
 
@@ -100,11 +100,12 @@ class Trace:
         self.start = self.request_start = monotonic()
         self.responses = []
         self.searches = []
+        self.thresholds = False
         self.shown = {}
         self.prompt = None
 
     def emit(self, event):
-        if event.get("stage") == "lookup":
+        if event.get("stage") == "selection":
             for row in event["result"].get("matches", ()):
                 if "chunk_id" in row:
                     self.shown[row["ref"]] = row["chunk_id"]
@@ -154,7 +155,7 @@ class Trace:
     def retrieval(self, query, response):
         hits = [
             {
-                "rank": rank,
+                "rank": None if self.thresholds else rank,
                 "chunk_id": h.chunk.chunk_id,
                 "source_id": h.chunk.source_id,
                 "score": h.score,
@@ -172,7 +173,7 @@ class Trace:
         ]
         search = {
             **response.model_dump(mode="json", exclude={"hits"}),
-            "query": query.model_dump(mode="json"),
+            "query": query.model_dump(mode="json", exclude={"top_k"} if self.thresholds else set()),
             "hits": hits,
         }
         self.searches.append(search)
@@ -193,6 +194,7 @@ def run_case(path, question, number, mode, adapter, config, *, diagnostic=False)
             report = Diagnostic(out)
             report.begin(clean_trace(question), config["pipeline"], model.model, config["max_requests"])
         trace = Trace(stream, report)
+        trace.thresholds = config["pipeline"] == "parallel"
         model.on_response = trace.generation
         adapter.on_retrieval = trace.retrieval
         # A shared read-only index, but no shared conversation, query cache or counters.
@@ -202,7 +204,8 @@ def run_case(path, question, number, mode, adapter, config, *, diagnostic=False)
         agent = BaggageAgent(
             model,
             adapter,
-            top_k=config["top_k"],
+            top_k=config["top_k"] or 3,
+            no_request_limit=config["max_requests"] is None,
             max_requests=config["max_requests"],
             strict=False,
             trace=trace.emit,
@@ -448,8 +451,13 @@ def setup(args):
         )
     provider = agent_provider()
     model = build_agent_model()
-    reranker = OpenRouterReranker.from_env() if "openrouter" in modes else None
     pipeline = research_options(args, prior)["pipeline"]
+    if pipeline == "parallel" and args.top_k is not None:
+        raise ValueError("Parallel dùng ngưỡng. Hãy bỏ --top-k.")
+    if args.no_request_limit and (pipeline != "parallel" or args.max_requests is not None):
+        raise ValueError("--no-request-limit cần --pipeline parallel và không dùng cùng --max-requests.")
+    reranker = (OpenRouterReranker.from_env()
+                if "openrouter" in modes and pipeline == "single" else None)
     default_limit = PARALLEL_REQUESTS if pipeline == "parallel" else DEFAULT_MAX_REQUESTS
     config = {
         "backends": modes,
@@ -461,8 +469,10 @@ def setup(args):
         "provider": provider,
         "model": model.model,
         "limit": args.limit if args.limit is not None else prior.get("limit", 30),
-        "top_k": args.top_k if args.top_k is not None else prior.get("top_k", 3),
-        "max_requests": (
+        "top_k": None if pipeline == "parallel" else (
+            args.top_k if args.top_k is not None else prior.get("top_k", 3)
+        ),
+        "max_requests": None if args.no_request_limit else (
             args.max_requests
             if args.max_requests is not None
             else prior.get("max_requests", default_limit)
@@ -478,12 +488,12 @@ def setup(args):
             str(p.relative_to(ROOT)): hashlib.sha256(p.read_bytes()).hexdigest() for p in files
         },
     }
-    if not (
-        1 <= config["limit"] <= 30 and 1 <= config["top_k"] <= 50 and 1 <= config["max_requests"]
+    if not 1 <= config["limit"] <= 30 or (
+        pipeline == "single" and not (1 <= config["top_k"] <= 50 and 1 <= config["max_requests"])
     ):
         raise ValueError("Cần 1–30 câu, top-k từ 1–50 và ít nhất 1 lượt gọi.")
     if pipeline == "parallel":
-        if not 6 <= config["max_requests"] <= 24:
+        if config["max_requests"] is not None and not 6 <= config["max_requests"] <= 24:
             raise ValueError("Luồng parallel cần từ 6 đến 24 lượt gọi.")
         if config["search_tool"] != "research" or not options.ontology or not options.original:
             raise ValueError("Luồng parallel cần research, câu gốc và Ontology.")
@@ -523,13 +533,14 @@ def bench(args):
         for mode in adapters
         if (n, mode) not in done
     ]
-    print(
-        f"{config['provider']} · {config['model']} · {config['pipeline']} · "
-        f"{', '.join(adapters)} · top-k {config['top_k']}"
-    )
-    print(
-        f"{len(questions)} câu độc lập · còn {len(todo)} lần chạy · tối đa {len(todo) * config['max_requests']} lượt gọi model, chưa tính embedding."
-    )
+    gates = config["search_options"].get("thresholds")
+    policy = (f"cosine ≥ {gates['min_cosine']} hoặc BM25 chuẩn hóa ≥ {gates['min_bm25']}"
+              if gates else f"top-k {config['top_k']}")
+    print(f"{config['provider']} · {config['model']} · {config['pipeline']} · "
+          f"{', '.join(adapters)} · {policy}")
+    limit = ("không giới hạn lượt sinh" if config["max_requests"] is None
+             else f"tối đa {len(todo) * config['max_requests']} lượt gọi model")
+    print(f"{len(questions)} câu độc lập · còn {len(todo)} lần chạy · {limit}, chưa tính embedding.")
     print("Tra cứu", config["search_options"])
     if args.dry_run:
         print("Đã kiểm tra cấu hình và chỉ mục ngoại tuyến. Chưa gọi API.")

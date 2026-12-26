@@ -1,0 +1,54 @@
+{
+  "version": "1.0.0",
+  "model": "deepseek/deepseek-v4-flash",
+  "source_id": "vj-almaty-transit-baggage",
+  "source_sha256": "61b06d9fadc0328b0d1d4a5d6bfdea48aec37332025ebe30d1fb7aa3f6581ee1",
+  "chunks_sha256": "4f4aaf8e654f2a401102bbdb88f71686d40818879276ee7dd9ed90b433c53853",
+  "summary": "Tài liệu hướng dẫn hành khách của Vietjet Air về quy trình nối chuyến tại sân bay Almaty (ALA) trên đường bay Hà Nội – Praha. Nội dung bao gồm các yêu cầu bắt buộc như xuống tàu bay, mang theo toàn bộ hành lý xách tay và qua kiểm tra an ninh. Hành lý ký gửi được chuyển thẳng đến điểm cuối mà không cần nhận lại. Tài liệu tập trung vào các thủ tục tại Almaty, không đề cập đến quy định nhập cảnh hay hạn mức hành lý cụ thể.",
+  "outline": [
+    {
+      "section_id": "vj-almaty-transit-baggage-s001",
+      "title": "Xuống tàu bay tại Almaty",
+      "anchor": "Vé của tôi có hành trình bay Hà Nội – Praha hoặc Praha – Hà Nội, tôi có phải xuống tàu bay ở sân bay Almaty (ALA) không?",
+      "page_start": 1,
+      "page_end": 1,
+      "chunk_start": 0,
+      "chunk_end": 0,
+      "first_chunk_id": "vj-almaty-transit-baggage-p01-c000-5524f1cb",
+      "last_chunk_id": "vj-almaty-transit-baggage-p01-c000-5524f1cb"
+    },
+    {
+      "section_id": "vj-almaty-transit-baggage-s002",
+      "title": "Mang hành lý xách tay xuống tàu bay",
+      "anchor": "Khi xuống tàu bay tại Almaty, tôi có phải mang theo toàn bộ hành lý xách tay và tư trang cá nhân không?",
+      "page_start": 1,
+      "page_end": 1,
+      "chunk_start": 1,
+      "chunk_end": 1,
+      "first_chunk_id": "vj-almaty-transit-baggage-p01-c001-5b00d42a",
+      "last_chunk_id": "vj-almaty-transit-baggage-p01-c001-5b00d42a"
+    },
+    {
+      "section_id": "vj-almaty-transit-baggage-s003",
+      "title": "Hành lý ký gửi chuyển thẳng",
+      "anchor": "Hành lý ký gửi của tôi có được chuyển thẳng đến Hà Nội hoặc Praha hay phải làm thủ tục ký gửi lại tại sân bay Almaty (AL",
+      "page_start": 1,
+      "page_end": 1,
+      "chunk_start": 2,
+      "chunk_end": 2,
+      "first_chunk_id": "vj-almaty-transit-baggage-p01-c002-417cd9fb",
+      "last_chunk_id": "vj-almaty-transit-baggage-p01-c002-417cd9fb"
+    },
+    {
+      "section_id": "vj-almaty-transit-baggage-s004",
+      "title": "Kiểm tra an ninh tại Almaty",
+      "anchor": "Tôi có phải qua kiểm tra an ninh tại sân bay Almaty (ALA) không?",
+      "page_start": 1,
+      "page_end": 1,
+      "chunk_start": 3,
+      "chunk_end": 3,
+      "first_chunk_id": "vj-almaty-transit-baggage-p01-c003-b92b5658",
+      "last_chunk_id": "vj-almaty-transit-baggage-p01-c003-b92b5658"
+    }
+  ]
+}

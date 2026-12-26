@@ -1,0 +1,21 @@
+{
+  "version": "1.0.0",
+  "model": "deepseek/deepseek-v4-flash",
+  "source_id": "vna-titanium-baggage",
+  "source_sha256": "5c82def38dd416681a9ce01a10911559bf7ebad50421be239db1df11a87860cf",
+  "chunks_sha256": "8ce12e8bbb67eae53aba77523b41a8d1ac371bd744107a460df839fb9191eb8f",
+  "summary": "Tài liệu quy định quyền lợi hành lý dành cho hội viên hạng Titan trên các chuyến bay của Vietnam Airlines, bao gồm ưu đãi về thẻ hành lý ưu tiên, tặng thêm một kiện hành lý ký gửi 23kg và miễn phí mang một bộ golf. Phạm vi áp dụng chỉ trên các chuyến bay có số hiệu VN do Vietnam Airlines khai thác. Cần tra cứu các điều kiện chi tiết về hành lý và bộ golf, lưu ý giới hạn trọng lượng bộ golf đến 23kg và không giới hạn kích thước.",
+  "outline": [
+    {
+      "section_id": "vna-titanium-baggage-s001",
+      "title": "Quyền lợi dành cho hội viên hạng Titan",
+      "anchor": "# Quyền lợi dành cho hội viên hạng Titan",
+      "page_start": 1,
+      "page_end": 1,
+      "chunk_start": 0,
+      "chunk_end": 0,
+      "first_chunk_id": "vna-titanium-baggage-p01-c000-fc1152c5",
+      "last_chunk_id": "vna-titanium-baggage-p01-c000-fc1152c5"
+    }
+  ]
+}

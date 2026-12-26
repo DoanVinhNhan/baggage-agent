@@ -1,0 +1,21 @@
+{
+  "version": "1.0.0",
+  "model": "deepseek/deepseek-v4-flash",
+  "source_id": "vj-baggage-at-booking",
+  "source_sha256": "d8a9b391b592c583dad3401d419ed2af3c9ac0e2d93a2dd95fa5b7e44057e874",
+  "chunks_sha256": "91be95d8426d7830a72b00ba1b4414f32dac6040241f18e728dd2952abbb706a",
+  "summary": "Tài liệu hướng dẫn hành khách chọn gói hành lý trên website Vietjet khi đặt vé một chiều và khứ hồi. Phạm vi bao gồm thao tác chọn, xác nhận, hủy gói hành lý và dịch vụ đi kèm. Cần tra cứu cách chọn dịch vụ tương tự cho chặng về. Giới hạn quan trọng: tài liệu chỉ hướng dẫn thao tác trực tuyến, không quy định hạn mức hành lý cụ thể.",
+  "outline": [
+    {
+      "section_id": "vj-baggage-at-booking-s001",
+      "title": "Hướng dẫn đặt chỗ trực tuyến qua website / Chọn hành lý",
+      "anchor": "# Hướng dẫn đặt chỗ trực tuyến qua website",
+      "page_start": 1,
+      "page_end": 1,
+      "chunk_start": 0,
+      "chunk_end": 0,
+      "first_chunk_id": "vj-baggage-at-booking-p01-c000-2740cb28",
+      "last_chunk_id": "vj-baggage-at-booking-p01-c000-2740cb28"
+    }
+  ]
+}

@@ -1,0 +1,21 @@
+{
+  "version": "1.0.0",
+  "model": "deepseek/deepseek-v4-flash",
+  "source_id": "vj-online-checkin-bags",
+  "source_sha256": "c56b113ac155a34780a1a84263251527ee013bf80b0a8eee61a35a6d59d330cd",
+  "chunks_sha256": "d9fb394348c9a814a6df1b897bfa3116533658547b83a1e0a5bb9baf7026a6c0",
+  "summary": "Tài liệu hướng dẫn hành khách Vietjet Air các bước cần thực hiện tại sân bay sau khi làm thủ tục trực tuyến. Nội dung bao gồm quy trình gửi hành lý ký gửi, in thẻ lên máy bay, và thời hạn có mặt tại quầy thủ tục cũng như cửa khởi hành. Tài liệu phân biệt rõ hai trường hợp: có hành lý ký gửi hoặc chưa in thẻ lên máy bay, và không có hành lý ký gửi đã có thẻ tự in. Lưu ý quan trọng: quầy thủ tục đóng trước 40 phút, cửa ra tàu bay đóng trước 15 phút so với giờ khởi hành dự kiến.",
+  "outline": [
+    {
+      "section_id": "vj-online-checkin-bags-s001",
+      "title": "Thủ tục chuyến bay sau khi làm thủ tục trực tuyến",
+      "anchor": "# Thủ tục chuyến bay",
+      "page_start": 1,
+      "page_end": 1,
+      "chunk_start": 0,
+      "chunk_end": 0,
+      "first_chunk_id": "vj-online-checkin-bags-p01-c000-4c717287",
+      "last_chunk_id": "vj-online-checkin-bags-p01-c000-4c717287"
+    }
+  ]
+}

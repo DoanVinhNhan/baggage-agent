@@ -1,0 +1,65 @@
+{
+  "version": "1.0.0",
+  "model": "deepseek/deepseek-v4-flash",
+  "source_id": "vna-airport-baggage-terms",
+  "source_sha256": "467fca4cede7bde8d3e4ee2af71e44be0505de980860b71f4bea770091393fd5",
+  "chunks_sha256": "01b7ecef06e4f7d101564d74d6835b3e9a05cd76a93e9e4e22bb1e89c4805dca",
+  "summary": "Tài liệu hướng dẫn về hành lý mua tại sân bay của Vietnam Airlines, bao gồm các loại kiện hành lý tính cước (tiêu chuẩn, quá kích thước, quá trọng lượng), cách mua và mức giá. Nội dung cũng đề cập đến quy định về thay đổi, hoàn và chuyển nhượng hành lý tính cước. Cần tra cứu các điều kiện chi tiết về kiện vượt chuẩn và ngoại lệ hoàn tiền cho hành trình từ Hàn Quốc.",
+  "outline": [
+    {
+      "section_id": "vna-airport-baggage-terms-s001",
+      "title": "Hành lý mua tại sân bay / Tiêu chuẩn hành lý tính cước tại sân bay",
+      "anchor": "# Hành lý mua tại sân bay",
+      "page_start": 1,
+      "page_end": 1,
+      "chunk_start": 0,
+      "chunk_end": 0,
+      "first_chunk_id": "vna-airport-baggage-terms-p01-c000-73cbbdc2",
+      "last_chunk_id": "vna-airport-baggage-terms-p01-c000-73cbbdc2"
+    },
+    {
+      "section_id": "vna-airport-baggage-terms-s002",
+      "title": "Kiện mua thêm tiêu chuẩn",
+      "anchor": "### Kiện mua thêm tiêu chuẩn",
+      "page_start": 1,
+      "page_end": 1,
+      "chunk_start": 1,
+      "chunk_end": 1,
+      "first_chunk_id": "vna-airport-baggage-terms-p01-c001-b33ee91f",
+      "last_chunk_id": "vna-airport-baggage-terms-p01-c001-b33ee91f"
+    },
+    {
+      "section_id": "vna-airport-baggage-terms-s003",
+      "title": "Kiện quá kích thước chuẩn / Kiện quá trọng lượng chuẩn",
+      "anchor": "### Kiện quá kích thước chuẩn",
+      "page_start": 1,
+      "page_end": 1,
+      "chunk_start": 2,
+      "chunk_end": 2,
+      "first_chunk_id": "vna-airport-baggage-terms-p01-c002-03a4e6a8",
+      "last_chunk_id": "vna-airport-baggage-terms-p01-c002-03a4e6a8"
+    },
+    {
+      "section_id": "vna-airport-baggage-terms-s004",
+      "title": "Cách mua hành lý tính cước",
+      "anchor": "## Cách mua hành lý tính cước",
+      "page_start": 1,
+      "page_end": 1,
+      "chunk_start": 3,
+      "chunk_end": 3,
+      "first_chunk_id": "vna-airport-baggage-terms-p01-c003-3e33b334",
+      "last_chunk_id": "vna-airport-baggage-terms-p01-c003-3e33b334"
+    },
+    {
+      "section_id": "vna-airport-baggage-terms-s005",
+      "title": "Mức giá hành lý tính cước / Câu hỏi thường gặp",
+      "anchor": "## Mức giá hành lý tính cước",
+      "page_start": 1,
+      "page_end": 1,
+      "chunk_start": 4,
+      "chunk_end": 5,
+      "first_chunk_id": "vna-airport-baggage-terms-p01-c004-9fad86db",
+      "last_chunk_id": "vna-airport-baggage-terms-p01-c005-91ca7d99"
+    }
+  ]
+}

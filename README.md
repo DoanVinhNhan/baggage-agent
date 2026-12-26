@@ -4,20 +4,29 @@ Repo dùng chung cho dự án Agent hỗ trợ kiểm tra vật phẩm và hành
 
 ## Trạng thái hiện tại
 
-[Agent hành lý](human-doc/nhan-domain/single-agent.md) dùng một LLM để đọc câu hỏi, gọi công cụ và viết câu trả lời. Chọn dịch vụ trước khi chạy từ thư mục gốc.
-
-| Dịch vụ | Biến môi trường | Tra cứu mặc định của Agent |
-| --- | --- | --- |
-| Gemini (mặc định) | `GEMINI_API_KEY`, tùy chọn `GEMINI_AGENT_MODEL` | BM25 và embedding Gemini |
-| OpenRouter | `LLM_PROVIDER=openrouter`, `OPENROUTER_API_KEY`, tùy chọn `LLM_MODEL` | BM25 tại máy |
-
-Với OpenRouter, model mặc định là `deepseek/deepseek-v4-flash`. Xem [cách chọn model và theo dõi chi phí](human-doc/nhan-domain/single-agent.md#openrouter).
+Chạy từ thư mục gốc. Đặt `LLM_PROVIDER=openrouter` và `OPENROUTER_API_KEY` trong `.env` theo [.env.example](.env.example). Lệnh sau mở hội thoại với DeepSeek V4 Flash và tra cứu bằng BM25 kết hợp BGE-M3.
 
 ```bash
-uv run python scripts/dev/inspect_retrieval.py --answer --backend bm25 --top-k 3 --text 'Tôi gửi hai kiện 25 kg và 15 kg, vé cho 23 kg mỗi kiện. Nên chuyển bao nhiêu?'
+uv run --env-file .env flight-baggage-agent
 ```
 
-Lệnh thử mặc định hiển thị văn bản model trả về, kể cả khi thiếu nguồn. Thêm `--strict` để kiểm tra đầu ra. Dùng `--chat` để tiếp tục hội thoại và `--trace` để kiểm tra yêu cầu với dữ liệu thử. BM25 tra cứu tại máy. Agent vẫn gọi API của dịch vụ đã chọn. Xem trước [bộ so sánh câu trả lời](data/eval/domain/answer-comparison-v1.json) bằng `uv run python scripts/dev/compare_answers.py` mà không gọi API.
+Dùng `--text` để hỏi một câu. Thêm `--chat` để tiếp tục sau câu đầu, `/reset` để bắt đầu lại và `/exit` để thoát.
+
+```bash
+uv run --env-file .env flight-baggage-agent --diagnostic \
+  --text 'Mình bay Vietjet từ Hà Nội vào Đà Nẵng, mang bánh mì lên ăn được không?'
+```
+
+Lệnh chính mặc định [nghiên cứu song song](human-doc/nhan-domain/parallel-research.md). Agent tra cứu và lọc một lần, đọc tài liệu theo từng vấn đề, rồi đối chiếu các căn cứ với đoạn gốc và trả lời. Mỗi lượt hành khách có tối đa 12 lần gọi model. `--no-request-limit` bỏ giới hạn này và có thể làm tăng phí API. `--diagnostic` ghi diễn biến ra stderr. Chỉ dùng với dữ liệu thử.
+
+Chọn [luồng đối chứng](human-doc/nhan-domain/single-agent.md) bằng `--pipeline single`. Các lệnh trong `scripts/dev/` vẫn dùng `single` nếu không chỉ định luồng. Cả hai luồng hiển thị phản hồi thử nghiệm của model theo mặc định. Thêm `--strict` để kiểm tra cấu trúc và trích dẫn.
+
+| Dịch vụ | Biến môi trường | Tra cứu mặc định của lệnh chính |
+| --- | --- | --- |
+| OpenRouter | `LLM_PROVIDER=openrouter`, `OPENROUTER_API_KEY`, tùy chọn `LLM_MODEL` | BM25 và BGE-M3 |
+| Gemini | `LLM_PROVIDER=gemini`, `GEMINI_API_KEY`, tùy chọn `GEMINI_AGENT_MODEL` | BM25 và embedding Gemini |
+
+Dùng `--backend bm25` để tra cứu tại máy. Agent vẫn gọi API của model đã chọn. Xem trước [bộ so sánh câu trả lời](data/eval/domain/answer-comparison-v1.json) bằng `uv run python scripts/dev/compare_answers.py` mà không gọi API.
 
 Xem [cách chạy 30 câu độc lập và đọc kết quả](human-doc/nhan-domain/single-agent.md#chạy-30-câu-độc-lập). Lệnh `./scripts/dev/bench.sh --dry-run` kiểm tra cấu hình tại máy. Bỏ `--dry-run` để gọi API thật.
 
@@ -28,7 +37,7 @@ Xem [cách chạy 30 câu độc lập và đọc kết quả](human-doc/nhan-do
 | Tài liệu Registry, Identity và Broker | Đã tập hợp vào `human-doc/` |
 | Phân công bốn thành viên | Đã tạo tài liệu chung và hướng dẫn riêng |
 | Mã nguồn Agent và ứng dụng | Có luồng thử nghiệm từ câu hỏi đến câu trả lời kèm nguồn trên dòng lệnh |
-| Kho dữ liệu và chỉ mục tra cứu | Đã có chỉ mục BM25 và Gemini. Nguồn nghiệp vụ còn chờ xác minh |
+| Kho dữ liệu và chỉ mục tra cứu | Đã có chỉ mục BM25, BGE-M3 và Gemini. Nguồn nghiệp vụ còn chờ xác minh |
 | Kết nối staging với Registry, Identity và Broker | Chưa triển khai và chưa nghiệm thu |
 
 ## Chức năng mục tiêu

@@ -4,14 +4,14 @@
   "dimension": 1024,
   "dtype": "float16",
   "counts": {
-    "document": 113,
-    "section": 1047,
-    "chunk": 2403
+    "document": 190,
+    "section": 1221,
+    "chunk": 2610
   },
   "content_sha256": {
-    "document": "36c11f41096bb6eaeda246797c338f3774bc416e2c97f0ed8724f8365effe1f5",
-    "section": "0e285027835a16d0a3f67e0a8cafc2535994327c5ba42749d6b91f14bb6fac0a",
-    "chunk": "e823875994c04ba5d56ce88c7ef394516b47d28f84a80fadc3366a6328d54acd"
+    "document": "80e3e019551d28f2ec0a8018cc0c8511c76a98f8179ffe69aea7c0ea84517da8",
+    "section": "d78b00fec69fa15f305e78e2a64946d3ed67b65519161a87a8479c86c58c05bb",
+    "chunk": "1b6b55a957af9386fd07cdc3e56265bfb1221e9d064d1f3556349eacbfd8a999"
   },
-  "npz_sha256": "601f782c236e4f2c9c865003bb28f675d1229993d822541f33179589fb0821b5"
+  "npz_sha256": "5782235eaaa421acb227b62a2b91958a5f596cfe7154fda5f9abc399cd0b1a9f"
 }

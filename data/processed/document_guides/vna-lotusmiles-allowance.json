@@ -1,0 +1,21 @@
+{
+  "version": "1.0.0",
+  "model": "deepseek/deepseek-v4-flash",
+  "source_id": "vna-lotusmiles-allowance",
+  "source_sha256": "7368548c64e6e1dc2a25b6040138f524b8c8c0c13129497a8d70011aef4d35f2",
+  "chunks_sha256": "926e129bfb78c335fa195fbdacdfbf5649851ce90dc2ff03ee7256efc9e5d378",
+  "summary": "Tài liệu này là bảng so sánh quyền lợi hành lý dành cho các hạng thẻ Bông Sen Vàng của Vietnam Airlines, bao gồm các hạng Triệu Dặm, Bạch Kim, Vàng, Titan và Bạc. Nội dung tập trung vào các quyền lợi như gắn thẻ hành lý ưu tiên, tặng thêm hành lý ký gửi và mang bộ golf miễn phí. Tài liệu chỉ liệt kê các quyền lợi cụ thể cho từng hạng thẻ, không bao gồm điều kiện chi tiết hay hạn mức thời gian. Cần tra cứu các mục chính về quyền lợi và tiêu chí xét hạng.",
+  "outline": [
+    {
+      "section_id": "vna-lotusmiles-allowance-s001",
+      "title": "Quyền lợi và tiêu chí xét hạng / So sánh quyền lợi các hạng thẻ Bông Sen Vàng",
+      "anchor": "# Quyền lợi và tiêu chí xét hạng",
+      "page_start": 1,
+      "page_end": 1,
+      "chunk_start": 0,
+      "chunk_end": 0,
+      "first_chunk_id": "vna-lotusmiles-allowance-p01-c000-928b118c",
+      "last_chunk_id": "vna-lotusmiles-allowance-p01-c000-928b118c"
+    }
+  ]
+}

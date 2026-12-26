@@ -1,0 +1,32 @@
+{
+  "version": "1.0.0",
+  "model": "deepseek/deepseek-v4-flash",
+  "source_id": "vna-infant-seat-allowance",
+  "source_sha256": "d749c0605f1dff000aa999de720224363199af07ae1d21e09bedccecc59836f6",
+  "chunks_sha256": "11c318a5ae205311014c5fa96eb599232d86402d7538bcc11e6cc80c53198f7b",
+  "summary": "Tài liệu hướng dẫn về dịch vụ ghế ngồi riêng cho trẻ dưới 2 tuổi trên các chuyến bay của Vietnam Airlines. Nội dung bao gồm tiêu chuẩn độ tuổi, ghế an toàn, hành lý và giá vé. Cần tra cứu các điều kiện chi tiết về chứng nhận ghế và quy định hành lý. Tài liệu không đề cập đến các hạn mức cụ thể hay thủ tục nhập cảnh.",
+  "outline": [
+    {
+      "section_id": "vna-infant-seat-allowance-s001",
+      "title": "Dịch vụ trẻ em dưới 2 tuổi ngồi ghế riêng",
+      "anchor": "# Dịch vụ trẻ em dưới 2 tuổi ngồi ghế riêng",
+      "page_start": 1,
+      "page_end": 1,
+      "chunk_start": 0,
+      "chunk_end": 0,
+      "first_chunk_id": "vna-infant-seat-allowance-p01-c000-ea937d06",
+      "last_chunk_id": "vna-infant-seat-allowance-p01-c000-ea937d06"
+    },
+    {
+      "section_id": "vna-infant-seat-allowance-s002",
+      "title": "Tiêu chuẩn dịch vụ",
+      "anchor": "### Tiêu chuẩn dịch vụ",
+      "page_start": 1,
+      "page_end": 1,
+      "chunk_start": 1,
+      "chunk_end": 1,
+      "first_chunk_id": "vna-infant-seat-allowance-p01-c001-5cc2e1c4",
+      "last_chunk_id": "vna-infant-seat-allowance-p01-c001-5cc2e1c4"
+    }
+  ]
+}

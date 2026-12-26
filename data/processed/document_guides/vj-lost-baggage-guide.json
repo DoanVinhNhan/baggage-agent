@@ -1,0 +1,87 @@
+{
+  "version": "1.0.0",
+  "model": "deepseek/deepseek-v4-flash",
+  "source_id": "vj-lost-baggage-guide",
+  "source_sha256": "6b626f531026dae508262eaa60852783502470932ce77ac50f08defba52f8de8",
+  "chunks_sha256": "fe37f315dce50c411f27578b65809e2960cfbd643ca701f7f20a4bb223ff88d6",
+  "summary": "Tài liệu hướng dẫn hành khách Vietjet Air cách xử lý khi hành lý bị thất lạc tại sân bay, bao gồm quy trình tìm kiếm, lập hồ sơ thất lạc và các mẹo phòng tránh. Phạm vi bao gồm hành lý ký gửi và hành lý thất lạc tại ga, với lưu ý về trách nhiệm bồi thường. Cần tra cứu các bước cụ thể và thông tin liên hệ. Giới hạn quan trọng: trường hợp mất hành lý tại ga không được hãng hàng không và sân bay bồi thường.",
+  "outline": [
+    {
+      "section_id": "vj-lost-baggage-guide-s001",
+      "title": "Cách tìm hành lý bị thất lạc ở sân bay",
+      "anchor": "## 1\\. Cách tìm hành lý bị thất lạc ở sân bay",
+      "page_start": 1,
+      "page_end": 1,
+      "chunk_start": 0,
+      "chunk_end": 0,
+      "first_chunk_id": "vj-lost-baggage-guide-p01-c000-4ae9b30b",
+      "last_chunk_id": "vj-lost-baggage-guide-p01-c000-4ae9b30b"
+    },
+    {
+      "section_id": "vj-lost-baggage-guide-s002",
+      "title": "Thất lạc hành lý ký gửi / Lập hồ sơ thất lạc hành lý",
+      "anchor": "### 1.1. Thất lạc hành lý ký gửi",
+      "page_start": 1,
+      "page_end": 1,
+      "chunk_start": 1,
+      "chunk_end": 2,
+      "first_chunk_id": "vj-lost-baggage-guide-p01-c001-457a65f1",
+      "last_chunk_id": "vj-lost-baggage-guide-p01-c002-7bdef2ed"
+    },
+    {
+      "section_id": "vj-lost-baggage-guide-s003",
+      "title": "Thất lạc hành lý ở ga sân bay",
+      "anchor": "### 1.2. Thất lạc hành lý ở ga sân bay",
+      "page_start": 1,
+      "page_end": 1,
+      "chunk_start": 3,
+      "chunk_end": 3,
+      "first_chunk_id": "vj-lost-baggage-guide-p01-c003-b35461a7",
+      "last_chunk_id": "vj-lost-baggage-guide-p01-c003-b35461a7"
+    },
+    {
+      "section_id": "vj-lost-baggage-guide-s004",
+      "title": "Làm thế nào để hạn chế thất lạc hành lý khi đi máy bay?",
+      "anchor": "## 2\\. Làm thế nào để hạn chế thất lạc hành lý khi đi máy bay?",
+      "page_start": 1,
+      "page_end": 1,
+      "chunk_start": 4,
+      "chunk_end": 4,
+      "first_chunk_id": "vj-lost-baggage-guide-p01-c004-0684c8e7",
+      "last_chunk_id": "vj-lost-baggage-guide-p01-c004-0684c8e7"
+    },
+    {
+      "section_id": "vj-lost-baggage-guide-s005",
+      "title": "Bỏ nhãn hành lý cũ",
+      "anchor": "### 2.1. Bỏ nhãn hành lý cũ",
+      "page_start": 1,
+      "page_end": 1,
+      "chunk_start": 5,
+      "chunk_end": 5,
+      "first_chunk_id": "vj-lost-baggage-guide-p01-c005-7e8f2980",
+      "last_chunk_id": "vj-lost-baggage-guide-p01-c005-7e8f2980"
+    },
+    {
+      "section_id": "vj-lost-baggage-guide-s006",
+      "title": "Nhớ hành lý mình mang theo",
+      "anchor": "### 2.5. Nhớ hành lý mình mang theo",
+      "page_start": 1,
+      "page_end": 1,
+      "chunk_start": 6,
+      "chunk_end": 6,
+      "first_chunk_id": "vj-lost-baggage-guide-p01-c006-53d6f28a",
+      "last_chunk_id": "vj-lost-baggage-guide-p01-c006-53d6f28a"
+    },
+    {
+      "section_id": "vj-lost-baggage-guide-s007",
+      "title": "Số phiếu giữ hành lý",
+      "anchor": "### 2.6. Số phiếu giữ hành lý",
+      "page_start": 1,
+      "page_end": 1,
+      "chunk_start": 7,
+      "chunk_end": 7,
+      "first_chunk_id": "vj-lost-baggage-guide-p01-c007-065f2104",
+      "last_chunk_id": "vj-lost-baggage-guide-p01-c007-065f2104"
+    }
+  ]
+}

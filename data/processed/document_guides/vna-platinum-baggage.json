@@ -1,0 +1,21 @@
+{
+  "version": "1.0.0",
+  "model": "deepseek/deepseek-v4-flash",
+  "source_id": "vna-platinum-baggage",
+  "source_sha256": "801f3b404fa5b2038280710fd34eefbe7dc90dbbc70e158e06e937e472cd3bd0",
+  "chunks_sha256": "ed70a3ce60971ef1a005f12d6dc07b29893629dfd81953a1fd60a60cee622c7c",
+  "summary": "Tài liệu quy định quyền lợi về hành lý dành cho hội viên hạng Bạch kim trên các chuyến bay do Vietnam Airlines khai thác. Nội dung bao gồm các ưu đãi như thẻ hành lý ưu tiên, tặng thêm kiện hành lý ký gửi và miễn phí mang bộ golf. Tài liệu chỉ áp dụng cho chuyến bay mang số hiệu VN, không đề cập đến các điều kiện chi tiết về thời hạn hay hạn mức cụ thể.",
+  "outline": [
+    {
+      "section_id": "vna-platinum-baggage-s001",
+      "title": "Quyền lợi dành cho hội viên hạng Bạch kim",
+      "anchor": "# Quyền lợi dành cho hội viên hạng Bạch kim",
+      "page_start": 1,
+      "page_end": 1,
+      "chunk_start": 0,
+      "chunk_end": 0,
+      "first_chunk_id": "vna-platinum-baggage-p01-c000-09c063ac",
+      "last_chunk_id": "vna-platinum-baggage-p01-c000-09c063ac"
+    }
+  ]
+}

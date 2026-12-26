@@ -1,0 +1,32 @@
+{
+  "version": "1.0.0",
+  "model": "deepseek/deepseek-v4-flash",
+  "source_id": "vna-skypriority-baggage",
+  "source_sha256": "200423c63025c1e9377ffcf3d05a7549cac483038ef821a3b0bf63944ea423c2",
+  "chunks_sha256": "dbe3cc4214d26d167c76a2c295cca15f89465b3d613470769442ac405231bbe7",
+  "summary": "Tài liệu của Vietnam Airlines giới thiệu dịch vụ ưu tiên SkyPriority, xác định đối tượng hành khách được hưởng toàn bộ hoặc một phần quyền lợi, bao gồm các hạng vé và hội viên. Phạm vi áp dụng cho các chuyến bay do Vietnam Airlines hoặc liên minh SkyTeam khai thác. Nội dung chính cần tra cứu là danh sách hành khách đủ điều kiện và quyền ưu tiên hành lý. Tài liệu không đề cập đến các điều kiện chi tiết về hạn mức hay thời hạn cụ thể.",
+  "outline": [
+    {
+      "section_id": "vna-skypriority-baggage-s001",
+      "title": "Dịch vụ ưu tiên tại sân bay SkyPriority / Dịch vụ SkyPriority dành cho những hành khách nào?",
+      "anchor": "# Dịch vụ ưu tiên tại sân bay SkyPriority",
+      "page_start": 1,
+      "page_end": 1,
+      "chunk_start": 0,
+      "chunk_end": 0,
+      "first_chunk_id": "vna-skypriority-baggage-p01-c000-ce3ee31f",
+      "last_chunk_id": "vna-skypriority-baggage-p01-c000-ce3ee31f"
+    },
+    {
+      "section_id": "vna-skypriority-baggage-s002",
+      "title": "Các quyền lợi SkyPriority",
+      "anchor": "## Các quyền lợi SkyPriority",
+      "page_start": 1,
+      "page_end": 1,
+      "chunk_start": 1,
+      "chunk_end": 1,
+      "first_chunk_id": "vna-skypriority-baggage-p01-c001-3c5509df",
+      "last_chunk_id": "vna-skypriority-baggage-p01-c001-3c5509df"
+    }
+  ]
+}

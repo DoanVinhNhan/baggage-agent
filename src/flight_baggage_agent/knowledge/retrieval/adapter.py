@@ -4,7 +4,7 @@ from collections import defaultdict
 from collections.abc import Callable
 
 from flight_baggage_agent.application.ports.agent import Topic
-from flight_baggage_agent.application.ports.retriever import ResearchBatch, SearchOptions, SearchResponse
+from flight_baggage_agent.application.ports.retriever import GuideMatch, ResearchBatch, SearchOptions, SearchResponse
 from flight_baggage_agent.domain.models.evidence import Evidence
 from flight_baggage_agent.domain.models.retrieval import SearchQuery
 
@@ -55,9 +55,29 @@ def _passage(doc: SourceDocumentMetadata, chunk: DocumentChunk) -> Evidence:
 class KnowledgeRetrievalAdapter:
     def __init__(self, retriever: KnowledgeRetriever):
         self.retriever = retriever
+        # Allocate from the whole snapshot in source and reading order. Queries never
+        # allocate codes, even when the first result is in the middle of a document.
+        nav = retriever.navigation
+        documents = sorted(retriever.docs_by_id)
+        units = {
+            "D": documents,
+            "H": (e.key for sid in documents for e in nav.by_document.get(sid, ())),
+            "C": (c.chunk_id for sid in documents for c in
+                  sorted(nav.by_source.get(sid, ()), key=lambda c: c.chunk_index)),
+        }
+        self._references = {
+            kind: {key: f"{kind}{i}" for i, key in enumerate(keys, 1)}
+            for kind, keys in units.items()
+        }
         self.search_options = SearchOptions()
         self.semantic_index: SemanticIndex | None = None
         self.on_retrieval: Callable[[SearchQuery, RetrievalResponse], None] | None = None
+
+    def reference(self, kind: str, key: str) -> str:
+        try:
+            return self._references[kind][key]
+        except KeyError:
+            raise ValueError("Mã không thuộc phiên bản kho đang dùng.") from None
 
     def topics(self) -> tuple[Topic, ...]:
         if self.semantic_index is None:
@@ -75,7 +95,14 @@ class KnowledgeRetrievalAdapter:
         return self._search(query, encode=True)
 
     def search_many(self, queries: list[SearchQuery], options: SearchOptions) -> ResearchBatch:
-        # One batch always shares the same verified segment and filters.
+        if options.thresholds is not None:
+            # The parallel planner has already picked topics and scoped each question.
+            # Never reinterpret the plan or add a second set of semantic queries.
+            results = tuple(
+                (q, self._search(q, encode=True, rerank=False, thresholds=options.thresholds))
+                for q in queries
+            )
+            return ResearchBatch(results=results)
         index = self.semantic_index
         if index is None or not queries:
             raise ValueError("Chưa cấu hình chỉ mục ngữ nghĩa.")
@@ -91,11 +118,15 @@ class KnowledgeRetrievalAdapter:
         for query in queries:
             vector = encoder.encode_query(query.query_text) if dense else None
             inputs.append((query.query_text, vector))
-            results.append((query, self._search(query, vector, encode=not dense)))
+            results.append((query, self._search(
+                query, vector, encode=not dense, thresholds=options.thresholds,
+            )))
         directions = resolve(index, inputs, options)
         for key, text in directions.expansions:
             query = queries[0].model_copy(update={"query_id": "expanded/" + key, "query_text": text})
-            results.append((query, self._search(query, index.vector(key), encode=False, rerank=False)))
+            results.append((query, self._search(
+                query, index.vector(key), encode=False, rerank=False, thresholds=options.thresholds,
+            )))
         mode = "lexical"
         if dense:
             mode = "hybrid" if all(v is not None for _, v in inputs) else "degraded"
@@ -105,11 +136,11 @@ class KnowledgeRetrievalAdapter:
             questions=directions.suggestions if options.suggestions else (),
         )
 
-    def _search(self, query, vector=None, *, encode: bool, rerank=True):
+    def _search(self, query, vector=None, *, encode: bool, rerank=True, thresholds=None):
         payload = query.model_dump(mode="json", exclude={"query_id"})
         response = self.retriever.retrieve(
             RetrievalQuery.model_validate({**payload, "query_vector": vector}),
-            encode=encode, rerank=rerank,
+            encode=encode, rerank=rerank, thresholds=thresholds,
         )
         if self.on_retrieval is not None:
             self.on_retrieval(query, response)
@@ -119,15 +150,16 @@ class KnowledgeRetrievalAdapter:
                 for hit in response.hits
                 if query.accepts_baggage(hit.document.scope.baggage_scope.value)
             ),
+            guides=tuple(
+                GuideMatch(
+                    anchor=_passage(self.retriever.docs_by_id[g.source_id], self._center(g.anchor_id)),
+                    section_id=g.section_id, title=g.title, summary=g.summary,
+                    page_start=g.page_start, page_end=g.page_end,
+                )
+                for g in response.guides
+            ),
             navigation={
-                hit.chunk.chunk_id: {
-                    "match_level": hit.match_level,
-                    **(
-                        {"section_id": hit.section_id, "section_title": hit.section_title}
-                        if hit.section_id
-                        else {}
-                    ),
-                }
+                hit.chunk.chunk_id: {"match_level": hit.match_level, **self.chunk_info(hit.chunk.chunk_id)}
                 for hit in response.hits
             },
             retrieval_mode=response.retrieval_mode,
@@ -146,6 +178,19 @@ class KnowledgeRetrievalAdapter:
             raise ValueError("Không đọc được nguồn này.")
         return center
 
+    def chunk_info(self, chunk_id):
+        center = self._center(chunk_id)
+        nav = self.retriever.navigation
+        info = {
+            "summary": nav.chunk_summaries.get(chunk_id, ""),
+            "doc_summary": nav.summaries.get(center.source_id, ""),
+        }
+        section = nav.sections.get(nav.reading_section.get(chunk_id))
+        if section:
+            info.update(section_id=section.key, section_title=section.title,
+                        section_summary=nav.section_summary(section))
+        return info
+
     def read_summary(self, chunk_id):
         center = self._center(chunk_id)
         nav = self.retriever.navigation
@@ -158,14 +203,15 @@ class KnowledgeRetrievalAdapter:
         center = self._center(chunk_id)
         nav = self.retriever.navigation
         sections = []
-        for entry in nav.entries["section"].values():
-            if entry.source_id == center.source_id and any(
+        for entry in nav.by_document.get(center.source_id, ()):
+            if any(
                 c.chunk_id in nav.citable for c in nav.group(entry)
             ):
                 group = nav.by_source[center.source_id]
                 sections.append(
                     {
                         "section_id": entry.key,
+                        "summary": nav.section_summary(entry),
                         "title": entry.title,
                         "page_start": group[entry.start].locator.page_start,
                         "page_end": group[entry.end].locator.page_end,
@@ -176,22 +222,16 @@ class KnowledgeRetrievalAdapter:
             raise ValueError("Tài liệu chưa có mục lục.")
         return sections
 
-    def read_document(self, chunk_id, *, section_id=None, page_radius=None, chunk_radius=None):
+    def read_document(self, chunk_id, *, section_id=None, chunk_radius=None):
         center = self._center(chunk_id)
         doc = self.retriever.docs_by_id[center.source_id]
         nav = self.retriever.navigation
         group = nav.by_source[doc.source_id]
         if section_id is not None:
-            entry = nav.entries["section"].get(section_id)
+            entry = nav.sections.get(section_id)
             if not entry or entry.source_id != doc.source_id:
                 raise ValueError("Đề mục không thuộc tài liệu của mã đã chọn.")
             group = nav.group(entry)
-        elif page_radius is not None:
-            first = center.locator.page_start - page_radius
-            last = center.locator.page_end + page_radius
-            group = [
-                c for c in group if c.locator.page_start <= last and c.locator.page_end >= first
-            ]
         else:
             radius = 1 if chunk_radius is None else chunk_radius
             group = [c for c in group if abs(c.chunk_index - center.chunk_index) <= radius]
@@ -205,5 +245,9 @@ class KnowledgeRetrievalAdapter:
             )
         )
 
-    def neighbours(self, chunk_id: str) -> tuple[Evidence, ...]:
-        return tuple(e for e in self.read_document(chunk_id) if e.chunk_id != chunk_id)
+    def neighbours(self, chunk_id: str) -> dict[str, Evidence]:
+        center = self._center(chunk_id).chunk_index
+        return {
+            "previous" if self._center(e.chunk_id).chunk_index < center else "next": e
+            for e in self.read_document(chunk_id, chunk_radius=1) if e.chunk_id != chunk_id
+        }

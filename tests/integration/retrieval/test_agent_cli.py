@@ -83,7 +83,7 @@ def test_single_model_keeps_question_sources_and_signatures(monkeypatch, capsys,
         assert all(r["response"]["matches"] for r in results)
         assert "text" in results[0]["response"]["matches"][0]
         return response(
-            ("finish", {"kind": "policy", "answer": "Nội dung tổng hợp cho hành khách [S1]."})
+            ("finish", {"kind": "policy", "answer": "Nội dung tổng hợp cho hành khách " + results[0]["response"]["matches"][0]["citation"] + "."})
         )
 
     monkeypatch.setattr(httpx, "post", post)
@@ -128,14 +128,20 @@ def test_read_document_real_adjacent_chunks(monkeypatch, capsys):
         last = h[-1]["parts"][0]["functionResponse"]["response"]
         if len(h) == 3:
             assert "VJ" in last["matches"][0]["carriers"]
-            return response(("read_document", {"ref": "S1"}))
-        assert last["neighbours"] and all("VJ" in row["carriers"] for row in last["neighbours"])
-        return response(("finish", {"kind": "policy", "answer": "Đọc thêm [S2]."}))
+            original = last["matches"][0]
+            adjacent = original.get("next") or original["previous"]
+            assert adjacent["summary"] and "text" not in adjacent
+            return response(("read", {"refs": [adjacent["ref"]]}))
+        assert last["matches"] and all("VJ" in row["carriers"] for row in last["matches"])
+        for row in last["matches"]:
+            assert row["begin"] == r"<\beginchunk{" + row["ref"] + "}>"
+            assert row["end"] == "</endchunk{" + row["ref"] + "}>"
+        return response(("finish", {"kind": "policy", "answer": "Đọc thêm " + row["citation"] + "."}))
 
     monkeypatch.setattr(httpx, "post", post)
     run(monkeypatch, "--answer", "--backend", "bm25", "--text", QUESTION, "--top-k", "1")
     captured = capsys.readouterr()
-    assert "Đọc thêm [S2]" in captured.out and "vietjetair.com" in captured.out
+    assert "Đọc thêm [D" in captured.out and "vietjetair.com" in captured.out
     assert "query" not in captured.err
 
 
@@ -311,14 +317,21 @@ def test_follow_up_payload_includes_violin_passage_once_and_resets(monkeypatch, 
         ("research", query),
         ("finish", {"kind": "clarify", "answer": "Bạn muốn để đàn ở đâu?"}),
         ("research", query),
-        ("finish", {"kind": "policy", "answer": "Xem điều kiện [S1]."}),
+        ("finish", {"kind": "policy", "answer": "Xem điều kiện."}),
         ("finish", {"kind": "clarify", "answer": "Bạn muốn mang gì?"}),
     ])
     sent = []
 
+    def result(message):
+        if provider == "openrouter":
+            return json.loads(message["content"])
+        return message["parts"][0]["functionResponse"]["response"]
+
     def post(url, **kwargs):
         body = kwargs["json"]
         call = next(calls)
+        if len(sent) == 3:
+            call[1]["answer"] = "Xem điều kiện " + result(sent[1][-1])["matches"][0]["citation"] + "."
         if provider == "openrouter":
             sent.append(body["messages"])
             return router_response(*call)
@@ -328,23 +341,18 @@ def test_follow_up_payload_includes_violin_passage_once_and_resets(monkeypatch, 
     monkeypatch.setattr(httpx, "post", post)
     run(monkeypatch, "--chat", "--strict", "--backend", "bm25", "--compact-results",
         "--top-k", "1", "--text", "Em mang đàn violin dài 80 cm bay Vietnam Airlines.")
-    assert "Xem điều kiện [S1]" in capsys.readouterr().out
+    assert "Xem điều kiện [D" in capsys.readouterr().out
     assert len(sent) == 5
 
-    def result(message):
-        if provider == "openrouter":
-            return json.loads(message["content"])
-        return message["parts"][0]["functionResponse"]["response"]
-
     first, = result(sent[1][-1])["matches"]
-    assert "trên ghế" in first["text"] and first["ref"] == "S1"
+    assert "trên ghế" in first["text"] and first["ref"].startswith("C")
     prompt = sent[2][-1]
     text = prompt["content"] if provider == "openrouter" else prompt["parts"][0]["text"]
     restored, = json.loads(text.split("\n\nDữ liệu phiên: ")[1])["passages"]
     assert restored["text"] == first["text"] and restored["ref"] == first["ref"]
     assert "chunk_id" not in restored
     assert "test-private-state" not in str(sent[2]) and "signature-private" not in str(sent[2])
-    assert result(sent[3][-1])["matches"] == [{"ref": "S1", "already_shown": True}]
+    assert result(sent[3][-1])["matches"] == [{"ref": first["ref"], "already_shown": True}]
     assert all("passages" not in str(m) for m in sent[4] if m["role"] == "user")
     assert "violin" not in str(sent[4])
 
@@ -404,13 +412,13 @@ def test_openrouter_uses_real_index_with_optional_gemini_embeddings(monkeypatch,
             )
         assert history[-1]["tool_call_id"] == "id_research"
         assert json.loads(history[-1]["content"])["matches"][0]["text"]
-        return router_response("finish", {"kind": "policy", "answer": "Đối chiếu thử [S1]."})
+        return router_response("finish", {"kind": "policy", "answer": "Đối chiếu thử " + json.loads(history[-1]["content"])["matches"][0]["citation"] + "."})
 
     monkeypatch.setattr(httpx, "post", post)
     options = ["--backend", "gemini"] if hybrid else []
     run(monkeypatch, "--answer", "--text", QUESTION + " sk-or-v1-accidental", "--trace", *options)
     captured = capsys.readouterr()
-    assert "Đối chiếu thử [S1]" in captured.out and "Nguồn đối chiếu" in captured.out
+    assert "Đối chiếu thử [D" in captured.out and "Nguồn đối chiếu" in captured.out
     assert "test-private-state" not in captured.err and "test-router-key" not in captured.err
     assert "sk-or-v1-accidental" not in captured.err
     summary = json.loads(captured.err.splitlines()[-1])
@@ -493,18 +501,24 @@ def test_model_input_contains_only_one_copy_of_each_chunk(monkeypatch, provider)
                 for chunk in r.get(key, []) if "text" in chunk
             ]
             assert excerpts.count(row["text"]) == 1
-            if len(results) < 3:
-                name, args = "read_document", {"ref": row["section_ref"]}
+            if len(results) == 1:
+                name, args = "read", {"refs": [row["doc_ref"]]}
+            elif len(results) == 2:
+                assert row["section_ref"] in {h["ref"] for h in results[1]["documents"][0]["outline"]}
+                name, args = "read", {"refs": [row["section_ref"]]}
             else:
-                name, args = "finish", {"kind": "policy", "answer": "Đã xem [S1]."}
+                name, args = "finish", {"kind": "policy", "answer": "Đã xem " + row["citation"] + "."}
         return router_response(name, args) if provider == "openrouter" else response((name, args))
 
     monkeypatch.setattr(httpx, "post", post)
     run(monkeypatch, "--answer", "--strict", "--backend", "bm25", "--top-k", "1",
         "--compact-results", "--text", "Tìm Điều 49.")
     assert len(requests) == 4
-    assert all(r["passages"] == [{"ref": "S1", "already_shown": True}] for r in requests[-1][1:])
-    assert all(r["notice"] == "Tìm thấy 1 kết quả. Không có nội dung mới." for r in requests[-1][1:])
+    _, docs, sections = requests[-1]
+    doc, section = docs["documents"][0], sections["sections"][0]
+    assert doc["outline"] and doc["summary"] and section["chunks"] and section["summary"]
+    assert all("passages" not in entry for entry in (doc, section))
+    assert all("text" not in item and item["summary"] for item in section["chunks"])
 
 
 def test_openrouter_preview_eighth_step_keeps_evidence_without_advertising_tools(monkeypatch, capsys):
@@ -516,7 +530,7 @@ def test_openrouter_preview_eighth_step_keeps_evidence_without_advertising_tools
     stub = Mock(
         side_effect=[
             router_response("research", {"questions": ["thực phẩm"], "baggage_type": "cabin"}),
-            *(router_response("read_document", {"ref": "S1"}) for _ in range(5)),
+            *(router_response("research", {"questions": [f"câu hỏi {i}"]}) for i in range(5)),
             router_response("research", {"questions": ["đồ ăn"], "baggage_type": "cabin"}),
             router_text(raw),
         ]
@@ -540,14 +554,15 @@ def test_openrouter_preview_eighth_step_keeps_evidence_without_advertising_tools
     assert "tool_calls" in str(bodies[-2]["messages"]) and "test-private-state" in str(bodies[-2])
     assert all(s not in str(final) for s in (
         "tool_calls", "tool_call_id", "test-private-state", "reasoning_details",
-        "read_document", "research", "search_knowledge", "Đọc thêm khi", "công cụ", "section_ref", "pages_ref",
+        "read_document", "research", "search_knowledge", "Đọc thêm khi", "công cụ", "section_ref", "read_neighbours",
     ))
-    assert "bằng văn bản" in final[0]["content"] and "Chỉ trích dẫn đoạn gốc" in final[0]["content"]
+    assert "bằng văn bản" in final[0]["content"] and "citation" in final[0]["content"]
     question, payload = final[1]["content"].split("\n\nDữ liệu phiên: ")
     assert question == text
     passages = json.loads(payload)["passages"]
     assert len(passages) == len({p["ref"] for p in passages})
     original = json.loads(bodies[1]["messages"][-1]["content"])["matches"][0]
+    assert passages[0]["pages_ref"] == original["pages_ref"]
     assert passages[0]["text"] == original["text"] and passages[0]["ref"] == original["ref"]
     assert raw in output.out and "Bản thử nghiệm" in output.out
     assert "private-model-state" not in output.err + output.out
@@ -571,19 +586,22 @@ def test_openrouter_preview_accepts_first_text_and_strict_is_opt_in(monkeypatch,
 
 
 def test_gemini_preview_uses_final_text_only_and_hides_internal_parts(monkeypatch, capsys):
-    parts = [
-        {"text": "hidden-provider-data-7d11", "thought": True},
-        {"text": "Một "},
-        {"text": "câu trả lời [S1].", "thoughtSignature": "hidden-provider-data-7d11"},
-    ]
-    stub = Mock(
-        side_effect=[
-            response(("research", {"questions": ["thực phẩm"], "baggage_type": "cabin"})),
-            httpx.Response(
-                200, json={"candidates": [{"content": {"parts": parts}, "finishReason": "STOP"}]}
-            ),
+    def post(url, **kwargs):
+        body = kwargs["json"]
+        if "tools" in body:
+            return response(("research", {"questions": ["thực phẩm"], "baggage_type": "cabin"}))
+        payload = body["contents"][0]["parts"][0]["text"].split("\n\nDữ liệu phiên: ")[1]
+        citation = json.loads(payload)["passages"][0]["citation"]
+        parts = [
+            {"text": "hidden-provider-data-7d11", "thought": True},
+            {"text": "Một "},
+            {"text": f"câu trả lời {citation}.", "thoughtSignature": "hidden-provider-data-7d11"},
         ]
-    )
+        return httpx.Response(
+            200, json={"candidates": [{"content": {"parts": parts}, "finishReason": "STOP"}]}
+        )
+
+    stub = Mock(side_effect=post)
     monkeypatch.setattr(httpx, "post", stub)
     run(
         monkeypatch,
@@ -597,7 +615,7 @@ def test_gemini_preview_uses_final_text_only_and_hides_internal_parts(monkeypatc
         "--trace",
     )
     output = capsys.readouterr()
-    assert "Một câu trả lời [S1]." in output.out and "Nguồn đối chiếu" in output.out
+    assert "Một câu trả lời [D" in output.out and "Nguồn đối chiếu" in output.out
     assert "hidden-provider-data-7d11" not in output.out + output.err
     bodies = [c.kwargs["json"] for c in stub.call_args_list]
     assert len(bodies) == 2
@@ -610,7 +628,7 @@ def test_gemini_preview_uses_final_text_only_and_hides_internal_parts(monkeypatc
     assert "bằng văn bản" in str(final["systemInstruction"]) and "công cụ" not in str(final)
     prompt = final["contents"][0]["parts"][0]["text"]
     question, evidence = prompt.split("\n\nDữ liệu phiên: ")
-    assert question == QUESTION and json.loads(evidence)["passages"][0]["ref"] == "S1"
+    assert question == QUESTION and json.loads(evidence)["passages"][0]["ref"].startswith("C")
 
 
 def test_gemini_parallel_clarification_has_no_research_or_final_tools(monkeypatch, capsys):
@@ -638,3 +656,33 @@ def test_gemini_parallel_clarification_has_no_research_or_final_tools(monkeypatc
     assert len(sent[-1]["contents"]) == 1
     assert "34 token" in output.err and "0 lượt embedding" in output.err
     assert "Hội thoại" in output.err and "Lập kế hoạch" not in output.err
+
+
+def test_assistant_default_chat_remembers_answers_until_reset(monkeypatch, capsys):
+    from flight_baggage_agent.__main__ import main
+
+    monkeypatch.setenv("LLM_PROVIDER", "openrouter")
+    monkeypatch.setenv("OPENROUTER_API_KEY", "test-credential")
+    monkeypatch.setattr(sys, "argv", ["flight-baggage-agent", "--no-request-limit", "--diagnostic"])
+    turns = iter(["Mang cái này được không?", "Là một chai.", "/reset", "Xin chào", "/exit"])
+    monkeypatch.setattr("builtins.input", lambda _: next(turns))
+    history = []
+
+    def post(url, **kwargs):
+        messages = kwargs["json"]["messages"]
+        if "Chọn hướng" in messages[0]["content"]:
+            history.append([m["content"] for m in messages[1:-1]])
+            content = '{"route":"clarify","focus":"Chưa rõ vật phẩm"}'
+        else:
+            content = "Bạn mang gì?"
+        return httpx.Response(200, json={
+            "choices": [{"finish_reason": "stop", "message": {"role": "assistant", "content": content}}],
+            "usage": {"total_tokens": 12, "cost": 0.001},
+        })
+
+    monkeypatch.setattr(httpx, "post", post)
+    main()
+    output = capsys.readouterr()
+    assert history == [[], ["Mang cái này được không?", "Bạn mang gì?"], []]
+    assert "Đã bắt đầu phiên mới" in output.out
+    assert output.err.count("không giới hạn lượt sinh") == 3

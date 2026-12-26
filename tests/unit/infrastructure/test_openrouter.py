@@ -7,7 +7,7 @@ import httpx
 import pytest
 
 from flight_baggage_agent.application.ports.agent import Call
-from flight_baggage_agent.application.ports.language_model import ModelError
+from flight_baggage_agent.application.ports.language_model import InvalidExtraction, ModelError
 from flight_baggage_agent.application.queries.agent_tools import declaration
 from flight_baggage_agent.infrastructure.llm.openrouter import DEFAULT_MODEL, OpenRouterModel
 from flight_baggage_agent.interfaces.cli.agent import build_agent_model
@@ -70,6 +70,47 @@ def test_replace_question_refreshes_only_current_evidence_for_both_providers(mon
     assert second[-1]["parts"][0]["functionResponse"]["id"] == "abc"
 
 
+@pytest.mark.parametrize("provider", ["openrouter", "gemini"])
+def test_expired_reader_links_disappear_from_replayed_tool_results(monkeypatch, provider):
+    from flight_baggage_agent.infrastructure.llm.agent import GeminiChat
+
+    functions = [declaration("read")]
+    if provider == "openrouter":
+        stub = Mock(side_effect=[reply(call("first")), reply(call("second")), reply(call("third"))])
+        monkeypatch.setattr(httpx, "post", stub)
+        chat = build_agent_model().start("Đọc", functions)
+    else:
+        gemini = Mock()
+        stub = gemini.request
+        stub.side_effect = [{"content": {"role": "model", "parts": [
+            {"functionCall": {"name": "read", "args": {}, "id": key}}
+        ]}} for key in ("first", "second", "third")]
+        chat = GeminiChat(gemini, "Đọc", functions)
+    chat.step("Tìm", [])
+    chat.step(None, [{"matches": [{"ref": "C1", "text": "Gốc", "section_ref": "H1",
+                                  "pages_ref": {"page_start": 2, "page_end": 2}}]}])
+
+    def project(data):
+        return {"matches": [{k: v for k, v in row.items() if k != "section_ref"}
+                            for row in data["matches"]]}
+
+    chat.map_tool_results(project)
+    chat.step(None, [{"passages": [{"ref": "C2", "text": "Tiếp"}]}])
+    before, after = stub.call_args_list[1:]
+    if provider == "openrouter":
+        old, new = [req.kwargs["json"]["messages"][3] for req in (before, after)]
+        assert old["tool_call_id"] == new["tool_call_id"] == "first"
+        old, new = json.loads(old["content"]), json.loads(new["content"])
+    else:
+        old, new = [req.args[0]["contents"][2]["parts"][0]["functionResponse"]
+                    for req in (before, after)]
+        assert old["id"] == new["id"] == "first"
+        old, new = old["response"], new["response"]
+    assert old["matches"][0]["section_ref"] == "H1"
+    assert new == {"matches": [{"ref": "C1", "text": "Gốc",
+                                "pages_ref": {"page_start": 2, "page_end": 2}}]}
+
+
 def test_parallel_tool_results_and_turn_isolation(monkeypatch):
     first = reply(call("a"), call("b", "get_flight_context"))
     end = call("c", "finish", '{"kind":"clarify","answer":"Hãng nào?"}')
@@ -113,14 +154,14 @@ def test_parallel_tool_results_and_turn_isolation(monkeypatch):
     assert model.turn_cost_usd == 0 and model.total_tokens == 123
 
 
-@pytest.mark.parametrize("content", [None, "", "  ", "\n<｜DSML｜tool_calls>read_document"])
+@pytest.mark.parametrize("content", [None, "", "  ", "\n<｜DSML｜tool_calls>read"])
 def test_final_step_rejects_missing_prose_without_retry(monkeypatch, content):
     response = reply(reason="stop").json()
     response["choices"][0]["message"]["content"] = content
     stub = Mock(return_value=httpx.Response(200, json=response))
     monkeypatch.setattr(httpx, "post", stub)
-    chat = build_agent_model().start("Hướng dẫn", [declaration("read_document")])
-    with pytest.raises(ModelError, match="văn bản|cú pháp"):
+    chat = build_agent_model().start("Hướng dẫn", [declaration("read")])
+    with pytest.raises(InvalidExtraction, match="văn bản|cú pháp"):
         chat.step("Thử", [], tool_choice="none")
     stub.assert_called_once()
     assert {"tools", "tool_choice"}.isdisjoint(stub.call_args.kwargs["json"])
@@ -129,10 +170,10 @@ def test_final_step_rejects_missing_prose_without_retry(monkeypatch, content):
 
 def test_final_step_keeps_only_prose_before_inline_call(monkeypatch):
     response = reply(reason="stop").json()
-    response["choices"][0]["message"]["content"] = "Đã xem [S1]. \n<｜DSML｜tool_calls>R32"
+    response["choices"][0]["message"]["content"] = "Đã xem [D1, tr. 2]. \n<｜DSML｜tool_calls>R32"
     monkeypatch.setattr(httpx, "post", Mock(return_value=httpx.Response(200, json=response)))
     chat = build_agent_model().start("Hướng dẫn", [])
-    assert chat.step("Thử", [], tool_choice="none") == "Đã xem [S1]."
+    assert chat.step("Thử", [], tool_choice="none") == "Đã xem [D1, tr. 2]."
 
 
 def test_missing_cost_is_not_reported_as_free(monkeypatch):

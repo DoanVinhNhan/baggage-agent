@@ -1,10 +1,23 @@
 # Phạm vi tài liệu hành lý
 
-Mốc thu thập ngày 23/12/2026. Danh mục chính giữ 13 tài liệu nghiệp vụ cũ và bổ sung 100 tài liệu ở mức sơ bộ, gồm 33 tài liệu nghiệp vụ trong nước và của hai hãng, 67 tài liệu cho điểm đến và quá cảnh. Chưa có kết luận về hiệu lực của toàn bộ tài liệu. Thời điểm thu thập khác với ngày có hiệu lực.
+## Đợt bổ sung ngày 26/12/2026
+
+Kho có 190 tài liệu sau khi bổ sung 77 nguồn tiếng Việt của Vietnam Airlines và Vietjet Air. Nhãn trong cột Phạm vi nội dung của [bảng nguồn](source-scope.csv) và đầu trường notes của 77 mục mới phân biệt hai nhóm.
+
+- **Hành lý** gồm 42 nguồn trực tiếp về vật phẩm, tiêu chuẩn, vận chuyển, phí và sự cố hành lý.
+- **Bổ trợ hành lý** gồm 35 nguồn. Chỉ lấy đoạn giúp xác định quyền lợi, điều kiện hoặc thao tác liên quan tới hành lý. Ví dụ, trang nâng hạng giúp phân biệt thẻ ưu tiên và hành lý miễn cước. Hướng dẫn chung về quản lý vé chỉ dùng để tìm đường vào chức năng mua dịch vụ. Phải tra thêm quy định hành lý để xác định thời hạn hoặc số kiện.
+
+Đối chiếu trang hành lý, các mục trợ giúp, liên kết chuyên đề và trang hướng dẫn công khai tìm được của hai hãng. Loại trang quảng cáo, ưu đãi hết hạn, trang chỉ dẫn liên kết không có thông tin mới, hướng dẫn thanh toán hoặc giấy tờ không tác động tới hành lý. Loại các mức cước cũ hoặc hạn mức trong cẩm nang khi mâu thuẫn với điều kiện vé. Không sử dụng thông tin hãng để thay thế cơ quan kiểm dịch hay hải quan.
+
+Các bản trích Markdown giữ văn bản nguồn theo từng phần và có thể bỏ qua phần ở giữa. Trang 1 là vị trí trong bản trích của trang web. Khi cần toàn bộ ngữ cảnh, theo URL gốc và tiêu đề mục. Riêng chi tiết cabin Vietnam Airlines là 3 phần hiển thị trong trang xách tay đã có. Lịch sử mã kiểm tra ghi từng phần. Bản tiếng Việt về liên danh của Vietjet và bản tiếng Anh cùng hãng thuộc cùng một nguồn nghiệp vụ. Các mục mới vẫn ở trạng thái sơ bộ. Nhãn phân nhóm phục vụ quản lý dữ liệu, không thay đổi thuật toán xếp hạng.
+
+## Mốc thu thập ngày 23/12/2026
+
+Danh mục chính giữ 13 tài liệu nghiệp vụ cũ và bổ sung 100 tài liệu ở mức sơ bộ, gồm 33 tài liệu nghiệp vụ trong nước và của hai hãng, 67 tài liệu cho điểm đến và quá cảnh. Chưa có kết luận về hiệu lực của toàn bộ tài liệu. Thời điểm thu thập khác với ngày có hiệu lực.
 
 ## Cách tra
 
-- [29 tình huống trong 7 nhóm](topic-coverage.csv) cho biết mã nguồn để tra và dữ kiện cần kiểm tra thêm. Một tài liệu có thể hỗ trợ nhiều nhóm.
+- [39 tình huống trong 7 nhóm](topic-coverage.csv) cho biết mã nguồn để tra và dữ kiện cần kiểm tra thêm. Một tài liệu có thể hỗ trợ nhiều nhóm.
 - [Phạm vi từng nguồn](source-scope.csv) liên kết mã với URL, tệp và SHA-256. Bốn dòng `existing` trỏ đến tài liệu đã có trong kho. URL đối chiếu có thể là một bản đăng khác. Mã kiểm tra ứng với tệp trong kho.
 - [Điểm đến](route-coverage.csv) phân biệt cơ quan nhập cảnh, sân bay, điểm soi chiếu lại và hồ sơ thuốc. Ô trống biểu thị chưa có căn cứ tương ứng. Nhiều mã nguồn trong một ô cách nhau bằng dấu cách.
 

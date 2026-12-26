@@ -13,7 +13,7 @@ Mỗi nguồn trong `data/raw/catalog.json` có một tệp `data/processed/docu
 | `chunk_start`, `chunk_end` | Chỉ số đoạn trong cùng tài liệu, tính từ 0 và bao gồm cả hai đầu |
 | `first_chunk_id`, `last_chunk_id` | Mã đoạn đầu và cuối trong `data/processed/chunks.jsonl` |
 
-Phạm vi một mục kéo dài đến trước đoạn đầu của mục kế tiếp hoặc hết tài liệu. Với mục lục đã rà soát theo dòng, bộ chia tách văn bản tại từng `line_start` trước khi gộp các đoạn ngắn. Nội dung phía trên dòng này vẫn thuộc mục trước, kể cả trên trang tiếp theo. Mục lục chỉ định vị theo đoạn có thể gộp các tiêu đề chung một đoạn. Phần mở đầu trước mục đầu tiên vẫn có trong dữ liệu trang. Khi đọc thêm các trang lân cận, lọc theo cùng `source_id` và dùng số trang hiện có trong `data/processed/pages.jsonl`. Trang không có nội dung và bìa đã loại có thể tạo khoảng trống trong dãy số.
+Phạm vi một mục kéo dài đến trước đoạn đầu của mục kế tiếp hoặc hết tài liệu. Với mục lục đã rà soát theo dòng, bộ chia tách văn bản tại từng `line_start` trước khi gộp các đoạn ngắn. Nội dung phía trên dòng này vẫn thuộc mục trước, kể cả trên trang tiếp theo. Mục lục chỉ định vị theo đoạn có thể gộp các tiêu đề chung một đoạn. Phần mở đầu trước mục đầu tiên vẫn có trong dữ liệu trang. Số trang trong `data/processed/pages.jsonl` chỉ dùng để đối chiếu trích dẫn. Trang không có nội dung và bìa đã loại có thể tạo khoảng trống trong dãy số.
 
 Ví dụ, tìm “Điều 49” trong [mục lục Thông tư 14](../../data/processed/document_guides/vn-bca-tt-14-2026-avsec.json) để đọc đoạn 133 trên trang PDF 46. Bản PDF lưu trong kho chuyển từ phần đầu Điều 60 sang Điều 95. Không suy luận về các điều bị khuyết từ bản này.
 
@@ -53,15 +53,15 @@ Bản đầu tiên sử dụng lại 9 trang OCR đã có. Một số mục lụ
 | `chunk` | Văn bản đoạn cùng tiêu đề gắn với đoạn | Các đoạn sát truy vấn |
 | `auto` | Cả ba cấp | Đoạn có thứ hạng tốt, được ưu tiên thêm khi là đoạn phù hợp nhất của tài liệu hoặc đề mục liên quan |
 
-Các công cụ đọc nhận `ref` từ kết quả tra cứu hoặc từ các đoạn được mở lại trong cùng phiên. Mã `S` gắn với một đoạn của một phiên bản tài liệu và chỉ được trích dẫn khi đoạn đó có trong ngữ cảnh hiện tại. Mã `R` dùng để mở đề mục hoặc các trang lân cận của đoạn đang có. Xem [cách giữ tài liệu giữa các lượt hỏi](../nhan-domain/single-agent.md).
+Mỗi dòng mục lục có `section_id` cố định và khoảng chunk thuộc đề mục đó. Khi nạp một phiên bản kho, hệ thống đánh số D, H, C trên toàn kho theo từng loại. Mã H và C không bắt đầu lại theo từng tài liệu hay đề mục. Số có thể đổi khi thay phiên bản kho. Mã H xuất hiện ở `outline[].ref` khi mở tài liệu và `section_ref` khi xem đoạn. Các đoạn đứng trước đề mục đầu tiên được nhóm vào “Phần mở đầu” khi đọc, giữ nguyên chỉ mục tìm kiếm.
 
 | Công cụ | Nội dung |
 | --- | --- |
-| `read_summary` | Tóm tắt tài liệu để xác định phạm vi. |
-| `read_outline` | Mở gần đoạn đang xem, tối đa 20 đề mục. Mỗi mục có mã để mở nguyên văn. |
-| `read_document` | Đọc hai đoạn liền kề, đề mục đã chọn hoặc trang chứa kết quả và một trang mỗi bên. |
+| `read(refs=["D1"])` | Tóm tắt tài liệu và mục lục kèm mã H của từng đề mục. |
+| `read(refs=["H2"])` | Tóm tắt đề mục, mã C và tóm tắt từng đoạn. |
+| `read(refs=["C3"])` | Nguyên văn đoạn được chọn, trường `citation` và tóm tắt đoạn ngay trước và sau nếu có. |
 
-Kết quả tìm kiếm có `section_ref` khi xác định được đề mục và `pages_ref` cho các trang lân cận. Mỗi lần đọc trả tối đa 8 đoạn phù hợp. Dùng `next_ref` hoặc `previous_ref` với cùng công cụ khi có thêm nội dung. Các tiêu đề và danh sách liên kết đơn thuần không được dùng làm căn cứ.
+`pages_ref` ghi trang đầu và cuối để trích dẫn. Các công cụ không mở theo trang. Tóm tắt và tiêu đề chỉ giúp định hướng. Chép trường `citation` của đoạn gốc đã đọc, ví dụ `[D12, tr. 4–5]`. Xem [cách giữ tài liệu giữa các lượt hỏi](../nhan-domain/single-agent.md).
 
 ### Thử một câu
 

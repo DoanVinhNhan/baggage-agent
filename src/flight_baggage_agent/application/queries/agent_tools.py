@@ -53,33 +53,22 @@ class Research(Query):
     flight_date: date | None = Field(None, description="Chỉ điền khi khách cho biết ngày bay.")
 
 
-class Summary(DomainModel):
-    """Xem tóm tắt của tài liệu theo ref."""
+QuestionPair = Annotated[
+    tuple[Annotated[Text, Field(max_length=512)], ...],
+    Field(min_length=2, max_length=2, description="Hai câu độc lập theo thứ tự nhóm, cụ thể."),
+]
 
-    ref: Text
 
+class BranchSearch(Research):
+    """Tra một vấn đề bằng hai câu. Câu đầu hỏi theo nhóm, câu sau hỏi trường hợp cụ thể."""
 
-class Outline(DomainModel):
-    """Xem mục lục quanh đoạn đã tìm. Mở đề mục bằng read_document với ref của mục."""
-
-    ref: Text
-    offset: SkipJsonSchema[int | None] = Field(default=None, ge=0, strict=True)
+    queries: QuestionPair = Field(alias="questions")
 
 
 class Read(DomainModel):
-    """Đọc nguyên văn quanh đoạn, theo đề mục, theo trang hoặc đọc tiếp bằng mã đã nhận."""
+    """Đọc một hoặc nhiều mã. D trả tóm tắt và mục lục, H trả tóm tắt và danh sách đoạn, C trả nguyên văn kèm tóm tắt hai đoạn liền kề."""
 
-    ref: Text
-    section_id: SkipJsonSchema[Text | None] = None
-    page_radius: SkipJsonSchema[int | None] = Field(default=None, ge=0, le=3, strict=True)
-    chunk_radius: SkipJsonSchema[int | None] = Field(default=None, ge=0, le=5, strict=True)
-    offset: SkipJsonSchema[int] = Field(default=0, ge=0, strict=True)
-
-    @model_validator(mode="after")
-    def one_range(self):
-        if sum(x is not None for x in (self.section_id, self.page_radius, self.chunk_radius)) > 1:
-            raise ValueError("Chỉ chọn một cách đọc.")
-        return self
+    refs: tuple[Annotated[Text, Field(pattern=r"^[DHC][1-9][0-9]*$")], ...] = Field(min_length=1)
 
 
 class Web(DomainModel):
@@ -117,7 +106,7 @@ class Calculate(Limits):
 
 
 class Finish(DomainModel):
-    """Kết thúc bằng câu trả lời hoàn chỉnh. Viết mã nguồn ngay trong câu như [S1]. Dùng checked_items khi xét cả hành lý."""
+    """Kết thúc bằng câu trả lời hoàn chỉnh. Chép nguyên citation của đoạn gốc ngay sau ý có căn cứ. Dùng checked_items khi xét cả hành lý."""
 
     kind: Literal["policy", "clarify", "insufficient", "calculation", "inventory"]
     answer: Text = Field(max_length=6500)
@@ -127,9 +116,7 @@ class Finish(DomainModel):
 TOOLS = {
     "search_knowledge": Query,
     "research": Research,
-    "read_summary": Summary,
-    "read_outline": Outline,
-    "read_document": Read,
+    "read": Read,
     "get_flight_context": GetFlight,
     "get_baggage": GetBags,
     "update_baggage": Update,
@@ -139,9 +126,12 @@ TOOLS = {
 }
 
 
-def declaration(name: str, *, segments: tuple[str, ...] = ()) -> dict:
+def declaration(name: str, *, segments: tuple[str, ...] = (), parallel=False) -> dict:
     """Inline the short acyclic argument types. Keep validation constraints local."""
-    tool = TOOLS[name]
+    if parallel and name == "research":
+        tool = BranchSearch
+    else:
+        tool = TOOLS[name]
     schema = tool.model_json_schema()
     if "segment_id" in schema["properties"]:
         if len(segments) > 1:
@@ -175,4 +165,5 @@ def declaration(name: str, *, segments: tuple[str, ...] = ()) -> dict:
             result["items"] = compact(s["items"])
         return result
 
-    return {"name": name, "description": tool.__doc__, "parametersJsonSchema": compact(schema)}
+    description = tool.__doc__
+    return {"name": name, "description": description, "parametersJsonSchema": compact(schema)}

@@ -1,0 +1,43 @@
+{
+  "version": "1.0.0",
+  "model": "deepseek/deepseek-v4-flash",
+  "source_id": "vna-extra-seat-allowance",
+  "source_sha256": "836afa604533e51971103443ee86bdb4bd42504617b8e3f2d7297b62742febce",
+  "chunks_sha256": "39a868173f4b8b111d8c5841e154782f91990c99031a8e7ab8c7625811a5643b",
+  "summary": "Tài liệu hướng dẫn dịch vụ mua thêm ghế của Vietnam Airlines, bao gồm cách đặt, thời gian yêu cầu và mức phí. Nội dung chính tập trung vào quyền lợi hành lý miễn cước được tăng gấp đôi khi sử dụng dịch vụ. Cần lưu ý điều kiện ghế phải cạnh nhau và đặt trước 24 giờ.",
+  "outline": [
+    {
+      "section_id": "vna-extra-seat-allowance-s001",
+      "title": "Đặt dịch vụ mua thêm ghế",
+      "anchor": "# Mua thêm ghế",
+      "page_start": 1,
+      "page_end": 1,
+      "chunk_start": 0,
+      "chunk_end": 0,
+      "first_chunk_id": "vna-extra-seat-allowance-p01-c000-13f4daad",
+      "last_chunk_id": "vna-extra-seat-allowance-p01-c000-13f4daad"
+    },
+    {
+      "section_id": "vna-extra-seat-allowance-s002",
+      "title": "Thời gian đặt dịch vụ",
+      "anchor": "## Thời gian đặt dịch vụ",
+      "page_start": 1,
+      "page_end": 1,
+      "chunk_start": 1,
+      "chunk_end": 1,
+      "first_chunk_id": "vna-extra-seat-allowance-p01-c001-113f2405",
+      "last_chunk_id": "vna-extra-seat-allowance-p01-c001-113f2405"
+    },
+    {
+      "section_id": "vna-extra-seat-allowance-s003",
+      "title": "Mức phí dịch vụ mua thêm ghế",
+      "anchor": "## Mức phí dịch vụ mua thêm ghế",
+      "page_start": 1,
+      "page_end": 1,
+      "chunk_start": 2,
+      "chunk_end": 2,
+      "first_chunk_id": "vna-extra-seat-allowance-p01-c002-0d38c97c",
+      "last_chunk_id": "vna-extra-seat-allowance-p01-c002-0d38c97c"
+    }
+  ]
+}

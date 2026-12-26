@@ -1,0 +1,32 @@
+{
+  "version": "1.0.0",
+  "model": "deepseek/deepseek-v4-flash",
+  "source_id": "vj-cosmetics-guide",
+  "source_sha256": "d64838bb72574b12ec6ed1db700450f82076581e0b6a5fe12164db6be6eb8abf",
+  "chunks_sha256": "8f09b20aaa855b86d97c4970b594ce5dcf38800788dc9315f11394e1d9a7a200",
+  "summary": "Tài liệu hướng dẫn hành khách Vietjet Air về quy định mang mỹ phẩm lên máy bay, bao gồm cả hành lý xách tay và ký gửi trên các chặng nội địa và quốc tế. Nội dung bao quát việc cho phép mang mỹ phẩm, các điều kiện về dung tích và cách đóng gói, cùng mẹo để kiểm tra an ninh thuận lợi. Tài liệu tập trung vào quy định chung và hướng dẫn thực tế, không đề cập hạn mức cụ thể hay thời hạn áp dụng.",
+  "outline": [
+    {
+      "section_id": "vj-cosmetics-guide-s001",
+      "title": "Giải đáp mỹ phẩm có được mang lên máy bay Vietjet không / Có được mang mỹ phẩm lên máy bay không",
+      "anchor": "# [Giải đáp] Mỹ phẩm có được mang lên máy bay Vietjet không?",
+      "page_start": 1,
+      "page_end": 1,
+      "chunk_start": 0,
+      "chunk_end": 0,
+      "first_chunk_id": "vj-cosmetics-guide-p01-c000-3ebbe68f",
+      "last_chunk_id": "vj-cosmetics-guide-p01-c000-3ebbe68f"
+    },
+    {
+      "section_id": "vj-cosmetics-guide-s002",
+      "title": "Bỏ túi vài mẹo mang mỹ phẩm lên máy bay suôn sẻ",
+      "anchor": "## 3\\. Bỏ túi vài mẹo mang mỹ phẩm lên máy bay suôn sẻ",
+      "page_start": 1,
+      "page_end": 1,
+      "chunk_start": 1,
+      "chunk_end": 1,
+      "first_chunk_id": "vj-cosmetics-guide-p01-c001-3fe96618",
+      "last_chunk_id": "vj-cosmetics-guide-p01-c001-3fe96618"
+    }
+  ]
+}

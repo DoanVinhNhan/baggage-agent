@@ -62,11 +62,18 @@ def test_stale_doc2query_rejected(tmp_path):
 def passage(key, **updates):
     item = Evidence(
         evidence_id=key, chunk_id=key, source_id="demo", version="1",
-        title="Tài liệu thử", publisher="Test", locator="Mục 1", authority_tier=2,
+        title="Tài liệu thử", publisher="Test", locator="Trang 1, Mục 1", authority_tier=2,
         effective_status="active", verification_status="verified", baggage_scope="both",
         public_for_llm=True, excerpt="Đoạn " + key,
     )
     return item.model_copy(update=updates)
+
+
+def library():
+    lib = Mock()
+    lib.neighbours.return_value = {}
+    lib.reference.side_effect = lambda kind, key: kind + str({"a": 1, "b": 2, "c": 3}.get(key, 1))
+    return lib
 
 
 def response(*hits):
@@ -75,7 +82,7 @@ def response(*hits):
 
 @pytest.mark.parametrize("tool", [Query, Research])
 def test_original_once_redacted_distinct_cache_and_separate_limit(tool):
-    lib = Mock()
+    lib = library()
     lib.search.return_value = response(passage("a"))
     original = USER + " PNR ABC123 me@company.org https://example.com/?token=secret"
     sources = Sources(lib, Trip(), 3, None, document_context=False, question=original,
@@ -84,7 +91,7 @@ def test_original_once_redacted_distinct_cache_and_separate_limit(tool):
     req = tool(**{field: [f"Tôi mang món thứ {i} được không?" for i in range(8)]}, carrier="VJ")
     assert len(sources.search(req)["matches"]) == 1
     repeat = sources.search(req)
-    assert repeat["repeated"] and repeat["refs"] == ["S1"]
+    assert repeat["repeated"] and repeat["refs"] == ["C1"]
     assert sources.search(Query(queries=["Thêm câu nữa?"]))["skipped_queries"]
     queries = [c.args[0] for c in lib.search.call_args_list]
     assert [q.query_id for q in queries] == ["user"] + ["agent"] * 8
@@ -95,7 +102,7 @@ def test_original_once_redacted_distinct_cache_and_separate_limit(tool):
 
 
 def test_identical_user_and_agent_query_shared_but_new_scope_searched():
-    lib = Mock()
+    lib = library()
     lib.search.return_value = response()
     sources = Sources(lib, Trip(), 3, None, question=USER, options=SearchOptions.profile("v1"))
     for carrier in ("VJ", "VJ", "VN"):
@@ -105,7 +112,7 @@ def test_identical_user_and_agent_query_shared_but_new_scope_searched():
 
 
 def test_no_search_without_tool_and_no_suggestions_in_final_context():
-    lib, model = Mock(), Mock()
+    lib, model = library(), Mock()
     chat = model.start.return_value
     chat.step.side_effect = ["Bạn muốn mang gì?"]
     agent = BaggageAgent(model, lib, strict=False, max_requests=3, compact_results=True,
@@ -127,7 +134,7 @@ def test_no_search_without_tool_and_no_suggestions_in_final_context():
     lib.search_many.side_effect = search
     call = [Call("research", {"questions": ["Cho mang thức ăn không?"], "carrier": "VJ"})]
     chat.step.reset_mock()
-    chat.step.side_effect = [call, call, "Đã đọc [S1]."]
+    chat.step.side_effect = [call, call, "Đã đọc [D1, tr. 1]."]
     answer = agent.ask(USER)
     assert lib.search_many.call_count == 1
     visible = chat.step.call_args_list[1].args[1][0]
@@ -137,7 +144,7 @@ def test_no_search_without_tool_and_no_suggestions_in_final_context():
     final = chat.step.call_args_list[2].args[0]
     assert MEAL not in final and "Câu gợi ý riêng?" not in final and "Đoạn x" not in final
     assert final.count("Đoạn a") == final.count("Đoạn b") == 1
-    assert set(answer.citations) == {"S1"}
+    assert set(answer.citations) == {"D1, tr. 1"}
 
 
 @pytest.mark.parametrize("item", ["bánh mì", "bút tiêm insulin", "máy uốn tóc dùng gas"])

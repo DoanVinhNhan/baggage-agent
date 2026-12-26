@@ -34,11 +34,11 @@ def runner(tmp_path, monkeypatch):
     return run
 
 
-def reply(search=False, *, research=True):
+def reply(search=False, *, research=True, citation="[D1, tr. 1]"):
     message = {
         "role": "assistant",
         "reasoning_details": [{"data": "private-details"}],
-        "content": "Đã xem [S1]. router-test-secret",
+        "content": f"Đã xem {citation}. router-test-secret",
     }
     if search:
         message.update(
@@ -90,7 +90,7 @@ def test_independent_questions_and_trace(runner, monkeypatch, tmp_path):
             sent.append(history[1]["content"])
             return reply(search=True)
         assert len(history) == 4 and json.loads(history[-1]["content"])["matches"][0]["text"]
-        return reply()
+        return reply(citation=json.loads(history[-1]["content"])["matches"][0]["citation"])
 
     monkeypatch.setattr(httpx, "post", post)
     assert runner() == 0
@@ -106,7 +106,7 @@ def test_independent_questions_and_trace(runner, monkeypatch, tmp_path):
     assert all(r["generation_requests"] == 2 and r["embedding_requests"] == 0 for r in rows)
     assert all(
         r["answer"]["kind"] == "draft"
-        and r["answer"]["citations"]["S1"]["chunk_id"] == r["shown"]["S1"]
+        and next(iter(r["answer"]["citations"].values()))["chunk_id"] in r["shown"].values()
         for r in rows
     )
     assert rows[24]["prompt_changed"] == (sent[24] != cases[24])
@@ -125,8 +125,15 @@ def test_independent_questions_and_trace(runner, monkeypatch, tmp_path):
     search = trace[4]["retrieval"]
     assert search["retrieval_mode"] == "bm25_only" and len(search["hits"]) == 3
     assert search["hits"][0]["bm25_score"] > 0 and "expanded_terms" in search
-    assert trace[5]["input"][0]["matches"][0]["text"]
-    assert trace[-1]["answer"] == "Đã xem [S1]. …"
+    assert not any(fn["name"].startswith("read_") for fn in trace[0]["functions"])
+    assert "read" in {fn["name"] for fn in trace[5]["functions"]}
+    second = next(event for event in trace if event.get("request") == 2)
+    original = second["input"][0]["matches"][0]
+    visible = second["model_input"][0]["matches"][0]
+    assert original["text"] and original["text"] == visible["text"]
+    assert visible["begin"] == r"<\beginchunk{" + visible["ref"] + "}>"
+    assert visible["end"] == "</endchunk{" + visible["ref"] + "}>"
+    assert trace[-1]["answer"] == "Đã xem " + visible["citation"] + ". …"
     for path in folder.rglob("*"):
         if path.is_file():
             text = path.read_text()
@@ -281,17 +288,20 @@ def test_rerank_is_optional_costed_and_locked_on_resume(runner, monkeypatch, tmp
     assert runner("--resume", folder) != 0
 
 
+@pytest.mark.parametrize("entrypoint", ["bench", "assistant"])
 def test_parallel_bench_uses_real_hybrid_indexes_and_isolated_transcripts(
-    runner, monkeypatch, tmp_path
+    runner, monkeypatch, tmp_path, entrypoint, capsys
 ):
     from flight_baggage_agent.knowledge.retrieval.semantic_index import SemanticIndex
 
     monkeypatch.setenv("LLM_MODEL", "deepseek/deepseek-v4-flash")
     index = SemanticIndex.load(ROOT / "data", dense=True, questions=True)
     questions = [
-        "Tôi có được mang bánh mì trong hành lý xách tay không?",
-        "Tôi có được ăn bánh mì tự mang trên chuyến bay không?",
+        "Hành lý xách tay của tôi có kích thước và cân nặng tối đa là bao nhiêu?",
+        "Hành lý xách tay của tôi có được mang thêm một túi xách nhỏ không?",
     ]
+    specific = ["Vali 6,2 kg có vượt mức xách tay 7 kg không?",
+                "Có tính thêm túi đeo chéo 1,1 kg vào mức xách tay 7 kg không?"]
     vectors = {text: index.vector(key) for key, text in index.vocab.questions.items()
                if text in questions}
     assert set(vectors) == set(questions)
@@ -314,23 +324,54 @@ def test_parallel_bench_uses_real_hybrid_indexes_and_isolated_transcripts(
         data = json.loads(request["messages"][-1]["content"])
         if "Chọn hướng" in system:
             output = {"route": "research", "focus": "Kiểm tra hai hành động"}
-        elif "Tách các" in system:
-            assert "bánh mì" in system.casefold()
-            output = {"issues": [{"question": q, "nodes": []} for q in questions]}
-        elif "Lập đúng" in system:
-            output = {"searches": [{"questions": [q]} for q in questions]}
-        elif "Đối chiếu các vấn đề" in system:
-            assert len(data["issues"]) == 1
-            output = "Đã xem."
-        elif "Kiểm tra từng nhận định" in system:
+        elif "Cây Ontology kèm số nút" in system:
+            assert "xách tay" in system.casefold()
+            quotes = ["vé ghi xách tay 7 kg", "túi đeo chéo 1,1 kg thì có được mang cả hai lên không"]
+            assert all(quote in data["question"] for quote in quotes)
+            output = {"issues": [{"question": q, "quote": quote, "nodes": []}
+                                 for q, quote in zip(specific, quotes)]}
+        elif "Mỗi vấn đề theo thứ tự" in system:
+            output = {"searches": [{"questions": [general, detail]}
+                                   for general, detail in zip(questions, specific)]}
+        elif "Bạn lọc tài liệu" in system:
+            assert request["response_format"] == {"type": "json_object"}
+            assert "tools" not in request
             assert len(data["issues"]) == 2
+            output = {"keep": {}}
+            for i in data["issues"]:
+                selected = next(r for r in data["candidates"]
+                                if r["ref"].startswith("C") and int(i) in r["issues"])
+                output["keep"][i] = [selected["ref"]]
+        elif "Dùng read" in system:
+            if request["messages"][-1]["role"] == "user":
+                assert len(data["issues"]) == 1
+                matches = next(iter(data["issues"].values()))["result"]["candidates"]
+                assert len(matches) == 1
+                names = {tool["function"]["name"] for tool in request["tools"]}
+                assert "calculate_baggage" not in names and "read" in names
+                assert "research" not in names
+                selected = matches[-1]["ref"]
+                return httpx.Response(200, json={
+                    "choices": [{"finish_reason": "tool_calls", "message": {
+                        "role": "assistant", "content": None, "tool_calls": [{
+                            "id": "choice", "type": "function", "function": {
+                                "name": "read", "arguments": json.dumps({"refs": [selected]}),
+                            },
+                        }],
+                    }}], "usage": {"total_tokens": 50, "cost": 0.001},
+                })
+            assert data["matches"][0]["text"]
+            output = f"Điều kiện áp dụng {data['matches'][0]['citation']}."
+        elif "Đối chiếu từng ý" in system:
+            assert len(data["issues"]) == 2
+            assert all(issue["finding"].startswith("Điều kiện") for issue in data["issues"].values())
             assert data["passages"]
-            output = {"synthesis": "Đã gộp."}
-        else:
-            assert request["reasoning"] == {"enabled": False}
             assert "tools" not in request and "tool_choice" not in request
-            assert "assessment" in data and "issues" not in data
-            output = "Đã xem [S1]."
+            assert [m["role"] for m in request["messages"]] == ["system", "user"]
+            assert "assessment" not in data and "Dùng read" not in system
+            output = "Đã xem " + data["passages"][0]["citation"] + "."
+        else:
+            pytest.fail("Lượt gọi ngoài luồng nghiên cứu và trả lời")
         return httpx.Response(200, json={
             "choices": [{"finish_reason": "stop", "message": {
                 "role": "assistant",
@@ -340,21 +381,48 @@ def test_parallel_bench_uses_real_hybrid_indexes_and_isolated_transcripts(
         })
 
     monkeypatch.setattr(httpx, "post", post)
+    if entrypoint == "assistant":
+        from flight_baggage_agent.__main__ import main
+
+        question = (ROOT / "data/eval/domain/independent-baggage-questions-30.txt").read_text(
+            encoding="utf-8-sig"
+        ).splitlines()[0]
+        monkeypatch.delenv("LLM_MODEL")
+        monkeypatch.delenv("LLM_PROVIDER")
+        monkeypatch.setattr(sys, "argv", ["flight-baggage-agent", "--diagnostic", "--text", question])
+        main()
+        output = capsys.readouterr()
+        assert "Đã xem [D" in output.out and "Nguồn đối chiếu" in output.out
+        assert "parallel · deepseek/deepseek-v4-flash · tối đa 12 lượt" in output.err
+        assert "Đánh giá và trả lời" in output.err and "hybrid" in output.err
+        assert len(payloads) == 9
+        assert all(req["reasoning"] == {"effort": "high"} for req in payloads)
+        assert encoded == [question, *(v for pair in zip(questions, specific) for v in pair)]
+        return
     assert runner("--diagnostic", "--pipeline", "parallel", "--backend", "openrouter", "--limit", "1") == 0
     (folder,) = tmp_path.iterdir()
     (row,) = lines(folder / "results.jsonl")
-    assert row["generation_requests"] == len(payloads) == 7
-    assert row["tokens"] == 350 and row["reported_cost_usd"] == pytest.approx(0.007)
+    assert row["generation_requests"] == len(payloads) == 9
+    assert row["tokens"] == 450 and row["reported_cost_usd"] == pytest.approx(0.009)
     assert row["shown_count"] and row["citation_count"] == 1
-    assert all(req["reasoning"] == {"effort": "high"} for req in payloads[:-1])
-    assert encoded == [row["question"], *questions]
-    assert any(r["query"]["query_id"].startswith("expanded/") for r in row["retrievals"])
+    assert all(req["reasoning"] == {"effort": "high"} for req in payloads)
+    events = lines(folder / row["trace"])
+    assert [e["stage"] for e in events if "request" in e] == [
+        "conversation", "generalize", "plan", "filter", *["evidence"] * 4, "review_response",
+    ]
+    assert [e["answer"] for e in events if "answer" in e] == [row["answer"]["text"]]
+    assert encoded == [row["question"], *(v for pair in zip(questions, specific) for v in pair)]
+    assert len(row["retrievals"]) == len(encoded)
+    assert not any(r["query"]["query_id"].startswith("expanded/") for r in row["retrievals"])
     assert "hybrid" in row["modes"]
     manifest = json.loads((folder / "manifest.json").read_text())
     assert manifest["config"]["pipeline"] == "parallel"
     assert manifest["config"]["max_requests"] == 12
+    assert manifest["config"]["top_k"] is None
+    assert manifest["config"]["search_options"]["thresholds"]["min_cosine"] == 0.6
+    assert manifest["config"]["search_options"]["expansions"] == 0
     diagnostic = (folder / row["trace"]).with_name("diagnostic.txt").read_text()
-    for expected in ("Lập kế hoạch tra cứu", "Đánh giá và gộp", "7 lượt sinh",
-                     "Cấp cho nhánh", "Đã gộp.", "Đã xem [S1].", "hybrid"):
+    for expected in ("Lập kế hoạch tra cứu", "lọc ban đầu", "Đánh giá và trả lời", "9 lượt sinh",
+                     "Ứng viên", "chọn · C", row["answer"]["text"], "hybrid"):
         assert expected in diagnostic
     assert "router-test-secret" not in diagnostic and "reasoning_details" not in diagnostic

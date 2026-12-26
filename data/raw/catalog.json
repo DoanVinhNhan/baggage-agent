@@ -1,6 +1,6 @@
 {
-  "catalog_version": "0.1.1",
-  "updated_at": "2026-12-23",
+  "catalog_version": "0.1.2",
+  "updated_at": "2026-12-26",
   "documents": [
     {
       "source_id": "iata-lithium-battery-guidance",
@@ -3663,6 +3663,2619 @@
       "usage_rights": "public",
       "verification_status": "preliminary",
       "notes": "Đối chiếu đúng điểm đến, điểm kiểm tra và đối tượng áp dụng. Chọn phần dành cho khách đến UAE, phân biệt xin phép điện tử và giấy tờ phải mang theo. Chờ rà soát hiệu lực và quyền sử dụng."
+    },
+    {
+      "source_id": "vj-booking-add-services",
+      "title": "Vietjet – Tra cứu đặt chỗ để mua thêm dịch vụ trên website và ứng dụng",
+      "publisher": "Vietjet Air",
+      "doc_category": "airline_policy",
+      "authority_tier": 4,
+      "scope": {
+        "countries": [
+          "VN",
+          "INTL"
+        ],
+        "airports": [],
+        "carriers": [
+          "VJ"
+        ],
+        "baggage_scope": "checked",
+        "route_types": [
+          "domestic",
+          "international",
+          "transit"
+        ]
+      },
+      "collected_date": "2026-12-26",
+      "review_interval_days": 30,
+      "version": "snapshot-2026-12-26",
+      "language": "vi",
+      "file_path": "data/raw/collection/policy/vietjet/vj-booking-add-services.md",
+      "official_url": "https://seo.vietjetair.com/vi/pages/cam-nang-du-lich-1640944806320/cach-tra-cuu-code-ve-may-bay-dien-tu-da-dat-1718329501121",
+      "sha256": "2b78a141fcd562d41ff330208854f6ec05704b367003f6d38ee17c54b6d15ed7",
+      "page_count": 1,
+      "usage_rights": "public",
+      "verification_status": "preliminary",
+      "notes": "Bổ trợ hành lý. Thao tác chung tại Chuyến bay của tôi. Đối chiếu dịch vụ hành lý tại vj-additional-services-faq và vj-checked-guide."
+    },
+    {
+      "source_id": "vna-booking-add-services",
+      "title": "Vietnam Airlines – Tra cứu đặt chỗ và thêm hành lý trả trước",
+      "publisher": "Vietnam Airlines",
+      "doc_category": "airline_policy",
+      "authority_tier": 4,
+      "scope": {
+        "countries": [
+          "VN",
+          "INTL"
+        ],
+        "airports": [],
+        "carriers": [
+          "VN"
+        ],
+        "baggage_scope": "checked",
+        "route_types": [
+          "domestic",
+          "international",
+          "transit"
+        ]
+      },
+      "collected_date": "2026-12-26",
+      "review_interval_days": 30,
+      "version": "snapshot-2026-12-26",
+      "language": "vi",
+      "file_path": "data/raw/collection/policy/vna/vna-booking-add-services.md",
+      "official_url": "https://www.vietnamairlines.com/vn/vi/plan-book/travel/travel-guide/cach-kiem-tra-ve-may-bay",
+      "sha256": "b0ff934fc82bf5c8ac2708dccf25235641017760e489ed89ef6fad2d956a8cbc",
+      "page_count": 1,
+      "usage_rights": "public",
+      "verification_status": "preliminary",
+      "notes": "Bổ trợ hành lý. Các bước trên website cho vé đã mua."
+    },
+    {
+      "source_id": "vj-connecting-separate-tickets",
+      "title": "Vietjet – Nhận và gửi lại hành lý khi bay nối chuyến với vé liên chặng hoặc vé rời",
+      "publisher": "Vietjet Air",
+      "doc_category": "airline_policy",
+      "authority_tier": 4,
+      "scope": {
+        "countries": [
+          "VN",
+          "INTL"
+        ],
+        "airports": [],
+        "carriers": [
+          "VJ"
+        ],
+        "baggage_scope": "both",
+        "route_types": [
+          "domestic",
+          "international",
+          "transit"
+        ]
+      },
+      "collected_date": "2026-12-26",
+      "review_interval_days": 30,
+      "version": "snapshot-2026-12-26",
+      "language": "vi",
+      "file_path": "data/raw/collection/policy/vietjet/vj-connecting-separate-tickets.md",
+      "official_url": "https://seo.vietjetair.com/vi/pages/cam-nang-du-lich-1640944806320/bay-noi-chuyen-la-gi-5-kinh-nghiem-transit-quoc-te-khong-lo-lo-chuyen-1765359988514",
+      "sha256": "233f239d3bfe46fcb3cb163a28d7a31d12e8c0aef852b5afae2c785c1343b05e",
+      "page_count": 1,
+      "usage_rights": "public",
+      "verification_status": "preliminary",
+      "notes": "Bổ trợ hành lý. Mục 1.2, 2.2, 4.1 và 4.5. Kiểm tra thẻ hành lý và thỏa thuận chuyển tiếp."
+    },
+    {
+      "source_id": "vj-additional-services-faq",
+      "title": "Vietjet – Mua hành lý trước chuyến bay và tại sân bay",
+      "publisher": "Vietjet Air",
+      "doc_category": "airline_policy",
+      "authority_tier": 4,
+      "scope": {
+        "countries": [
+          "VN",
+          "INTL"
+        ],
+        "airports": [],
+        "carriers": [
+          "VJ"
+        ],
+        "baggage_scope": "checked",
+        "route_types": [
+          "domestic",
+          "international",
+          "transit"
+        ]
+      },
+      "collected_date": "2026-12-26",
+      "review_interval_days": 30,
+      "version": "snapshot-2026-12-26",
+      "language": "vi",
+      "file_path": "data/raw/collection/policy/vietjet/vj-additional-services-faq.md",
+      "official_url": "https://seo.vietjetair.com/vi/faq/dich-vu-bo-sung-1610095532812",
+      "sha256": "e23bd12e8b5b1fc94592724097fcbfc9a6f3b2e59744f0c9301ced7e38e32830",
+      "page_count": 1,
+      "usage_rights": "public",
+      "verification_status": "preliminary",
+      "notes": "Hành lý. Câu 7–10. Kiểm tra biểu phí theo ngày và chặng. Số gói không xác định quyền gộp ký."
+    },
+    {
+      "source_id": "vj-airport-check-in",
+      "title": "Vietjet – Giao hành lý, kiểm tra cân, nhận thẻ và thời gian đóng quầy",
+      "publisher": "Vietjet Air",
+      "doc_category": "airline_policy",
+      "authority_tier": 4,
+      "scope": {
+        "countries": [
+          "VN",
+          "INTL"
+        ],
+        "airports": [],
+        "carriers": [
+          "VJ"
+        ],
+        "baggage_scope": "both",
+        "route_types": [
+          "domestic",
+          "international",
+          "transit"
+        ]
+      },
+      "collected_date": "2026-12-26",
+      "review_interval_days": 30,
+      "version": "snapshot-2026-12-26",
+      "language": "vi",
+      "file_path": "data/raw/collection/policy/vietjet/vj-airport-check-in.md",
+      "official_url": "https://seo.vietjetair.com/vi/pages/de-co-chuyen-bay-tot-dep-1578323501979/huong-dan-lam-thu-tuc-chuyen-bay-1685509950583",
+      "sha256": "394e688d83f257d73e4dbb330c3b37392f42e01a015a292e4bf649bedcc09a5d",
+      "page_count": 1,
+      "usage_rights": "public",
+      "verification_status": "preliminary",
+      "notes": "Bổ trợ hành lý. Kiểm tra sân bay, chặng, kênh làm thủ tục và điều kiện áp dụng."
+    },
+    {
+      "source_id": "vna-airport-check-in",
+      "title": "Vietnam Airlines – Quầy ký gửi, soi chiếu và chuyến bay hợp tác thương mại",
+      "publisher": "Vietnam Airlines",
+      "doc_category": "airline_policy",
+      "authority_tier": 4,
+      "scope": {
+        "countries": [
+          "VN",
+          "INTL"
+        ],
+        "airports": [],
+        "carriers": [
+          "VN"
+        ],
+        "baggage_scope": "both",
+        "route_types": [
+          "domestic",
+          "international",
+          "transit"
+        ]
+      },
+      "collected_date": "2026-12-26",
+      "review_interval_days": 30,
+      "version": "snapshot-2026-12-26",
+      "language": "vi",
+      "file_path": "data/raw/collection/policy/vna/vna-airport-check-in.md",
+      "official_url": "https://www.vietnamairlines.com/vn/vi/travel-information/check-in/airport-check-in",
+      "sha256": "fbf2bf0bd029a890e2ad32d9c21c3e5e6c26ac2300eee40435b6a8394d7eb2e4",
+      "page_count": 1,
+      "usage_rights": "public",
+      "verification_status": "preliminary",
+      "notes": "Bổ trợ hành lý. Nơi gửi hành lý, giờ đóng quầy và hãng khai thác theo chặng."
+    },
+    {
+      "source_id": "vna-cabin-allowance-details",
+      "title": "Hành lý xách tay Vietnam Airlines – trọng lượng, kích thước và hãng khai thác",
+      "publisher": "Vietnam Airlines",
+      "doc_category": "airline_policy",
+      "authority_tier": 2,
+      "scope": {
+        "countries": [
+          "VN",
+          "INTL"
+        ],
+        "airports": [],
+        "carriers": [
+          "VN"
+        ],
+        "baggage_scope": "cabin",
+        "route_types": [
+          "domestic",
+          "international",
+          "transit"
+        ]
+      },
+      "collected_date": "2026-12-26",
+      "review_interval_days": 30,
+      "version": "snapshot-2026-12-26",
+      "language": "vi",
+      "file_path": "data/raw/collection/policy/vna/vna-cabin-allowance-details.html",
+      "official_url": "https://www.vietnamairlines.com/vn/vi/travel-information/baggage/baggage-allowance-hand-baggage#hanhly-11114",
+      "sha256": "be10491f500b2edbda727c6c0399cdb20b592329d86dbe860b51c138aac8de25",
+      "page_count": 1,
+      "usage_rights": "public",
+      "verification_status": "preliminary",
+      "notes": "Hành lý. Ba mục Xem chi tiết của trang Hành lý xách tay. Kiểm tra tuyến, tàu bay và hãng khai thác."
+    },
+    {
+      "source_id": "vj-stroller-faq",
+      "title": "Vietjet – Xe nôi em bé trên chuyến bay",
+      "publisher": "Vietjet Air",
+      "doc_category": "airline_policy",
+      "authority_tier": 4,
+      "scope": {
+        "countries": [
+          "VN",
+          "INTL"
+        ],
+        "airports": [],
+        "carriers": [
+          "VJ"
+        ],
+        "baggage_scope": "both",
+        "route_types": [
+          "domestic",
+          "international",
+          "transit"
+        ]
+      },
+      "collected_date": "2026-12-26",
+      "review_interval_days": 30,
+      "version": "snapshot-2026-12-26",
+      "language": "vi",
+      "file_path": "data/raw/collection/policy/vietjet/vj-stroller-faq.md",
+      "official_url": "https://seo.vietjetair.com/vi/faq/tren-chuyen-bay-1619722285676",
+      "sha256": "d6dcf8d0a63f2fcb1aedfe2d444609eeb287a3eade013270b4472cae5678690f",
+      "page_count": 1,
+      "usage_rights": "public",
+      "verification_status": "preliminary",
+      "notes": "Hành lý. Câu 6. Phân biệt vị trí xếp xe và điều kiện miễn cước."
+    },
+    {
+      "source_id": "vj-laptop-guide",
+      "title": "Vietjet – Laptop, sạc và cách tính trọng lượng xách tay",
+      "publisher": "Vietjet Air",
+      "doc_category": "airline_policy",
+      "authority_tier": 4,
+      "scope": {
+        "countries": [
+          "VN",
+          "INTL"
+        ],
+        "airports": [],
+        "carriers": [
+          "VJ"
+        ],
+        "baggage_scope": "cabin",
+        "route_types": [
+          "domestic",
+          "international",
+          "transit"
+        ]
+      },
+      "collected_date": "2026-12-26",
+      "review_interval_days": 30,
+      "version": "snapshot-2026-12-26",
+      "language": "vi",
+      "file_path": "data/raw/collection/policy/vietjet/vj-laptop-guide.md",
+      "official_url": "https://seo.vietjetair.com/vi/pages/co-duoc-mang-laptop-len-may-bay-khong-nen-xach-tay-hay-ky-gui-1667035922599",
+      "sha256": "ad86e230a12e1c32f8b144ef901c00285eec076436a6e3bcc16b5f5eac8f1771",
+      "page_count": 1,
+      "usage_rights": "public",
+      "verification_status": "preliminary",
+      "notes": "Hành lý. Hướng dẫn cho hạn mức 7 kg. Đối chiếu hạng vé và quy định pin riêng."
+    },
+    {
+      "source_id": "vj-alcohol-packaging",
+      "title": "Vietjet – Nhãn, hóa đơn và niêm phong khi mang rượu",
+      "publisher": "Vietjet Air",
+      "doc_category": "airline_policy",
+      "authority_tier": 4,
+      "scope": {
+        "countries": [
+          "VN",
+          "INTL"
+        ],
+        "airports": [],
+        "carriers": [
+          "VJ"
+        ],
+        "baggage_scope": "both",
+        "route_types": [
+          "domestic",
+          "international",
+          "transit"
+        ]
+      },
+      "collected_date": "2026-12-26",
+      "review_interval_days": 30,
+      "version": "snapshot-2026-12-26",
+      "language": "vi",
+      "file_path": "data/raw/collection/policy/vietjet/vj-alcohol-packaging.md",
+      "official_url": "https://seo.vietjetair.com/vi/pages/co-duoc-mang-ruou-len-may-bay-khong-va-can-luu-y-nhung-gi-1658942806425",
+      "sha256": "667be96a84ec770cb2dfe0e985c9dcb816ffb0bdc57fd517fe3a600b1ea0ad6c",
+      "page_count": 1,
+      "usage_rights": "public",
+      "verification_status": "preliminary",
+      "notes": "Hành lý. Chỉ tra cách đóng gói và chứng từ. Đối chiếu an ninh nơi chuyển tiếp."
+    },
+    {
+      "source_id": "vj-perfume-duty-free",
+      "title": "Vietjet – Nước hoa mua tại cửa hàng miễn thuế",
+      "publisher": "Vietjet Air",
+      "doc_category": "airline_policy",
+      "authority_tier": 4,
+      "scope": {
+        "countries": [
+          "VN",
+          "INTL"
+        ],
+        "airports": [],
+        "carriers": [
+          "VJ"
+        ],
+        "baggage_scope": "cabin",
+        "route_types": [
+          "domestic",
+          "international",
+          "transit"
+        ]
+      },
+      "collected_date": "2026-12-26",
+      "review_interval_days": 30,
+      "version": "snapshot-2026-12-26",
+      "language": "vi",
+      "file_path": "data/raw/collection/policy/vietjet/vj-perfume-duty-free.md",
+      "official_url": "https://seo.vietjetair.com/vi/pages/giai-dap-co-duoc-mang-nuoc-hoa-len-may-bay-khong-1667034166357",
+      "sha256": "aa2ccc1ee78105f8b4f622b3968daa56fbf994c5f834cf6a402ce228d78fa283",
+      "page_count": 1,
+      "usage_rights": "public",
+      "verification_status": "preliminary",
+      "notes": "Hành lý. Đối chiếu hạn mức theo vé và quy định soi chiếu từng điểm."
+    },
+    {
+      "source_id": "vj-cosmetics-guide",
+      "title": "Vietjet – Mỹ phẩm xách tay, ký gửi và cách đóng gói",
+      "publisher": "Vietjet Air",
+      "doc_category": "airline_policy",
+      "authority_tier": 4,
+      "scope": {
+        "countries": [
+          "VN",
+          "INTL"
+        ],
+        "airports": [],
+        "carriers": [
+          "VJ"
+        ],
+        "baggage_scope": "both",
+        "route_types": [
+          "domestic",
+          "international",
+          "transit"
+        ]
+      },
+      "collected_date": "2026-12-26",
+      "review_interval_days": 30,
+      "version": "snapshot-2026-12-26",
+      "language": "vi",
+      "file_path": "data/raw/collection/policy/vietjet/vj-cosmetics-guide.md",
+      "official_url": "https://seo.vietjetair.com/vi/pages/giai-dap-my-pham-co-duoc-mang-len-may-bay-vietjet-khong-1674670810752",
+      "sha256": "d64838bb72574b12ec6ed1db700450f82076581e0b6a5fe12164db6be6eb8abf",
+      "page_count": 1,
+      "usage_rights": "public",
+      "verification_status": "preliminary",
+      "notes": "Hành lý. Chỉ dùng hướng dẫn đóng gói. Đối chiếu giới hạn với chính sách vận chuyển và an ninh."
+    },
+    {
+      "source_id": "vj-lost-baggage-guide",
+      "title": "Vietjet – Cách báo thất lạc hành lý và giấy tờ cần khai",
+      "publisher": "Vietjet Air",
+      "doc_category": "airline_policy",
+      "authority_tier": 4,
+      "scope": {
+        "countries": [
+          "VN",
+          "INTL"
+        ],
+        "airports": [],
+        "carriers": [
+          "VJ"
+        ],
+        "baggage_scope": "both",
+        "route_types": [
+          "domestic",
+          "international",
+          "transit"
+        ]
+      },
+      "collected_date": "2026-12-26",
+      "review_interval_days": 30,
+      "version": "snapshot-2026-12-26",
+      "language": "vi",
+      "file_path": "data/raw/collection/policy/vietjet/vj-lost-baggage-guide.md",
+      "official_url": "https://seo.vietjetair.com/vi/pages/giai-dap-nen-lam-gi-khi-hanh-ly-bi-that-lac-o-san-bay-1667031170611",
+      "sha256": "6b626f531026dae508262eaa60852783502470932ce77ac50f08defba52f8de8",
+      "page_count": 1,
+      "usage_rights": "public",
+      "verification_status": "preliminary",
+      "notes": "Hành lý. Tách thất lạc hành lý ký gửi với bỏ quên đồ tại nhà ga."
+    },
+    {
+      "source_id": "vj-checked-guide",
+      "title": "Vietjet – Mua hành lý, đổi sang kiện quá khổ và nhận kiện tại sân bay",
+      "publisher": "Vietjet Air",
+      "doc_category": "airline_policy",
+      "authority_tier": 4,
+      "scope": {
+        "countries": [
+          "VN",
+          "INTL"
+        ],
+        "airports": [],
+        "carriers": [
+          "VJ"
+        ],
+        "baggage_scope": "checked",
+        "route_types": [
+          "domestic",
+          "international",
+          "transit"
+        ]
+      },
+      "collected_date": "2026-12-26",
+      "review_interval_days": 30,
+      "version": "snapshot-2026-12-26",
+      "language": "vi",
+      "file_path": "data/raw/collection/policy/vietjet/vj-checked-guide.md",
+      "official_url": "https://seo.vietjetair.com/vi/pages/hanh-ly-ky-gui-la-gi-quy-dinh-ve-hanh-ly-ky-gui-tai-vietjet-1666804799680",
+      "sha256": "786d48d3de02bd2f492b8f1e54bdb90cd8077d2c0ecf9747ffffaf89b9d90b7e",
+      "page_count": 1,
+      "usage_rights": "public",
+      "verification_status": "preliminary",
+      "notes": "Hành lý. Thời hạn đổi sang hành lý quá khổ chỉ áp dụng cho đổi gói. Tra biểu phí và điều kiện vé riêng."
+    },
+    {
+      "source_id": "vj-baggage-at-booking",
+      "title": "Vietjet – Chọn gói hành lý trên website khi đặt vé một chiều và khứ hồi",
+      "publisher": "Vietjet Air",
+      "doc_category": "airline_policy",
+      "authority_tier": 4,
+      "scope": {
+        "countries": [
+          "VN",
+          "INTL"
+        ],
+        "airports": [],
+        "carriers": [
+          "VJ"
+        ],
+        "baggage_scope": "checked",
+        "route_types": [
+          "domestic",
+          "international",
+          "transit"
+        ]
+      },
+      "collected_date": "2026-12-26",
+      "review_interval_days": 30,
+      "version": "snapshot-2026-12-26",
+      "language": "vi",
+      "file_path": "data/raw/collection/policy/vietjet/vj-baggage-at-booking.md",
+      "official_url": "https://seo.vietjetair.com/vi/pages/huong-dan-dat-cho-truc-tuyen-qua-website-1609239336355",
+      "sha256": "d8a9b391b592c583dad3401d419ed2af3c9ac0e2d93a2dd95fa5b7e44057e874",
+      "page_count": 1,
+      "usage_rights": "public",
+      "verification_status": "preliminary",
+      "notes": "Bổ trợ hành lý. Phân biệt chọn dịch vụ cho chặng về với chuyển gói đã mua."
+    },
+    {
+      "source_id": "vj-codeshare-vi",
+      "title": "Vietjet – Hành lý và quầy làm thủ tục trên chuyến bay liên danh",
+      "publisher": "Vietjet Air",
+      "doc_category": "airline_policy",
+      "authority_tier": 2,
+      "scope": {
+        "countries": [
+          "VN",
+          "INTL"
+        ],
+        "airports": [],
+        "carriers": [
+          "VJ"
+        ],
+        "baggage_scope": "both",
+        "route_types": [
+          "domestic",
+          "international",
+          "transit"
+        ]
+      },
+      "collected_date": "2026-12-26",
+      "review_interval_days": 30,
+      "version": "snapshot-2026-12-26",
+      "language": "vi",
+      "file_path": "data/raw/collection/policy/vietjet/vj-codeshare-vi.md",
+      "official_url": "https://seo.vietjetair.com/vi/pages/huong-dan-ve-chuyen-bay-lien-danh-codeshare-1780882375047",
+      "sha256": "bce57801487e3c4641f0a302bc6d1bc3fbbdbec22c7d8b3c85a962db729428d6",
+      "page_count": 1,
+      "usage_rights": "public",
+      "verification_status": "preliminary",
+      "notes": "Hành lý. Bản tiếng Việt của hãng. Xét hãng vận chuyển chính và ngoại lệ Mỹ hoặc Canada.",
+      "original_source_id": "vj-codeshare"
+    },
+    {
+      "source_id": "vj-cabin-practical",
+      "title": "Vietjet – Tính cả túi nhỏ, kích thước, nhãn và xử lý hành lý xách tay quá cân",
+      "publisher": "Vietjet Air",
+      "doc_category": "airline_policy",
+      "authority_tier": 4,
+      "scope": {
+        "countries": [
+          "VN",
+          "INTL"
+        ],
+        "airports": [],
+        "carriers": [
+          "VJ"
+        ],
+        "baggage_scope": "cabin",
+        "route_types": [
+          "domestic",
+          "international",
+          "transit"
+        ]
+      },
+      "collected_date": "2026-12-26",
+      "review_interval_days": 30,
+      "version": "snapshot-2026-12-26",
+      "language": "vi",
+      "file_path": "data/raw/collection/policy/vietjet/vj-cabin-practical.md",
+      "official_url": "https://seo.vietjetair.com/vi/pages/nhung-quy-dinh-hanh-ly-xach-tay-can-luu-y-khi-di-may-bay-1643090430518",
+      "sha256": "9c058131b678367e0ddc6899ebb1bc994bb3ac6609d26cdcdbcfa712d9f0cc83",
+      "page_count": 1,
+      "usage_rights": "public",
+      "verification_status": "preliminary",
+      "notes": "Hành lý. Mục trọng lượng chỉ cho vé có hạn mức 7 kg. Đối chiếu quy định vé theo chặng."
+    },
+    {
+      "source_id": "vj-international-liquids",
+      "title": "Vietjet – Chất lỏng xách tay trên chuyến bay quốc tế",
+      "publisher": "Vietjet Air",
+      "doc_category": "airline_policy",
+      "authority_tier": 4,
+      "scope": {
+        "countries": [
+          "INTL"
+        ],
+        "airports": [],
+        "carriers": [
+          "VJ"
+        ],
+        "baggage_scope": "cabin",
+        "route_types": [
+          "international",
+          "transit"
+        ]
+      },
+      "collected_date": "2026-12-26",
+      "review_interval_days": 30,
+      "version": "snapshot-2026-12-26",
+      "language": "vi",
+      "file_path": "data/raw/collection/policy/vietjet/vj-international-liquids.md",
+      "official_url": "https://seo.vietjetair.com/vi/pages/quy-dinh-mang-chat-long-len-may-bay-vietjet-moi-nhat-1679288722372",
+      "sha256": "85ac9d1a42c1bb2562e6266168573c7b2474cb24691b0d165f62a5edd35969be",
+      "page_count": 1,
+      "usage_rights": "public",
+      "verification_status": "preliminary",
+      "notes": "Hành lý. Chỉ mục 2. Không suy rộng sang nội địa hoặc thay cho quy định tại sân bay trung chuyển."
+    },
+    {
+      "source_id": "vj-sky-pet",
+      "title": "Vietjet – Sky Pet, vận chuyển thú cưng trên khoang nội địa",
+      "publisher": "Vietjet Air",
+      "doc_category": "airline_policy",
+      "authority_tier": 2,
+      "scope": {
+        "countries": [
+          "VN"
+        ],
+        "airports": [],
+        "carriers": [
+          "VJ"
+        ],
+        "baggage_scope": "cabin",
+        "route_types": [
+          "domestic"
+        ]
+      },
+      "collected_date": "2026-12-26",
+      "review_interval_days": 30,
+      "version": "snapshot-2026-12-26",
+      "language": "vi",
+      "file_path": "data/raw/collection/policy/vietjet/vj-sky-pet.md",
+      "official_url": "https://seo.vietjetair.com/vi/pages/sky-pet---thu-cung-oi-bay-thoi-1717385172883",
+      "sha256": "0842f1046e86c4b686b7878e7044474b9ff85c20f0e7b19c01ba1635d8e29063",
+      "page_count": 1,
+      "usage_rights": "public",
+      "verification_status": "preliminary",
+      "notes": "Hành lý. Chỉ chuyến nội địa và hạng vé đủ điều kiện."
+    },
+    {
+      "source_id": "vj-sharp-objects",
+      "title": "Vietjet – Vật sắc nhọn và vật giống vũ khí mang trên người hoặc xách tay",
+      "publisher": "Vietjet Air",
+      "doc_category": "airline_policy",
+      "authority_tier": 4,
+      "scope": {
+        "countries": [
+          "VN",
+          "INTL"
+        ],
+        "airports": [],
+        "carriers": [
+          "VJ"
+        ],
+        "baggage_scope": "cabin",
+        "route_types": [
+          "domestic",
+          "international",
+          "transit"
+        ]
+      },
+      "collected_date": "2026-12-26",
+      "review_interval_days": 30,
+      "version": "snapshot-2026-12-26",
+      "language": "vi",
+      "file_path": "data/raw/collection/policy/vietjet/vj-sharp-objects.md",
+      "official_url": "https://seo.vietjetair.com/vi/pages/tim-hieu-nhung-mon-do-cam-mang-len-may-bay-1666806805461",
+      "sha256": "3cea5591e043a6cbbe603ef80ccfee5d263a3c3f0aed32ebf17b7ca5ecbd7fc0",
+      "page_count": 1,
+      "usage_rights": "public",
+      "verification_status": "preliminary",
+      "notes": "Hành lý. Danh sách ví dụ. Cần đối chiếu quy định an ninh và quy định vận chuyển của hãng."
+    },
+    {
+      "source_id": "vj-lost-found-airports",
+      "title": "Vietjet – Liên hệ tìm kiếm hành lý theo sân bay và nhà ga",
+      "publisher": "Vietjet Air",
+      "doc_category": "airline_policy",
+      "authority_tier": 4,
+      "scope": {
+        "countries": [
+          "VN",
+          "INTL"
+        ],
+        "airports": [],
+        "carriers": [
+          "VJ"
+        ],
+        "baggage_scope": "both",
+        "route_types": [
+          "domestic",
+          "international",
+          "transit"
+        ]
+      },
+      "collected_date": "2026-12-26",
+      "review_interval_days": 30,
+      "version": "snapshot-2026-12-26",
+      "language": "vi",
+      "file_path": "data/raw/collection/policy/vietjet/vj-lost-found-airports.md",
+      "official_url": "https://seo.vietjetair.com/vi/pages/tim-kiem-hanh-ly-1578483293321",
+      "sha256": "334029f6ec5663eae38e1c2f9320659d8099ebff59568fc73e42c860c1ce790b",
+      "page_count": 1,
+      "usage_rights": "public",
+      "verification_status": "preliminary",
+      "notes": "Hành lý. Tra đúng mã sân bay và nhà ga. Kiểm tra thông tin liên hệ mới nhất trên trang của hãng."
+    },
+    {
+      "source_id": "vna-upgrade-baggage",
+      "title": "Vietnam Airlines – Tiêu chuẩn hành lý và ưu tiên chất xếp khi nâng hạng",
+      "publisher": "Vietnam Airlines",
+      "doc_category": "airline_policy",
+      "authority_tier": 3,
+      "scope": {
+        "countries": [
+          "VN",
+          "INTL"
+        ],
+        "airports": [],
+        "carriers": [
+          "VN"
+        ],
+        "baggage_scope": "both",
+        "route_types": [
+          "domestic",
+          "international",
+          "transit"
+        ]
+      },
+      "collected_date": "2026-12-26",
+      "review_interval_days": 30,
+      "version": "snapshot-2026-12-26",
+      "language": "vi",
+      "file_path": "data/raw/collection/policy/vna/vna-upgrade-baggage.md",
+      "official_url": "https://www.vietnamairlines.com/vn/vi/additional-services/upgrade-vna",
+      "sha256": "daec903a2e4ceed30392fba98baa36a1334bc793d61d1b8729d9c72a358da5c1",
+      "page_count": 1,
+      "usage_rights": "public",
+      "verification_status": "preliminary",
+      "notes": "Bổ trợ hành lý. Phân biệt thẻ ưu tiên với hạn mức theo hạng gốc."
+    },
+    {
+      "source_id": "vna-last-minute-baggage",
+      "title": "Vietnam Airlines – Quyền hành lý khi nâng hạng giờ chót",
+      "publisher": "Vietnam Airlines",
+      "doc_category": "airline_policy",
+      "authority_tier": 3,
+      "scope": {
+        "countries": [
+          "VN",
+          "INTL"
+        ],
+        "airports": [],
+        "carriers": [
+          "VN"
+        ],
+        "baggage_scope": "both",
+        "route_types": [
+          "domestic",
+          "international",
+          "transit"
+        ]
+      },
+      "collected_date": "2026-12-26",
+      "review_interval_days": 30,
+      "version": "snapshot-2026-12-26",
+      "language": "vi",
+      "file_path": "data/raw/collection/policy/vna/vna-last-minute-baggage.md",
+      "official_url": "https://www.vietnamairlines.com/vn/vi/additional-services/upgrade-vna/last-minute-upgrade",
+      "sha256": "293d2fbdd1a64da30f8224a2a38cfa850f7d829f36cf331b6c897009f100be15",
+      "page_count": 1,
+      "usage_rights": "public",
+      "verification_status": "preliminary",
+      "notes": "Bổ trợ hành lý. Xem hạng đủ điều kiện và dịch vụ giữ theo hạng ban đầu."
+    },
+    {
+      "source_id": "vna-rebook-baggage",
+      "title": "Vietnam Airlines – Điều kiện ký gửi khi tự đổi chuyến do hãng thay đổi giờ bay",
+      "publisher": "Vietnam Airlines",
+      "doc_category": "airline_policy",
+      "authority_tier": 4,
+      "scope": {
+        "countries": [
+          "VN",
+          "INTL"
+        ],
+        "airports": [],
+        "carriers": [
+          "VN"
+        ],
+        "baggage_scope": "checked",
+        "route_types": [
+          "domestic",
+          "international",
+          "transit"
+        ]
+      },
+      "collected_date": "2026-12-26",
+      "review_interval_days": 30,
+      "version": "snapshot-2026-12-26",
+      "language": "vi",
+      "file_path": "data/raw/collection/policy/vna/vna-rebook-baggage.md",
+      "official_url": "https://www.vietnamairlines.com/vn/vi/buy-tickets-other-products/booking-and-manage-bookings/involuntary-rebook",
+      "sha256": "4d3dd2f92431ffd37edc6eee75bdc80436b7ac13686d488287e4db67c2503cc5",
+      "page_count": 1,
+      "usage_rights": "public",
+      "verification_status": "preliminary",
+      "notes": "Bổ trợ hành lý. Giới hạn ở tính năng tự đổi chuyến sau thông báo của hãng."
+    },
+    {
+      "source_id": "vna-add-baggage-at-booking",
+      "title": "Vietnam Airlines – Chọn số kiện và xem giá hành lý khi đặt vé trên website",
+      "publisher": "Vietnam Airlines",
+      "doc_category": "airline_policy",
+      "authority_tier": 4,
+      "scope": {
+        "countries": [
+          "VN",
+          "INTL"
+        ],
+        "airports": [],
+        "carriers": [
+          "VN"
+        ],
+        "baggage_scope": "checked",
+        "route_types": [
+          "domestic",
+          "international",
+          "transit"
+        ]
+      },
+      "collected_date": "2026-12-26",
+      "review_interval_days": 30,
+      "version": "snapshot-2026-12-26",
+      "language": "vi",
+      "file_path": "data/raw/collection/policy/vna/vna-add-baggage-at-booking.md",
+      "official_url": "https://www.vietnamairlines.com/vn/vi/buy-tickets-other-products/how-to-buy-tickets-and-make-payment/how-to-purchase-tickets/purchase-on-website",
+      "sha256": "20203d50e9f52547de4fd15a1f22416ac15b3e70991f17e112a5fcaa2cdc0921",
+      "page_count": 1,
+      "usage_rights": "public",
+      "verification_status": "preliminary",
+      "notes": "Bổ trợ hành lý. Bước 4 trong quá trình đặt vé."
+    },
+    {
+      "source_id": "vna-lotusmiles-allowance",
+      "title": "Vietnam Airlines – Bảng quyền lợi hành lý theo hạng thẻ Bông Sen Vàng",
+      "publisher": "Vietnam Airlines",
+      "doc_category": "airline_policy",
+      "authority_tier": 3,
+      "scope": {
+        "countries": [
+          "VN",
+          "INTL"
+        ],
+        "airports": [],
+        "carriers": [
+          "VN"
+        ],
+        "baggage_scope": "checked",
+        "route_types": [
+          "domestic",
+          "international",
+          "transit"
+        ]
+      },
+      "collected_date": "2026-12-26",
+      "review_interval_days": 30,
+      "version": "snapshot-2026-12-26",
+      "language": "vi",
+      "file_path": "data/raw/collection/policy/vna/vna-lotusmiles-allowance.md",
+      "official_url": "https://www.vietnamairlines.com/vn/vi/lotusmiles/member-benefits/tier-benefits-eligibility",
+      "sha256": "7368548c64e6e1dc2a25b6040138f524b8c8c0c13129497a8d70011aef4d35f2",
+      "page_count": 1,
+      "usage_rights": "public",
+      "verification_status": "preliminary",
+      "notes": "Bổ trợ hành lý. Chỉ các hàng về thẻ ưu tiên, hành lý tặng thêm và bộ golf. Kiểm tra điều kiện theo hãng khai thác."
+    },
+    {
+      "source_id": "vna-baggage-awards",
+      "title": "Vietnam Airlines – Điều kiện đổi dặm lấy hành lý quá cước",
+      "publisher": "Vietnam Airlines",
+      "doc_category": "airline_policy",
+      "authority_tier": 3,
+      "scope": {
+        "countries": [
+          "VN",
+          "INTL"
+        ],
+        "airports": [],
+        "carriers": [
+          "VN"
+        ],
+        "baggage_scope": "checked",
+        "route_types": [
+          "domestic",
+          "international",
+          "transit"
+        ]
+      },
+      "collected_date": "2026-12-26",
+      "review_interval_days": 30,
+      "version": "snapshot-2026-12-26",
+      "language": "vi",
+      "file_path": "data/raw/collection/policy/vna/vna-baggage-awards.md",
+      "official_url": "https://www.vietnamairlines.com/vn/vi/lotusmiles/redeem-mile/baggage-awards",
+      "sha256": "18c7093e74771b0c477b9aa6e9b782ae4c0df54890b7cde1af771d723601d17e",
+      "page_count": 1,
+      "usage_rights": "public",
+      "verification_status": "preliminary",
+      "notes": "Hành lý. Cho hội viên Bông Sen Vàng. Tra giá trị dặm thực tế theo chặng trên trang hãng."
+    },
+    {
+      "source_id": "vna-baggage-miles-howto",
+      "title": "Vietnam Airlines – Đổi dặm lấy hành lý qua website, email hoặc phòng vé",
+      "publisher": "Vietnam Airlines",
+      "doc_category": "airline_policy",
+      "authority_tier": 4,
+      "scope": {
+        "countries": [
+          "VN",
+          "INTL"
+        ],
+        "airports": [],
+        "carriers": [
+          "VN"
+        ],
+        "baggage_scope": "checked",
+        "route_types": [
+          "domestic",
+          "international",
+          "transit"
+        ]
+      },
+      "collected_date": "2026-12-26",
+      "review_interval_days": 30,
+      "version": "snapshot-2026-12-26",
+      "language": "vi",
+      "file_path": "data/raw/collection/policy/vna/vna-baggage-miles-howto.md",
+      "official_url": "https://www.vietnamairlines.com/vn/vi/lotusmiles/redeem-mile/baggage-awards/redeem-excess-baggage-awards",
+      "sha256": "32e79533591d8426b1adf6964e212d031b0f1e03f77dba151eb8346d31eebd55",
+      "page_count": 1,
+      "usage_rights": "public",
+      "verification_status": "preliminary",
+      "notes": "Bổ trợ hành lý. Dành cho hội viên. Đối chiếu điều kiện lấy thưởng hành lý."
+    },
+    {
+      "source_id": "vna-baggage-cash-miles",
+      "title": "Vietnam Airlines – Lấy thưởng hành lý quá cước bằng Tiền và Dặm tại sân bay",
+      "publisher": "Vietnam Airlines",
+      "doc_category": "airline_policy",
+      "authority_tier": 4,
+      "scope": {
+        "countries": [
+          "VN",
+          "INTL"
+        ],
+        "airports": [],
+        "carriers": [
+          "VN"
+        ],
+        "baggage_scope": "checked",
+        "route_types": [
+          "domestic",
+          "international",
+          "transit"
+        ]
+      },
+      "collected_date": "2026-12-26",
+      "review_interval_days": 30,
+      "version": "snapshot-2026-12-26",
+      "language": "vi",
+      "file_path": "data/raw/collection/policy/vna/vna-baggage-cash-miles.md",
+      "official_url": "https://www.vietnamairlines.com/vn/vi/lotusmiles/redeem-mile/baggage-awards/redeem-excess-baggage-awards-with-cash-and-miles",
+      "sha256": "11fb94dd6a426692e31a52516e8861481d65c7a3ea1a366069dabed30e3ccbc8",
+      "page_count": 1,
+      "usage_rights": "public",
+      "verification_status": "preliminary",
+      "notes": "Bổ trợ hành lý. Kiểm tra điều kiện hội viên và kênh tại sân bay."
+    },
+    {
+      "source_id": "vna-customer-plan-baggage",
+      "title": "Vietnam Airlines – Báo hỏng, thất lạc và trách nhiệm khi bay liên danh",
+      "publisher": "Vietnam Airlines",
+      "doc_category": "airline_policy",
+      "authority_tier": 4,
+      "scope": {
+        "countries": [
+          "VN",
+          "INTL"
+        ],
+        "airports": [],
+        "carriers": [
+          "VN"
+        ],
+        "baggage_scope": "both",
+        "route_types": [
+          "domestic",
+          "international",
+          "transit"
+        ]
+      },
+      "collected_date": "2026-12-26",
+      "review_interval_days": 30,
+      "version": "snapshot-2026-12-26",
+      "language": "vi",
+      "file_path": "data/raw/collection/policy/vna/vna-customer-plan-baggage.md",
+      "official_url": "https://www.vietnamairlines.com/vn/vi/support/customer-service-plan",
+      "sha256": "b798b8a736a8867e064c62aa2a77a92da832ac33cb2328ac1c2384d70b1d0b2d",
+      "page_count": 1,
+      "usage_rights": "public",
+      "verification_status": "preliminary",
+      "notes": "Bổ trợ hành lý. Mục 2 và phần hành lý của mục 6 trong chính sách bảo vệ hành khách."
+    },
+    {
+      "source_id": "vna-skypriority-baggage",
+      "title": "Vietnam Airlines – Đối tượng và quyền ưu tiên trả hành lý SkyPriority",
+      "publisher": "Vietnam Airlines",
+      "doc_category": "airline_policy",
+      "authority_tier": 4,
+      "scope": {
+        "countries": [
+          "VN",
+          "INTL"
+        ],
+        "airports": [],
+        "carriers": [
+          "VN"
+        ],
+        "baggage_scope": "checked",
+        "route_types": [
+          "domestic",
+          "international",
+          "transit"
+        ]
+      },
+      "collected_date": "2026-12-26",
+      "review_interval_days": 30,
+      "version": "snapshot-2026-12-26",
+      "language": "vi",
+      "file_path": "data/raw/collection/policy/vna/vna-skypriority-baggage.md",
+      "official_url": "https://www.vietnamairlines.com/vn/vi/travel-information/airports-transit/sky-priority",
+      "sha256": "200423c63025c1e9377ffcf3d05a7549cac483038ef821a3b0bf63944ea423c2",
+      "page_count": 1,
+      "usage_rights": "public",
+      "verification_status": "preliminary",
+      "notes": "Bổ trợ hành lý. Chỉ áp dụng cho khách đủ điều kiện. Không suy ra miễn cước."
+    },
+    {
+      "source_id": "vna-allowance-calculator",
+      "title": "Vietnam Airlines – Phạm vi tra cứu tiêu chuẩn hành lý theo vé",
+      "publisher": "Vietnam Airlines",
+      "doc_category": "airline_policy",
+      "authority_tier": 4,
+      "scope": {
+        "countries": [
+          "VN",
+          "INTL"
+        ],
+        "airports": [],
+        "carriers": [
+          "VN"
+        ],
+        "baggage_scope": "both",
+        "route_types": [
+          "domestic",
+          "international",
+          "transit"
+        ]
+      },
+      "collected_date": "2026-12-26",
+      "review_interval_days": 30,
+      "version": "snapshot-2026-12-26",
+      "language": "vi",
+      "file_path": "data/raw/collection/policy/vna/vna-allowance-calculator.md",
+      "official_url": "https://www.vietnamairlines.com/vn/vi/travel-information/baggage/baggage-calculator",
+      "sha256": "5636436dcb28ebca9f2879e4d7c5fb542ef791e42c80afe03c2231610a84a245",
+      "page_count": 1,
+      "usage_rights": "public",
+      "verification_status": "preliminary",
+      "notes": "Hành lý. Hướng dẫn dùng công cụ cho chuyến do Vietnam Airlines khai thác. Không chứa kết quả tra cứu vé thực tế."
+    },
+    {
+      "source_id": "vna-baggage-support",
+      "title": "Vietnam Airlines – Hành lý đến chậm, mất, hư hỏng hoặc bỏ quên",
+      "publisher": "Vietnam Airlines",
+      "doc_category": "airline_policy",
+      "authority_tier": 2,
+      "scope": {
+        "countries": [
+          "VN",
+          "INTL"
+        ],
+        "airports": [],
+        "carriers": [
+          "VN"
+        ],
+        "baggage_scope": "both",
+        "route_types": [
+          "domestic",
+          "international",
+          "transit"
+        ]
+      },
+      "collected_date": "2026-12-26",
+      "review_interval_days": 30,
+      "version": "snapshot-2026-12-26",
+      "language": "vi",
+      "file_path": "data/raw/collection/policy/vna/vna-baggage-support.md",
+      "official_url": "https://www.vietnamairlines.com/vn/vi/travel-information/baggage/baggage-supports",
+      "sha256": "d9f8cfcbe287aca11b003ad8b8f22ed90dca645b39b4c4a472fc9e94701c5497",
+      "page_count": 1,
+      "usage_rights": "public",
+      "verification_status": "preliminary",
+      "notes": "Hành lý. Tách thời hạn khiếu nại, kê khai, theo dõi và nơi liên hệ."
+    },
+    {
+      "source_id": "vna-airport-baggage-terms",
+      "title": "Vietnam Airlines – Hành lý mua tại sân bay, kiện vượt chuẩn và thay đổi hành trình",
+      "publisher": "Vietnam Airlines",
+      "doc_category": "airline_policy",
+      "authority_tier": 3,
+      "scope": {
+        "countries": [
+          "VN",
+          "INTL"
+        ],
+        "airports": [],
+        "carriers": [
+          "VN"
+        ],
+        "baggage_scope": "checked",
+        "route_types": [
+          "domestic",
+          "international",
+          "transit"
+        ]
+      },
+      "collected_date": "2026-12-26",
+      "review_interval_days": 30,
+      "version": "snapshot-2026-12-26",
+      "language": "vi",
+      "file_path": "data/raw/collection/policy/vna/vna-airport-baggage-terms.md",
+      "official_url": "https://www.vietnamairlines.com/vn/vi/travel-information/baggage/excess-baggage/excess-baggage-at-airport",
+      "sha256": "467fca4cede7bde8d3e4ee2af71e44be0505de980860b71f4bea770091393fd5",
+      "page_count": 1,
+      "usage_rights": "public",
+      "verification_status": "preliminary",
+      "notes": "Hành lý. Xét sân bay, thời điểm mua, ngoại lệ hoàn phí và điều kiện vé."
+    },
+    {
+      "source_id": "vna-prepaid-terms",
+      "title": "Vietnam Airlines – Hành lý trả trước theo chặng và sau khi làm thủ tục trực tuyến",
+      "publisher": "Vietnam Airlines",
+      "doc_category": "airline_policy",
+      "authority_tier": 3,
+      "scope": {
+        "countries": [
+          "VN",
+          "INTL"
+        ],
+        "airports": [],
+        "carriers": [
+          "VN"
+        ],
+        "baggage_scope": "checked",
+        "route_types": [
+          "domestic",
+          "international",
+          "transit"
+        ]
+      },
+      "collected_date": "2026-12-26",
+      "review_interval_days": 30,
+      "version": "snapshot-2026-12-26",
+      "language": "vi",
+      "file_path": "data/raw/collection/policy/vna/vna-prepaid-terms.md",
+      "official_url": "https://www.vietnamairlines.com/vn/vi/travel-information/baggage/excess-baggage/prepaid-baggage",
+      "sha256": "1986e5b042560ade6e42623677eebdb52627f99b2d4abacd224115f84126669f",
+      "page_count": 1,
+      "usage_rights": "public",
+      "verification_status": "preliminary",
+      "notes": "Hành lý. Kiểm tra đầu vé, hãng khai thác, tàu bay và giới hạn thời gian."
+    },
+    {
+      "source_id": "vna-ashes-remains",
+      "title": "Vietnam Airlines – Hành lý là tro, hài cốt hoặc thi thể",
+      "publisher": "Vietnam Airlines",
+      "doc_category": "airline_policy",
+      "authority_tier": 2,
+      "scope": {
+        "countries": [
+          "VN",
+          "INTL"
+        ],
+        "airports": [],
+        "carriers": [
+          "VN"
+        ],
+        "baggage_scope": "both",
+        "route_types": [
+          "domestic",
+          "international",
+          "transit"
+        ]
+      },
+      "collected_date": "2026-12-26",
+      "review_interval_days": 30,
+      "version": "snapshot-2026-12-26",
+      "language": "vi",
+      "file_path": "data/raw/collection/policy/vna/vna-ashes-remains.md",
+      "official_url": "https://www.vietnamairlines.com/vn/vi/travel-information/baggage/restricted-baggage/ashes-remains-baggage",
+      "sha256": "71c56b878ba74200ab30e26123b5efa1ce4fad9a3c778d9e1dc775a0b506996d",
+      "page_count": 1,
+      "usage_rights": "public",
+      "verification_status": "preliminary",
+      "notes": "Hành lý. Phân biệt hình thức vận chuyển, đóng gói và giấy tờ."
+    },
+    {
+      "source_id": "vna-cash",
+      "title": "Vietnam Airlines – Mang tiền mặt khi bay nội địa và quốc tế",
+      "publisher": "Vietnam Airlines",
+      "doc_category": "airline_policy",
+      "authority_tier": 2,
+      "scope": {
+        "countries": [
+          "VN",
+          "INTL"
+        ],
+        "airports": [],
+        "carriers": [
+          "VN"
+        ],
+        "baggage_scope": "both",
+        "route_types": [
+          "domestic",
+          "international",
+          "transit"
+        ]
+      },
+      "collected_date": "2026-12-26",
+      "review_interval_days": 30,
+      "version": "snapshot-2026-12-26",
+      "language": "vi",
+      "file_path": "data/raw/collection/policy/vna/vna-cash.md",
+      "official_url": "https://www.vietnamairlines.com/vn/vi/travel-information/baggage/restricted-baggage/cash",
+      "sha256": "22ab508d5ed96d4a0de849aa513a3f7c23a279a3c8738881460b5187df57fbd1",
+      "page_count": 1,
+      "usage_rights": "public",
+      "verification_status": "preliminary",
+      "notes": "Hành lý. Xác minh riêng yêu cầu khai báo của quốc gia áp dụng."
+    },
+    {
+      "source_id": "vna-smoking-devices",
+      "title": "Vietnam Airlines – Thuốc lá và thiết bị điện tử dùng để hút thuốc",
+      "publisher": "Vietnam Airlines",
+      "doc_category": "airline_policy",
+      "authority_tier": 2,
+      "scope": {
+        "countries": [
+          "VN",
+          "INTL"
+        ],
+        "airports": [],
+        "carriers": [
+          "VN"
+        ],
+        "baggage_scope": "both",
+        "route_types": [
+          "domestic",
+          "international",
+          "transit"
+        ]
+      },
+      "collected_date": "2026-12-26",
+      "review_interval_days": 30,
+      "version": "snapshot-2026-12-26",
+      "language": "vi",
+      "file_path": "data/raw/collection/policy/vna/vna-smoking-devices.md",
+      "official_url": "https://www.vietnamairlines.com/vn/vi/travel-information/baggage/restricted-baggage/cigarette-and-electronic-cigarette",
+      "sha256": "816a9fd1f0c3fbbdb85fe8a7753dd3d78b056ee66335561d93a3a7a272c54bc0",
+      "page_count": 1,
+      "usage_rights": "public",
+      "verification_status": "preliminary",
+      "notes": "Hành lý. Phân biệt các loại sản phẩm và quy định nhập cảnh liên quan."
+    },
+    {
+      "source_id": "vna-bulky-bike",
+      "title": "Vietnam Airlines – Ký gửi hành lý cồng kềnh và xe đạp",
+      "publisher": "Vietnam Airlines",
+      "doc_category": "airline_policy",
+      "authority_tier": 2,
+      "scope": {
+        "countries": [
+          "VN",
+          "INTL"
+        ],
+        "airports": [],
+        "carriers": [
+          "VN"
+        ],
+        "baggage_scope": "checked",
+        "route_types": [
+          "domestic",
+          "international",
+          "transit"
+        ]
+      },
+      "collected_date": "2026-12-26",
+      "review_interval_days": 30,
+      "version": "snapshot-2026-12-26",
+      "language": "vi",
+      "file_path": "data/raw/collection/policy/vna/vna-bulky-bike.md",
+      "official_url": "https://www.vietnamairlines.com/vn/vi/travel-information/baggage/special-baggage/bike-and-sizeable-baggage",
+      "sha256": "dcddbb747a1a2968c16b6da26300b5df7f1ed11d8c56afb671ad5892c2727273",
+      "page_count": 1,
+      "usage_rights": "public",
+      "verification_status": "preliminary",
+      "notes": "Hành lý. Kích thước, đóng gói, đăng ký, điều kiện vận chuyển."
+    },
+    {
+      "source_id": "vna-bulky-bike-fees",
+      "title": "Vietnam Airlines – Mức phí hành lý cồng kềnh và xe đạp",
+      "publisher": "Vietnam Airlines",
+      "doc_category": "airline_policy",
+      "authority_tier": 3,
+      "scope": {
+        "countries": [
+          "VN",
+          "INTL"
+        ],
+        "airports": [],
+        "carriers": [
+          "VN"
+        ],
+        "baggage_scope": "checked",
+        "route_types": [
+          "domestic",
+          "international",
+          "transit"
+        ]
+      },
+      "collected_date": "2026-12-26",
+      "review_interval_days": 30,
+      "version": "snapshot-2026-12-26",
+      "language": "vi",
+      "file_path": "data/raw/collection/policy/vna/vna-bulky-bike-fees.md",
+      "official_url": "https://www.vietnamairlines.com/vn/vi/travel-information/baggage/special-baggage/bike-and-sizeable-baggage/bike-and-sizeable-items-fee",
+      "sha256": "18d79aae4a7ba68090ca8c253fa6dab863c8e57d4bf357ad81f3feae6ee7913c",
+      "page_count": 1,
+      "usage_rights": "public",
+      "verification_status": "preliminary",
+      "notes": "Hành lý. Tra theo ngày mua, thời điểm khởi hành, khu vực, trọng lượng và kích thước."
+    },
+    {
+      "source_id": "vna-strollers-wheelchairs",
+      "title": "Vietnam Airlines – Xe nôi, xe đẩy và xe lăn gập được",
+      "publisher": "Vietnam Airlines",
+      "doc_category": "airline_policy",
+      "authority_tier": 2,
+      "scope": {
+        "countries": [
+          "VN",
+          "INTL"
+        ],
+        "airports": [],
+        "carriers": [
+          "VN"
+        ],
+        "baggage_scope": "both",
+        "route_types": [
+          "domestic",
+          "international",
+          "transit"
+        ]
+      },
+      "collected_date": "2026-12-26",
+      "review_interval_days": 30,
+      "version": "snapshot-2026-12-26",
+      "language": "vi",
+      "file_path": "data/raw/collection/policy/vna/vna-strollers-wheelchairs.md",
+      "official_url": "https://www.vietnamairlines.com/vn/vi/travel-information/baggage/special-baggage/wheelchairs-strollers",
+      "sha256": "99a02aa4f933129f5211c98cc361cdf13adbff19e4d853e5b9ec01c115b50cc3",
+      "page_count": 1,
+      "usage_rights": "public",
+      "verification_status": "preliminary",
+      "notes": "Hành lý. Xem điều kiện đặt dịch vụ và bàn giao thiết bị. Đối chiếu quy định pin riêng."
+    },
+    {
+      "source_id": "vna-kiosk-bag-drop",
+      "title": "Vietnam Airlines – In thẻ hành lý và giao kiện sau khi làm thủ tục tại kiosk",
+      "publisher": "Vietnam Airlines",
+      "doc_category": "airline_policy",
+      "authority_tier": 4,
+      "scope": {
+        "countries": [
+          "VN",
+          "INTL"
+        ],
+        "airports": [],
+        "carriers": [
+          "VN"
+        ],
+        "baggage_scope": "checked",
+        "route_types": [
+          "domestic",
+          "international",
+          "transit"
+        ]
+      },
+      "collected_date": "2026-12-26",
+      "review_interval_days": 30,
+      "version": "snapshot-2026-12-26",
+      "language": "vi",
+      "file_path": "data/raw/collection/policy/vna/vna-kiosk-bag-drop.md",
+      "official_url": "https://www.vietnamairlines.com/vn/vi/travel-information/check-in/kiosk-check-in",
+      "sha256": "a5c714c0846c25574ed957c75d89315590be025e9f6b58c2d53e881f05817c44",
+      "page_count": 1,
+      "usage_rights": "public",
+      "verification_status": "preliminary",
+      "notes": "Bổ trợ hành lý. Kiểm tra đối tượng áp dụng và sân bay có kiosk."
+    },
+    {
+      "source_id": "vna-kiosk-baggage-payment",
+      "title": "Vietnam Airlines – Mua và thanh toán hành lý quá cước tại kiosk",
+      "publisher": "Vietnam Airlines",
+      "doc_category": "airline_policy",
+      "authority_tier": 4,
+      "scope": {
+        "countries": [
+          "VN",
+          "INTL"
+        ],
+        "airports": [],
+        "carriers": [
+          "VN"
+        ],
+        "baggage_scope": "checked",
+        "route_types": [
+          "domestic",
+          "international",
+          "transit"
+        ]
+      },
+      "collected_date": "2026-12-26",
+      "review_interval_days": 30,
+      "version": "snapshot-2026-12-26",
+      "language": "vi",
+      "file_path": "data/raw/collection/policy/vna/vna-kiosk-baggage-payment.md",
+      "official_url": "https://www.vietnamairlines.com/vn/vi/travel-information/check-in/kiosk-check-in/buy-excess-baggage-at-kiosk",
+      "sha256": "cb1044b7f1f12430f90c91cbf6b643b3a3b9a2580d4d5f4c50c617c4c679b7db",
+      "page_count": 1,
+      "usage_rights": "public",
+      "verification_status": "preliminary",
+      "notes": "Hành lý. Các bước xác nhận số kiện và thanh toán."
+    },
+    {
+      "source_id": "vna-online-bag-drop",
+      "title": "Vietnam Airlines – Gửi hành lý sau khi làm thủ tục trực tuyến",
+      "publisher": "Vietnam Airlines",
+      "doc_category": "airline_policy",
+      "authority_tier": 4,
+      "scope": {
+        "countries": [
+          "VN",
+          "INTL"
+        ],
+        "airports": [],
+        "carriers": [
+          "VN"
+        ],
+        "baggage_scope": "both",
+        "route_types": [
+          "domestic",
+          "international",
+          "transit"
+        ]
+      },
+      "collected_date": "2026-12-26",
+      "review_interval_days": 30,
+      "version": "snapshot-2026-12-26",
+      "language": "vi",
+      "file_path": "data/raw/collection/policy/vna/vna-online-bag-drop.md",
+      "official_url": "https://www.vietnamairlines.com/vn/vi/travel-information/check-in/online-check-in",
+      "sha256": "c2c43e01e612d9fdc25051aba36cf36d8faadb4dcfaa89a00724e5fad1ba22bf",
+      "page_count": 1,
+      "usage_rights": "public",
+      "verification_status": "preliminary",
+      "notes": "Bổ trợ hành lý. Điều kiện tại sân bay cho khách có và không có hành lý ký gửi."
+    },
+    {
+      "source_id": "vna-app-checkin-baggage",
+      "title": "Vietnam Airlines – Chọn mua hành lý khi làm thủ tục trên ứng dụng",
+      "publisher": "Vietnam Airlines",
+      "doc_category": "airline_policy",
+      "authority_tier": 4,
+      "scope": {
+        "countries": [
+          "VN",
+          "INTL"
+        ],
+        "airports": [],
+        "carriers": [
+          "VN"
+        ],
+        "baggage_scope": "checked",
+        "route_types": [
+          "domestic",
+          "international",
+          "transit"
+        ]
+      },
+      "collected_date": "2026-12-26",
+      "review_interval_days": 30,
+      "version": "snapshot-2026-12-26",
+      "language": "vi",
+      "file_path": "data/raw/collection/policy/vna/vna-app-checkin-baggage.md",
+      "official_url": "https://www.vietnamairlines.com/vn/vi/travel-information/check-in/online-check-in/check-in-online-on-VNA-app",
+      "sha256": "593386fc7e91b9f1e0ead0b55e9fe08eee6c4d3778322dd79ea12dbfaea38cdb",
+      "page_count": 1,
+      "usage_rights": "public",
+      "verification_status": "preliminary",
+      "notes": "Bổ trợ hành lý. Kênh ứng dụng. Đối chiếu thời hạn mua theo loại dịch vụ."
+    },
+    {
+      "source_id": "vna-extra-seat-allowance",
+      "title": "Vietnam Airlines – Hành lý miễn cước khi mua thêm ghế cho khách",
+      "publisher": "Vietnam Airlines",
+      "doc_category": "airline_policy",
+      "authority_tier": 3,
+      "scope": {
+        "countries": [
+          "VN",
+          "INTL"
+        ],
+        "airports": [],
+        "carriers": [
+          "VN"
+        ],
+        "baggage_scope": "both",
+        "route_types": [
+          "domestic",
+          "international",
+          "transit"
+        ]
+      },
+      "collected_date": "2026-12-26",
+      "review_interval_days": 30,
+      "version": "snapshot-2026-12-26",
+      "language": "vi",
+      "file_path": "data/raw/collection/policy/vna/vna-extra-seat-allowance.md",
+      "official_url": "https://www.vietnamairlines.com/vn/vi/travel-information/special-services/extra-seats",
+      "sha256": "836afa604533e51971103443ee86bdb4bd42504617b8e3f2d7297b62742febce",
+      "page_count": 1,
+      "usage_rights": "public",
+      "verification_status": "preliminary",
+      "notes": "Bổ trợ hành lý. Phân biệt mua ghế để có thêm không gian và đặt ghế cho hành lý."
+    },
+    {
+      "source_id": "vna-infant-seat-allowance",
+      "title": "Vietnam Airlines – Tiêu chuẩn hành lý của trẻ dưới hai tuổi có ghế riêng",
+      "publisher": "Vietnam Airlines",
+      "doc_category": "airline_policy",
+      "authority_tier": 3,
+      "scope": {
+        "countries": [
+          "VN",
+          "INTL"
+        ],
+        "airports": [],
+        "carriers": [
+          "VN"
+        ],
+        "baggage_scope": "both",
+        "route_types": [
+          "domestic",
+          "international",
+          "transit"
+        ]
+      },
+      "collected_date": "2026-12-26",
+      "review_interval_days": 30,
+      "version": "snapshot-2026-12-26",
+      "language": "vi",
+      "file_path": "data/raw/collection/policy/vna/vna-infant-seat-allowance.md",
+      "official_url": "https://www.vietnamairlines.com/vn/vi/travel-information/special-services/infant-with-seat",
+      "sha256": "d749c0605f1dff000aa999de720224363199af07ae1d21e09bedccecc59836f6",
+      "page_count": 1,
+      "usage_rights": "public",
+      "verification_status": "preliminary",
+      "notes": "Bổ trợ hành lý. Giới hạn ở dịch vụ cho trẻ có ghế riêng."
+    },
+    {
+      "source_id": "vna-pets",
+      "title": "Vietnam Airlines – Điều kiện vận chuyển thú cưng trên khoang và ký gửi",
+      "publisher": "Vietnam Airlines",
+      "doc_category": "airline_policy",
+      "authority_tier": 2,
+      "scope": {
+        "countries": [
+          "VN",
+          "INTL"
+        ],
+        "airports": [],
+        "carriers": [
+          "VN"
+        ],
+        "baggage_scope": "both",
+        "route_types": [
+          "domestic",
+          "international",
+          "transit"
+        ]
+      },
+      "collected_date": "2026-12-26",
+      "review_interval_days": 30,
+      "version": "snapshot-2026-12-26",
+      "language": "vi",
+      "file_path": "data/raw/collection/policy/vna/vna-pets.md",
+      "official_url": "https://www.vietnamairlines.com/vn/vi/travel-information/special-services/traveling-with-pet",
+      "sha256": "1cc8771f7158ad1e5af40ba434d15a4099a0024770a8c23821c75607e33b9f76",
+      "page_count": 1,
+      "usage_rights": "public",
+      "verification_status": "preliminary",
+      "notes": "Hành lý. Tra loại vật nuôi, lồng, chặng, hình thức vận chuyển và giấy tờ."
+    },
+    {
+      "source_id": "vna-pets-checked-fees",
+      "title": "Vietnam Airlines – Phí động vật cảnh theo hành lý ký gửi",
+      "publisher": "Vietnam Airlines",
+      "doc_category": "airline_policy",
+      "authority_tier": 3,
+      "scope": {
+        "countries": [
+          "VN",
+          "INTL"
+        ],
+        "airports": [],
+        "carriers": [
+          "VN"
+        ],
+        "baggage_scope": "checked",
+        "route_types": [
+          "domestic",
+          "international",
+          "transit"
+        ]
+      },
+      "collected_date": "2026-12-26",
+      "review_interval_days": 30,
+      "version": "snapshot-2026-12-26",
+      "language": "vi",
+      "file_path": "data/raw/collection/policy/vna/vna-pets-checked-fees.md",
+      "official_url": "https://www.vietnamairlines.com/vn/vi/travel-information/special-services/traveling-with-pet/avih-charge",
+      "sha256": "57544b2b3b25ea91df4df70a81f548543e8d63906929b6d5c3f9f080baf6779c",
+      "page_count": 1,
+      "usage_rights": "public",
+      "verification_status": "preliminary",
+      "notes": "Hành lý. Tra khu vực và tổng trọng lượng theo điều kiện nêu trong bảng phí."
+    },
+    {
+      "source_id": "vna-pets-cabin-fees",
+      "title": "Vietnam Airlines – Phí động vật cảnh trên khoang hành khách",
+      "publisher": "Vietnam Airlines",
+      "doc_category": "airline_policy",
+      "authority_tier": 3,
+      "scope": {
+        "countries": [
+          "VN",
+          "INTL"
+        ],
+        "airports": [],
+        "carriers": [
+          "VN"
+        ],
+        "baggage_scope": "cabin",
+        "route_types": [
+          "domestic",
+          "international",
+          "transit"
+        ]
+      },
+      "collected_date": "2026-12-26",
+      "review_interval_days": 30,
+      "version": "snapshot-2026-12-26",
+      "language": "vi",
+      "file_path": "data/raw/collection/policy/vna/vna-pets-cabin-fees.md",
+      "official_url": "https://www.vietnamairlines.com/vn/vi/travel-information/special-services/traveling-with-pet/petc-charge",
+      "sha256": "40467be8c32b3396320ab51f6dda20e82a6dba1522853c47c411980601c059c1",
+      "page_count": 1,
+      "usage_rights": "public",
+      "verification_status": "preliminary",
+      "notes": "Hành lý. Biểu phí theo khu vực, chỉ áp dụng hình thức đi trên khoang."
+    },
+    {
+      "source_id": "vna-baggage-claim",
+      "title": "Vietnam Airlines – Khiếu nại hành lý thất lạc hoặc hư hỏng",
+      "publisher": "Vietnam Airlines",
+      "doc_category": "airline_policy",
+      "authority_tier": 4,
+      "scope": {
+        "countries": [
+          "VN",
+          "INTL"
+        ],
+        "airports": [],
+        "carriers": [
+          "VN"
+        ],
+        "baggage_scope": "both",
+        "route_types": [
+          "domestic",
+          "international",
+          "transit"
+        ]
+      },
+      "collected_date": "2026-12-26",
+      "review_interval_days": 30,
+      "version": "snapshot-2026-12-26",
+      "language": "vi",
+      "file_path": "data/raw/collection/policy/vna/vna-baggage-claim.md",
+      "official_url": "https://www.vietnamairlines.com/vn/vi/help-desk/common-topics/Baggage/baggage-claim",
+      "sha256": "526ea96fa002c430e39f6838c31dcd0657cfa636a8961e3f30b0d1cc33773731",
+      "page_count": 1,
+      "usage_rights": "public",
+      "verification_status": "preliminary",
+      "notes": "Hành lý. Đối chiếu thủ tục và thời hạn theo loại sự cố."
+    },
+    {
+      "source_id": "vna-oversize-instruments",
+      "title": "Vietnam Airlines – Đặt ký gửi nhạc cụ, khung ảnh và vật cồng kềnh",
+      "publisher": "Vietnam Airlines",
+      "doc_category": "airline_policy",
+      "authority_tier": 4,
+      "scope": {
+        "countries": [
+          "VN",
+          "INTL"
+        ],
+        "airports": [],
+        "carriers": [
+          "VN"
+        ],
+        "baggage_scope": "checked",
+        "route_types": [
+          "domestic",
+          "international",
+          "transit"
+        ]
+      },
+      "collected_date": "2026-12-26",
+      "review_interval_days": 30,
+      "version": "snapshot-2026-12-26",
+      "language": "vi",
+      "file_path": "data/raw/collection/policy/vna/vna-oversize-instruments.md",
+      "official_url": "https://www.vietnamairlines.com/vn/vi/help-desk/common-topics/Baggage/bulky-baggage",
+      "sha256": "f700ac410226b970b943fca1b908ada537508fd20b8f5d46cf9e584c65fec2ae",
+      "page_count": 1,
+      "usage_rights": "public",
+      "verification_status": "preliminary",
+      "notes": "Hành lý. Chỉ hình thức ký gửi. Tra riêng hành lý trên ghế."
+    },
+    {
+      "source_id": "vna-sports-booking",
+      "title": "Vietnam Airlines – Đặt dịch vụ vận chuyển dụng cụ thể thao",
+      "publisher": "Vietnam Airlines",
+      "doc_category": "airline_policy",
+      "authority_tier": 4,
+      "scope": {
+        "countries": [
+          "VN",
+          "INTL"
+        ],
+        "airports": [],
+        "carriers": [
+          "VN"
+        ],
+        "baggage_scope": "checked",
+        "route_types": [
+          "domestic",
+          "international",
+          "transit"
+        ]
+      },
+      "collected_date": "2026-12-26",
+      "review_interval_days": 30,
+      "version": "snapshot-2026-12-26",
+      "language": "vi",
+      "file_path": "data/raw/collection/policy/vna/vna-sports-booking.md",
+      "official_url": "https://www.vietnamairlines.com/vn/vi/help-desk/common-topics/Baggage/sport-equipments",
+      "sha256": "c8508203a3a735678c78c0b4ff0b5b7b788f7cc44537c83bf9848374b65fe695",
+      "page_count": 1,
+      "usage_rights": "public",
+      "verification_status": "preliminary",
+      "notes": "Hành lý. Đối chiếu ưu đãi theo dụng cụ và hạng vé."
+    },
+    {
+      "source_id": "vna-cabin-classes",
+      "title": "Vietnam Airlines – Hạng vé áp dụng tiêu chuẩn hành lý xách tay mới",
+      "publisher": "Vietnam Airlines",
+      "doc_category": "airline_policy",
+      "authority_tier": 4,
+      "scope": {
+        "countries": [
+          "VN",
+          "INTL"
+        ],
+        "airports": [],
+        "carriers": [
+          "VN"
+        ],
+        "baggage_scope": "cabin",
+        "route_types": [
+          "domestic",
+          "international",
+          "transit"
+        ]
+      },
+      "collected_date": "2026-12-26",
+      "review_interval_days": 30,
+      "version": "snapshot-2026-12-26",
+      "language": "vi",
+      "file_path": "data/raw/collection/policy/vna/vna-cabin-classes.md",
+      "official_url": "https://www.vietnamairlines.com/vn/vi/help-desk/common-topics/new-hand-baggage/is-the-new-cabin-baggage-policy-applicable-to-all-fare-classes",
+      "sha256": "549ccbd10922674b5c3c0730a9fbeb7c4797df16a4b19dc209ce7f833ccbe4e1",
+      "page_count": 1,
+      "usage_rights": "public",
+      "verification_status": "preliminary",
+      "notes": "Hành lý. Đối chiếu ngày xuất vé và đường bay."
+    },
+    {
+      "source_id": "vna-prepaid-fees",
+      "title": "Vietnam Airlines – Mức giá mua hành lý trả trước",
+      "publisher": "Vietnam Airlines",
+      "doc_category": "airline_policy",
+      "authority_tier": 3,
+      "scope": {
+        "countries": [
+          "VN",
+          "INTL"
+        ],
+        "airports": [],
+        "carriers": [
+          "VN"
+        ],
+        "baggage_scope": "checked",
+        "route_types": [
+          "domestic",
+          "international",
+          "transit"
+        ]
+      },
+      "collected_date": "2026-12-26",
+      "review_interval_days": 30,
+      "version": "snapshot-2026-12-26",
+      "language": "vi",
+      "file_path": "data/raw/collection/policy/vna/vna-prepaid-fees.md",
+      "official_url": "https://www.vietnamairlines.com/vn/vi/travel-information/baggage/excess-baggage/fees-for-prepaid-baggage-pop-up",
+      "sha256": "8123c18900242744d0ff8527d6ab91ff84bd350092388a743d36d1adfb583b40",
+      "page_count": 1,
+      "usage_rights": "public",
+      "verification_status": "preliminary",
+      "notes": "Hành lý. Tra theo ngày xuất hoặc đổi vé, ngày bay, tuyến, tiền tệ và thuế."
+    },
+    {
+      "source_id": "vna-cabin-weighing",
+      "title": "Vietnam Airlines – Kiểm tra cân nặng kiện chính và phụ kiện",
+      "publisher": "Vietnam Airlines",
+      "doc_category": "airline_policy",
+      "authority_tier": 4,
+      "scope": {
+        "countries": [
+          "VN",
+          "INTL"
+        ],
+        "airports": [],
+        "carriers": [
+          "VN"
+        ],
+        "baggage_scope": "cabin",
+        "route_types": [
+          "domestic",
+          "international",
+          "transit"
+        ]
+      },
+      "collected_date": "2026-12-26",
+      "review_interval_days": 30,
+      "version": "snapshot-2026-12-26",
+      "language": "vi",
+      "file_path": "data/raw/collection/policy/vna/vna-cabin-weighing.md",
+      "official_url": "https://www.vietnamairlines.com/vn/vi/help-desk/common-topics/new-hand-baggage/baggage-check",
+      "sha256": "f675d9c26401eafc074054a225a854242b42bfe19c7cef7daddce65b3485b2bd",
+      "page_count": 1,
+      "usage_rights": "public",
+      "verification_status": "preliminary",
+      "notes": "Hành lý. Kiểm tra cả trọng lượng và kích thước, đối chiếu hạn mức theo vé."
+    },
+    {
+      "source_id": "vna-cabin-routes",
+      "title": "Vietnam Airlines – Ngoại lệ theo tuyến của chính sách hành lý xách tay mới",
+      "publisher": "Vietnam Airlines",
+      "doc_category": "airline_policy",
+      "authority_tier": 4,
+      "scope": {
+        "countries": [
+          "VN",
+          "INTL"
+        ],
+        "airports": [],
+        "carriers": [
+          "VN"
+        ],
+        "baggage_scope": "cabin",
+        "route_types": [
+          "domestic",
+          "international",
+          "transit"
+        ]
+      },
+      "collected_date": "2026-12-26",
+      "review_interval_days": 30,
+      "version": "snapshot-2026-12-26",
+      "language": "vi",
+      "file_path": "data/raw/collection/policy/vna/vna-cabin-routes.md",
+      "official_url": "https://www.vietnamairlines.com/vn/vi/help-desk/common-topics/new-hand-baggage/implimentation-across-all-routes",
+      "sha256": "38cde757787d24d5f7ae5d568aa9e8ddfa7f58ef06aa77464ceef693d8bbca29",
+      "page_count": 1,
+      "usage_rights": "public",
+      "verification_status": "preliminary",
+      "notes": "Hành lý. Đối chiếu phạm vi tuyến, hạng vé và thời điểm xuất vé."
+    },
+    {
+      "source_id": "vna-cabin-accessories",
+      "title": "Vietnam Airlines – Phụ kiện đi kèm kiện xách tay",
+      "publisher": "Vietnam Airlines",
+      "doc_category": "airline_policy",
+      "authority_tier": 4,
+      "scope": {
+        "countries": [
+          "VN",
+          "INTL"
+        ],
+        "airports": [],
+        "carriers": [
+          "VN"
+        ],
+        "baggage_scope": "cabin",
+        "route_types": [
+          "domestic",
+          "international",
+          "transit"
+        ]
+      },
+      "collected_date": "2026-12-26",
+      "review_interval_days": 30,
+      "version": "snapshot-2026-12-26",
+      "language": "vi",
+      "file_path": "data/raw/collection/policy/vna/vna-cabin-accessories.md",
+      "official_url": "https://www.vietnamairlines.com/vn/vi/help-desk/common-topics/new-hand-baggage/personal-item",
+      "sha256": "a0a712204fae3ad5e10bbab056a417d1734a918383084343f9fa9e45a9901151",
+      "page_count": 1,
+      "usage_rights": "public",
+      "verification_status": "preliminary",
+      "notes": "Hành lý. Chỉ áp dụng với tiêu chuẩn nêu trong câu hỏi của hãng."
+    },
+    {
+      "source_id": "vna-cabin-excess",
+      "title": "Vietnam Airlines – Hành lý xách tay vượt mức và khả năng mua thêm",
+      "publisher": "Vietnam Airlines",
+      "doc_category": "airline_policy",
+      "authority_tier": 4,
+      "scope": {
+        "countries": [
+          "VN",
+          "INTL"
+        ],
+        "airports": [],
+        "carriers": [
+          "VN"
+        ],
+        "baggage_scope": "cabin",
+        "route_types": [
+          "domestic",
+          "international",
+          "transit"
+        ]
+      },
+      "collected_date": "2026-12-26",
+      "review_interval_days": 30,
+      "version": "snapshot-2026-12-26",
+      "language": "vi",
+      "file_path": "data/raw/collection/policy/vna/vna-cabin-excess.md",
+      "official_url": "https://www.vietnamairlines.com/vn/vi/help-desk/common-topics/new-hand-baggage/purchase-additional-cabin-baggage-allowance",
+      "sha256": "23ff668230105f7ee99b4de058a66fef35d36af102019d9b48c60a39dc545485",
+      "page_count": 1,
+      "usage_rights": "public",
+      "verification_status": "preliminary",
+      "notes": "Hành lý. Phân biệt ký gửi với mua thêm xách tay."
+    },
+    {
+      "source_id": "vna-cabin-issue-date",
+      "title": "Vietnam Airlines – Ngày mua vé khi thay đổi tiêu chuẩn xách tay",
+      "publisher": "Vietnam Airlines",
+      "doc_category": "airline_policy",
+      "authority_tier": 4,
+      "scope": {
+        "countries": [
+          "VN",
+          "INTL"
+        ],
+        "airports": [],
+        "carriers": [
+          "VN"
+        ],
+        "baggage_scope": "cabin",
+        "route_types": [
+          "domestic",
+          "international",
+          "transit"
+        ]
+      },
+      "collected_date": "2026-12-26",
+      "review_interval_days": 30,
+      "version": "snapshot-2026-12-26",
+      "language": "vi",
+      "file_path": "data/raw/collection/policy/vna/vna-cabin-issue-date.md",
+      "official_url": "https://www.vietnamairlines.com/vn/vi/help-desk/common-topics/new-hand-baggage/purchased-ticket-before-the-policy-change",
+      "sha256": "c1d6b56fd690688805efdffd6994b6e75cf0ba091d44c5f414115e52968c6110",
+      "page_count": 1,
+      "usage_rights": "public",
+      "verification_status": "preliminary",
+      "notes": "Hành lý. Đối chiếu ngày mua vé, tuyến và hạng dịch vụ."
+    },
+    {
+      "source_id": "vj-thailand-baggage-check",
+      "title": "Vietjet – Kiểm tra hành lý ký gửi khi khởi hành từ Thái Lan",
+      "publisher": "Vietjet Air",
+      "doc_category": "airline_policy",
+      "authority_tier": 2,
+      "scope": {
+        "countries": [
+          "TH"
+        ],
+        "airports": [],
+        "carriers": [
+          "VJ"
+        ],
+        "baggage_scope": "checked",
+        "route_types": [
+          "international",
+          "transit"
+        ]
+      },
+      "collected_date": "2026-12-26",
+      "review_interval_days": 30,
+      "version": "snapshot-2026-12-26",
+      "language": "vi",
+      "file_path": "data/raw/collection/policy/vietjet/vj-thailand-baggage-check.md",
+      "official_url": "https://seo.vietjetair.com/vi/pages/thong-bao-quan-trong-ve-quy-dinh-kiem-tra-hanh-ly-ky-gui-tai-san-bay-thai-lan-1791791040084",
+      "sha256": "2fdd301596b101669ce6ffc574bf9d53807fc4edce5cbc6cf7d44e41d7cf3d9e",
+      "page_count": 1,
+      "usage_rights": "public",
+      "verification_status": "preliminary",
+      "notes": "Hành lý. Chỉ áp dụng tại sân bay khởi hành ở Thái Lan từ 16/10/2026.",
+      "effective_from": "2026-10-16"
+    },
+    {
+      "source_id": "vna-box-packing",
+      "title": "Vietnam Airlines – Đóng gói thùng carton trên hành trình quốc tế",
+      "publisher": "Vietnam Airlines",
+      "doc_category": "airline_policy",
+      "authority_tier": 4,
+      "scope": {
+        "countries": [
+          "INTL"
+        ],
+        "airports": [],
+        "carriers": [
+          "VN"
+        ],
+        "baggage_scope": "both",
+        "route_types": [
+          "international",
+          "transit"
+        ]
+      },
+      "collected_date": "2026-12-26",
+      "review_interval_days": 30,
+      "version": "snapshot-2026-12-26",
+      "language": "vi",
+      "file_path": "data/raw/collection/policy/vna/vna-box-packing.md",
+      "official_url": "https://www.vietnamairlines.com/vn/vi/plan-book/travel/travel-guide/kich-thuoc-thung-di-may-bay-quoc-te",
+      "sha256": "86f750d9342025af35206b57a74d9ae835c06e4d68fda7c02ed836d4efefe25a",
+      "page_count": 1,
+      "usage_rights": "public",
+      "verification_status": "preliminary",
+      "notes": "Bổ trợ hành lý. Mục 3 về đóng gói. Tra chuẩn theo vé và hành trình riêng."
+    },
+    {
+      "source_id": "vj-almaty-transit-baggage",
+      "title": "Vietjet – Hành lý khi nối chuyến Hà Nội – Praha qua Almaty",
+      "publisher": "Vietjet Air",
+      "doc_category": "airline_policy",
+      "authority_tier": 4,
+      "scope": {
+        "countries": [
+          "KZ",
+          "VN",
+          "CZ"
+        ],
+        "airports": [
+          "ALA"
+        ],
+        "carriers": [
+          "VJ"
+        ],
+        "baggage_scope": "both",
+        "route_types": [
+          "international",
+          "transit"
+        ]
+      },
+      "collected_date": "2026-12-26",
+      "review_interval_days": 30,
+      "version": "snapshot-2026-12-26",
+      "language": "vi",
+      "file_path": "data/raw/collection/policy/vietjet/vj-almaty-transit-baggage.md",
+      "official_url": "https://seo.vietjetair.com/vi/faq/faqs---duong-bay-chau-au-17914473186540",
+      "sha256": "61b06d9fadc0328b0d1d4a5d6bfdea48aec37332025ebe30d1fb7aa3f6581ee1",
+      "page_count": 1,
+      "usage_rights": "public",
+      "verification_status": "preliminary",
+      "notes": "Hành lý. Chỉ hành trình qua ALA theo FAQ của hãng. Không dùng cho nối chuyến ở sân bay khác."
+    },
+    {
+      "source_id": "vj-online-checkin-bags",
+      "title": "Vietjet – Gửi hành lý sau khi đã làm thủ tục trực tuyến",
+      "publisher": "Vietjet Air",
+      "doc_category": "airline_policy",
+      "authority_tier": 4,
+      "scope": {
+        "countries": [
+          "VN",
+          "INTL"
+        ],
+        "airports": [],
+        "carriers": [
+          "VJ"
+        ],
+        "baggage_scope": "checked",
+        "route_types": [
+          "domestic",
+          "international",
+          "transit"
+        ]
+      },
+      "collected_date": "2026-12-26",
+      "review_interval_days": 30,
+      "version": "snapshot-2026-12-26",
+      "language": "vi",
+      "file_path": "data/raw/collection/policy/vietjet/vj-online-checkin-bags.md",
+      "official_url": "https://seo.vietjetair.com/vi/faq/thu-tuc-chuyen-bay-1619722384700",
+      "sha256": "c56b113ac155a34780a1a84263251527ee013bf80b0a8eee61a35a6d59d330cd",
+      "page_count": 1,
+      "usage_rights": "public",
+      "verification_status": "preliminary",
+      "notes": "Bổ trợ hành lý. Câu 9 chỉ hướng dẫn sau khi đã check-in. Kiểm tra giờ đóng quầy theo chặng và sân bay."
+    },
+    {
+      "source_id": "vj-skyboss-baggage",
+      "title": "Vietjet – Hành lý và bộ golf theo vé SkyBoss",
+      "publisher": "Vietjet Air",
+      "doc_category": "airline_policy",
+      "authority_tier": 3,
+      "scope": {
+        "countries": [
+          "VN",
+          "INTL"
+        ],
+        "airports": [],
+        "carriers": [
+          "VJ"
+        ],
+        "baggage_scope": "both",
+        "route_types": [
+          "domestic",
+          "international",
+          "transit"
+        ]
+      },
+      "collected_date": "2026-12-26",
+      "review_interval_days": 30,
+      "version": "snapshot-2026-12-26",
+      "language": "vi",
+      "file_path": "data/raw/collection/policy/vietjet/vj-skyboss-baggage.md",
+      "official_url": "https://seo.vietjetair.com/vi/pages/hang-ve-skyboss-1689909971054",
+      "sha256": "64e434cc31b9e7d85a8681021ea567dcebc7d0cd85a43f86c15d00dce2ad5f8d",
+      "page_count": 1,
+      "usage_rights": "public",
+      "verification_status": "preliminary",
+      "notes": "Bổ trợ hành lý. Xem vj-fare để xác định nhóm đường bay và ngoại lệ Perth."
+    },
+    {
+      "source_id": "vj-business-baggage",
+      "title": "Vietjet – Hành lý và bộ golf theo vé Business",
+      "publisher": "Vietjet Air",
+      "doc_category": "airline_policy",
+      "authority_tier": 3,
+      "scope": {
+        "countries": [
+          "VN",
+          "INTL"
+        ],
+        "airports": [],
+        "carriers": [
+          "VJ"
+        ],
+        "baggage_scope": "both",
+        "route_types": [
+          "domestic",
+          "international",
+          "transit"
+        ]
+      },
+      "collected_date": "2026-12-26",
+      "review_interval_days": 30,
+      "version": "snapshot-2026-12-26",
+      "language": "vi",
+      "file_path": "data/raw/collection/policy/vietjet/vj-business-baggage.md",
+      "official_url": "https://seo.vietjetair.com/vi/pages/hang-ve-thuong-gia---business-1689909772703",
+      "sha256": "0389fec147dfd0e490ebcb6f66e06dca37717b01d0fbbfbcdab53a8a1ddb350c",
+      "page_count": 1,
+      "usage_rights": "public",
+      "verification_status": "preliminary",
+      "notes": "Bổ trợ hành lý. Xem vj-fare để xác định nhóm đường bay và ngoại lệ Perth."
+    },
+    {
+      "source_id": "vj-baggage-insurance",
+      "title": "Vietjet – Phạm vi, kênh mua và liên hệ bảo hiểm hành lý ký gửi HDI",
+      "publisher": "Vietjet Air",
+      "doc_category": "airline_policy",
+      "authority_tier": 4,
+      "scope": {
+        "countries": [
+          "VN",
+          "INTL"
+        ],
+        "airports": [],
+        "carriers": [
+          "VJ"
+        ],
+        "baggage_scope": "checked",
+        "route_types": [
+          "domestic",
+          "international",
+          "transit"
+        ]
+      },
+      "collected_date": "2026-12-26",
+      "review_interval_days": 30,
+      "version": "snapshot-2026-12-26",
+      "language": "vi",
+      "file_path": "data/raw/collection/policy/vietjet/vj-baggage-insurance.md",
+      "official_url": "https://seo.vietjetair.com/vi/pages/huong-dan-san-pham-bao-hiem-hanh-ly-hdi-1657191374454",
+      "sha256": "7a5d5856d051a35e9b0b976df8fe3d1f1a65b7dac757cf9a8f91178db3e74620",
+      "page_count": 1,
+      "usage_rights": "public",
+      "verification_status": "preliminary",
+      "notes": "Bổ trợ hành lý. Chỉ áp dụng cho sản phẩm HDI. Tách bảo hiểm tự nguyện với trách nhiệm của hãng vận chuyển."
+    },
+    {
+      "source_id": "vna-advance-upgrade-baggage",
+      "title": "Vietnam Airlines – Thẻ hành lý ưu tiên khi nâng hạng mua trước",
+      "publisher": "Vietnam Airlines",
+      "doc_category": "airline_policy",
+      "authority_tier": 4,
+      "scope": {
+        "countries": [
+          "VN",
+          "INTL"
+        ],
+        "airports": [],
+        "carriers": [
+          "VN"
+        ],
+        "baggage_scope": "checked",
+        "route_types": [
+          "domestic",
+          "international",
+          "transit"
+        ]
+      },
+      "collected_date": "2026-12-26",
+      "review_interval_days": 30,
+      "version": "snapshot-2026-12-26",
+      "language": "vi",
+      "file_path": "data/raw/collection/policy/vna/vna-advance-upgrade-baggage.md",
+      "official_url": "https://www.vietnamairlines.com/vn/vi/additional-services/upgrade-vna/advance-purchase-upgrade",
+      "sha256": "a730af798cdeb1f5015f0d150d9cbab337c6b83981179e97381185f7fd22b73a",
+      "page_count": 1,
+      "usage_rights": "public",
+      "verification_status": "preliminary",
+      "notes": "Bổ trợ hành lý. Chỉ thẻ ưu tiên. Xem vna-upgrade-baggage để xác định mức miễn cước."
+    },
+    {
+      "source_id": "vna-million-miler-baggage",
+      "title": "Vietnam Airlines – Hành lý của hội viên Triệu dặm",
+      "publisher": "Vietnam Airlines",
+      "doc_category": "airline_policy",
+      "authority_tier": 3,
+      "scope": {
+        "countries": [
+          "VN",
+          "INTL"
+        ],
+        "airports": [],
+        "carriers": [
+          "VN"
+        ],
+        "baggage_scope": "both",
+        "route_types": [
+          "domestic",
+          "international",
+          "transit"
+        ]
+      },
+      "collected_date": "2026-12-26",
+      "review_interval_days": 30,
+      "version": "snapshot-2026-12-26",
+      "language": "vi",
+      "file_path": "data/raw/collection/policy/vna/vna-million-miler-baggage.md",
+      "official_url": "https://www.vietnamairlines.com/vn/vi/lotusmiles/member-benefits/tier-benefits-eligibility/Million-miler",
+      "sha256": "e4889e4f9ae4e17b3314ae003966a07b3428d176cd1c33fab29a717f917cbc3a",
+      "page_count": 1,
+      "usage_rights": "public",
+      "verification_status": "preliminary",
+      "notes": "Bổ trợ hành lý. Giới hạn ở chuyến có số hiệu VN do Vietnam Airlines khai thác. Kiểm tra nơi hỗ trợ nhận hành lý."
+    },
+    {
+      "source_id": "vna-gold-baggage",
+      "title": "Vietnam Airlines – Hành lý và bộ golf của hội viên hạng Vàng",
+      "publisher": "Vietnam Airlines",
+      "doc_category": "airline_policy",
+      "authority_tier": 3,
+      "scope": {
+        "countries": [
+          "VN",
+          "INTL"
+        ],
+        "airports": [],
+        "carriers": [
+          "VN"
+        ],
+        "baggage_scope": "checked",
+        "route_types": [
+          "domestic",
+          "international",
+          "transit"
+        ]
+      },
+      "collected_date": "2026-12-26",
+      "review_interval_days": 30,
+      "version": "snapshot-2026-12-26",
+      "language": "vi",
+      "file_path": "data/raw/collection/policy/vna/vna-gold-baggage.md",
+      "official_url": "https://www.vietnamairlines.com/vn/vi/lotusmiles/member-benefits/tier-benefits-eligibility/gold",
+      "sha256": "58a7c73846d462b5583fd544d4f47b60fbc6da65afd92bc0cc956471ed38a5d3",
+      "page_count": 1,
+      "usage_rights": "public",
+      "verification_status": "preliminary",
+      "notes": "Bổ trợ hành lý. Giới hạn ở chuyến có số hiệu VN do Vietnam Airlines khai thác."
+    },
+    {
+      "source_id": "vna-platinum-baggage",
+      "title": "Vietnam Airlines – Hành lý và bộ golf của hội viên hạng Bạch kim",
+      "publisher": "Vietnam Airlines",
+      "doc_category": "airline_policy",
+      "authority_tier": 3,
+      "scope": {
+        "countries": [
+          "VN",
+          "INTL"
+        ],
+        "airports": [],
+        "carriers": [
+          "VN"
+        ],
+        "baggage_scope": "checked",
+        "route_types": [
+          "domestic",
+          "international",
+          "transit"
+        ]
+      },
+      "collected_date": "2026-12-26",
+      "review_interval_days": 30,
+      "version": "snapshot-2026-12-26",
+      "language": "vi",
+      "file_path": "data/raw/collection/policy/vna/vna-platinum-baggage.md",
+      "official_url": "https://www.vietnamairlines.com/vn/vi/lotusmiles/member-benefits/tier-benefits-eligibility/platinum",
+      "sha256": "801f3b404fa5b2038280710fd34eefbe7dc90dbbc70e158e06e937e472cd3bd0",
+      "page_count": 1,
+      "usage_rights": "public",
+      "verification_status": "preliminary",
+      "notes": "Bổ trợ hành lý. Giới hạn ở chuyến có số hiệu VN do Vietnam Airlines khai thác."
+    },
+    {
+      "source_id": "vna-titanium-baggage",
+      "title": "Vietnam Airlines – Hành lý và bộ golf của hội viên hạng Titan",
+      "publisher": "Vietnam Airlines",
+      "doc_category": "airline_policy",
+      "authority_tier": 3,
+      "scope": {
+        "countries": [
+          "VN",
+          "INTL"
+        ],
+        "airports": [],
+        "carriers": [
+          "VN"
+        ],
+        "baggage_scope": "checked",
+        "route_types": [
+          "domestic",
+          "international",
+          "transit"
+        ]
+      },
+      "collected_date": "2026-12-26",
+      "review_interval_days": 30,
+      "version": "snapshot-2026-12-26",
+      "language": "vi",
+      "file_path": "data/raw/collection/policy/vna/vna-titanium-baggage.md",
+      "official_url": "https://www.vietnamairlines.com/vn/vi/lotusmiles/member-benefits/tier-benefits-eligibility/titan",
+      "sha256": "5c82def38dd416681a9ce01a10911559bf7ebad50421be239db1df11a87860cf",
+      "page_count": 1,
+      "usage_rights": "public",
+      "verification_status": "preliminary",
+      "notes": "Bổ trợ hành lý. Giới hạn ở chuyến có số hiệu VN do Vietnam Airlines khai thác."
+    },
+    {
+      "source_id": "vna-miles-upgrade-baggage",
+      "title": "Vietnam Airlines – Quyền hành lý khi đổi dặm nâng hạng và ngoại lệ tại sân bay",
+      "publisher": "Vietnam Airlines",
+      "doc_category": "airline_policy",
+      "authority_tier": 3,
+      "scope": {
+        "countries": [
+          "VN",
+          "INTL"
+        ],
+        "airports": [],
+        "carriers": [
+          "VN"
+        ],
+        "baggage_scope": "both",
+        "route_types": [
+          "domestic",
+          "international",
+          "transit"
+        ]
+      },
+      "collected_date": "2026-12-26",
+      "review_interval_days": 30,
+      "version": "snapshot-2026-12-26",
+      "language": "vi",
+      "file_path": "data/raw/collection/policy/vna/vna-miles-upgrade-baggage.md",
+      "official_url": "https://www.vietnamairlines.com/vn/vi/lotusmiles/redeem-mile/upgrade-awards",
+      "sha256": "3c98826dc5c903b58e7cf31fcad8bece6ca0828448c323b35db865c4f196ed12",
+      "page_count": 1,
+      "usage_rights": "public",
+      "verification_status": "preliminary",
+      "notes": "Bổ trợ hành lý. Kiểm tra kênh nâng hạng, chuyến bay và sân bay. Ưu tiên hành lý khác tiêu chuẩn miễn cước."
+    },
+    {
+      "source_id": "vna-web-checkin-baggage",
+      "title": "Vietnam Airlines – Xác nhận hành lý hạn chế và chọn dịch vụ lúc làm thủ tục trực tuyến",
+      "publisher": "Vietnam Airlines",
+      "doc_category": "airline_policy",
+      "authority_tier": 4,
+      "scope": {
+        "countries": [
+          "VN",
+          "INTL"
+        ],
+        "airports": [],
+        "carriers": [
+          "VN"
+        ],
+        "baggage_scope": "both",
+        "route_types": [
+          "domestic",
+          "international",
+          "transit"
+        ]
+      },
+      "collected_date": "2026-12-26",
+      "review_interval_days": 30,
+      "version": "snapshot-2026-12-26",
+      "language": "vi",
+      "file_path": "data/raw/collection/policy/vna/vna-web-checkin-baggage.md",
+      "official_url": "https://www.vietnamairlines.com/vn/vi/travel-information/check-in/online-check-in/how-to-check-in-online",
+      "sha256": "5ef410ddfea8a6b529d040ff92cc282b09d0ecc0222d36d41e470067d7fec9ac",
+      "page_count": 1,
+      "usage_rights": "public",
+      "verification_status": "preliminary",
+      "notes": "Bổ trợ hành lý. Các bước trên website. Đối chiếu điều kiện riêng của hành lý trả trước."
+    },
+    {
+      "source_id": "vna-self-prepared-meal",
+      "title": "Vietnam Airlines – Hành khách tự chuẩn bị suất ăn và tiêu chuẩn hành lý xách tay",
+      "publisher": "Vietnam Airlines",
+      "doc_category": "airline_policy",
+      "authority_tier": 2,
+      "scope": {
+        "countries": [
+          "VN",
+          "INTL"
+        ],
+        "airports": [],
+        "carriers": [
+          "VN"
+        ],
+        "baggage_scope": "cabin",
+        "route_types": [
+          "domestic",
+          "international",
+          "transit"
+        ]
+      },
+      "collected_date": "2026-12-26",
+      "review_interval_days": 30,
+      "version": "snapshot-2026-12-26",
+      "language": "vi",
+      "file_path": "data/raw/collection/policy/vna/vna-self-prepared-meal.md",
+      "official_url": "https://www.vietnamairlines.com/vn/vi/travel-information/special-services/special-meals",
+      "sha256": "e799ea5bca6a26371d0b5d0382ce4956efffd834f4dd7bb658a61d15612554da",
+      "page_count": 1,
+      "usage_rights": "public",
+      "verification_status": "preliminary",
+      "notes": "Bổ trợ hành lý. Đọc đúng điều kiện và hạn chế về vật phẩm, chất lỏng. Không áp dụng cho hãng khác."
+    },
+    {
+      "source_id": "vna-special-service-baggage",
+      "title": "Vietnam Airlines – Hành lý miễn cước khi dùng dịch vụ đặc biệt và xe lăn",
+      "publisher": "Vietnam Airlines",
+      "doc_category": "airline_policy",
+      "authority_tier": 3,
+      "scope": {
+        "countries": [
+          "VN",
+          "INTL"
+        ],
+        "airports": [],
+        "carriers": [
+          "VN"
+        ],
+        "baggage_scope": "both",
+        "route_types": [
+          "domestic",
+          "international",
+          "transit"
+        ]
+      },
+      "collected_date": "2026-12-26",
+      "review_interval_days": 30,
+      "version": "snapshot-2026-12-26",
+      "language": "vi",
+      "file_path": "data/raw/collection/policy/vna/vna-special-service-baggage.md",
+      "official_url": "https://www.vietnamairlines.com/vn/vi/travel-information/special-services/special-service-charges",
+      "sha256": "61edfc7254ad33a2d57130d6bf95cbbd14d74404d24a2fa61c5db7cdbbb4c5cd",
+      "page_count": 1,
+      "usage_rights": "public",
+      "verification_status": "preliminary",
+      "notes": "Bổ trợ hành lý. Phân biệt hành khách, người đi cùng, loại dịch vụ và hãng khai thác. Không suy ra quyền mang bình oxy cá nhân."
+    },
+    {
+      "source_id": "vna-unaccompanied-child-baggage",
+      "title": "Vietnam Airlines – Tờ khai hành lý cho trẻ em đi một mình",
+      "publisher": "Vietnam Airlines",
+      "doc_category": "airline_policy",
+      "authority_tier": 4,
+      "scope": {
+        "countries": [
+          "VN",
+          "INTL"
+        ],
+        "airports": [],
+        "carriers": [
+          "VN"
+        ],
+        "baggage_scope": "both",
+        "route_types": [
+          "domestic",
+          "international",
+          "transit"
+        ]
+      },
+      "collected_date": "2026-12-26",
+      "review_interval_days": 30,
+      "version": "snapshot-2026-12-26",
+      "language": "vi",
+      "file_path": "data/raw/collection/policy/vna/vna-unaccompanied-child-baggage.md",
+      "official_url": "https://www.vietnamairlines.com/vn/vi/travel-information/special-services/unaccompanied-children",
+      "sha256": "2624ac43f49c9f7f8bb2e6d39edea91982d0c53d8d70b49a848f7622527d0b25",
+      "page_count": 1,
+      "usage_rights": "public",
+      "verification_status": "preliminary",
+      "notes": "Bổ trợ hành lý. Giấy tờ nộp cùng tờ khai hành lý khi sử dụng dịch vụ trẻ em đi một mình."
     }
   ]
 }

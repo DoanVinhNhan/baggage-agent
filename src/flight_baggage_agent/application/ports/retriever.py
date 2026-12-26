@@ -9,8 +9,20 @@ from flight_baggage_agent.domain.models.evidence import Evidence
 from flight_baggage_agent.domain.models.retrieval import SearchQuery
 
 
+class GuideMatch(DomainModel):
+    """Navigation only. The anchor carries scope and is never delivered as a passage."""
+
+    anchor: Evidence
+    section_id: str | None = None
+    title: str
+    summary: str = ""
+    page_start: int
+    page_end: int
+
+
 class SearchResponse(DomainModel):
     hits: tuple[Evidence, ...]
+    guides: tuple[GuideMatch, ...] = ()
     retrieval_mode: str
     rerank_model: str | None = None
     rerank_error: str | None = None
@@ -26,9 +38,17 @@ class Retriever(Protocol):
     def search(self, query: SearchQuery) -> SearchResponse: ...
 
 
+class CandidateThresholds(DomainModel):
+    """Independent gates for discovery, before any ranking or top-k cutoff."""
+
+    min_cosine: float = Field(default=0.60, gt=0, le=1)
+    min_bm25: float = Field(default=0.46, gt=0, le=1)
+
+
 class SearchOptions(DomainModel):
     """Backend policy, never part of the model's tool schema."""
 
+    thresholds: CandidateThresholds | None = None
     original: bool = False
     ontology: bool = False
     doc2query: bool = False

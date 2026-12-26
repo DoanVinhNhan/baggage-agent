@@ -1,0 +1,21 @@
+{
+  "version": "1.0.0",
+  "model": "deepseek/deepseek-v4-flash",
+  "source_id": "vna-oversize-instruments",
+  "source_sha256": "f700ac410226b970b943fca1b908ada537508fd20b8f5d46cf9e584c65fec2ae",
+  "chunks_sha256": "0f8980897f69965078a26ccb339d5f5fb5b73f5d5be396d00e691bb3139f15b2",
+  "summary": "Tài liệu hướng dẫn hành khách đặt dịch vụ ký gửi nhạc cụ, khung ảnh cỡ lớn và vật cồng kềnh trên các chuyến bay của Vietnam Airlines. Phạm vi bao gồm quy trình liên hệ và thời hạn đặt trước. Cần tra cứu các điều kiện chi tiết về hành lý cồng kềnh. Giới hạn quan trọng: phải liên hệ chi nhánh ít nhất 24 tiếng trước giờ khởi hành.",
+  "outline": [
+    {
+      "section_id": "vna-oversize-instruments-s001",
+      "title": "Ký gửi hành lý quá khổ, cồng kềnh như nhạc cụ, khung ảnh cỡ lớn, v.v.",
+      "anchor": "# Ký gửi hành lý quá khổ, cồng kềnh như nhạc cụ, khung ảnh cỡ lớn, v.v.",
+      "page_start": 1,
+      "page_end": 1,
+      "chunk_start": 0,
+      "chunk_end": 0,
+      "first_chunk_id": "vna-oversize-instruments-p01-c000-7d886d71",
+      "last_chunk_id": "vna-oversize-instruments-p01-c000-7d886d71"
+    }
+  ]
+}

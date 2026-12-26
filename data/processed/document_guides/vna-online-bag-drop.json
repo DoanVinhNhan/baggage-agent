@@ -1,0 +1,32 @@
+{
+  "version": "1.0.0",
+  "model": "deepseek/deepseek-v4-flash",
+  "source_id": "vna-online-bag-drop",
+  "source_sha256": "c2c43e01e612d9fdc25051aba36cf36d8faadb4dcfaa89a00724e5fad1ba22bf",
+  "chunks_sha256": "9c7115e4b312ac2f1e305d80db75fa0677b103d74c28d6887af099d5c7a8dac4",
+  "summary": "Tài liệu hướng dẫn hành khách của Vietnam Airlines về quy trình gửi hành lý sau khi làm thủ tục trực tuyến. Nội dung bao quát các bước tại sân bay cho hai nhóm hành khách: không mang hành lý ký gửi và có hành lý ký gửi, kèm danh sách sân bay áp dụng. Cần tra cứu các điều kiện cụ thể về giấy tờ và quy trình gửi hành lý. Giới hạn quan trọng: tài liệu không đề cập đến hạn mức, thời hạn hay quy định chi tiết về hành lý.",
+  "outline": [
+    {
+      "section_id": "vna-online-bag-drop-s001",
+      "title": "Làm thủ tục trực tuyến",
+      "anchor": "# Làm thủ tục trực tuyến",
+      "page_start": 1,
+      "page_end": 1,
+      "chunk_start": 0,
+      "chunk_end": 0,
+      "first_chunk_id": "vna-online-bag-drop-p01-c000-3aaf2f54",
+      "last_chunk_id": "vna-online-bag-drop-p01-c000-3aaf2f54"
+    },
+    {
+      "section_id": "vna-online-bag-drop-s002",
+      "title": "Tại sân bay",
+      "anchor": "## Tại sân bay",
+      "page_start": 1,
+      "page_end": 1,
+      "chunk_start": 1,
+      "chunk_end": 1,
+      "first_chunk_id": "vna-online-bag-drop-p01-c001-f20afdb9",
+      "last_chunk_id": "vna-online-bag-drop-p01-c001-f20afdb9"
+    }
+  ]
+}

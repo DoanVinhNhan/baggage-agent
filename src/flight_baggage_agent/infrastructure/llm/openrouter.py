@@ -10,7 +10,7 @@ from threading import Lock
 import httpx
 
 from flight_baggage_agent.application.ports.agent import Call, ToolChoice
-from flight_baggage_agent.application.ports.language_model import ModelError
+from flight_baggage_agent.application.ports.language_model import InvalidExtraction, ModelError
 
 ENDPOINT = "https://openrouter.ai/api/v1/chat/completions"
 DEFAULT_MODEL = "deepseek/deepseek-v4-flash"
@@ -71,13 +71,18 @@ class OpenRouterModel:
         elif self.turn_cost_usd is not None:
             self.turn_cost_usd += cost
 
-    def request(self, messages: list[dict], tools: list[dict], *, tool_choice: ToolChoice) -> dict:
+    def request(
+        self, messages: list[dict], tools: list[dict], *, tool_choice: ToolChoice,
+        json_output: bool = False,
+    ) -> dict:
         payload = {
             "model": self.model,
             "messages": messages,
             "provider": {"require_parameters": True},
         }
-        if tools and tool_choice != "none":
+        if json_output:
+            payload["response_format"] = {"type": "json_object"}
+        elif tools and tool_choice != "none":
             payload.update(tools=tools, tool_choice=tool_choice)
         # Reserve reasoning for Flash research. The final text step and forced
         # tool calls stay non-thinking (DeepSeek V4 rejects forced tools otherwise).
@@ -92,7 +97,7 @@ class OpenRouterModel:
                 ENDPOINT,
                 headers={"Authorization": f"Bearer {self._key}"},
                 json=payload,
-                timeout=httpx.Timeout(120.0, connect=15.0),
+                timeout=httpx.Timeout(200.0 if json_output else 120.0, connect=15.0),
                 follow_redirects=False,
             )
         except httpx.TimeoutException:
@@ -149,7 +154,7 @@ def _parse_calls(message: dict) -> list[Call]:
             calls.append(Call(name, args, call_id))
         return calls
     except (KeyError, TypeError, ValueError, RecursionError):
-        raise ModelError("OpenRouter trả sai định dạng gọi công cụ.") from None
+        raise InvalidExtraction("OpenRouter trả sai định dạng gọi công cụ.") from None
 
 
 class OpenRouterChat:
@@ -173,6 +178,12 @@ class OpenRouterChat:
     def replace_question(self, question: str) -> None:
         self.history[self.question_index] = {"role": "user", "content": question}
 
+    def map_tool_results(self, project: Callable[[dict], dict]) -> None:
+        for i, message in enumerate(self.history):
+            if message["role"] == "tool":
+                content = project(json.loads(message["content"]))
+                self.history[i] = {**message, "content": json.dumps(content, ensure_ascii=False)}
+
     def set_functions(self, functions: list[dict]) -> None:
         self.tools = [
             {
@@ -187,7 +198,8 @@ class OpenRouterChat:
         ]
 
     def step(
-        self, question: str | None, results: list[dict], *, tool_choice: ToolChoice = "required"
+        self, question: str | None, results: list[dict], *, tool_choice: ToolChoice = "required",
+        json_output: bool = False,
     ) -> list[Call] | str:
         if (question is None) != bool(self.calls) or len(results) != len(self.calls):
             raise ModelError("Kết quả không khớp với lượt gọi công cụ của OpenRouter.")
@@ -202,7 +214,10 @@ class OpenRouterChat:
                         "content": json.dumps(result, ensure_ascii=False),
                     }
                 )
-        reply = self.model.request(list(self.history), self.tools, tool_choice=tool_choice)
+        if json_output:
+            reply = self.model.request(list(self.history), [], tool_choice=tool_choice, json_output=True)
+        else:
+            reply = self.model.request(list(self.history), self.tools, tool_choice=tool_choice)
         text = reply.get("content")
         if tool_choice != "required" and (tool_choice == "none" or not reply.get("tool_calls")):
             if isinstance(text, str) and text.strip():
@@ -211,9 +226,9 @@ class OpenRouterChat:
                 if prose.strip():
                     return prose.rstrip() if marker else prose
                 if not reply.get("tool_calls"):
-                    raise ModelError("OpenRouter chỉ trả về cú pháp gọi công cụ.")
+                    raise InvalidExtraction("OpenRouter chỉ trả về cú pháp gọi công cụ.")
             if not reply.get("tool_calls"):
-                raise ModelError("OpenRouter không trả về văn bản trả lời.")
+                raise InvalidExtraction("OpenRouter không trả về văn bản trả lời.")
         self.calls = _parse_calls(reply)
         # Preserve opaque provider state for follow-up calls, never expose it to the agent.
         context = "reasoning_details" if reply.get("reasoning_details") else "reasoning"

@@ -12,6 +12,7 @@ from unicodedata import normalize
 
 from pydantic import BaseModel, ConfigDict, Field
 
+from flight_baggage_agent.application.ports.retriever import CandidateThresholds
 from flight_baggage_agent.knowledge.metadata.schema import (
     BaggageScope,
     DocCategory,
@@ -23,6 +24,9 @@ from flight_baggage_agent.knowledge.metadata.schema import (
 )
 from flight_baggage_agent.knowledge.ontology.matcher import OntologyMatcher
 from flight_baggage_agent.knowledge.retrieval.bm25_index import BM25Index, content_hash
+from flight_baggage_agent.knowledge.retrieval.chunk_previews import (
+    FILENAME as CHUNK_FILE, SECTION_FILENAME, load_previews, load_sections,
+)
 from flight_baggage_agent.knowledge.retrieval.navigation import LEVELS, Navigation, public_document
 from flight_baggage_agent.knowledge.retrieval.openrouter_reranker import OpenRouterReranker
 from flight_baggage_agent.knowledge.retrieval.query_encoder import QueryEncoder
@@ -63,6 +67,18 @@ class RetrievedHit(BaseModel):
     level_scores: dict[str, float] = Field(default_factory=dict)
 
 
+class RetrievedGuide(BaseModel):
+    """A document or heading that passed its own threshold."""
+
+    anchor_id: str
+    source_id: str
+    section_id: str | None = None
+    title: str
+    summary: str = ""
+    page_start: int
+    page_end: int
+
+
 class RetrievalResponse(BaseModel):
     model_config = ConfigDict(frozen=True)
 
@@ -72,6 +88,7 @@ class RetrievalResponse(BaseModel):
     rerank_cost_usd: float | None = None
     expanded_terms: list[str] = Field(default_factory=list)
     hits: list[RetrievedHit] = Field(default_factory=list)
+    guides: list[RetrievedGuide] = Field(default_factory=list)
     filtered_outdated_sources: list[str] = Field(default_factory=list)
     has_multi_tier_sources: bool = False
     conflict_warning: str | None = None
@@ -188,6 +205,8 @@ class KnowledgeRetriever:
         nav = Navigation(
             catalog.by_id(), chunks, guides_path or chunks_path.parent / "document_guides"
         )
+        nav.chunk_summaries = load_previews(chunks_path.with_name(CHUNK_FILE), chunks)
+        nav.section_summaries = load_sections(chunks_path.with_name(SECTION_FILENAME), nav)
         indexes = {}
         fingerprints = {}
         for level in LEVELS:
@@ -233,7 +252,8 @@ class KnowledgeRetriever:
         )
 
     def retrieve(
-        self, query: RetrievalQuery, *, encode: bool = True, rerank: bool = True
+        self, query: RetrievalQuery, *, encode: bool = True, rerank: bool = True,
+        thresholds: CandidateThresholds | None = None,
     ) -> RetrievalResponse:
         allowed_chunk_ids: set[str] = set()
         outdated_excluded: set[str] = set()
@@ -270,12 +290,11 @@ class KnowledgeRetriever:
             allowed_chunk_ids.add(chunk.chunk_id)
 
         expanded_terms = []
-        if self.ontology and self.indexes:
+        if thresholds is None and self.ontology and self.indexes:
             expanded_terms = self.ontology.expand_query_terms(
                 query.query_text, reliable_only=query.reliable_aliases_only
             )
-        # Keep a separate candidate set per level. Only real, eligible chunks
-        # can leave the retriever as evidence, including for a metadata-only match.
+        # A guide is eligible only when it leads to an in-scope passage.
         nav = self.navigation
         eligible = {"chunk": allowed_chunk_ids}
         # When legacy embeddings lack newly split passages, let the guides
@@ -349,6 +368,146 @@ class KnowledgeRetriever:
             else:
                 retrieval_mode, fallback_reason = "bm25_fallback", "vector_level_unavailable"
 
+        guides = []
+        if thresholds is not None:
+            matched, guides = self._qualifying_matches(
+                query, thresholds, levels, eligible, lexical, dense, expanded_terms
+            )
+            # Preserve source order. No fusion, tier boost, diversification or paid reranker.
+            top_items = [
+                (cid, 0.0, int(self.chunks_by_id[cid].authority_tier.value)) for cid in matched
+            ]
+            ranker = ranking = None
+            rerank_scores = {}
+        else:
+            matched, top_items, ranker, ranking, rerank_scores = self._rank(
+                query, eligible, lexical, dense, use_guides, rerank
+            )
+
+        hits: list[RetrievedHit] = []
+        tiers_seen: set[int] = set()
+        stale_sources_set: set[str] = set()
+        unverified_sources_set: set[str] = set()
+        partially_repealed_set: set[str] = set()
+        ref_date = query.flight_date or date.today()
+        for cid, total_score, tier in top_items:
+            chunk = self.chunks_by_id[cid]
+            doc = self.docs_by_id[chunk.source_id]
+            tiers_seen.add(tier)
+            if doc.is_stale(ref_date):
+                stale_sources_set.add(doc.source_id)
+            if doc.verification_status in {
+                VerificationStatus.UNVERIFIED,
+                VerificationStatus.PRELIMINARY,
+            }:
+                unverified_sources_set.add(doc.source_id)
+            if doc.effective_status == EffectiveStatus.PARTIALLY_REPEALED:
+                partially_repealed_set.add(doc.source_id)
+            level, key, _, parts = matched[cid]
+            section_id = nav.section_for.get(cid)
+            section = nav.entries["section"].get(section_id)
+            hits.append(
+                RetrievedHit(
+                    match_level=level,
+                    section_id=section_id,
+                    section_title=section.title if section else None,
+                    level_scores=parts,
+                    chunk=chunk,
+                    document=doc,
+                    score=round(total_score, 6),
+                    rerank_score=rerank_scores.get(cid),
+                    bm25_score=round(lexical[level].get(key, 0.0), 6),
+                    vector_score=round(dense.get(key, 0.0), 6),
+                    contract_source=chunk.to_contract_source(doc),
+                )
+            )
+
+        stale_sources = sorted(stale_sources_set)
+        unverified_sources = sorted(unverified_sources_set)
+        partially_repealed_sources = sorted(partially_repealed_set)
+        freshness_parts: list[str] = []
+        if stale_sources:
+            freshness_parts.append(f"quá hạn rà soát ({', '.join(stale_sources)})")
+        if unverified_sources:
+            freshness_parts.append(
+                f"chưa kiểm định pháp lý chính thức ({', '.join(unverified_sources)})"
+            )
+        if partially_repealed_sources:
+            freshness_parts.append(
+                f"hết hiệu lực một phần ({', '.join(partially_repealed_sources)})"
+            )
+        freshness_warning = (
+            "Cần đối chiếu văn bản gốc trước khi kết luận cứng đối với nguồn: "
+            + "; ".join(freshness_parts)
+            + "."
+            if freshness_parts
+            else None
+        )
+
+        has_multi_tier = len(tiers_seen) > 1
+        conflict_warning: str | None = None
+        if 1 in tiers_seen and 2 in tiers_seen:
+            conflict_warning = (
+                "Kết quả chứa cả quy định bắt buộc (Cấp 1) và chính sách hãng khai thác (Cấp 2); "
+                "cần áp dụng ngưỡng nghiêm ngặt hơn hoặc kiểm tra xung đột."
+            )
+
+        return RetrievalResponse(
+            query_text=query.query_text,
+            expanded_terms=expanded_terms,
+            rerank_model=ranker.model if ranking else None,
+            rerank_error=ranking.error if ranking else None,
+            rerank_cost_usd=ranking.cost_usd if ranking else None,
+            hits=hits,
+            guides=guides,
+            filtered_outdated_sources=sorted(outdated_excluded),
+            has_multi_tier_sources=has_multi_tier,
+            conflict_warning=conflict_warning,
+            retrieval_mode=retrieval_mode,
+            fallback_reason=fallback_reason,
+            stale_sources=stale_sources,
+            unverified_sources=unverified_sources,
+            partially_repealed_sources=partially_repealed_sources,
+            freshness_warning=freshness_warning,
+        )
+
+    def _qualifying_matches(self, query, thresholds, levels, eligible, lexical, dense, expanded_terms):
+        """Keep independent matches. Only a direct chunk match can produce a chunk summary."""
+        passed = {}
+        for level in levels:
+            index = self.indexes.get(level)
+            weight = index.query_weight(query.query_text, expanded_terms) if index else 0
+            passed[level] = {
+                key for key in eligible[level]
+                if dense.get(key, 0) >= thresholds.min_cosine
+                or (weight and lexical[level].get(key, 0) >= thresholds.min_bm25 * weight)
+            }
+
+        direct = passed.get("chunk", set())
+        matched = {
+            c.chunk_id: ("chunk", c.chunk_id, 0.0, {})
+            for c in self.chunks if c.chunk_id in direct
+        }
+        guides = []
+        for level in ("document", "section"):
+            for key, entry in self.navigation.entries[level].items():
+                if key not in passed.get(level, ()):
+                    continue
+                group = self.navigation.group(entry)
+                anchor = next(c for c in group if c.chunk_id in eligible["chunk"])
+                guides.append(RetrievedGuide(
+                    anchor_id=anchor.chunk_id, source_id=entry.source_id,
+                    section_id=key if level == "section" else None,
+                    title=entry.title,
+                    summary=(self.navigation.summaries.get(key, "") if level == "document"
+                             else self.navigation.section_summary(entry)),
+                    page_start=group[0].locator.page_start, page_end=group[-1].locator.page_end,
+                ))
+        return matched, guides
+
+    def _rank(self, query, eligible, lexical, dense, use_guides, rerank):
+        nav = self.navigation
+        allowed_chunk_ids = eligible["chunk"]
         scores = {}
         for level, ids in eligible.items():
             vs = {key: dense[key] for key in ids if key in dense}
@@ -447,88 +606,4 @@ class KnowledgeRetriever:
                 )
         top_items = ordered[:query.top_k]
 
-        hits: list[RetrievedHit] = []
-        tiers_seen: set[int] = set()
-        stale_sources_set: set[str] = set()
-        unverified_sources_set: set[str] = set()
-        partially_repealed_set: set[str] = set()
-        ref_date = query.flight_date or date.today()
-        for cid, total_score, tier in top_items:
-            chunk = self.chunks_by_id[cid]
-            doc = self.docs_by_id[chunk.source_id]
-            tiers_seen.add(tier)
-            if doc.is_stale(ref_date):
-                stale_sources_set.add(doc.source_id)
-            if doc.verification_status in {
-                VerificationStatus.UNVERIFIED,
-                VerificationStatus.PRELIMINARY,
-            }:
-                unverified_sources_set.add(doc.source_id)
-            if doc.effective_status == EffectiveStatus.PARTIALLY_REPEALED:
-                partially_repealed_set.add(doc.source_id)
-            level, key, _, parts = matched[cid]
-            section_id = nav.section_for.get(cid)
-            section = nav.entries["section"].get(section_id)
-            hits.append(
-                RetrievedHit(
-                    match_level=level,
-                    section_id=section_id,
-                    section_title=section.title if section else None,
-                    level_scores=parts,
-                    chunk=chunk,
-                    document=doc,
-                    score=round(total_score, 6),
-                    rerank_score=rerank_scores.get(cid),
-                    bm25_score=round(lexical[level].get(key, 0.0), 6),
-                    vector_score=round(dense.get(key, 0.0), 6),
-                    contract_source=chunk.to_contract_source(doc),
-                )
-            )
-
-        stale_sources = sorted(stale_sources_set)
-        unverified_sources = sorted(unverified_sources_set)
-        partially_repealed_sources = sorted(partially_repealed_set)
-        freshness_parts: list[str] = []
-        if stale_sources:
-            freshness_parts.append(f"quá hạn rà soát ({', '.join(stale_sources)})")
-        if unverified_sources:
-            freshness_parts.append(
-                f"chưa kiểm định pháp lý chính thức ({', '.join(unverified_sources)})"
-            )
-        if partially_repealed_sources:
-            freshness_parts.append(
-                f"hết hiệu lực một phần ({', '.join(partially_repealed_sources)})"
-            )
-        freshness_warning = (
-            "Cần đối chiếu văn bản gốc trước khi kết luận cứng đối với nguồn: "
-            + "; ".join(freshness_parts)
-            + "."
-            if freshness_parts
-            else None
-        )
-
-        has_multi_tier = len(tiers_seen) > 1
-        conflict_warning: str | None = None
-        if 1 in tiers_seen and 2 in tiers_seen:
-            conflict_warning = (
-                "Kết quả chứa cả quy định bắt buộc (Cấp 1) và chính sách hãng khai thác (Cấp 2); "
-                "cần áp dụng ngưỡng nghiêm ngặt hơn hoặc kiểm tra xung đột."
-            )
-
-        return RetrievalResponse(
-            query_text=query.query_text,
-            expanded_terms=expanded_terms,
-            rerank_model=ranker.model if ranking else None,
-            rerank_error=ranking.error if ranking else None,
-            rerank_cost_usd=ranking.cost_usd if ranking else None,
-            hits=hits,
-            filtered_outdated_sources=sorted(outdated_excluded),
-            has_multi_tier_sources=has_multi_tier,
-            conflict_warning=conflict_warning,
-            retrieval_mode=retrieval_mode,
-            fallback_reason=fallback_reason,
-            stale_sources=stale_sources,
-            unverified_sources=unverified_sources,
-            partially_repealed_sources=partially_repealed_sources,
-            freshness_warning=freshness_warning,
-        )
+        return matched, top_items, ranker, ranking, rerank_scores

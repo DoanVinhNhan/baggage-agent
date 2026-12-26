@@ -1,0 +1,98 @@
+{
+  "version": "1.0.0",
+  "model": "deepseek/deepseek-v4-flash",
+  "source_id": "vj-lost-found-airports",
+  "source_sha256": "334029f6ec5663eae38e1c2f9320659d8099ebff59568fc73e42c860c1ce790b",
+  "chunks_sha256": "51167518f99e2401645261a626fd9d0dc2487584adc49d4a852cfaa93b17a4cf",
+  "summary": "Tài liệu cung cấp danh sách liên hệ tìm kiếm hành lý thất lạc của Vietjet Air theo từng sân bay và nhà ga trên nhiều quốc gia. Phạm vi bao gồm thông tin số điện thoại và địa chỉ email của các đầu mối xử lý tại mỗi sân bay. Cần tra cứu theo quốc gia, tên sân bay, mã sân bay và nhà ga tương ứng. Giới hạn quan trọng: tài liệu chỉ là trang dẫn liên kết thông tin liên hệ, không có quy định chi tiết về điều kiện, thủ tục hay hạn mức bồi thường.",
+  "outline": [
+    {
+      "section_id": "vj-lost-found-airports-s001",
+      "title": "Ấn Độ / Nhật Bản",
+      "anchor": "ẤN ĐỘ | Sân bay quốc tế Chhatrapati Shivaji | BOM | Nhà ga T2 | (+91)9619050580 (+91)8879992371 | csmia.lostproperty@ada",
+      "page_start": 1,
+      "page_end": 1,
+      "chunk_start": 0,
+      "chunk_end": 0,
+      "first_chunk_id": "vj-lost-found-airports-p01-c000-082a4f3d",
+      "last_chunk_id": "vj-lost-found-airports-p01-c000-082a4f3d"
+    },
+    {
+      "section_id": "vj-lost-found-airports-s002",
+      "title": "Hàn Quốc / Đài Loan",
+      "anchor": "HÀN QUỐC | Sân bay quốc tế Gimhae | PUS |  | +82 10 2541 1904 | pusll@oceanaviation.kr",
+      "page_start": 1,
+      "page_end": 1,
+      "chunk_start": 1,
+      "chunk_end": 1,
+      "first_chunk_id": "vj-lost-found-airports-p01-c001-8142d251",
+      "last_chunk_id": "vj-lost-found-airports-p01-c001-8142d251"
+    },
+    {
+      "section_id": "vj-lost-found-airports-s003",
+      "title": "Malaysia / Singapore / Indonesia / Campuchia / Myanmar / Úc (Melbourne)",
+      "anchor": "MALAYSIA | Sân bay quốc tế Kuala Lumpur (KLIA) | KUL | Nhà ga T1 | +60 3 8776 5030 +60 12 356 6359 | foca_kul_cbto@groun",
+      "page_start": 1,
+      "page_end": 1,
+      "chunk_start": 2,
+      "chunk_end": 2,
+      "first_chunk_id": "vj-lost-found-airports-p01-c002-7347d027",
+      "last_chunk_id": "vj-lost-found-airports-p01-c002-7347d027"
+    },
+    {
+      "section_id": "vj-lost-found-airports-s004",
+      "title": "Úc (Sydney, Brisbane, Perth, Adelaide) / Thái Lan / Việt Nam (Tân Sơn Nhất, Nội Bài, Đà Nẵng)",
+      "anchor": "ÚC | Sân bay quốc tế Sydney (Kingsford Smith) | SYD | Tầng 1, Sân bay Quốc tế Sydney, Nhà ga số 1 | 61 2 9667 9335 | syd",
+      "page_start": 1,
+      "page_end": 1,
+      "chunk_start": 3,
+      "chunk_end": 3,
+      "first_chunk_id": "vj-lost-found-airports-p01-c003-bc6ccd74",
+      "last_chunk_id": "vj-lost-found-airports-p01-c003-bc6ccd74"
+    },
+    {
+      "section_id": "vj-lost-found-airports-s005",
+      "title": "Việt Nam (Phú Quốc, Cam Ranh, Cần Thơ, Liên Khương, Cát Bi, Phú Bài, Vân Đồn, Vinh, Buôn Ma Thuột, Chu Lai, Đồng Hới)",
+      "anchor": "VIỆT NAM | Sân bay quốc tế Phú Quốc | PQC |  | Hotline quốc nội: 0963 424 914 Hotline quốc tế: 0963 975 644 | Email quốc",
+      "page_start": 1,
+      "page_end": 1,
+      "chunk_start": 4,
+      "chunk_end": 4,
+      "first_chunk_id": "vj-lost-found-airports-p01-c004-2da3a97b",
+      "last_chunk_id": "vj-lost-found-airports-p01-c004-2da3a97b"
+    },
+    {
+      "section_id": "vj-lost-found-airports-s006",
+      "title": "Việt Nam (Phù Cát, Pleiku, Thọ Xuân, Tuy Hòa, Điện Biên) / Hồng Kông (Trung Quốc) / Trung Quốc (Kunming, Hàng Châu, Nam Xương, Thanh Đảo, Thiên Tân, Thường Châu, Trường Sa)",
+      "anchor": "VIỆT NAM | Sân bay Phù Cát | UIH |  | (+84) 96 856 3152 | uih@vietjetair.com",
+      "page_start": 1,
+      "page_end": 1,
+      "chunk_start": 5,
+      "chunk_end": 5,
+      "first_chunk_id": "vj-lost-found-airports-p01-c005-9a002a18",
+      "last_chunk_id": "vj-lost-found-airports-p01-c005-9a002a18"
+    },
+    {
+      "section_id": "vj-lost-found-airports-s007",
+      "title": "Trung Quốc (Thượng Hải, Trịnh Châu, Trùng Khánh, Trương Gia Giới, Thành Đô, Bắc Kinh, Quảng Châu) / Lào / Philippines / Sri Lanka",
+      "anchor": "TRUNG QUỐC | Sân bay quốc tế Phố Đông Thượng Hải | PVG | Nhà ga T2 | (+86)02168340096 68339150 | pvgmut2@126.com",
+      "page_start": 1,
+      "page_end": 1,
+      "chunk_start": 6,
+      "chunk_end": 6,
+      "first_chunk_id": "vj-lost-found-airports-p01-c006-8e46c2e9",
+      "last_chunk_id": "vj-lost-found-airports-p01-c006-8e46c2e9"
+    },
+    {
+      "section_id": "vj-lost-found-airports-s008",
+      "title": "Cộng hoà Séc / Kazakhstan / Maldives",
+      "anchor": "CỘNG HOÀ SÉC | Sân bay quốc tế Prague | PRG | Nhà ga T1 | +420 220 114 483 | reklamace@menziesaviation.com",
+      "page_start": 1,
+      "page_end": 1,
+      "chunk_start": 7,
+      "chunk_end": 7,
+      "first_chunk_id": "vj-lost-found-airports-p01-c007-47176a7d",
+      "last_chunk_id": "vj-lost-found-airports-p01-c007-47176a7d"
+    }
+  ]
+}

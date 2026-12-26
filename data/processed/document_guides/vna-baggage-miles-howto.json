@@ -1,0 +1,43 @@
+{
+  "version": "1.0.0",
+  "model": "deepseek/deepseek-v4-flash",
+  "source_id": "vna-baggage-miles-howto",
+  "source_sha256": "32e79533591d8426b1adf6964e212d031b0f1e03f77dba151eb8346d31eebd55",
+  "chunks_sha256": "8c62d4c7a6388267dafb04cc1ab0bd5bc1a4c23eebed005a89fd6d2000c74109",
+  "summary": "Tài liệu hướng dẫn hội viên Bông Sen Vàng của Vietnam Airlines cách đổi dặm tích lũy để lấy thưởng hành lý quá cước qua ba kênh: website, email và trực tiếp tại phòng vé. Nội dung bao gồm các bước chi tiết từ tra cứu dặm, đăng nhập, gửi yêu cầu đến xác nhận và nhận phiếu thưởng. Tài liệu không đề cập đến hạn mức dặm cụ thể, thời hạn hiệu lực hay quy định về hành lý cho hành khách thông thường.",
+  "outline": [
+    {
+      "section_id": "vna-baggage-miles-howto-s001",
+      "title": "Hướng dẫn lấy thưởng hành lý quá cước / Hướng dẫn đổi dặm lấy hành lý quá cước qua website",
+      "anchor": "# Hướng dẫn lấy thưởng hành lý quá cước",
+      "page_start": 1,
+      "page_end": 1,
+      "chunk_start": 0,
+      "chunk_end": 1,
+      "first_chunk_id": "vna-baggage-miles-howto-p01-c000-5323bf92",
+      "last_chunk_id": "vna-baggage-miles-howto-p01-c001-506fd504"
+    },
+    {
+      "section_id": "vna-baggage-miles-howto-s002",
+      "title": "Hướng dẫn lấy thưởng hành lý qua email",
+      "anchor": "## Hướng dẫn lấy thưởng hành lý qua email",
+      "page_start": 1,
+      "page_end": 1,
+      "chunk_start": 2,
+      "chunk_end": 2,
+      "first_chunk_id": "vna-baggage-miles-howto-p01-c002-b209877a",
+      "last_chunk_id": "vna-baggage-miles-howto-p01-c002-b209877a"
+    },
+    {
+      "section_id": "vna-baggage-miles-howto-s003",
+      "title": "Hướng dẫn lấy thưởng hành lý tại chi nhánh, phòng vé",
+      "anchor": "## Hướng dẫn lấy thưởng hành lý tại chi nhánh, phòng vé",
+      "page_start": 1,
+      "page_end": 1,
+      "chunk_start": 3,
+      "chunk_end": 3,
+      "first_chunk_id": "vna-baggage-miles-howto-p01-c003-93a1b60a",
+      "last_chunk_id": "vna-baggage-miles-howto-p01-c003-93a1b60a"
+    }
+  ]
+}

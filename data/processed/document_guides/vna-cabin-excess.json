@@ -1,0 +1,21 @@
+{
+  "version": "1.0.0",
+  "model": "deepseek/deepseek-v4-flash",
+  "source_id": "vna-cabin-excess",
+  "source_sha256": "23ff668230105f7ee99b4de058a66fef35d36af102019d9b48c60a39dc545485",
+  "chunks_sha256": "164de66449150332ce7f9645bcd37d1c7e65ef5ceea1b0b9071ed0c85eba1e89",
+  "summary": "Tài liệu của Vietnam Airlines giải thích về chính sách hành lý xách tay vượt mức. Nội dung nêu rõ hãng chưa có dịch vụ mua thêm hành lý xách tay, và hướng dẫn hành khách xử lý bằng cách ký gửi hoặc giảm trọng lượng. Tài liệu chỉ gồm một đoạn văn bản ngắn, không có điều khoản chi tiết hay ngoại lệ.",
+  "outline": [
+    {
+      "section_id": "vna-cabin-excess-s001",
+      "title": "Chính sách hành lý xách tay vượt mức",
+      "anchor": "# Nếu hành lý xách tay vượt quá 10kg, hành khách có thể mua thêm không? Mức phí như thế nào?",
+      "page_start": 1,
+      "page_end": 1,
+      "chunk_start": 0,
+      "chunk_end": 0,
+      "first_chunk_id": "vna-cabin-excess-p01-c000-9125b131",
+      "last_chunk_id": "vna-cabin-excess-p01-c000-9125b131"
+    }
+  ]
+}

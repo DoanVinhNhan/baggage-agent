@@ -1,0 +1,21 @@
+{
+  "version": "1.0.0",
+  "model": "deepseek/deepseek-v4-flash",
+  "source_id": "vna-pets-checked-fees",
+  "source_sha256": "57544b2b3b25ea91df4df70a81f548543e8d63906929b6d5c3f9f080baf6779c",
+  "chunks_sha256": "d64c633daecf06f79cdcb242169824d13a5b37152d193081e3f51b8b0f86bb73",
+  "summary": "Tài liệu quy định mức phí vận chuyển động vật cảnh theo hành lý ký gửi của Vietnam Airlines, phân loại theo trọng lượng (từ 9kg đến 32kg) và khu vực bay (A, B, C, D). Phạm vi áp dụng trên các chuyến bay do hãng khai thác, chưa bao gồm thuế VAT. Cần tra cứu bảng giá chi tiết và danh sách quốc gia theo khu vực. Giới hạn quan trọng: mức giá tính trên tổng trọng lượng động vật và lồng vận chuyển.",
+  "outline": [
+    {
+      "section_id": "vna-pets-checked-fees-s001",
+      "title": "Mức phí vận chuyển động vật cảnh theo hành lý ký gửi / Danh sách quốc gia theo khu vực",
+      "anchor": "# Mức phí vận chuyển động vật cảnh theo hành lý ký gửi",
+      "page_start": 1,
+      "page_end": 1,
+      "chunk_start": 0,
+      "chunk_end": 1,
+      "first_chunk_id": "vna-pets-checked-fees-p01-c000-9b17fe89",
+      "last_chunk_id": "vna-pets-checked-fees-p01-c001-b1ed7f6b"
+    }
+  ]
+}

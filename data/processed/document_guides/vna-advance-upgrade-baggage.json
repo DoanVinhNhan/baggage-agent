@@ -1,0 +1,21 @@
+{
+  "version": "1.0.0",
+  "model": "deepseek/deepseek-v4-flash",
+  "source_id": "vna-advance-upgrade-baggage",
+  "source_sha256": "a730af798cdeb1f5015f0d150d9cbab337c6b83981179e97381185f7fd22b73a",
+  "chunks_sha256": "f73861a6524bf0b4c6f3ee22cf2c1f8b1a58ce5b6d437d91189c17d5cf385b58",
+  "summary": "Tài liệu hướng dẫn về dịch vụ nâng hạng mua trước của Vietnam Airlines, bao gồm quyền lợi thẻ hành lý ưu tiên. Phạm vi áp dụng trên các chuyến bay do Vietnam Airlines và Pacific Airlines khai thác. Cần tra cứu các điều kiện chi tiết về nâng hạng và ưu tiên hành lý. Giới hạn quan trọng: tài liệu chỉ đề cập đến thẻ hành lý ưu tiên, không bao gồm các quy định khác.",
+  "outline": [
+    {
+      "section_id": "vna-advance-upgrade-baggage-s001",
+      "title": "Dịch vụ nâng hạng mua trước",
+      "anchor": "# Dịch vụ nâng hạng mua trước",
+      "page_start": 1,
+      "page_end": 1,
+      "chunk_start": 0,
+      "chunk_end": 0,
+      "first_chunk_id": "vna-advance-upgrade-baggage-p01-c000-a39bdcf4",
+      "last_chunk_id": "vna-advance-upgrade-baggage-p01-c000-a39bdcf4"
+    }
+  ]
+}

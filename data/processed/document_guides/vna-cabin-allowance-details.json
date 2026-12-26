@@ -1,0 +1,54 @@
+{
+  "version": "1.0.0",
+  "model": "deepseek/deepseek-v4-flash",
+  "source_id": "vna-cabin-allowance-details",
+  "source_sha256": "be10491f500b2edbda727c6c0399cdb20b592329d86dbe860b51c138aac8de25",
+  "chunks_sha256": "aa778641eeb4fb52c8eb684f3c1832fbf9af74014bcd61a8c49c1995f193d3e8",
+  "summary": "Tài liệu quy định về hành lý xách tay của Vietnam Airlines, bao gồm trọng lượng và kích thước cho các hạng vé và hành trình khác nhau. Nội dung phân biệt tiêu chuẩn cho hành trình từ/đến Mỹ, Úc, Châu Âu và các hành trình khác, kèm lưu ý về vật dụng cá nhân và trường hợp phải ký gửi. Cần tra cứu quy định của hãng khai thác nếu chặng bay do hãng khác vận hành. Giới hạn quan trọng là hành lý vượt tiêu chuẩn hoặc do sức chứa máy bay có thể bị yêu cầu ký gửi không tính phí.",
+  "outline": [
+    {
+      "section_id": "vna-cabin-allowance-details-s001",
+      "title": "Trọng lượng hành lý xách tay / Hành trình từ/đến Mỹ, Úc, Châu Âu",
+      "anchor": "### Trọng lượng hành lý xách tay",
+      "page_start": 1,
+      "page_end": 1,
+      "chunk_start": 0,
+      "chunk_end": 0,
+      "first_chunk_id": "vna-cabin-allowance-details-p01-c000-6e328879",
+      "last_chunk_id": "vna-cabin-allowance-details-p01-c000-6e328879"
+    },
+    {
+      "section_id": "vna-cabin-allowance-details-s002",
+      "title": "Hành trình khác",
+      "anchor": "###  Hành trình khác",
+      "page_start": 1,
+      "page_end": 1,
+      "chunk_start": 1,
+      "chunk_end": 1,
+      "first_chunk_id": "vna-cabin-allowance-details-p01-c001-3f18b54c",
+      "last_chunk_id": "vna-cabin-allowance-details-p01-c001-3f18b54c"
+    },
+    {
+      "section_id": "vna-cabin-allowance-details-s003",
+      "title": "Kích thước hành lý xách tay",
+      "anchor": "### Kích thước hành lý xách tay",
+      "page_start": 1,
+      "page_end": 1,
+      "chunk_start": 2,
+      "chunk_end": 2,
+      "first_chunk_id": "vna-cabin-allowance-details-p01-c002-61b3187a",
+      "last_chunk_id": "vna-cabin-allowance-details-p01-c002-61b3187a"
+    },
+    {
+      "section_id": "vna-cabin-allowance-details-s004",
+      "title": "Mẹo nhỏ cho hành trình thuận tiện",
+      "anchor": "### Mẹo nhỏ cho hành trình thuận tiện",
+      "page_start": 1,
+      "page_end": 1,
+      "chunk_start": 3,
+      "chunk_end": 3,
+      "first_chunk_id": "vna-cabin-allowance-details-p01-c003-feacbb7f",
+      "last_chunk_id": "vna-cabin-allowance-details-p01-c003-feacbb7f"
+    }
+  ]
+}

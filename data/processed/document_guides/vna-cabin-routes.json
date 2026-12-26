@@ -1,0 +1,21 @@
+{
+  "version": "1.0.0",
+  "model": "deepseek/deepseek-v4-flash",
+  "source_id": "vna-cabin-routes",
+  "source_sha256": "38cde757787d24d5f7ae5d568aa9e8ddfa7f58ef06aa77464ceef693d8bbca29",
+  "chunks_sha256": "2e4ed5eeaefba076b4166fbf8ef37022e226ac529c3a2ecfbec86085e1505974",
+  "summary": "Tài liệu giải thích ngoại lệ theo tuyến của chính sách hành lý xách tay mới của Vietnam Airlines, áp dụng trên hầu hết đường bay nội địa và quốc tế, nhưng loại trừ các tuyến đến, đi từ Châu Âu, Úc và Mỹ. Nội dung tập trung vào phạm vi áp dụng và các trường hợp ngoại lệ cần tra cứu.",
+  "outline": [
+    {
+      "section_id": "vna-cabin-routes-s001",
+      "title": "Phạm vi áp dụng chính sách hành lý xách tay mới",
+      "anchor": "# Chính sách mới có được áp dụng đồng nhất trên tất cả đường bay nội địa và quốc tế không?",
+      "page_start": 1,
+      "page_end": 1,
+      "chunk_start": 0,
+      "chunk_end": 0,
+      "first_chunk_id": "vna-cabin-routes-p01-c000-8cc6cb60",
+      "last_chunk_id": "vna-cabin-routes-p01-c000-8cc6cb60"
+    }
+  ]
+}

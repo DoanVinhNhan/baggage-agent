@@ -79,6 +79,12 @@ class Navigation:
         self.by_source = defaultdict(list)
         self.entries = {level: {} for level in LEVELS}
         self.summaries = {}
+        self.chunk_summaries: dict[str, str] = {}
+        self.section_summaries: dict[str, str] = {}
+        # Reading also covers introductory material outside the indexed outline.
+        self.sections: dict[str, Entry] = {}
+        self.by_document: dict[str, list[Entry]] = defaultdict(list)
+        self.reading_section: dict[str, str] = {}
         self.section_for = {}
         self.citable = set()
         for c in chunks:
@@ -107,6 +113,28 @@ class Navigation:
             ):
                 raise ValueError(f"Mục lục không khớp nguồn {sid}. Chạy build_document_guides.py.")
             self._add(doc, group, guide)
+            start = guide["outline"][0]["chunk_start"]
+            if start:
+                self._register(Entry(f"{sid}-intro", sid, 0, start - 1, "", "Phần mở đầu"))
+            for item in guide["outline"]:
+                self._register(self.entries["section"][item["section_id"]])
+
+    def _register(self, entry):
+        self.sections[entry.key] = entry
+        self.by_document[entry.source_id].append(entry)
+        for c in self.group(entry):
+            self.reading_section[c.chunk_id] = entry.key
+
+    def section_summary(self, entry):
+        if entry.start == entry.end:
+            chunk = self.by_source[entry.source_id][entry.start]
+            return self.chunk_summaries.get(chunk.chunk_id, "")
+        return self.section_summaries.get(entry.key, "")
+
+    def section_input(self, entry):
+        title = self.entries["document"][entry.source_id].title
+        body = "\n\n".join(c.text for c in self.group(entry))
+        return f"Tài liệu: {title}\nĐề mục: {entry.title}\n\n{body}"
 
     def _add(self, doc, chunks, guide):
         sid = doc.source_id

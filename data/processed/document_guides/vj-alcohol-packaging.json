@@ -1,0 +1,21 @@
+{
+  "version": "1.0.0",
+  "model": "deepseek/deepseek-v4-flash",
+  "source_id": "vj-alcohol-packaging",
+  "source_sha256": "667be96a84ec770cb2dfe0e985c9dcb816ffb0bdc57fd517fe3a600b1ea0ad6c",
+  "chunks_sha256": "85969e63207ea49a9594cf2b289bab5ae68693517ead60726a84362fe174a03e",
+  "summary": "Tài liệu hướng dẫn hành khách Vietjet Air về quy định mang rượu lên máy bay, bao gồm các lưu ý về nhãn mác, hóa đơn và niêm phong. Nội dung nhấn mạnh việc từ chối vận chuyển rượu không nhãn mác, yêu cầu giữ biên lai mua hàng và quy định đóng gói đối với rượu mua tại khu cách ly. Tài liệu chỉ mang tính tham khảo, không thay thế quy định chi tiết của hãng.",
+  "outline": [
+    {
+      "section_id": "vj-alcohol-packaging-s001",
+      "title": "Những lưu ý khi mang rượu lên máy bay",
+      "anchor": "# Có được mang rượu lên máy bay không và cần lưu ý những gì?",
+      "page_start": 1,
+      "page_end": 1,
+      "chunk_start": 0,
+      "chunk_end": 0,
+      "first_chunk_id": "vj-alcohol-packaging-p01-c000-bd48c06b",
+      "last_chunk_id": "vj-alcohol-packaging-p01-c000-bd48c06b"
+    }
+  ]
+}

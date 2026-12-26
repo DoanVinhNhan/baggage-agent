@@ -1,0 +1,43 @@
+{
+  "version": "1.0.0",
+  "model": "deepseek/deepseek-v4-flash",
+  "source_id": "vna-airport-check-in",
+  "source_sha256": "fbf2bf0bd029a890e2ad32d9c21c3e5e6c26ac2300eee40435b6a8394d7eb2e4",
+  "chunks_sha256": "c417bf03ec034c75263754af774eefcd15903921a9c91d6a8ac31b05a360b427",
+  "summary": "Tài liệu hướng dẫn hành khách làm thủ tục tại sân bay cho các chuyến bay của Vietnam Airlines, bao gồm quy trình ký gửi, soi chiếu và thời gian cụ thể cho nội địa và quốc tế. Có đề cập đến ngoại lệ về thời gian đóng quầy tại một số sân bay quốc tế và hướng dẫn riêng cho chuyến bay hợp tác thương mại. Tài liệu tập trung vào quy trình chung, không nêu chi tiết hạn mức hành lý hay quy định nhập cảnh.",
+  "outline": [
+    {
+      "section_id": "vna-airport-check-in-s001",
+      "title": "Làm thủ tục tại sân bay",
+      "anchor": "# Làm thủ tục tại sân bay",
+      "page_start": 1,
+      "page_end": 1,
+      "chunk_start": 0,
+      "chunk_end": 0,
+      "first_chunk_id": "vna-airport-check-in-p01-c000-5b4cd182",
+      "last_chunk_id": "vna-airport-check-in-p01-c000-5b4cd182"
+    },
+    {
+      "section_id": "vna-airport-check-in-s002",
+      "title": "Thời gian làm thủ tục tại sân bay",
+      "anchor": "## Thời gian làm thủ tục tại sân bay",
+      "page_start": 1,
+      "page_end": 1,
+      "chunk_start": 1,
+      "chunk_end": 1,
+      "first_chunk_id": "vna-airport-check-in-p01-c001-9d81ec1a",
+      "last_chunk_id": "vna-airport-check-in-p01-c001-9d81ec1a"
+    },
+    {
+      "section_id": "vna-airport-check-in-s003",
+      "title": "Làm thủ tục trên chuyến bay hợp tác thương mại",
+      "anchor": "## Làm thủ tục trên chuyến bay hợp tác thương mại",
+      "page_start": 1,
+      "page_end": 1,
+      "chunk_start": 2,
+      "chunk_end": 2,
+      "first_chunk_id": "vna-airport-check-in-p01-c002-836555f5",
+      "last_chunk_id": "vna-airport-check-in-p01-c002-836555f5"
+    }
+  ]
+}

@@ -1,0 +1,21 @@
+{
+  "version": "1.0.0",
+  "model": "deepseek/deepseek-v4-flash",
+  "source_id": "vj-baggage-insurance",
+  "source_sha256": "7a5d5856d051a35e9b0b976df8fe3d1f1a65b7dac757cf9a8f91178db3e74620",
+  "chunks_sha256": "1789c2ce69803c3c3ad0c0d5eea961fee8d2f3bd1e6016734ad686276e14ab65",
+  "summary": "Tài liệu hướng dẫn sản phẩm bảo hiểm hành lý ký gửi HDI do Vietjet Air phân phối, bao gồm phạm vi bảo hiểm, kênh mua tại sân bay và thông tin liên hệ bồi thường. Nội dung tập trung vào quy trình mua hàng gồm bốn bước, từ tư vấn đến thanh toán và nhận giấy chứng nhận. Tài liệu không đề cập đến điều kiện chi tiết, hạn mức bồi thường hay ngoại lệ cụ thể.",
+  "outline": [
+    {
+      "section_id": "vj-baggage-insurance-s001",
+      "title": "Thông tin sản phẩm và liên hệ HDI / Hướng dẫn mua sản phẩm tại sân bay",
+      "anchor": "**1. Thông tin sản phẩm:**",
+      "page_start": 1,
+      "page_end": 1,
+      "chunk_start": 0,
+      "chunk_end": 1,
+      "first_chunk_id": "vj-baggage-insurance-p01-c000-00b738ab",
+      "last_chunk_id": "vj-baggage-insurance-p01-c001-248e7ae3"
+    }
+  ]
+}

@@ -1,7 +1,7 @@
 """Boundaries for a single conversation. Provider history stays opaque to the domain."""
 
 from dataclasses import dataclass
-from typing import Literal, Protocol
+from typing import Callable, Literal, Protocol
 
 from flight_baggage_agent.application.ports.retriever import ResearchBatch, Retriever, SearchOptions
 from flight_baggage_agent.domain.models.evidence import Evidence
@@ -35,8 +35,13 @@ class Chat(Protocol):
 
     def set_functions(self, functions: list[dict]) -> None: ...
 
+    def map_tool_results(self, project: Callable[[dict], dict]) -> None:
+        """Refresh previous tool results, preserving model messages and call IDs."""
+        ...
+
     def step(
-        self, question: str | None, results: list[dict], *, tool_choice: ToolChoice = "required"
+        self, question: str | None, results: list[dict], *, tool_choice: ToolChoice = "required",
+        json_output: bool = False,
     ) -> list[Call] | str: ...
 
 
@@ -53,9 +58,13 @@ class Topic:
 
 
 class Library(Retriever, Protocol):
+    def reference(self, kind: str, key: str) -> str: ...
+
     def topics(self) -> tuple[Topic, ...]: ...
 
     def search_many(self, queries: list[SearchQuery], options: SearchOptions) -> ResearchBatch: ...
+
+    def chunk_info(self, chunk_id: str) -> dict[str, str]: ...
 
     def read_summary(self, chunk_id: str) -> dict: ...
 
@@ -66,11 +75,10 @@ class Library(Retriever, Protocol):
         chunk_id: str,
         *,
         section_id: str | None,
-        page_radius: int | None,
         chunk_radius: int | None
     ) -> tuple[Evidence, ...]: ...
 
-    def neighbours(self, chunk_id: str) -> tuple[Evidence, ...]: ...
+    def neighbours(self, chunk_id: str) -> dict[str, Evidence]: ...
 
 
 @dataclass(frozen=True)

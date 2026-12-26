@@ -5,6 +5,7 @@ import json
 import os
 import re
 import sys
+from pathlib import Path
 from time import monotonic
 
 from pydantic import ValidationError
@@ -14,7 +15,7 @@ from flight_baggage_agent.application.orchestrators.baggage_agent import (
     BaggageAgent,
     Session,
 )
-from flight_baggage_agent.application.ports.retriever import SearchOptions
+from flight_baggage_agent.application.ports.retriever import CandidateThresholds, SearchOptions
 from flight_baggage_agent.application.queries.agent_sources import redact
 from flight_baggage_agent.domain.models.trip import Trip
 from flight_baggage_agent.infrastructure.llm.agent import GeminiAgentModel
@@ -26,7 +27,7 @@ from flight_baggage_agent.interfaces.cli.diagnostic import Diagnostic
 def add_research_options(parser):
     parser.add_argument(
         "--pipeline", choices=("single", "parallel"),
-        help="Chọn luồng hiện tại (single) hoặc nghiên cứu song song theo vấn đề (parallel).",
+        help="Nghiên cứu song song theo vấn đề (parallel) hoặc dùng luồng đối chứng (single).",
     )
     parser.add_argument(
         "--retrieval", choices=("baseline", "v1", "v2", "v3", "v4"),
@@ -35,12 +36,16 @@ def add_research_options(parser):
     for flag, label in (
         ("original", "câu gốc của hành khách"),
         ("ontology", "tìm theo nút Ontology v1"),
-        ("doc2query", "tìm các câu Doc2Query bằng BGE-M3"),
+        ("doc2query", "Doc2Query (parallel chỉ gợi ý từ các nút đã chọn)"),
         ("suggestions", "gửi gợi ý cho agent"),
     ):
         parser.add_argument("--" + flag, action=argparse.BooleanOptionalAction, help=label)
-    parser.add_argument("--nodes-per-axis", type=int, help="Số nút mỗi cây, mặc định 3.")
-    parser.add_argument("--expansions", type=int, help="Số truy vấn mở rộng mỗi lần tìm, mặc định 3.")
+    parser.add_argument("--no-request-limit", action="store_true", default=None,
+                        help="Parallel chạy không giới hạn lượt sinh và số lần gọi công cụ. Có thể tăng phí API.")
+    parser.add_argument("--min-cosine", type=float, help="Ngưỡng cosine cho parallel, mặc định 0.60.")
+    parser.add_argument("--min-bm25", type=float, help="Ngưỡng BM25 chuẩn hóa cho parallel, mặc định 0.46.")
+    parser.add_argument("--nodes-per-axis", type=int, help="Số nút mỗi cây trong luồng single, mặc định 3.")
+    parser.add_argument("--expansions", type=int, help="Số truy vấn mở rộng trong luồng single, mặc định 3.")
     parser.add_argument("--hints", type=int, help="Số câu gợi ý, mặc định 3.")
     parser.add_argument(
         "--search-tool", choices=("search_knowledge", "research"),
@@ -56,6 +61,45 @@ def add_research_options(parser):
     )
 
 
+def add_agent_arguments(parser):
+    parser.add_argument(
+        "--strict", action="store_true", help="Kiểm tra cấu trúc và trích dẫn của phản hồi cuối."
+    )
+    add_research_options(parser)
+    parser.add_argument("--top-k", type=int, help="Số đoạn mỗi truy vấn cho single, mặc định 5.")
+    parser.add_argument(
+        "--chat", action="store_true", help="Giữ cuộc trò chuyện và hành lý trong bộ nhớ."
+    )
+    parser.add_argument(
+        "--trace",
+        action="store_true",
+        help="In ngữ cảnh công cụ ra stderr. Chỉ dùng với dữ liệu thử.",
+    )
+    parser.add_argument(
+        "--diagnostic", action="store_true",
+        help="In các bước, nguồn, kết quả từng nhánh và số liệu ra stderr.",
+    )
+    parser.add_argument("--flight", type=Path, help="Tệp Trip của hành trình đã biết.")
+    parser.add_argument(
+        "--max-requests", type=int,
+        help="Giới hạn lượt sinh của một câu hỏi (single 8, parallel 12)."
+    )
+    parser.add_argument(
+        "--web", action="store_true", help="Tìm web qua Brave Search, chỉ dùng trong luồng single."
+    )
+
+
+def validate_agent_arguments(parser, args):
+    if args.no_request_limit and (args.pipeline != "parallel" or args.max_requests is not None):
+        parser.error("--no-request-limit cần --pipeline parallel và không dùng cùng --max-requests.")
+    if args.pipeline == "parallel" and args.top_k is not None:
+        parser.error("Parallel dùng --min-cosine và --min-bm25. Hãy bỏ --top-k.")
+    if args.top_k is None:
+        args.top_k = 5
+    if not 1 <= args.top_k <= 50:
+        parser.error("--top-k phải nằm trong khoảng 1 đến 50.")
+
+
 def search_options(args, prior=None, *, default="baseline"):
     selected = getattr(args, "retrieval", None)
     if getattr(args, "pipeline", None) == "parallel":
@@ -64,6 +108,14 @@ def search_options(args, prior=None, *, default="baseline"):
         key: getattr(args, key) for key in SearchOptions.model_fields
         if getattr(args, key, None) is not None
     }
+    gates = {key: getattr(args, key) for key in ("min_cosine", "min_bm25")
+             if getattr(args, key, None) is not None}
+    if getattr(args, "pipeline", None) == "parallel" or (prior and prior.get("thresholds")):
+        overrides["expansions"] = 0
+        previous = (prior or {}).get("thresholds") or {}
+        overrides["thresholds"] = CandidateThresholds(**{**previous, **gates})
+    elif gates:
+        raise ValueError("Ngưỡng chọn đoạn cần --pipeline parallel.")
     if prior and not selected:
         return SearchOptions(**{**prior, **overrides})
     return SearchOptions.profile(selected or default, **overrides)
@@ -81,7 +133,8 @@ def research_options(args, prior=None):
 
 
 def agent_provider() -> str:
-    provider = os.getenv("LLM_PROVIDER", "gemini").strip().lower()
+    router_only = os.getenv("OPENROUTER_API_KEY") and not os.getenv("GEMINI_API_KEY")
+    provider = os.getenv("LLM_PROVIDER", "openrouter" if router_only else "gemini").strip().lower()
     if provider not in ("gemini", "openrouter"):
         raise ValueError("LLM_PROVIDER phải là gemini hoặc openrouter.")
     return provider
@@ -147,6 +200,7 @@ def run_agent(args, adapter, questions):
         adapter,
         top_k=args.top_k,
         max_requests=args.max_requests,
+        no_request_limit=bool(args.no_request_limit),
         strict=args.strict,
         web=web,
         trace=observe if args.trace or diagnostic else None,

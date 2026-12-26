@@ -1,0 +1,32 @@
+{
+  "version": "1.0.0",
+  "model": "deepseek/deepseek-v4-flash",
+  "source_id": "vna-bulky-bike",
+  "source_sha256": "dcddbb747a1a2968c16b6da26300b5df7f1ed11d8c56afb671ad5892c2727273",
+  "chunks_sha256": "e9bb902efe2b298f99a5b7b06d17b01f71836eae2a6ba7170c73fe7c5ba28b10",
+  "summary": "Tài liệu hướng dẫn về dịch vụ ký gửi hành lý cồng kềnh và xe đạp của Vietnam Airlines, bao gồm tiêu chuẩn, mức phí, quy trình đặt dịch vụ, yêu cầu đóng gói và thủ tục tại sân bay. Cần tra cứu các điều kiện cụ thể về trọng lượng, kích thước, loại xe đạp được chấp nhận và thời hạn liên hệ đặt trước. Giới hạn quan trọng: kiện trên 32kg không được vận chuyển đến/từ Châu Âu hoặc Úc trừ ngoại lệ; xe đạp có động cơ phải tham khảo bảng Hàng hóa nguy hiểm.",
+  "outline": [
+    {
+      "section_id": "vna-bulky-bike-s001",
+      "title": "Hành lý cồng kềnh và xe đạp / Tiêu chuẩn cho hành lý cồng kềnh và xe đạp / Mức phí / Đặt dịch vụ",
+      "anchor": "# Hành lý cồng kềnh và xe đạp",
+      "page_start": 1,
+      "page_end": 1,
+      "chunk_start": 0,
+      "chunk_end": 0,
+      "first_chunk_id": "vna-bulky-bike-p01-c000-fd0b31bc",
+      "last_chunk_id": "vna-bulky-bike-p01-c000-fd0b31bc"
+    },
+    {
+      "section_id": "vna-bulky-bike-s002",
+      "title": "Đóng gói / Làm thủ tục tại sân bay",
+      "anchor": "**Đóng gói**",
+      "page_start": 1,
+      "page_end": 1,
+      "chunk_start": 1,
+      "chunk_end": 2,
+      "first_chunk_id": "vna-bulky-bike-p01-c001-07c95d7c",
+      "last_chunk_id": "vna-bulky-bike-p01-c002-6ff37c3c"
+    }
+  ]
+}

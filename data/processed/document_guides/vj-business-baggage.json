@@ -1,0 +1,21 @@
+{
+  "version": "1.0.0",
+  "model": "deepseek/deepseek-v4-flash",
+  "source_id": "vj-business-baggage",
+  "source_sha256": "0389fec147dfd0e490ebcb6f66e06dca37717b01d0fbbfbcdab53a8a1ddb350c",
+  "chunks_sha256": "02907b4bfa605705282ab599c10be571680917c2660df2ff34f32f218b8dfcc2",
+  "summary": "Tài liệu quy định về hành lý xách tay và ký gửi dành cho hành khách hạng vé Business của Vietjet Air, bao gồm thông tin về bộ dụng cụ chơi golf. Nội dung nêu rõ hạn mức hành lý xách tay 18 kg và hành lý ký gửi miễn phí 40 kg hoặc 60 kg kèm một bộ golf tùy theo nhóm đường bay, cùng với ưu tiên phục vụ hành lý. Tài liệu chỉ áp dụng cho hạng vé thương gia, không đề cập đến các hạng vé khác hoặc quy định nhập cảnh, kiểm tra an ninh chi tiết.",
+  "outline": [
+    {
+      "section_id": "vj-business-baggage-s001",
+      "title": "Hạng vé thương gia - Business",
+      "anchor": "# Hạng vé thương gia - Business",
+      "page_start": 1,
+      "page_end": 1,
+      "chunk_start": 0,
+      "chunk_end": 0,
+      "first_chunk_id": "vj-business-baggage-p01-c000-33c8c039",
+      "last_chunk_id": "vj-business-baggage-p01-c000-33c8c039"
+    }
+  ]
+}

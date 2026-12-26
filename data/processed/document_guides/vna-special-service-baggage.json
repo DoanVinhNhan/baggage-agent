@@ -1,0 +1,32 @@
+{
+  "version": "1.0.0",
+  "model": "deepseek/deepseek-v4-flash",
+  "source_id": "vna-special-service-baggage",
+  "source_sha256": "61edfc7254ad33a2d57130d6bf95cbbd14d74404d24a2fa61c5db7cdbbb4c5cd",
+  "chunks_sha256": "258600d387aa92bd5d0a9c4dae5bcc4256c526fe72393d52925fa3584a3d467b",
+  "summary": "Tài liệu quy định về hành lý miễn cước và phí dịch vụ đặc biệt của Vietnam Airlines, bao gồm các dịch vụ như sử dụng bình oxy, nằm cáng, mua thêm ghế và xe lăn. Phạm vi áp dụng trên các chuyến bay do Vietnam Airlines khai thác, với mức phí và hành lý miễn cước khác nhau tùy loại dịch vụ. Cần tra cứu các điều kiện cụ thể về trọng lượng hành lý và phí vận chuyển cho từng dịch vụ. Giới hạn quan trọng: trên chuyến bay do hãng khác khai thác, tuân thủ quy định của hãng đó.",
+  "outline": [
+    {
+      "section_id": "vna-special-service-baggage-s001",
+      "title": "Phí dịch vụ đặc biệt và hành lý miễn cước / Dịch vụ khách sử dụng bình oxy / Dịch vụ khách nằm cáng / Dịch vụ khách nằm cáng sử dụng bình oxy",
+      "anchor": "# Phí dịch vụ đặc biệt",
+      "page_start": 1,
+      "page_end": 1,
+      "chunk_start": 0,
+      "chunk_end": 0,
+      "first_chunk_id": "vna-special-service-baggage-p01-c000-5f9e2cd6",
+      "last_chunk_id": "vna-special-service-baggage-p01-c000-5f9e2cd6"
+    },
+    {
+      "section_id": "vna-special-service-baggage-s002",
+      "title": "Dịch vụ mua thêm ghế / Dịch vụ xe lăn / Phạm vi áp dụng phí dịch vụ",
+      "anchor": "Dịch vụ mua thêm ghế (EXST) |  Vé hành khách: Áp dụng như khách thông thường. Hành lý miễn cước: được mang hành lý với t",
+      "page_start": 1,
+      "page_end": 1,
+      "chunk_start": 1,
+      "chunk_end": 1,
+      "first_chunk_id": "vna-special-service-baggage-p01-c001-56a99f73",
+      "last_chunk_id": "vna-special-service-baggage-p01-c001-56a99f73"
+    }
+  ]
+}

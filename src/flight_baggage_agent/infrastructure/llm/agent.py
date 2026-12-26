@@ -3,7 +3,7 @@
 import os
 
 from flight_baggage_agent.application.ports.agent import Call, ToolChoice
-from flight_baggage_agent.application.ports.language_model import ModelError
+from flight_baggage_agent.application.ports.language_model import InvalidExtraction
 
 from .gemini import GeminiLanguageModel, answer_model_name
 
@@ -46,11 +46,26 @@ class GeminiChat:
     def replace_question(self, question: str) -> None:
         self.history[self.question_index] = {"role": "user", "parts": [{"text": question}]}
 
+    def map_tool_results(self, project) -> None:
+        for i, message in enumerate(self.history):
+            if message["role"] != "user":
+                continue
+            parts = []
+            for part in message["parts"]:
+                response = part.get("functionResponse")
+                if response:
+                    part = {**part, "functionResponse": {
+                        **response, "response": project(response["response"]),
+                    }}
+                parts.append(part)
+            self.history[i] = {**message, "parts": parts}
+
     def set_functions(self, functions: list[dict]) -> None:
         self.settings["tools"] = [{"functionDeclarations": functions}]
 
     def step(
-        self, question: str | None, results: list[dict], *, tool_choice: ToolChoice = "required"
+        self, question: str | None, results: list[dict], *, tool_choice: ToolChoice = "required",
+        json_output: bool = False,
     ) -> list[Call] | str:
         if question is not None:
             parts = [{"text": question}]
@@ -67,7 +82,10 @@ class GeminiChat:
             ]
         self.history.append({"role": "user", "parts": parts})
         payload = {**self.settings, "contents": list(self.history)}
-        if tool_choice == "none" or not payload["tools"][0]["functionDeclarations"]:
+        if json_output:
+            payload.pop("tools", None)
+            payload["generationConfig"] = {"responseMimeType": "application/json"}
+        elif tool_choice == "none" or not payload["tools"][0]["functionDeclarations"]:
             payload.pop("tools", None)
         else:
             mode = "ANY" if tool_choice == "required" else "AUTO"
@@ -94,5 +112,5 @@ class GeminiChat:
             if not self.calls:
                 raise ValueError
         except (ValueError, KeyError, TypeError, AttributeError):
-            raise ModelError("Gemini trả sai định dạng gọi công cụ.") from None
+            raise InvalidExtraction("Gemini trả sai định dạng gọi công cụ.") from None
         return self.calls

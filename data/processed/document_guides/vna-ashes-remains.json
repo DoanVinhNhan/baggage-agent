@@ -1,0 +1,21 @@
+{
+  "version": "1.0.0",
+  "model": "deepseek/deepseek-v4-flash",
+  "source_id": "vna-ashes-remains",
+  "source_sha256": "71c56b878ba74200ab30e26123b5efa1ce4fad9a3c778d9e1dc775a0b506996d",
+  "chunks_sha256": "d3b4ec95aa31628f8124a69c58a90ba435b17a39b614151f0b0ff1f6c4bc133c",
+  "summary": "Tài liệu quy định về vận chuyển tro, hài cốt và thi thể trên các chuyến bay của Vietnam Airlines. Thi thể chỉ được vận chuyển theo đường hàng hóa, không phải hành lý. Tro cốt được phép mang theo dưới dạng hành lý xách tay hoặc ký gửi, trong khi hài cốt chỉ được vận chuyển dưới dạng hành lý ký gửi với điều kiện đóng gói kín trong hòm cứng. Các quy định có thể thay đổi nếu chặng bay do hãng khác khai thác và yêu cầu giấy phép kiểm dịch cho chặng quốc tế.",
+  "outline": [
+    {
+      "section_id": "vna-ashes-remains-s001",
+      "title": "Hành lý là tro, hài cốt hoặc thi thể / Thi thể không được vận chuyển dưới dạng hành lý / Tro cốt được vận chuyển dưới dạng hành lý xách tay hoặc ký gửi / Hài cốt chỉ được vận chuyển dưới dạng hành lý ký gửi",
+      "anchor": "# Hành lý là tro, hài cốt hoặc thi thể",
+      "page_start": 1,
+      "page_end": 1,
+      "chunk_start": 0,
+      "chunk_end": 0,
+      "first_chunk_id": "vna-ashes-remains-p01-c000-a1ee5f77",
+      "last_chunk_id": "vna-ashes-remains-p01-c000-a1ee5f77"
+    }
+  ]
+}

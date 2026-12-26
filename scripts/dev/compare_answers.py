@@ -5,13 +5,9 @@ import json
 from time import monotonic
 
 from inspect_retrieval import (
-    DATA,
-    ONTOLOGY,
     AgentInput,
     PlanningError,
     RetrievalPlanner,
-    agent_search,
-    backend,
     build_answer_generator,
     build_normalizer,
     build_query_generator,
@@ -31,7 +27,7 @@ from flight_baggage_agent.interfaces.cli.agent import (
     build_agent_model,
     research_options,
 )
-from flight_baggage_agent.knowledge.retrieval.openrouter_reranker import OpenRouterReranker
+from flight_baggage_agent.interfaces.cli.retrieval import DATA, ONTOLOGY, agent_backend, backend
 
 CASES = DATA / "eval/domain/answer-comparison-v1.json"
 MODES = ("plain", "google", "legacy", "agent")
@@ -73,11 +69,9 @@ def measure(mode, text, args):
         ]
     else:
         models = [GeminiAgentModel.from_env()]
-    store = backend(args.backend, agent_search(args)) if mode == "agent" else None
+    store = agent_backend(args) if mode == "agent" else None
     if mode == "legacy":
         store = backend(args.backend)
-    if mode == "agent" and args.backend == "openrouter":
-        store.retriever.reranker = OpenRouterReranker.from_env()
     started = monotonic()
     try:
         if mode in ("plain", "google"):
@@ -85,6 +79,7 @@ def measure(mode, text, args):
         elif mode == "agent":
             agent = BaggageAgent(
                 models[0], store, top_k=args.top_k, strict=args.strict,
+                no_request_limit=bool(args.no_request_limit),
                 search_options=store.search_options, **research_options(args)
             )
             answer = agent.ask(text)
@@ -135,8 +130,13 @@ def main():
     )
     parser.add_argument("--backend", choices=("gemini", "bm25", "openrouter"), default="bm25")
     add_research_options(parser)
-    parser.add_argument("--top-k", type=int, default=3, choices=range(1, 51))
+    parser.add_argument("--top-k", type=int, choices=range(1, 51))
     args = parser.parse_args()
+    if args.pipeline == "parallel" and args.top_k is not None:
+        parser.error("Parallel dùng ngưỡng. Hãy bỏ --top-k.")
+    if args.no_request_limit and args.pipeline != "parallel":
+        parser.error("--no-request-limit cần --pipeline parallel.")
+    args.top_k = args.top_k or 3
     cases = json.loads(CASES.read_text(encoding="utf-8"))["cases"]
     if args.case and set(args.case) - {c["id"] for c in cases}:
         parser.error("Mã tình huống không tồn tại.")

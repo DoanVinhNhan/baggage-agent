@@ -1,0 +1,21 @@
+{
+  "version": "1.0.0",
+  "model": "deepseek/deepseek-v4-flash",
+  "source_id": "vna-customer-plan-baggage",
+  "source_sha256": "b798b8a736a8867e064c62aa2a77a92da832ac33cb2328ac1c2384d70b1d0b2d",
+  "chunks_sha256": "013b0f808a24a8cd8b105bb5f65d5ea4ba0f35100586171a52b9a238aeef631b",
+  "summary": "Tài liệu của Vietnam Airlines hướng dẫn hành khách về quy trình báo hỏng, thất lạc hành lý và trách nhiệm của hãng khi bay liên danh. Nội dung bao gồm việc khai báo tại quầy hành lý thất lạc, dẫn chiếu đến Điều lệ vận chuyển, và lưu ý về chính sách hành lý riêng của từng hãng vận chuyển. Tài liệu không quy định chi tiết hạn mức bồi thường hay thời hạn cụ thể, chỉ nêu các bước cần thực hiện và nguồn tham khảo.",
+  "outline": [
+    {
+      "section_id": "vna-customer-plan-baggage-s001",
+      "title": "Chính sách bảo vệ hành khách / Trách nhiệm đối với hành lý bị hỏng hóc / Cung cấp thông tin về chính sách khác của Vietnam Airlines",
+      "anchor": "# Chính Sách Bảo Vệ Hành Khách",
+      "page_start": 1,
+      "page_end": 1,
+      "chunk_start": 0,
+      "chunk_end": 0,
+      "first_chunk_id": "vna-customer-plan-baggage-p01-c000-db035002",
+      "last_chunk_id": "vna-customer-plan-baggage-p01-c000-db035002"
+    }
+  ]
+}

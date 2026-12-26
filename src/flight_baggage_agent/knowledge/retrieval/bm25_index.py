@@ -105,6 +105,14 @@ class BM25Index:
             b=float(data.get("b", 0.75)),
         )
 
+    def query_weight(self, query_text: str, extra_terms: list[str]) -> float:
+        """Reference BM25 score at average length and one occurrence per query token."""
+        tokens = tokenize_bilingual(" ".join((query_text, *extra_terms)))
+        return sum(
+            math.log((self.num_docs + 1) / (self.doc_freqs.get(token, 0) + 0.5))
+            for token in tokens
+        )
+
     def score_candidates(
         self,
         query_text: str,

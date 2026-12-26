@@ -18,6 +18,9 @@ dependencies = [
     "html2text>=2024.2",
 ]
 
+[project.scripts]
+flight-baggage-agent = "flight_baggage_agent.__main__:main"
+
 [project.optional-dependencies]
 colab-gpu = [
     "sentence-transformers>=3.0",

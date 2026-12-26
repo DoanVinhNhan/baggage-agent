@@ -1,0 +1,21 @@
+{
+  "version": "1.0.0",
+  "model": "deepseek/deepseek-v4-flash",
+  "source_id": "vna-strollers-wheelchairs",
+  "source_sha256": "99a02aa4f933129f5211c98cc361cdf13adbff19e4d853e5b9ec01c115b50cc3",
+  "chunks_sha256": "93a89e3950c92705332a5f04d7bff31ba2a71a81a11462941a18fe858cca58f4",
+  "summary": "Tài liệu hướng dẫn về việc vận chuyển xe nôi trẻ em, xe lăn và xe đẩy gập được trên các chuyến bay của Vietnam Airlines. Nội dung bao gồm chính sách miễn phí, quy trình đặt dịch vụ trước 24 giờ và yêu cầu làm thủ tục tại sân bay. Tài liệu tập trung vào các điều kiện vận chuyển hành lý đặc biệt, không đề cập đến các quy định nhập cảnh hay hạn mức khác.",
+  "outline": [
+    {
+      "section_id": "vna-strollers-wheelchairs-s001",
+      "title": "Xe nôi trẻ em và xe lăn hành khách / Đặt dịch vụ / Làm thủ tục tại sân bay",
+      "anchor": "# Xe nôi trẻ em và xe lăn hành khách",
+      "page_start": 1,
+      "page_end": 1,
+      "chunk_start": 0,
+      "chunk_end": 0,
+      "first_chunk_id": "vna-strollers-wheelchairs-p01-c000-d474ff1c",
+      "last_chunk_id": "vna-strollers-wheelchairs-p01-c000-d474ff1c"
+    }
+  ]
+}
