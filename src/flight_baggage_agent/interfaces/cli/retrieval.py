@@ -22,7 +22,7 @@ ONTOLOGY = DATA / "processed/ontology/ontology_v0.json"
 
 
 def agent_search(args) -> SearchOptions:
-    return search_options(args, default="v4" if args.backend == "openrouter" else "baseline")
+    return search_options(args, default="v4" if args.backend == "openrouter" else "v2")
 
 
 def backend(mode: str, options: SearchOptions = SearchOptions()) -> KnowledgeRetrievalAdapter:

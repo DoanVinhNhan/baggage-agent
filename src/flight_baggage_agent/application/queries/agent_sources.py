@@ -8,7 +8,7 @@ from unicodedata import normalize
 from flight_baggage_agent.application.ports.agent import Library, WebSearch
 from flight_baggage_agent.application.ports.retriever import ResearchBatch, SearchOptions, SearchResponse
 from flight_baggage_agent.application.queries.fusion import combine, passage_key
-from flight_baggage_agent.application.queries.agent_tools import Query, Read, Research
+from flight_baggage_agent.application.queries.agent_tools import BranchSearch, Query, Read, Research
 from flight_baggage_agent.domain.models.evidence import Evidence
 from flight_baggage_agent.domain.models.retrieval import SearchQuery
 from flight_baggage_agent.domain.models.trip import FlightSegment, Trip
@@ -590,9 +590,13 @@ class Sources:
             **({"doc_categories": SCOPES[request.scope]} if request.scope in SCOPES else {}),
         )
         queries = {}
-        for term in request.queries:
+        for i, term in enumerate(request.queries):
             text = _focus(term, template) if isinstance(request, Research) else term
-            queries[term] = template.model_copy(update={"query_text": text})
+            updates = {"query_text": text}
+            if isinstance(request, BranchSearch) and self.options.thresholds is None:
+                # Both questions cast a single agent vote during ranking.
+                updates["query_id"] = ("agent/general", "agent/specific")[i]
+            queries[term] = template.model_copy(update=updates)
         return leg, template, queries
 
     def search(self, request: Query, *, visible: set[str] | None = None):
@@ -658,6 +662,13 @@ class Sources:
             origin = cache_key(original)
             pending[origin] = original
 
+        # Never spend the last remaining slot on a category at the expense of
+        # the concrete question. Repeated searches still use their cached refs.
+        if isinstance(request, BranchSearch):
+            missing = {cache_key(q) for q in queries.values()} - self.cache.keys() - pending.keys()
+            if len(self.cache) + len(pending) + len(missing) > self.query_limit + int(origin is not None):
+                return {"matches": [], "skipped_queries": list(queries),
+                        "notice": "Không đủ ngân sách tra cứu cho cả hai câu."}
         for term, query in queries.items():
             key = cache_key(query)
             if key not in self.cache and key not in pending:

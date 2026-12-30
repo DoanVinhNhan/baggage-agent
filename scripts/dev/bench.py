@@ -420,7 +420,7 @@ def setup(args):
     modes = prior.get("backends", ["bm25"])
     if args.backend:
         modes = ["bm25", "gemini"] if args.backend == "both" else [args.backend]
-    options = search_options(args, prior.get("search_options"))
+    options = search_options(args, prior.get("search_options"), default="v4" if modes == ["openrouter"] else "v2")
     if options.doc2query and modes != ["openrouter"]:
         raise ValueError("Doc2Query cần --backend openrouter để dùng BGE-M3.")
     files = [

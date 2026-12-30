@@ -65,6 +65,14 @@ class BranchSearch(Research):
     queries: QuestionPair = Field(alias="questions")
 
 
+class LookupOntology(DomainModel):
+    """Tra nhóm vật phẩm và nghiệp vụ trong danh mục cục bộ. Chỉ dùng để định hướng tìm tài liệu."""
+
+    terms: tuple[Annotated[Text, Field(max_length=160)], ...] = Field(
+        min_length=1, max_length=8, description="Tên vật, từ đồng nghĩa hoặc hành động, mỗi cụm một phần tử.",
+    )
+
+
 class Read(DomainModel):
     """Đọc một hoặc nhiều mã. D trả tóm tắt và mục lục, H trả tóm tắt và danh sách đoạn, C trả nguyên văn kèm tóm tắt hai đoạn liền kề."""
 
@@ -116,6 +124,7 @@ class Finish(DomainModel):
 TOOLS = {
     "search_knowledge": Query,
     "research": Research,
+    "lookup_ontology": LookupOntology,
     "read": Read,
     "get_flight_context": GetFlight,
     "get_baggage": GetBags,
@@ -126,9 +135,9 @@ TOOLS = {
 }
 
 
-def declaration(name: str, *, segments: tuple[str, ...] = (), parallel=False) -> dict:
+def declaration(name: str, *, segments: tuple[str, ...] = (), parallel=False, paired=False) -> dict:
     """Inline the short acyclic argument types. Keep validation constraints local."""
-    if parallel and name == "research":
+    if (parallel or paired) and name == "research":
         tool = BranchSearch
     else:
         tool = TOOLS[name]
@@ -166,4 +175,9 @@ def declaration(name: str, *, segments: tuple[str, ...] = (), parallel=False) ->
         return result
 
     description = tool.__doc__
-    return {"name": name, "description": description, "parametersJsonSchema": compact(schema)}
+    parameters = compact(schema)
+    if paired and tool is BranchSearch:
+        parameters["properties"]["questions"].update(minItems=2, maxItems=2)
+    elif tool is LookupOntology:
+        parameters["properties"]["terms"].update(minItems=1, maxItems=8)
+    return {"name": name, "description": description, "parametersJsonSchema": parameters}

@@ -34,6 +34,8 @@ Khi bổ sung nguồn, cập nhật [danh sách nguồn theo phạm vi](../src/f
 
 ## Luồng kiểm tra hành lý của Baggage Agent
 
+Trong `single`, [skill tra cứu](../src/flight_baggage_agent/application/skills/guides/ontology-research.md) hướng dẫn model gọi `lookup_ontology` khi chưa rõ nhóm. Công cụ tra tên và bí danh trong phần danh mục mà capability được dùng. Model viết một câu theo nhóm và một câu cụ thể cho mỗi vấn đề. Cả hai đi qua `research` trong cùng hội thoại. Với `parallel`, model chọn nút từ cây ở bước lập kế hoạch trước khi chia nhánh. Hai luồng chỉ dùng đường dẫn và câu gợi ý để tìm tài liệu.
+
 ```text
 Câu hỏi gốc và hồ sơ phiên
            │

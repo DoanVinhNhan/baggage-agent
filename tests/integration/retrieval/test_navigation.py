@@ -13,6 +13,7 @@ from pydantic import ValidationError
 
 from flight_baggage_agent.application.orchestrators.baggage_agent import BaggageAgent
 from flight_baggage_agent.application.ports.agent import Call
+from flight_baggage_agent.application.ports.retriever import SearchOptions
 from flight_baggage_agent.application.queries.agent_sources import Sources
 from flight_baggage_agent.application.queries.agent_tools import Query, Read
 from flight_baggage_agent.application.queries.reader_navigation import ReaderNavigation
@@ -21,6 +22,7 @@ from flight_baggage_agent.domain.models.trip import Trip
 from flight_baggage_agent.knowledge.retrieval.adapter import KnowledgeRetrievalAdapter
 from flight_baggage_agent.knowledge.retrieval.openrouter_encoder import OpenRouterEncoder
 from flight_baggage_agent.knowledge.retrieval.retriever import KnowledgeRetriever, RetrievalQuery
+from flight_baggage_agent.knowledge.retrieval.semantic_index import SemanticIndex
 
 DATA = Path(__file__).resolve().parents[3] / "data"
 SID = "vn-bca-tt-14-2026-avsec"
@@ -185,6 +187,10 @@ def test_bm25_and_dense_reach_original_passages_across_levels(adapter, level):
 
 
 def test_read_tools_are_called_by_the_agent_and_only_original_passages_create_refs(adapter):
+    library = KnowledgeRetrievalAdapter(adapter.retriever)
+    library.search_options = SearchOptions.profile("v2")
+    library.semantic_index = SemanticIndex.load(DATA, dense=False, questions=False)
+
     class Model:
         def start(self, instructions, functions, *, history):
             assert not any(f["name"].startswith("read_") for f in functions)
@@ -196,7 +202,11 @@ def test_read_tools_are_called_by_the_agent_and_only_original_passages_create_re
 
         def step(self, question, results, *, tool_choice):
             if question:
-                return [Call("research", {"questions": [TEXT]})]
+                # This navigation test opens a specific article of a national regulation.
+                return [Call("research", {
+                    "questions": ["An ninh hàng không quy định gì về chất lỏng xách tay?", TEXT],
+                    "scope": "regulation", "country": "VN", "baggage_type": "cabin",
+                })]
             if "matches" in results[0]:
                 row = results[0]["matches"][0]
                 assert row["source_id"] == SID and "Điều 49" in row["section_title"]
@@ -215,7 +225,8 @@ def test_read_tools_are_called_by_the_agent_and_only_original_passages_create_re
             assert row["summary"] and "text" not in row and row["ref"].startswith("C")
             return [Call("finish", {"kind": "policy", "answer": f"Xem nội dung trích dẫn {self.citation}."})]
 
-    answer = BaggageAgent(Model(), adapter, top_k=1).ask(TEXT)
+    answer = BaggageAgent(Model(), library, top_k=1).ask("Quy định an ninh Việt Nam tại " + TEXT + "?")
+    assert [s["origin"] for s in answer.searches[:3]] == ["user", "agent/general", "agent/specific"]
     assert answer.requests == 4 and len(answer.citations) == 1
     assert next(iter(answer.citations.values())).chunk_id.startswith(SID + "-p46-c133-")
 
@@ -454,7 +465,7 @@ def test_read_document_preserves_tail_in_correct_section(adapter, source, title,
 
 
 def test_document_and_section_scores_never_offer_their_children(adapter, monkeypatch):
-    from flight_baggage_agent.application.ports.retriever import CandidateThresholds, SearchOptions
+    from flight_baggage_agent.application.ports.retriever import CandidateThresholds
 
     retriever = adapter.retriever
     nav = retriever.navigation

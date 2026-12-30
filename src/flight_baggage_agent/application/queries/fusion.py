@@ -13,12 +13,17 @@ def combine(results, eligible, shown, limit):
     # cannot change a passage's score. Direct hits win ties by insertion order.
     votes = defaultdict(dict)
     candidates = {}
+    # A short follow-up may match unrelated documents. Reserve a place for the
+    # best eligible passage from the standalone, concrete question.
+    specific = None
     for query, result in results:
         channel = query.query_id.split("/", 1)[0]
         for rank, hit in enumerate(result.hits, 1):
             if eligible(hit, query):
                 key = passage_key(hit)
+                if query.query_id == "agent/specific" and specific is None:
+                    specific = key
                 votes[key][channel] = max(votes[key].get(channel, 0), 1 / (4 + rank))
                 candidates.setdefault(key, (query, result, hit))
-    ranked = sorted(votes, key=lambda key: (key in shown, -sum(votes[key].values())))
+    ranked = sorted(votes, key=lambda key: (key != specific, key in shown, -sum(votes[key].values())))
     return [candidates[key] for key in ranked[:limit]]

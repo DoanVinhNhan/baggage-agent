@@ -121,20 +121,24 @@ def test_no_search_without_tool_and_no_suggestions_in_final_context():
                          document_context=False, search_options=SearchOptions.profile("v4"))
     agent.ask("Được không?")
     lib.search_many.assert_not_called()
+    lib.lookup_ontology.assert_not_called()
+    lib.topics.assert_not_called()
 
     def search(queries, options):
-        original, focused = queries
+        original, general, focused = queries
+        assert general.query_text == "Quy định đối với thực phẩm?"
         assert original.query_text == USER and focused.query_text != USER
         bad = passage("x", carriers=("VN",))
         expanded = original.model_copy(update={"query_id": "expanded/A006", "query_text": "Đồ ăn"})
         return ResearchBatch(
-            results=((original, response(passage("a"))), (focused, response(passage("a"))),
+            results=((original, response(passage("a"))), (general, response()), (focused, response(passage("a"))),
                      (expanded, response(bad, passage("b")))),
             concepts=(BREAD, MEAL), questions=("Câu gợi ý riêng?",), semantic_mode="hybrid",
         )
 
     lib.search_many.side_effect = search
-    call = [Call("research", {"questions": ["Cho mang thức ăn không?"], "carrier": "VJ"})]
+    call = [Call("research", {"questions": ["Quy định đối với thực phẩm?", "Cho mang thức ăn không?"],
+                              "carrier": "VJ"})]
     chat.step.reset_mock()
     chat.step.side_effect = [call, call, "Đã đọc [D1, tr. 1]."]
     answer = agent.ask(USER)
@@ -184,3 +188,81 @@ def test_dense_and_lexical_expansion_respect_specialist_vocabulary(vocab):
     assert BREAD in check.concepts and vocab.questions[qid] in check.suggestions
     limits = resolve(index, inputs, options, vocabulary=select_vocabulary(vocab, Capability.ALLOWANCE))
     assert BREAD not in limits.concepts and not limits.suggestions
+
+
+@pytest.mark.parametrize("profile, tool", [("baseline", "research"), ("v1", "research"),
+                                           ("v2", "search_knowledge")])
+def test_ontology_skill_only_advertised_with_single_research(profile, tool):
+    lib, model = library(), Mock()
+    model.start.return_value.step.return_value = "Bạn muốn mang gì?"
+    BaggageAgent(model, lib, strict=False, search_options=SearchOptions.profile(profile),
+                 search_tool=tool).ask("Cái này mang lên được chứ?")
+    prompt, specs = model.start.call_args.args
+    assert "lookup_ontology" not in prompt
+    assert "lookup_ontology" not in {f["name"] for f in specs}
+    lib.lookup_ontology.assert_not_called()
+    lib.search_many.assert_not_called()
+
+
+def test_invalid_terms_and_question_pairs_do_not_start_retrieval():
+    lib, model = library(), Mock()
+    chat = model.start.return_value
+    chat.step.side_effect = [
+        [Call("lookup_ontology", {"terms": ["PNR ABC123"]}),
+         Call("research", {"questions": ["Một câu"]}),
+         Call("research", {"questions": ["Có được mang?", "có được mang"]})],
+        "Bạn muốn mang gì?",
+    ]
+    BaggageAgent(model, lib, strict=False, search_options=SearchOptions.profile("v2")).ask(USER)
+    assert len(chat.step.call_args.args[1]) == 3
+    assert all("error" in r for r in chat.step.call_args.args[1])
+    lib.lookup_ontology.assert_not_called()
+    lib.search_many.assert_not_called()
+
+
+def test_lookup_never_becomes_an_original_or_a_citation():
+    from flight_baggage_agent.application.ports.agent import Topic
+
+    lib, model = library(), Mock()
+    lib.lookup_ontology.return_value = (Topic(("Vật phẩm", "Thực phẩm"), ("Gợi ý tra cứu?",)),)
+    chat = model.start.return_value
+    chat.step.side_effect = [[Call("lookup_ontology", {"terms": ["bánh mì"]})], "Cần thêm thông tin."]
+    answer = BaggageAgent(model, lib, strict=False, max_requests=2,
+                          search_options=SearchOptions.profile("v4")).ask(USER)
+    assert chat.step.call_args.args[0] == USER
+    assert not answer.searches and not answer.citations
+    lib.search_many.assert_not_called()
+    lib.topics.assert_not_called()
+
+
+def test_pair_budget_never_drops_only_the_concrete_question():
+    from flight_baggage_agent.application.queries.agent_tools import BranchSearch
+
+    lib = library()
+    lib.search.return_value = response()
+    sources = Sources(lib, Trip(), 3, None, question=USER, options=SearchOptions.profile("v1"))
+    sources.search(Research(questions=[f"Câu hỏi {i}?" for i in range(7)]))
+    pair = BranchSearch(questions=["Quy định cho thực phẩm?", "Được xách bánh mì không?"])
+    before = lib.search.call_count
+    assert sources.search(pair)["skipped_queries"] == list(pair.queries)
+    assert lib.search.call_count == before
+    sources.search(BranchSearch(questions=["Câu hỏi 1?", "Được xách bánh mì không?"]))
+    assert lib.search.call_count == before + 1 and lib.search.call_args.args[0].query_id == "agent/specific"
+
+
+def test_ontology_lookup_suggests_only_explicit_actions_without_using_vectors(vocab):
+    from flight_baggage_agent.knowledge.retrieval.adapter import KnowledgeRetrievalAdapter
+
+    adapter = KnowledgeRetrievalAdapter(Mock(docs_by_id={}, navigation=Mock(by_source={}, by_document={})))
+    vectors = Mock(spec=VectorIndex)
+    adapter.semantic_index = SemanticIndex(vocab, vectors)
+    options = SearchOptions.profile("v4", hints=1)
+    item, = adapter.lookup_ontology(("bánh mì",), options)
+    assert not item.questions
+    action = "ăn thức ăn tự mang trên chuyến bay"
+    topics = adapter.lookup_ontology(("bánh mì", action), options)
+    assert len(topics) == 2 and topics[1].path[-1] == action
+    assert not topics[0].questions and len(topics[1].questions) == 1
+    disabled = options.model_copy(update={"suggestions": False})
+    assert all(not t.questions for t in adapter.lookup_ontology((action,), disabled))
+    vectors.score_candidates.assert_not_called()

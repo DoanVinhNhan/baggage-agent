@@ -16,7 +16,7 @@ from ..metadata.schema import (
 )
 from .baggage_scopes import Selection, select_vocabulary
 from .semantic_index import SemanticIndex, Vocabulary
-from .semantic_search import resolve
+from .semantic_search import lookup_nodes, resolve
 from .navigation import public_document
 from .retriever import KnowledgeRetriever, RetrievalQuery, RetrievalResponse, RetrievedHit
 
@@ -112,6 +112,26 @@ class KnowledgeRetrievalAdapter:
             Topic(node.labels, tuple(questions[node.key]))
             for node in sorted(vocab.nodes.values(), key=lambda n: n.path)
         )
+
+    def lookup_ontology(self, terms: tuple[str, ...], options: SearchOptions) -> tuple[Topic, ...]:
+        index = self.semantic_index
+        if index is None or not options.ontology:
+            return ()
+        vocab = self._vocabulary or index.vocab
+        # No external encoder or document lookup. Use the same scoped aliases as expansion.
+        keys = lookup_nodes(index, terms, options, vocabulary=self._vocabulary)
+        questions = defaultdict(list)
+        # An example attached only to an item can introduce an unrelated action.
+        remaining = options.hints if options.suggestions and options.doc2query else 0
+        if remaining:
+            actions = {key for key in keys if vocab.nodes[key].path[0] == "A"}
+            for qid, owner in vocab.owners.items():
+                if owner in actions and len(questions[owner]) < 2:
+                    questions[owner].append(vocab.questions[qid])
+                    remaining -= 1
+                    if not remaining:
+                        break
+        return tuple(Topic(vocab.nodes[key].labels, tuple(questions[key])) for key in keys)
 
     def search(self, query: SearchQuery) -> SearchResponse:
         return self._search(query, encode=True)

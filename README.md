@@ -77,7 +77,7 @@ Với cấu hình OpenRouter mặc định, CLI dùng DeepSeek V4 Flash cho văn
 | Gemini | `LLM_PROVIDER=gemini`, `GEMINI_API_KEY`, tùy chọn `GEMINI_AGENT_MODEL` | BM25 và embedding Gemini |
 
 - CLI mặc định [nghiên cứu song song](human-doc/nhan-domain/parallel-research.md) theo từng vấn đề sau một lần tra cứu và lọc, tối đa 12 lần gọi model mỗi lượt. `--no-request-limit` bỏ giới hạn này và có thể làm tăng phí.
-- `--pipeline single` chọn [luồng đối chứng](human-doc/nhan-domain/single-agent.md). `--strict` bật kiểm tra cấu trúc và trích dẫn cho cả hai luồng. CLI trực tiếp mặc định cho xem bản trả lời thử nghiệm.
+- `--pipeline single` giữ [một hội thoại](human-doc/nhan-domain/single-agent.md). Model có thể tra nhóm bằng `lookup_ontology`, rồi gửi câu hỏi tổng quát và câu cụ thể trong cùng một lần gọi `research`. `--strict` bật kiểm tra cấu trúc và trích dẫn cho cả hai luồng. CLI trực tiếp mặc định cho xem bản trả lời thử nghiệm.
 - `--backend bm25` chỉ tra cứu tại máy. Model vẫn gọi API. `--diagnostic` ghi diễn biến ra stderr, có thể kèm chi tiết đọc được từ ảnh. Chỉ dùng dữ liệu thử.
 
 ## Kiểm thử cục bộ

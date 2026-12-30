@@ -51,7 +51,8 @@ def reply(search=False, *, research=True, citation="[D1, tr. 1]"):
                     "function": {
                         "name": "research" if research else "search_knowledge",
                         "arguments": json.dumps(
-                            {"questions": ["Có được mang đồ ăn trong hành lý xách tay không?"]}
+                            {"questions": ["Điều kiện vận chuyển thực phẩm?",
+                                           "Có được mang đồ ăn trong hành lý xách tay không?"]}
                             if research else
                             {"query": "Thực phẩm trong hành lý xách tay", "baggage_type": "cabin"}
                         ),
@@ -123,11 +124,14 @@ def test_independent_questions_and_trace(runner, monkeypatch, tmp_path):
     assert trace[2]["generation"]["usage"]["prompt_tokens"] == 72
     assert trace[2]["generation"]["id"] == "gen-1797562201-xyz123"
     assert trace[3]["calls"][0]["name"] == "research"
-    search = trace[4]["retrieval"]
+    plan = next(e for e in trace if e.get("stage") == "single_plan")
+    assert len(plan["questions"]) == 2
+    search = next(e["retrieval"] for e in trace if "retrieval" in e
+                  and e["retrieval"]["query"]["query_id"] == "agent/specific")
     assert search["retrieval_mode"] == "bm25_only" and len(search["hits"]) == 3
     assert search["hits"][0]["bm25_score"] > 0 and "expanded_terms" in search
     assert not any(fn["name"].startswith("read_") for fn in trace[0]["functions"])
-    assert "read" in {fn["name"] for fn in trace[5]["functions"]}
+    assert any(fn["name"] == "read" for e in trace[1:] for fn in e.get("functions", []))
     second = next(event for event in trace if event.get("request") == 2)
     original = second["input"][0]["matches"][0]
     visible = second["model_input"][0]["matches"][0]
@@ -152,18 +156,19 @@ def test_preflight_and_hybrid_fallback(runner, monkeypatch, tmp_path):
     post.assert_not_called()
     monkeypatch.setenv("GEMINI_API_KEY", "gemini-test-secret")
     post.side_effect = [
-        reply(True),
+        reply(True, research=False),
         reply(),
-        reply(True),
+        reply(True, research=False),
         httpx.Response(429),
         reply(),
-        reply(True),
+        reply(True, research=False),
         reply(),
-        reply(True),
+        reply(True, research=False),
         httpx.Response(200, json={"embedding": {"values": [1.0] * 768}}),
         reply(),
     ]
-    assert runner("--backend", "both", "--limit", 2) == 0
+    assert runner("--backend", "both", "--limit", 2, "--retrieval", "baseline",
+                  "--search-tool", "search_knowledge") == 0
     (folder,) = tmp_path.iterdir()
     rows = lines(folder / "results.jsonl")
     assert [r["modes"] for r in rows] == [
@@ -231,8 +236,11 @@ def test_openrouter_embedding_bench_separates_cost_and_navigation(runner, monkey
     assert runner("--backend", "openrouter", "--limit", "1") == 0
     (folder,) = tmp_path.iterdir()
     (row,) = lines(folder / "results.jsonl")
-    assert row["embedding_requests"] == 1 and row["embedding_cost_usd"] == 0.000001
-    assert row["modes"] == ["hybrid"]
+    assert row["embedding_requests"] == 3 and row["embedding_cost_usd"] == pytest.approx(0.000003)
+    assert set(row["modes"]) == {"hybrid"}
+    assert [r["query"]["query_id"] for r in row["retrievals"][:3]] == [
+        "user", "agent/general", "agent/specific",
+    ]
     assert row["retrievals"][0]["query"]["level"] == "auto"
     assert row["retrievals"][0]["hits"][0]["level_scores"]
     trace = (folder / "01/openrouter/try-001/trace.jsonl").read_text()
@@ -280,8 +288,8 @@ def test_rerank_is_optional_costed_and_locked_on_resume(runner, monkeypatch, tmp
     assert runner("--backend", "openrouter", "--search-tool", "search_knowledge", "--limit", "1") == 0
     (folder,) = tmp_path.iterdir()
     totals = json.loads((folder / "summary.json").read_text())
-    assert totals["rerank_requests"] == 1 and totals["rerank_failures"] == 0
-    assert totals["rerank_cost_usd"] == 0.0002 and totals["rerank_unknown_cost"] == 0
+    assert totals["rerank_requests"] == 2 and totals["rerank_failures"] == 0
+    assert totals["rerank_cost_usd"] == 0.0004 and totals["rerank_unknown_cost"] == 0
     (row,) = lines(folder / "results.jsonl")
     assert [h["rerank_score"] for h in row["retrievals"][0]["hits"]] == [0.4, 0.3, 0.2]
     assert runner("--resume", folder) == 0

@@ -31,7 +31,7 @@ from flight_baggage_agent.interfaces.cli.diagnostic import Diagnostic
 def add_research_options(parser):
     parser.add_argument(
         "--pipeline", choices=("single", "parallel"),
-        help="Nghiên cứu song song theo vấn đề (parallel) hoặc dùng luồng đối chứng (single).",
+        help="Nghiên cứu theo từng nhánh (parallel) hoặc trong một hội thoại (single).",
     )
     parser.add_argument(
         "--retrieval", choices=("baseline", "v1", "v2", "v3", "v4"),

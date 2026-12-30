@@ -33,10 +33,12 @@ from flight_baggage_agent.application.queries.agent_sources import (
 )
 from flight_baggage_agent.application.queries.agent_tools import (
     TOOLS,
+    BranchSearch,
     Calculate,
     Finish,
     GetBags,
     GetFlight,
+    LookupOntology,
     Query,
     Read,
     Update,
@@ -160,6 +162,10 @@ class Turn:
             raise ValueError("Nguồn nằm ngoài phạm vi dịch vụ.")
         if isinstance(args, (Query, Calculate)) and args.guidance and args.guidance not in self.profile.guides:
             raise ValueError("Hướng dẫn nằm ngoài phạm vi dịch vụ.")
+        if isinstance(args, LookupOntology):
+            validate_terms(args.terms)
+            topics = self.sources.library.lookup_ontology(args.terms, self.sources.options)
+            return {"navigation_only": True, "topics": topics}
         if isinstance(args, (Web, Query)):
             terms = args.queries if isinstance(args, Query) else (args.query,)
             validate_terms(terms)
@@ -271,9 +277,10 @@ class BaggageAgent:
             raise ValueError("Luồng xử lý không hợp lệ.")
         self.pipeline = pipeline
         if search_options is None:
-            search_options = SearchOptions()
-            if pipeline == "parallel":
-                search_options = getattr(library, "search_options", None) or SearchOptions.profile("v2")
+            configured = getattr(library, "search_options", None)
+            search_options = configured if isinstance(configured, SearchOptions) else (
+                SearchOptions.profile("v2") if pipeline == "parallel" else SearchOptions()
+            )
         if no_request_limit and (pipeline != "parallel" or max_requests is not None):
             raise ValueError("--no-request-limit cần --pipeline parallel và dùng riêng với --max-requests.")
         if max_requests is None:
@@ -340,11 +347,20 @@ class BaggageAgent:
         )
         if not self.strict and self.max_requests == 1:
             instructions = synthesis
+        paired = (
+            self.pipeline == "single" and self.search_tool == "research"
+            and self.search_options.ontology and (self.strict or self.max_requests != 1)
+        )
+        if paired:
+            instructions += "\n" + SKILLS.joinpath("guides", "ontology-research.md").read_text(encoding="utf-8")
         segments = tuple(s.segment_id for s in session.trip.segments)
         declarations = {
-            name: profile.adapt(declaration(name, segments=segments, parallel=self.pipeline == "parallel"))
+            name: profile.adapt(declaration(
+                name, segments=segments, parallel=self.pipeline == "parallel", paired=paired,
+            ))
             for name in TOOLS
             if (name not in ("search_knowledge", "research") or name == self.search_tool)
+            and (paired or name != "lookup_ontology")
             and profile.allows(name)
             and (web or name != "search_web")
             and (self.strict or name != "finish")
@@ -526,7 +542,13 @@ class BaggageAgent:
                         params = {k: v for k, v in params.items() if k != "flight_date"}
                         if self.trace:
                             self.trace({"ignored_filter": "flight_date", "reason": "no_date_hint"})
-                    args = TOOLS[call.name].model_validate(params)
+                    tool = BranchSearch if paired and call.name == "research" else TOOLS[call.name]
+                    args = tool.model_validate(params)
+                    if isinstance(args, BranchSearch):
+                        if len({" ".join(q.casefold().split()).rstrip("?.! ") for q in args.queries}) != 2:
+                            raise ValueError("Dùng hai câu khác nhau, một theo nhóm và một cho trường hợp cụ thể.")
+                        if self.trace:
+                            self.trace({"stage": "single_plan", "questions": args.queries})
                     if isinstance(args, Finish):
                         if len(calls) != 1:
                             raise ValueError("Hãy xem kết quả công cụ rồi gọi finish riêng.")
@@ -547,6 +569,9 @@ class BaggageAgent:
                         turn.loaded_guidance.add(args.guidance)
                     results.append(to_jsonable_python(data))
                 except ValidationError as exc:
+                    if paired and call.name == "research" and any(e["loc"] == ("questions",) for e in exc.errors()):
+                        results.append({"error": "Cần hai câu trong questions, theo nhóm rồi đến trường hợp cụ thể."})
+                        continue
                     if call.name == "read":
                         results.append({"error": "Chỉ truyền danh sách refs đã nhận."})
                         continue

@@ -342,7 +342,8 @@ def test_demo_pipeline(monkeypatch, args, expected):
     assistant.main()
     core = chat.call_args.args[0].core
     assert core.pipeline == expected
-    assert core.search_options.ontology == (expected == "parallel")
+    assert core.search_options.ontology and core.search_options.original
+    assert bool(core.search_options.thresholds) == (expected == "parallel")
 
 
 def test_new_session_isolated_and_followup_has_native_chat_roles():

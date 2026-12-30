@@ -62,18 +62,22 @@ def test_single_model_keeps_question_sources_and_signatures(monkeypatch, capsys,
         assert body["toolConfig"]["functionCallingConfig"]["mode"] == "ANY"
         assert "search_web" not in [f["name"] for f in body["tools"][0]["functionDeclarations"]]
         if len(requests) == 1:
+            tools = {fn["name"]: fn for fn in body["tools"][0]["functionDeclarations"]}
+            assert "lookup_ontology" in tools
+            assert "lookup_ontology" in body["systemInstruction"]["parts"][0]["text"]
             return response(
                 (
                     "research",
                     {
-                        "questions": ["Food brought by passengers for on-board consumption"],
+                        "questions": ["Quy định dùng thực phẩm tự mang trên chuyến bay?",
+                                      "Food brought by passengers for on-board consumption"],
                         "baggage_type": "cabin",
                         "scope": "airline",
                     },
                 ),
                 (
                     "research",
-                    {"questions": ["Thực phẩm trong hành lý xách tay"], "baggage_type": "cabin"},
+                    {"questions": ["Quy định mang đồ ăn?", "Thực phẩm trong hành lý xách tay"], "baggage_type": "cabin"},
                 ),
             )
         history = body["contents"]
@@ -106,8 +110,9 @@ def test_single_model_keeps_question_sources_and_signatures(monkeypatch, capsys,
     assert "signature-private" not in captured.err and "offline-credential" not in captured.err
     events = [json.loads(line) for line in captured.err.splitlines() if line.startswith("{")]
     assert events[-1]["generation_requests"] == 2 and events[-1]["tokens"] == 74
-    assert events[-1]["embedding_requests"] == (2 if backend == "gemini" else 0)
-    assert len(events[-1]["searches"]) == 2
+    assert events[-1]["embedding_requests"] == (5 if backend == "gemini" else 0)
+    origins = [s["origin"] for s in events[-1]["searches"] if not s["origin"].startswith("expanded/")]
+    assert origins == ["user", "agent/general", "agent/specific", "agent/general", "agent/specific"]
 
 
 def test_read_document_real_adjacent_chunks(monkeypatch, capsys):
@@ -118,7 +123,8 @@ def test_read_document_real_adjacent_chunks(monkeypatch, capsys):
                 (
                     "research",
                     {
-                        "questions": ["Food brought by passengers for on-board consumption"],
+                        "questions": ["Quy định dùng thực phẩm tự mang trên chuyến bay?",
+                                      "Food brought by passengers for on-board consumption"],
                         "baggage_type": "cabin",
                         "scope": "airline",
                         "carrier": "VJ",
@@ -315,7 +321,7 @@ def test_follow_up_payload_includes_violin_passage_once_and_resets(monkeypatch, 
     messages = iter(["Em muốn mang lên khoang ạ.", "/reset", "Câu mới", "/exit"])
     monkeypatch.setattr("builtins.input", lambda _: next(messages))
     query = {
-        "questions": ["Nhạc cụ đặt trên ghế hành khách Vietnam Airlines"],
+        "questions": ["Quy định vận chuyển nhạc cụ", "Nhạc cụ đặt trên ghế hành khách Vietnam Airlines"],
         "carrier": "VN", "country": "VN", "baggage_type": "cabin",
     }
     calls = iter([
@@ -413,7 +419,7 @@ def test_openrouter_uses_real_index_with_optional_gemini_embeddings(monkeypatch,
         if len(history) == 2:
             return router_response(
                 "research",
-                {"questions": ["Thực phẩm trong hành lý xách tay"], "baggage_type": "cabin"},
+                {"questions": ["Quy định mang đồ ăn?", "Thực phẩm trong hành lý xách tay"], "baggage_type": "cabin"},
             )
         assert history[-1]["tool_call_id"] == "id_research"
         assert json.loads(history[-1]["content"])["matches"][0]["text"]
@@ -429,7 +435,7 @@ def test_openrouter_uses_real_index_with_optional_gemini_embeddings(monkeypatch,
     summary = json.loads(captured.err.splitlines()[-1])
     assert summary["tokens"] == 270 and summary["generation_requests"] == 2
     assert summary["cost_usd"] == pytest.approx(0.00027508)
-    assert summary["provider"] == "openrouter" and summary["embedding_requests"] == int(hybrid)
+    assert summary["provider"] == "openrouter" and summary["embedding_requests"] == (3 if hybrid else 0)
 
 
 def test_comparison_openrouter_does_not_trigger_google_modes(monkeypatch, capsys):
@@ -497,7 +503,7 @@ def test_model_input_contains_only_one_copy_of_each_chunk(monkeypatch, provider)
         requests.append(results)
         if not results:
             name = "research"
-            args = {"questions": ["Điều 49 mang chất lỏng chuyến bay quốc tế"], "country": "VN",
+            args = {"questions": ["Quy định chất lỏng", "Điều 49 mang chất lỏng chuyến bay quốc tế"], "country": "VN",
                     "scope": "regulation", "baggage_type": "cabin"}
         else:
             row = results[0]["matches"][0]
@@ -534,9 +540,9 @@ def test_openrouter_preview_eighth_step_keeps_evidence_without_advertising_tools
     raw = "Câu trả lời thử chưa có trích dẫn."
     stub = Mock(
         side_effect=[
-            router_response("research", {"questions": ["thực phẩm"], "baggage_type": "cabin"}),
-            *(router_response("research", {"questions": [f"câu hỏi {i}"]}) for i in range(5)),
-            router_response("research", {"questions": ["đồ ăn"], "baggage_type": "cabin"}),
+            router_response("research", {"questions": ["Thực phẩm được mang theo?", "Đồ ăn tự mang trên máy bay?"], "baggage_type": "cabin"}),
+            *(router_response("research", {"questions": [f"nhóm {i}", f"câu hỏi {i}"]}) for i in range(5)),
+            router_response("research", {"questions": ["Quy định thực phẩm?", "Đồ ăn trong hành lý xách tay?"], "baggage_type": "cabin"}),
             router_text(raw),
         ]
     )
@@ -594,7 +600,7 @@ def test_gemini_preview_uses_final_text_only_and_hides_internal_parts(monkeypatc
     def post(url, **kwargs):
         body = kwargs["json"]
         if "tools" in body:
-            return response(("research", {"questions": ["thực phẩm"], "baggage_type": "cabin"}))
+            return response(("research", {"questions": ["Thực phẩm được mang theo?", "Đồ ăn tự mang trên máy bay?"], "baggage_type": "cabin"}))
         payload = body["contents"][0]["parts"][0]["text"].split("\n\nDữ liệu phiên: ")[1]
         citation = json.loads(payload)["passages"][0]["citation"]
         parts = [
@@ -703,3 +709,47 @@ def test_service_flag_reaches_agent(monkeypatch):
     monkeypatch.setattr(httpx, "post", post)
     run(monkeypatch, "--answer", "--strict", "--backend", "bm25",
         "--capability", "baggage_check", "--text", QUESTION)
+
+
+@pytest.mark.parametrize("provider", ["gemini", "openrouter"])
+def test_single_ontology_tool_roundtrip_without_external_lookup(monkeypatch, capsys, provider):
+    monkeypatch.setenv("LLM_PROVIDER", provider)
+    if provider == "openrouter":
+        monkeypatch.setenv("OPENROUTER_API_KEY", "test-router-key")
+    requests = []
+    pair = ["Quy định vận chuyển nhạc cụ dây trong khoang hành khách?",
+            "Đàn violin dài 80 cm có thể đặt trên ghế hành khách không?"]
+
+    def post(url, **kwargs):
+        body = kwargs["json"]
+        requests.append(url)
+        if provider == "openrouter":
+            assert url.endswith("/chat/completions")
+            tools = [t["function"] for t in body["tools"]]
+            history = body["messages"]
+            result = json.loads(history[-1]["content"]) if len(requests) > 1 else {}
+        else:
+            assert url.endswith(":generateContent")
+            tools = body["tools"][0]["functionDeclarations"]
+            history = body["contents"]
+            result = history[-1]["parts"][0].get("functionResponse", {}).get("response", {})
+        names = {fn["name"] for fn in tools}
+        if len(requests) == 1:
+            assert "lookup_ontology" in names and "research" in names
+            call = ("lookup_ontology", {"terms": ["đàn violin"]})
+        elif len(requests) == 2:
+            assert result["navigation_only"] and "read" not in names
+            assert result["topics"][0]["path"][-2:] == ["Nhạc cụ dây", "đàn violin"]
+            call = ("research", {"questions": pair, "carrier": "VN", "baggage_type": "cabin"})
+        else:
+            assert len(requests) == 3 and "read" in names
+            citation = result["matches"][0]["citation"]
+            call = ("finish", {"kind": "policy", "answer": "Xem điều kiện " + citation + "."})
+        return router_response(*call) if provider == "openrouter" else response(call)
+
+    monkeypatch.setattr(httpx, "post", post)
+    run(monkeypatch, "--answer", "--pipeline", "single", "--strict", "--diagnostic",
+        "--backend", "bm25", "--text", "Em mang đàn violin dài 80 cm bay Vietnam Airlines.")
+    output = capsys.readouterr()
+    assert len(requests) == 3 and "Xem điều kiện [D" in output.out
+    assert "Nhạc cụ dây › đàn violin" in output.err and all(q in output.err for q in pair)

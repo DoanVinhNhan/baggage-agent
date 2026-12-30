@@ -148,3 +148,66 @@ def test_parallel_inventory_cannot_force_hidden_calculator(library, cap):
     assert ("minimum_transfer_kg" in prompt) == (cap != CHECK)
     assert ("Wh từ mAh" in prompt) == (cap != ALLOWANCE)
     assert ("soi chiếu lại" in prompt) == (cap == Capability.AGENT)
+
+
+def test_single_ontology_navigation_is_local_and_scoped(library, monkeypatch):
+    on_retrieval = Mock()
+    monkeypatch.setattr(library, "on_retrieval", on_retrieval)
+    monkeypatch.setattr(library.retriever, "query_encoder", Mock())
+    options = library.search_options
+
+    def lookup(view, *terms):
+        return [topic.path for topic in view.lookup_ontology(terms, options)]
+
+    assert lookup(library, "sữa rửa mặt") == [
+        ("Vật phẩm", "Mỹ phẩm và chăm sóc cá nhân", "Sản phẩm vệ sinh", "sữa rửa mặt"),
+    ]
+    assert lookup(library, "banh mi") == lookup(library, "bánh mì")
+    assert not lookup(library, "qwertyx")
+    terms = ("pin dự phòng", "hạn mức và phí")
+    battery, allowance = lookup(library, *terms)
+    assert battery[-1] == "pin dự phòng" and allowance[-1] == "Hạn mức và phí"
+    assert lookup(library.for_capability(CHECK), *terms) == [battery]
+    assert lookup(library.for_capability(ALLOWANCE), *terms) == [allowance]
+    on_retrieval.assert_not_called()
+    library.retriever.query_encoder.encode_query.assert_not_called()
+
+
+def test_single_can_consult_ontology_then_ask_a_scoped_pair(library, monkeypatch):
+    from io import StringIO
+
+    from flight_baggage_agent.interfaces.cli.diagnostic import Diagnostic
+
+    stream = StringIO()
+    model = Mock()
+    chat = model.start.return_value
+    questions = ["Quy định cho nhạc cụ dây trong hành lý xách tay?",
+                 "Đàn violin dài 80 cm có được mang trong khoang hành khách?"]
+    chat.step.side_effect = [
+        [Call("lookup_ontology", {"terms": ["đàn violin", "hành lý xách tay"]})],
+        [Call("research", {"questions": questions, "carrier": "VN", "scope": "airline",
+                           "baggage_type": "cabin", "flight_date": "2027-03-19"})],
+        [Call("finish", {"answer": "Bạn muốn đặt đàn ở đâu?", "kind": "clarify"})],
+    ]
+    queries = []
+    monkeypatch.setattr(library, "on_retrieval", lambda q, r: queries.append(q))
+    answer = BaggageAgent(model, library, trace=Diagnostic(stream)).ask(
+        "Tôi xách đàn violin dài 80 cm đi Vietnam Airlines được không?", capability=CHECK,
+    )
+    prompt, specs = model.start.call_args.args
+    assert "lookup_ontology" in prompt and "đàn violin" not in prompt
+    tools = {f["name"]: f["parametersJsonSchema"] for f in specs}
+    assert "lookup_ontology" in tools and "calculate_baggage" not in tools
+    pair = tools["research"]["properties"]["questions"]
+    assert pair["minItems"] == pair["maxItems"] == 2
+    result, = chat.step.call_args_list[1].args[1]
+    assert result["navigation_only"] and "matches" not in result
+    assert result["topics"][0]["path"][-2:] == ["Nhạc cụ dây", "đàn violin"]
+    assert answer.actions == ["lookup_ontology", "research", "finish"]
+    assert answer.requests == 3 and model.start.call_count == 1
+    assert [q.query_id for q in queries[:3]] == ["user", "agent/general", "agent/specific"]
+    assert [q.query_text for q in queries[1:3]] == questions
+    assert all(q.carrier == "VN" and q.baggage_type == "cabin" and q.flight_date is None
+               and q.doc_categories == ("airline_policy",) for q in queries)
+    for fragment in ("Nhạc cụ dây › đàn violin", "Theo nhóm · " + questions[0], "Cụ thể · " + questions[1]):
+        assert fragment in stream.getvalue()

@@ -40,7 +40,7 @@ Mỗi truy vấn phải là một câu hoàn chỉnh, đủ nghĩa khi đọc ri
 
 ### Câu gốc, Ontology và Doc2Query
 
-Khi dùng `inspect_retrieval.py --answer --backend openrouter` hoặc `--chat --backend openrouter`, mặc định là `v4`. Với bench, chọn rõ `--backend openrouter --retrieval v4` để chuyển từ chế độ đối chứng sang luồng này.
+Với `single`, CLI và lượt benchmark mới mặc định dùng `v4` cho backend OpenRouter, `v2` cho BM25 hoặc Gemini. Khi chạy tiếp bằng `--resume`, benchmark giữ cấu hình đã lưu. Dùng `--retrieval baseline` để đối chứng với cách chỉ tìm theo câu Agent gửi.
 
 | `--retrieval` | Thành phần bổ sung so với dòng trước |
 | --- | --- |
@@ -60,7 +60,18 @@ Chạy `uv run python scripts/data/build_semantic_indexes.py` để kiểm tra c
 
 ### Tra cứu theo câu hỏi
 
-Mặc định Agent dùng `research` để tra cứu theo câu hỏi trên mọi backend. Model đặt câu hỏi cho từng vấn đề. Hệ thống chuẩn hóa cách ghi như CO₂ và CO2, giữ số đo và tách tên hãng trùng bộ lọc ra khỏi câu khi có thể. BGE-M3 nhận câu hỏi đã xử lý. BM25 dùng thêm tên gọi trong danh mục khi khớp đủ tin cậy. Cả hai chỉ tìm trong phạm vi đã lọc.
+Khi bật Ontology, [skill tra cứu](../../src/flight_baggage_agent/application/skills/guides/ontology-research.md) hướng dẫn model tự chọn thời điểm gọi `lookup_ontology`. Chỉ các nhánh khớp với cụm từ được hỏi và thuộc phạm vi của capability mới được trả lại. Tool ưu tiên tên và bí danh khớp nguyên cụm. Khi đã biết nhóm, model có thể gọi thẳng `research`. Khi chỉ cần tính toán hoặc hỏi lại, model có thể bỏ qua cả hai.
+
+Ví dụ, khách hỏi “Đàn violin dài 80 cm có được xách lên khoang không?”. Tra “đàn violin” cho đường dẫn *Vật phẩm → Nhạc cụ và thiết bị biểu diễn → Nhạc cụ dây → đàn violin*. Model có thể gửi hai câu trong cùng một lần gọi `research`.
+
+| Câu hỏi | Ví dụ |
+| --- | --- |
+| Tổng quát | Hãng quy định thế nào về nhạc cụ dây trong hành lý xách tay? |
+| Cụ thể | Đàn violin dài 80 cm có được mang trong khoang hành khách không? |
+
+`lookup_ontology` chạy cục bộ, không gọi embedding. Nếu cần xem kết quả trước khi viết truy vấn, model dùng thêm một lượt hội thoại. Với backend có embedding, lần tìm đầu có thể cần ba lượt mã hóa riêng cho câu gốc và hai câu của model. Nếu có kết quả phù hợp phạm vi cho câu cụ thể, hệ thống dành một vị trí cho đoạn đứng đầu của câu đó. Dùng `--diagnostic` để xem đường dẫn và cặp câu hỏi. Chỉ đoạn gốc trong kho mới có thể làm căn cứ cho kết quả tra cứu này.
+
+Hệ thống chuẩn hóa cách ghi như CO₂ và CO2, giữ số đo và tách tên hãng trùng bộ lọc ra khỏi câu khi có thể. BGE-M3 nhận câu hỏi đã xử lý. BM25 dùng thêm tên gọi trong danh mục khi khớp đủ tin cậy. Cả hai chỉ tìm trong phạm vi đã lọc.
 
 Các câu hỏi trong một lần gọi dùng chung bộ lọc. Nếu không tìm thấy dấu hiệu ngày trong lời hành khách, `research` bỏ qua ngày do model tự điền và vẫn dùng ngày có trong hồ sơ chuyến bay nếu có. Khi nơi xuất phát và nơi nhập cảnh có quy định riêng, cần tra cứu riêng từng phạm vi. Nếu đã có thông tin chặng bay, hệ thống đối chiếu với nước đến cho phạm vi nhập cảnh và nước đi cho quy định vận chuyển.
 
@@ -68,7 +79,7 @@ Các câu hỏi trong một lần gọi dùng chung bộ lọc. Nếu không tì
 
 ```bash
 uv run --env-file .env python scripts/dev/inspect_retrieval.py \
-  --answer --backend openrouter --search-tool research --top-k 3 \
+  --answer --pipeline single --diagnostic --backend openrouter --search-tool research --top-k 3 \
   --text 'Tôi bay Vietjet và muốn mang bánh mì lên ăn, có được không?'
 ```
 
@@ -108,7 +119,8 @@ Trong chế độ `--chat`, phiên giữ danh sách kiện, năm lượt hội t
 
 | Công cụ | Dữ liệu và hành vi |
 | --- | --- |
-| `research` | Nhận 1–8 câu hỏi độc lập trong `questions`, mỗi câu tối đa 512 ký tự. Dùng chung hạn mức 8 câu hỏi mới cho mỗi lượt hành khách. |
+| `lookup_ontology` | Tra 1–8 cụm từ trong `terms`. Chỉ hiện cùng `research` khi bật Ontology. Có thể trả gợi ý Doc2Query cho nghiệp vụ khớp khi bật gợi ý. |
+| `research` | Với Ontology, gửi hai câu độc lập theo thứ tự tổng quát, cụ thể. Khi tắt Ontology, gửi 1–8 câu trong `questions`. Mỗi câu tối đa 512 ký tự. |
 | `search_knowledge` | Nhận danh sách `queries` gồm 1–8 câu hoàn chỉnh, tìm trên cả ba cấp và gộp các đoạn trùng nhau. Lọc theo dữ kiện đã biết và chọn chặng khi có nhiều chặng. |
 | `read(refs=["D1"])` | Tóm tắt tài liệu và mục lục kèm mã H của từng đề mục. |
 | `read(refs=["H2"])` | Tóm tắt đề mục, mã C và tóm tắt từng đoạn. |
@@ -120,7 +132,7 @@ Trong chế độ `--chat`, phiên giữ danh sách kiện, năm lượt hội t
 | `search_web` | Chỉ bật bằng `--web` cùng `BRAVE_SEARCH_API_KEY`. Gửi từ khóa đến [Brave Search](https://api-dashboard.search.brave.com/documentation/services/web-search), chỉ giữ trích đoạn trên các tên miền chính thức trong danh sách cho phép. Tối đa một lần mỗi câu, có thể phát sinh chi phí riêng. |
 | `finish` | Chỉ có khi bật `--strict`. Gửi lời văn hoàn chỉnh hoặc một câu hỏi làm rõ. Ứng dụng kiểm tra mã dẫn nguồn đang có trong ngữ cảnh và gắn thông tin tài liệu. |
 
-Mỗi câu hỏi có ngân sách 8 truy vấn mới. Công cụ thực hiện theo thứ tự nhận, dùng lại kết quả cũ khi cả câu và bộ lọc trùng nhau. Nếu hết lượt, công cụ vẫn trả các kết quả đã có và liệt kê các câu chưa chạy trong `skipped_queries`.
+Mỗi câu hỏi có ngân sách 8 truy vấn mới. Công cụ thực hiện theo thứ tự nhận, dùng lại kết quả cũ khi cả câu và bộ lọc trùng nhau. Nếu ngân sách còn lại không đủ cho cả cặp, hệ thống bỏ qua cặp đó và báo trong `skipped_queries`. Với bốn cặp hoàn toàn khác nhau, Agent dùng hết tám truy vấn. Tra danh mục không tính vào ngân sách này.
 
 Khi khách trả lời câu hỏi làm rõ, ứng dụng mở lại các đoạn gốc trong kho theo mã đã lưu và kiểm tra phiên bản, quyền chia sẻ, phạm vi và hiệu lực. Mỗi đoạn chỉ xuất hiện nguyên văn một lần trong mỗi đầu vào. Nếu công cụ tìm lại đoạn đã có, nó trả mã `C` cũ kèm `already_shown`. Khi mọi đoạn tìm được hoặc đọc lại đều đã có trong ngữ cảnh, công cụ thông báo số đoạn khác nhau và cho biết không có nội dung mới. Agent vẫn có thể tra cứu tiếp. Đọc lại theo mã không dùng lượt tìm kiếm, nhưng nội dung vẫn tính vào số token đầu vào.
 
