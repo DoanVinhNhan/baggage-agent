@@ -6,7 +6,7 @@
 | --- | --- |
 | `baggage_check` với hai món và hai cách mang | Giữ đủ dữ kiện, tách điều kiện, trả nguồn hoặc nêu phần chưa xác minh. Không gọi đối tác. |
 | `baggage_allowance` với cân nặng đã biết | Phép tính theo số liệu người hỏi tách khỏi quyền lợi vé. Không tự suy ra hạng vé. |
-| Travel gọi `baggage_packing_advice` | Assistant hỏi được Weather, dùng kết quả để tư vấn và vẫn có thể gọi Agent gốc. Không gọi ngược lại Travel. |
+| Travel gọi `baggage_packing_advice` | Baggage Assistant dùng dự báo của Weather để tư vấn, có thể nhờ Baggage Agent kiểm tra hành lý và không gọi ngược lại Travel. |
 | Đối tác mất kết nối, hết hạn hoặc trả sai phiên | Bỏ dữ kiện sai, tư vấn có điều kiện hoặc hỏi thêm. Thông tin đối tác tách khỏi nguồn quy định. |
 | Hỏi tiếp, đổi capability, tin lặp | Giữ đúng phiên cho mỗi bên gửi. Worker xử lý một lần, trả đúng `reply_to` và ACK sau khi xử lý. |
 
