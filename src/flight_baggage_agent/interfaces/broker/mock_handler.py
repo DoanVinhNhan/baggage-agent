@@ -1,13 +1,4 @@
-"""Mock business handler implementing contract v0.
-
-Lets other teams and the web app integrate before the rule engine and the
-knowledge base exist. It NEVER states an aviation rule: every result is
-``manual_review_required`` and flagged ``mock: true``.
-
-Invalid input yields a contract error *response* (type=response,
-payload.status=error), not an exception: a malformed request will not get
-better on redelivery.
-"""
+"""MockBaggageHandlerV1 exercises the current card. The original handler is v0 only."""
 
 from __future__ import annotations
 
@@ -15,7 +6,9 @@ from typing import Any, get_args
 
 from pydantic import ValidationError
 
+from flight_baggage_agent.application.ports.baggage import AGENT_ID, Capability
 from flight_baggage_agent.application.ports.broker import Envelope
+from flight_baggage_agent.interfaces.contracts import v1
 from flight_baggage_agent.interfaces.contracts.v0 import (
     CONTRACT_VERSION,
     CheckResult,
@@ -113,3 +106,30 @@ def _safe_errors(err: ValidationError) -> list[dict[str, Any]]:
         {"field": ".".join(str(part) for part in e["loc"]), "error": e["type"]}
         for e in err.errors(include_input=False, include_url=False)
     ]
+
+
+class MockBaggageHandlerV1:
+    """Exercise the v1 contract without a model, database or partner traffic."""
+
+    def handle(self, envelope: Envelope) -> list[Envelope]:
+        if (envelope.type != "request" or envelope.recipient != AGENT_ID
+                or envelope.sender == AGENT_ID):
+            return []
+        parsed = v1.parse_request(envelope.payload, envelope.sender)
+        if isinstance(parsed, v1.ErrorPayload):
+            body = parsed
+        elif not (envelope.conversation_id or "").strip():
+            body = v1.error("invalid_conversation", "Cần conversation_id để nối lượt.")
+        else:
+            request, _ = parsed
+            subject = {
+                Capability.CHECK: "kiểm tra cách mang vật phẩm",
+                Capability.ALLOWANCE: "đối chiếu hạn mức theo vé",
+                Capability.PACKING: "tư vấn soạn đồ theo chuyến đi",
+            }[request.capability]
+            body = v1.AnswerPayload(
+                contract_version=v1.CONTRACT_VERSION, capability=request.capability,
+                status="insufficient_information", mock=True, sources=[], contributors=[],
+                answer=f"Mô phỏng yêu cầu {subject}. Chưa tra cứu hoặc gọi đối tác.",
+            )
+        return [envelope.reply(payload=body.model_dump(mode="json"))]

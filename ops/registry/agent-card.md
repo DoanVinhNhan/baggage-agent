@@ -1,51 +1,29 @@
-# Agent Card - team_2_baggage
+# Agent Card · team_2_baggage
 
-Thông tin Agent Card dùng để đăng ký trên Registry Dashboard (theo Hướng dẫn kết nối Agent Registry v1.7). File này không chứa secret; Join Token, ownership credential và Identity client secret phải nằm ngoài Git.
-
-## Thông tin đăng ký
+Các nhóm tìm dịch vụ theo nhu cầu trên Registry, sau đó gửi câu hỏi bằng văn bản theo [hợp đồng v1](../../contracts/v1/README.md) qua Broker Pull.
 
 | Trường trên Dashboard | Giá trị |
 | --- | --- |
 | Agent ID | `team_2_baggage` |
-| Tên Agent | `Baggage Agent` |
+| Tên Agent | `Baggage Assistant` |
 | Domain | `baggage` |
 | Version | `1.0` |
-| Capabilities | `baggage_check_cabin_item, baggage_check_checked_item, baggage_check_cabin, baggage_check_checked, baggage_detect_items, baggage_policy_sources` |
+| Capabilities | `baggage_check, baggage_allowance, baggage_packing_advice` |
 | Endpoint | `https://pull.invalid` |
-| Mô tả | Xem mục "Nội dung ô Mô tả" bên dưới |
-| Health URL (nhập ở Companion, không nhập trên card) | `http://127.0.0.1:8010/health` |
+| Health URL của Companion | `http://127.0.0.1:8010/health` |
 
-- Agent ID `team_2_baggage` dùng chung cho Registry, Identity và Broker; không đổi sau khi đăng ký.
-- Capabilities nhập phân cách bằng dấu phẩy, không có dấu ngoặc vuông.
-- Endpoint `https://pull.invalid` chỉ là quy ước Broker Pull, không phải URL nghiệp vụ.
-- Danh sách capability lấy từ `human-doc/technical-conventions.md`; sau khi các nhóm khác phụ thuộc, không đổi tên tùy ý.
-
-## Ý nghĩa capability
-
-Capability là mã định danh máy đọc: Agent khác tra cứu bằng đúng chuỗi này, ví dụ `GET /v1/agents?capability=baggage_check_cabin_item`. Vì vậy trên Agent Card chỉ nhập mã; phần diễn giải nằm ở bảng dưới và trường Mô tả.
-
-| Capability | Chức năng |
-| --- | --- |
-| `baggage_check_cabin_item` | Kiểm tra một vật có được mang trong hành lý xách tay không |
-| `baggage_check_checked_item` | Kiểm tra một vật có được để trong hành lý ký gửi không |
-| `baggage_check_cabin` | Kiểm tra toàn bộ hành lý xách tay: vật phẩm, số kiện, khối lượng, kích thước |
-| `baggage_check_checked` | Kiểm tra toàn bộ hành lý ký gửi: vật phẩm, số kiện, khối lượng, kích thước, đóng gói |
-| `baggage_detect_items` | Nhận dạng danh sách vật phẩm từ văn bản hoặc ảnh |
-| `baggage_policy_sources` | Trả về nguồn quy định và chính sách hãng dùng cho kết luận |
+Giữ nguyên ID cho Registry, Identity và Broker. Chỉ nhập ba mã phân cách bằng dấu phẩy vào ô Capabilities. `https://pull.invalid` là giá trị quy ước cho Broker Pull. Chỉ dùng Health URL trong Companion. Tra cứu thử với `GET /v1/agents?capability=baggage_packing_advice`.
 
 ## Nội dung ô Mô tả
 
-Không ghi giải thích trong ô Capabilities: Dashboard coi mỗi dòng là một capability và đổi khoảng trắng, dấu gạch ngang thành dấu gạch dưới. Phần giải thích đặt trong ô Mô tả:
-
 ```text
-Agent kiểm tra vật phẩm và hành lý hàng không (Việt Nam, Vietnam Airlines, Vietjet Air), trả kết luận kèm nguồn.
-- baggage_check_cabin_item: kiểm tra một vật trong hành lý xách tay
-- baggage_check_checked_item: kiểm tra một vật trong hành lý ký gửi
-- baggage_check_cabin: kiểm tra toàn bộ hành lý xách tay
-- baggage_check_checked: kiểm tra toàn bộ hành lý ký gửi
-- baggage_detect_items: nhận dạng vật phẩm từ văn bản/ảnh
-- baggage_policy_sources: trả nguồn quy định dùng cho kết luận
+Tư vấn chuẩn bị hành lý theo chuyến đi và kiểm tra quy định hàng không, tập trung vào hành trình liên quan tới Việt Nam, Vietnam Airlines và Vietjet Air.
+- baggage_check kiểm tra từng vật hoặc cả kiện, so sánh xách tay và ký gửi, nêu điều kiện và căn cứ.
+- baggage_allowance đối chiếu số kiện, cân nặng, kích thước theo vé và chặng, tính phần còn dư hoặc vượt.
+- baggage_packing_advice gợi ý đồ cần mang và quà mua về. Khi cần, Assistant hỏi dịch vụ thời tiết, du lịch, ẩm thực hoặc tin tức và nhờ Agent hành lý kiểm tra cách vận chuyển.
 ```
+
+Hai dịch vụ đầu dùng Baggage Agent chuyên môn. Dịch vụ tư vấn sử dụng Baggage Assistant. Mỗi dịch vụ hỗ trợ hỏi tiếp trong cùng phiên. Xem [phạm vi nghiệp vụ](../../human-doc/agent-specification.md) và [quy ước tích hợp](../../human-doc/integration-guide.md).
 
 ## File nhận được sau khi đăng ký
 

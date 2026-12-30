@@ -12,7 +12,7 @@ Các việc sau dùng mock và tài liệu hạ tầng, không cần chờ rule,
 2. Tạo health endpoint local với readiness rõ ràng.
 3. Định nghĩa interface cho token provider, Registry lifecycle, Broker send/receive/ACK và message handler.
 4. Viết mock Identity và mock Broker để test token cache, 401, 403, duplicate, retry và ACK.
-5. Tạo contract v0 cho operation, decision status, correlation và error; đánh dấu các phần cần nhóm chốt.
+5. Đối chiếu Agent Card, schema, mock và ví dụ cho ba capability trong [hợp đồng v1](../../contracts/v1/README.md).
 6. Thiết lập structured logging và redaction test.
 7. Chuẩn bị cấu hình từ environment, không cần secret staging thật.
 

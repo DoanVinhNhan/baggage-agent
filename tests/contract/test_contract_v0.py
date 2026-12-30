@@ -73,10 +73,11 @@ def test_followup_answers_reference_asked_question():
     assert followup["conversation_id"] == question["conversation_id"]
 
 
-def test_capabilities_match_agent_card():
-    card = (ROOT / "ops" / "registry" / "agent-card.md").read_text(encoding="utf-8")
-    registered = set(re.findall(r"`(baggage_[a-z_]+)`", card))
-    assert set(CAPABILITY_OPERATIONS) == registered
+def test_capabilities_match_archived_specification():
+    card = (CONTRACT_DIR / "README.md").read_text(encoding="utf-8")
+    table = card.split("## 2. Operation và capability")[1].split("## 3.")[0]
+    archived = dict(re.findall(r"^\| `(baggage_[a-z_]+)` \| `([a-z_]+)`", table, re.M))
+    assert CAPABILITY_OPERATIONS == archived
 
 
 def test_operations_are_unique():

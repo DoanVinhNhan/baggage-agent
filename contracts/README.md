@@ -1,13 +1,7 @@
-# Contracts
+# Hợp đồng dịch vụ hành lý
 
-Capability, message, API, error và version contract của Agent `team_2_baggage`.
+[Phiên bản 1.0.0](v1/README.md) định nghĩa ba capability của `team_2_baggage` cho các nhóm gửi câu hỏi qua Broker. [Agent Card](../ops/registry/agent-card.md) dùng cùng ba mã. Giao diện người dùng vẫn có thể phân tách bốn ý định kiểm tra hành lý.
 
-| Phiên bản | Trạng thái | Nội dung |
-| --- | --- | --- |
-| [`v0/`](v0/README.md) | Bản nháp `0.1.0`, chờ nhóm review | Payload message qua Broker: operation, decision status, correlation, error |
+Mô hình dữ liệu nằm trong [v1.py](../src/flight_baggage_agent/interfaces/contracts/v1.py). Khi thay đổi, cập nhật ví dụ, chạy `python scripts/dev/export_contract_v1.py` và `python -m pytest -q tests/contract` trong môi trường của repo. Tăng major khi có thay đổi không tương thích.
 
-Quy tắc chung:
-
-- Không để module phụ thuộc vào schema chưa có version.
-- Model Python trong `src/flight_baggage_agent/interfaces/contracts/` là nguồn sự thật; JSON Schema trong thư mục version được sinh bằng `scripts/dev/export_contract_schema.py`.
-- Thay đổi contract phải cập nhật schema, ví dụ, tài liệu và test `tests/contract/` trong cùng PR, và thông báo cả nhóm trước khi merge.
+Bản nháp 0.1.0 trước đây dùng sáu mã với trường `operation`. Giữ bản đó để đối chiếu trên nhánh hợp đồng. Xem hướng dẫn chuyển đổi ở cuối tài liệu v1.

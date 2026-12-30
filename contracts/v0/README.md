@@ -1,6 +1,6 @@
 # Contract v0 - Baggage Agent payload
 
-- Phiên bản: `0.1.0` (bản nháp, chờ nhóm review)
+> Bản lưu 0.1.0 phục vụ đối chiếu và kiểm thử tương thích. Dịch vụ mới dùng [hợp đồng v1](../v1/README.md).
 - Agent: `team_2_baggage`
 - Nguồn sự thật: `src/flight_baggage_agent/interfaces/contracts/v0.py`
 - JSON Schema sinh tự động: `request.schema.json`, `response.schema.json`

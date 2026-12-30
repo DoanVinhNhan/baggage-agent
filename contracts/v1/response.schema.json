@@ -1,0 +1,267 @@
+{
+  "$defs": {
+    "AnswerPayload": {
+      "additionalProperties": false,
+      "properties": {
+        "answer": {
+          "minLength": 1,
+          "title": "Answer",
+          "type": "string"
+        },
+        "capability": {
+          "$ref": "#/$defs/Capability"
+        },
+        "contract_version": {
+          "const": "1.0.0",
+          "title": "Contract Version",
+          "type": "string"
+        },
+        "contributors": {
+          "items": {
+            "$ref": "#/$defs/Contributor"
+          },
+          "title": "Contributors",
+          "type": "array"
+        },
+        "mock": {
+          "title": "Mock",
+          "type": "boolean"
+        },
+        "sources": {
+          "items": {
+            "$ref": "#/$defs/Source"
+          },
+          "title": "Sources",
+          "type": "array"
+        },
+        "status": {
+          "enum": [
+            "ok",
+            "insufficient_information"
+          ],
+          "title": "Status",
+          "type": "string"
+        }
+      },
+      "required": [
+        "mock",
+        "contributors",
+        "contract_version",
+        "capability",
+        "answer",
+        "sources",
+        "status"
+      ],
+      "title": "AnswerPayload",
+      "type": "object"
+    },
+    "Capability": {
+      "enum": [
+        "baggage_check",
+        "baggage_allowance",
+        "baggage_packing_advice"
+      ],
+      "title": "Capability",
+      "type": "string"
+    },
+    "ClarificationPayload": {
+      "additionalProperties": false,
+      "properties": {
+        "answer": {
+          "minLength": 1,
+          "title": "Answer",
+          "type": "string"
+        },
+        "capability": {
+          "$ref": "#/$defs/Capability"
+        },
+        "contract_version": {
+          "const": "1.0.0",
+          "title": "Contract Version",
+          "type": "string"
+        },
+        "contributors": {
+          "items": {
+            "$ref": "#/$defs/Contributor"
+          },
+          "title": "Contributors",
+          "type": "array"
+        },
+        "mock": {
+          "title": "Mock",
+          "type": "boolean"
+        },
+        "next_question": {
+          "minLength": 1,
+          "title": "Next Question",
+          "type": "string"
+        },
+        "sources": {
+          "items": {
+            "$ref": "#/$defs/Source"
+          },
+          "title": "Sources",
+          "type": "array"
+        },
+        "status": {
+          "const": "needs_information",
+          "title": "Status",
+          "type": "string"
+        }
+      },
+      "required": [
+        "mock",
+        "contributors",
+        "contract_version",
+        "capability",
+        "answer",
+        "sources",
+        "status",
+        "next_question"
+      ],
+      "title": "ClarificationPayload",
+      "type": "object"
+    },
+    "Contributor": {
+      "additionalProperties": false,
+      "properties": {
+        "agent_id": {
+          "pattern": "^[A-Za-z0-9][A-Za-z0-9_-]{0,63}$",
+          "title": "Agent Id",
+          "type": "string"
+        },
+        "capability": {
+          "minLength": 1,
+          "title": "Capability",
+          "type": "string"
+        }
+      },
+      "required": [
+        "agent_id",
+        "capability"
+      ],
+      "title": "Contributor",
+      "type": "object"
+    },
+    "ErrorInfo": {
+      "additionalProperties": false,
+      "properties": {
+        "code": {
+          "enum": [
+            "invalid_payload",
+            "unsupported_contract_version",
+            "unsupported_capability",
+            "invalid_conversation",
+            "routing_loop",
+            "service_unavailable"
+          ],
+          "title": "Code",
+          "type": "string"
+        },
+        "message": {
+          "minLength": 1,
+          "title": "Message",
+          "type": "string"
+        },
+        "retryable": {
+          "title": "Retryable",
+          "type": "boolean"
+        }
+      },
+      "required": [
+        "code",
+        "message",
+        "retryable"
+      ],
+      "title": "ErrorInfo",
+      "type": "object"
+    },
+    "ErrorPayload": {
+      "additionalProperties": false,
+      "properties": {
+        "contract_version": {
+          "const": "1.0.0",
+          "title": "Contract Version",
+          "type": "string"
+        },
+        "error": {
+          "$ref": "#/$defs/ErrorInfo"
+        },
+        "status": {
+          "const": "error",
+          "title": "Status",
+          "type": "string"
+        }
+      },
+      "required": [
+        "contract_version",
+        "status",
+        "error"
+      ],
+      "title": "ErrorPayload",
+      "type": "object"
+    },
+    "Source": {
+      "additionalProperties": false,
+      "properties": {
+        "advisory": {
+          "title": "Advisory",
+          "type": "boolean"
+        },
+        "label": {
+          "minLength": 1,
+          "title": "Label",
+          "type": "string"
+        },
+        "locator": {
+          "title": "Locator",
+          "type": "string"
+        },
+        "title": {
+          "title": "Title",
+          "type": "string"
+        },
+        "url": {
+          "title": "Url",
+          "type": "string"
+        },
+        "version": {
+          "title": "Version",
+          "type": "string"
+        }
+      },
+      "required": [
+        "label",
+        "title",
+        "locator",
+        "url",
+        "version",
+        "advisory"
+      ],
+      "title": "Source",
+      "type": "object"
+    }
+  },
+  "$id": "urn:team_2_baggage:contract:1.0.0:response",
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "discriminator": {
+    "mapping": {
+      "error": "#/$defs/ErrorPayload",
+      "insufficient_information": "#/$defs/AnswerPayload",
+      "needs_information": "#/$defs/ClarificationPayload",
+      "ok": "#/$defs/AnswerPayload"
+    },
+    "propertyName": "status"
+  },
+  "oneOf": [
+    {
+      "$ref": "#/$defs/AnswerPayload"
+    },
+    {
+      "$ref": "#/$defs/ClarificationPayload"
+    },
+    {
+      "$ref": "#/$defs/ErrorPayload"
+    }
+  ]
+}
