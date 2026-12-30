@@ -31,11 +31,11 @@ def main(*, partners: Partners | None = None) -> None:
     parser.add_argument("--chat", action="store_true", help="Tiếp tục sau câu đầu.")
     parser.add_argument("--flight", type=Path, help="Tệp Trip của hành trình đã biết.")
     parser.add_argument("--image", type=Path, action="append", default=[],
-                        help="Ảnh cho chuyên gia hành lý. Có thể đính kèm nhiều ảnh.")
+                        help="Ảnh để Baggage Agent kiểm tra. Có thể đính kèm nhiều ảnh.")
     parser.add_argument("--backend", choices=("bm25", "gemini", "openrouter"), default="bm25",
                         help="Cách tra cứu tài liệu. Mặc định dùng BM25 tại máy.")
     parser.add_argument("--pipeline", choices=("parallel", "single"), default="parallel",
-                        help="Luồng kiểm tra của Agent gốc.")
+                        help="Luồng kiểm tra của Baggage Agent.")
     args = parser.parse_args()
     if args.text is not None and not args.text.strip():
         parser.error("--text cần một câu hỏi.")

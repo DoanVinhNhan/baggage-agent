@@ -1,8 +1,8 @@
 # Flight Baggage Agent
 
-**Baggage Agent** kiểm tra cách mang từng món, từng kiện và hạn mức theo vé. Agent gốc dùng kho quy định và thông tin khách cung cấp, có thể hoạt động độc lập với các nhóm khác.
+**Baggage Agent** đối chiếu thông tin hành khách cung cấp với kho quy định để kiểm tra từng vật phẩm, cách đóng gói và hạn mức hành lý theo vé. Thành phần này có thể hoạt động độc lập.
 
-**Baggage Assistant** giúp chọn đồ cho chuyến đi. Ví dụ, khi khách hỏi nên mang gì cho ba ngày đi bộ ở Hà Nội, Assistant có thể hỏi nhóm thời tiết về mưa và nhóm du lịch về hoạt động. Nếu khách hỏi tiếp chiếc ô có thể để trong ba lô xách tay hay không, Assistant chuyển phần đó cho Agent gốc.
+**Baggage Assistant** tư vấn chuẩn bị hành lý theo lịch trình. Ví dụ, khi khách hỏi nên mang gì cho ba ngày đi bộ ở Hà Nội, Assistant có thể hỏi đối tác về thời tiết và hoạt động dự kiến. Nếu khách hỏi tiếp liệu có thể để ô trong ba lô xách tay, Assistant nhờ Baggage Agent kiểm tra quy định vận chuyển.
 
 ## Dịch vụ cho nhóm khác
 
@@ -10,19 +10,19 @@ Một ID `team_2_baggage` trên Registry, ba capability qua Broker Pull. Xem [Ag
 
 | Cần biết | Mã dịch vụ | Nơi xử lý |
 | --- | --- | --- |
-| Mang được món nào, để đâu và cần đóng gói thế nào? | `baggage_check` | Agent gốc |
-| Vé cho mang bao nhiêu, hiện còn dư hoặc vượt bao nhiêu? | `baggage_allowance` | Agent gốc |
-| Nên mang gì, mua gì về và sắp xếp ra sao? | `baggage_packing_advice` | Assistant, có thể hỏi đối tác và Agent gốc |
+| Mang được món nào, để đâu và cần đóng gói thế nào? | `baggage_check` | Baggage Agent |
+| Vé cho mang bao nhiêu, hiện còn dư hoặc vượt bao nhiêu? | `baggage_allowance` | Baggage Agent |
+| Nên mang gì, mua gì về và sắp xếp ra sao? | `baggage_packing_advice` | Baggage Assistant |
 
 ## Chạy tại máy
 
 | Bạn muốn làm gì? | Bắt đầu từ đâu? |
 | --- | --- |
-| Tư vấn theo chuyến đi, chọn quà, hỏi tiếp về cách mang lên máy bay | [Baggage Assistant](#baggage-assistant) điều phối giữa Agent gốc và các dịch vụ đang khả dụng |
-| Kiểm tra vật phẩm, ảnh nhãn sản phẩm, số kiện, khối lượng hoặc quy định | [Baggage Agent gốc](#baggage-agent-gốc) chạy trực tiếp từ CLI |
+| Tư vấn theo chuyến đi, chọn quà, hỏi tiếp về cách mang lên máy bay | [Baggage Assistant](#baggage-assistant) |
+| Kiểm tra vật phẩm, ảnh nhãn sản phẩm, số kiện, khối lượng hoặc quy định | [Baggage Agent](#baggage-agent) |
 | Tìm hiểu cách chọn công cụ, nạp skill và giữ ngữ cảnh giữa các lượt | [Kiến trúc Baggage Assistant](human-doc/baggage-assistant-architecture.md) |
 
-CLI chạy với model đã cấu hình và kho quy định hiện có. Khi chưa có kết nối `Partners`, Assistant dùng dữ kiện người hỏi và Agent gốc. Việc kết nối các nhóm qua Registry, Identity và Broker còn chờ tích hợp và nghiệm thu. Kho quy định cần tiếp tục xác minh nguồn và phạm vi áp dụng.
+CLI chạy với model đã cấu hình và kho quy định hiện có. Khi chưa kết nối đối tác qua `Partners`, Assistant vẫn có thể tư vấn dựa trên thông tin hành khách cung cấp và kết quả kiểm tra của Baggage Agent. Việc kết nối các nhóm qua Registry, Identity và Broker còn chờ tích hợp và nghiệm thu. Kho quy định cần tiếp tục xác minh nguồn và phạm vi áp dụng.
 
 ## Cài đặt
 
@@ -44,13 +44,13 @@ uv run --env-file .env flight-baggage-assistant --chat \
   --text 'Mình đi bộ ở Hà Nội ba ngày, dự báo có mưa. Nên soạn đồ thế nào cho gọn?'
 ```
 
-Có thể hỏi tiếp “Nếu mang ô gấp trong ba lô xách tay thì sao?”. Assistant giữ mạch hội thoại và có thể nhờ Agent gốc kiểm tra. Dùng `/image đường-dẫn-ảnh` để gửi ảnh cho chuyên gia ở lượt sau, `/reset` để mở phiên mới và `/exit` để thoát.
+Có thể hỏi tiếp “Nếu mang ô gấp trong ba lô xách tay thì sao?”. Assistant giữ mạch hội thoại và có thể nhờ Baggage Agent kiểm tra. Dùng `/image đường-dẫn-ảnh` để đính kèm ảnh ở lượt sau, `/reset` để mở phiên mới và `/exit` để thoát.
 
-Assistant mặc định tra cứu bằng BM25 tại máy và dùng Agent gốc ở chế độ `parallel`, `strict`. Model vẫn gọi API. Công cụ đối tác và skill tương ứng chỉ hiện khi có nhà cung cấp phù hợp. CLI độc lập chưa kết nối Broker và không nạp đối tác mẫu. Xem [kiểm thử đối tác mô phỏng](human-doc/baggage-assistant-architecture.md#kiểm-thử-với-đối-tác-mô-phỏng) để thử các tình huống thay đổi trạng thái.
+Theo mặc định, Assistant gọi Baggage Agent với chế độ `parallel`, bật `strict` và tra cứu bằng BM25 tại máy. Model vẫn gọi API. Công cụ đối tác và skill tương ứng chỉ hiện khi có nhà cung cấp phù hợp. CLI độc lập chưa kết nối Broker và không nạp đối tác mẫu. Xem [kiểm thử đối tác mô phỏng](human-doc/baggage-assistant-architecture.md#kiểm-thử-với-đối-tác-mô-phỏng) để thử các tình huống thay đổi trạng thái.
 
-## Baggage Agent gốc
+## Baggage Agent
 
-Mở phiên trực tiếp với Agent chuyên môn bằng `uv run --env-file .env flight-baggage-agent`. Dùng `--text` để hỏi một câu, thêm `--chat` để tiếp tục sau câu đầu.
+Mở phiên kiểm tra hành lý bằng `uv run --env-file .env flight-baggage-agent`. Dùng `--text` để hỏi một câu, thêm `--chat` để tiếp tục sau câu đầu.
 
 ```bash
 uv run --env-file .env flight-baggage-agent --diagnostic \
@@ -66,7 +66,7 @@ uv run --env-file .env flight-baggage-agent --chat \
 
 Với cấu hình OpenRouter mặc định, CLI dùng DeepSeek V4 Flash cho văn bản và DeepSeek V4.1 Flash khi có ảnh trong câu hỏi hoặc lịch sử. Có thể đổi model nhận ảnh bằng `LLM_VISION_MODEL`. Mỗi lần gọi model có thể gửi lại ảnh còn trong ngữ cảnh và phát sinh phí. Phiên giữ tối đa 5 lượt trước. `/reset` xóa lịch sử và ảnh chờ gửi. `/exit` kết thúc phiên.
 
-| Dịch vụ của CLI gốc | Biến môi trường | Tra cứu mặc định |
+| Nhà cung cấp model | Biến môi trường | Tra cứu mặc định |
 | --- | --- | --- |
 | OpenRouter | `LLM_PROVIDER=openrouter`, `OPENROUTER_API_KEY`, tùy chọn `LLM_MODEL` | BM25 và BGE-M3 cho văn bản |
 | Gemini | `LLM_PROVIDER=gemini`, `GEMINI_API_KEY`, tùy chọn `GEMINI_AGENT_MODEL` | BM25 và embedding Gemini |

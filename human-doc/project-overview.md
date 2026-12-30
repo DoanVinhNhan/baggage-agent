@@ -6,12 +6,12 @@ Một hành khách sắp đi bộ nhiều ở Hà Nội có thể hỏi nên man
 
 | Lớp | Trách nhiệm | Dữ liệu sử dụng |
 | --- | --- | --- |
-| Baggage Assistant | Gợi ý đồ, quà và cách sắp xếp theo chuyến đi. Giữ mạch khi khách đổi ý hoặc hỏi tiếp. | Lịch khách cung cấp, dữ kiện phù hợp từ đối tác và kết quả của Agent gốc |
+| Baggage Assistant | Gợi ý đồ, quà và cách sắp xếp theo chuyến đi. Giữ mạch khi khách đổi ý hoặc hỏi tiếp. | Lịch trình của hành khách, thông tin từ đối tác và kết quả kiểm tra của Baggage Agent |
 | Baggage Agent | Kiểm tra vật, kiện, cách đóng gói và hạn mức. Phân biệt điều kiện của từng chặng. | Vé, thông số vật phẩm, phép tính và kho quy định. Có thể chạy độc lập khi không có đối tác |
 
-[Ba dịch vụ](agent-specification.md) dùng chung ID `team_2_baggage`. `baggage_check` và `baggage_allowance` vào thẳng Agent gốc. `baggage_packing_advice` vào Assistant. Chẳng hạn, khi nhóm du lịch gửi lịch trình, Assistant có thể hỏi nhóm thời tiết về mưa rồi hỏi Agent gốc về cách mang ô. Quyết định cuối tại sân bay thuộc về hãng và cơ quan có thẩm quyền.
+[Ba dịch vụ](agent-specification.md) dùng chung ID `team_2_baggage`. Baggage Agent xử lý trực tiếp `baggage_check` và `baggage_allowance`. Baggage Assistant xử lý `baggage_packing_advice`. Chẳng hạn, khi nhóm du lịch gửi lịch trình, Assistant có thể hỏi nhóm thời tiết về mưa rồi nhờ Baggage Agent kiểm tra cách mang ô. Quyết định cuối tại sân bay thuộc về hãng và cơ quan có thẩm quyền.
 
-## Bốn chức năng kiểm tra của Agent gốc
+## Bốn chức năng kiểm tra của Baggage Agent
 
 | Chức năng | Kết quả mong muốn |
 | --- | --- |

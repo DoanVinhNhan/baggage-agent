@@ -96,7 +96,7 @@ class BaggageAssistant:
                  clock=utcnow, observe=None, timeout=300, max_tool_rounds=MAX_TOOL_ROUNDS,
                  max_recoveries=1):
         if not core.strict:
-            raise ValueError("Lớp điều phối cần Agent gốc ở chế độ strict.")
+            raise ValueError("Baggage Assistant yêu cầu Baggage Agent bật chế độ strict.")
         self.core, self.planner, self.partners = core, planner, partners
         self.clock, self.observe, self.timeout = clock, observe, timeout
         if max_tool_rounds < 1 or max_recoveries < 0:

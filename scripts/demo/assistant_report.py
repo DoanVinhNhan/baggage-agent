@@ -50,7 +50,7 @@ def describe(row):
     for event in row["events"]:
         kind, n = event["event"], event.get("step")
         if kind == "inventory":
-            yield "Thao tác kiểm kê bên trong Agent gốc", [
+            yield "Baggage Agent kiểm kê hành lý", [
                 ("Gọi công cụ", pretty(event["calls"])), ("Nhận", pretty(event["results"])),
             ]
         if kind == "partner":
@@ -61,10 +61,10 @@ def describe(row):
             ]
         elif kind == "expert":
             result, sent = event["received"], event["sent"]
-            fields = [("Câu gửi tới Agent gốc", sent["question"]),
+            fields = [("Câu hỏi gửi đến Baggage Agent", sent["question"]),
                       ("Phiên trước khi gọi", pretty({k: v for k, v in sent.items() if k != "question"}))]
             if result:
-                fields.append(("Agent gốc trả về · " + result["kind"], result["render"]))
+                fields.append(("Baggage Agent trả về · " + result["kind"], result["render"]))
                 if "after" in event:
                     fields.append(("Phiên sau khi gọi", pretty(event["after"])))
             else:
@@ -107,7 +107,7 @@ def build(directory, extra=()):
     pipelines = ", ".join(sorted({r["pipeline"] for _, r in pairs}))
     subtitle = (f'{len(set(r["case"] for _, r in pairs))} kịch bản · {len(pairs)} lượt khách · '
                 f'{models} · {pipelines} · BM25')
-    notice = ("Điều phối và Agent gốc gọi model thật. Nhóm đối tác dùng dữ liệu mẫu, chưa qua Broker. "
+    notice = ("Baggage Assistant và Baggage Agent gọi model thật. Nhóm đối tác dùng dữ liệu mẫu, chưa qua Broker. "
               "Câu hỏi cho đối tác do model viết. Bên đối tác sử dụng hội thoại mẫu theo dịch vụ. "
               "Ngày tham chiếu mô phỏng là 30/12/2026. Các phản hồi được giữ nguyên để đánh giá, "
               "kể cả nội dung chưa đủ căn cứ hoặc có lỗi. Đây là dữ liệu thử nghiệm.")

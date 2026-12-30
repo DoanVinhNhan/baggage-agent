@@ -85,8 +85,8 @@ Tra cứu Agent ONLINE theo capability hoặc domain tại Registry. Không dùn
 
 | Nhóm gửi câu hỏi | Đường xử lý | Kết quả cần giữ |
 | --- | --- | --- |
-| Nhóm khác gọi `baggage_check` hoặc `baggage_allowance` | Agent gốc đối chiếu dữ kiện và nguồn, không cần discovery đối tác | Câu trả lời, căn cứ, điều kiện hoặc câu hỏi bổ sung |
-| Nhóm khác gọi `baggage_packing_advice` | Assistant có thể hỏi đối tác qua `Partners` và nhờ Agent gốc kiểm tra | Gợi ý theo chuyến đi, đối tác đã cung cấp ngữ cảnh và nguồn chuyên môn tách riêng |
+| Nhóm khác gọi `baggage_check` hoặc `baggage_allowance` | Baggage Agent đối chiếu dữ kiện với kho quy định mà không cần tìm đối tác | Câu trả lời, căn cứ, điều kiện hoặc câu hỏi bổ sung |
+| Nhóm khác gọi `baggage_packing_advice` | Baggage Assistant có thể hỏi đối tác qua `Partners` và nhờ Baggage Agent kiểm tra điều kiện vận chuyển hoặc hạn mức | Gợi ý theo chuyến đi, đối tác đã cung cấp ngữ cảnh và nguồn chuyên môn tách riêng |
 | Nhóm 2 cần dữ kiện bên ngoài | Tìm capability phù hợp của đối tác, xác minh trạng thái, chuyển câu hỏi con | Đúng bên gửi, phiên đối tác, trace, `reply_to` và hạn sử dụng |
 
 Ví dụ, Travel hỏi nhóm 2 về hành lý cho một lịch đi bộ. Assistant có thể hỏi Weather về mưa. Loại Travel, nhóm 2 và các bên đã có trong `via` khỏi danh sách đích. Mỗi đối tác có phiên riêng. Chỉ chuyển phần câu hỏi cần thiết. Hợp đồng v1 mô tả dịch vụ **nhóm 2 cung cấp**. Đối tác có thể công bố schema khác.

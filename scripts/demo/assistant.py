@@ -147,7 +147,7 @@ def main():
     parser.add_argument("--report", type=Path, help="Thư mục trace JSON của các ca mẫu.")
     parser.add_argument("--compare", action="store_true", help="Dùng cùng câu mẫu với 0, 1, nhiều nhóm.")
     parser.add_argument("--pipeline", choices=("parallel", "single"), default="parallel",
-                        help="Luồng xử lý của Agent gốc (mặc định: parallel).")
+                        help="Luồng kiểm tra của Baggage Agent (mặc định là parallel).")
     parser.set_defaults(backend="bm25")
     args = parser.parse_args()
     if args.report and (args.chat or args.question):
