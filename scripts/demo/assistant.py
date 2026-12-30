@@ -7,11 +7,11 @@ from datetime import datetime, timedelta, timezone
 from pathlib import Path
 from time import monotonic
 
-from flight_baggage_agent.application.orchestrators.baggage_agent import BaggageAgent
-from flight_baggage_agent.application.orchestrators.baggage_assistant import AssistantSession, BaggageAssistant
+from flight_baggage_agent.application.orchestrators.baggage_assistant import AssistantSession
 from flight_baggage_agent.application.ports.partners import Endpoint, Health, Reply
 from flight_baggage_agent.domain.services.packing import Piece
 from flight_baggage_agent.infrastructure.llm.openrouter import OpenRouterModel
+from flight_baggage_agent.interfaces.cli.assistant import build_assistant
 from flight_baggage_agent.interfaces.cli.retrieval import agent_backend
 
 FIXTURE = Path(__file__).resolve().parents[2] / "tests/fixtures/messages/assistant-partners.json"
@@ -167,18 +167,19 @@ def main():
         if args.question:
             questions = [args.question]
         partners = SamplePartners(online)
-        model, planner = OpenRouterModel.from_env(), OpenRouterModel.from_env()
         events = []
 
         def trace(event):
             if event.get("stage") == "inventory" and "results" in event:
                 events.append(dict(event="inventory", calls=event["calls"], results=event["results"]))
 
-        core = BaggageAgent(model, library, strict=True, pipeline=args.pipeline,
-                            max_requests=6 if args.pipeline == "single" else None,
-                            trace=trace if args.report and name in ("inventory", "new-bag") else None)
-        agent = BaggageAssistant(core, planner, partners, clock=lambda: NOW,
-                                 observe=events.append if args.report else None)
+        agent = build_assistant(
+            library, partners=partners, pipeline=args.pipeline, clock=lambda: NOW,
+            model_factory=OpenRouterModel.from_env, observe=events.append if args.report else None,
+            trace=trace if args.report and name in ("inventory", "new-bag") else None,
+        )
+        core, planner = agent.core, agent.planner
+        model = core.model
         if args.chat:
             return chat(agent, partners)
         state = AssistantSession()

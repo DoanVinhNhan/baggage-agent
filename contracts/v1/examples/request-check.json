@@ -1,0 +1,14 @@
+{
+  "message_id": "00000000-0000-0000-0000-000000000001",
+  "timestamp": "2026-12-30T08:00:01Z",
+  "type": "request",
+  "conversation_id": "example-1",
+  "payload": {
+    "contract_version": "1.0.0",
+    "capability": "baggage_check",
+    "context": "Tôi có cả hành lý xách tay và ký gửi.",
+    "question": "Pin dự phòng và máy ảnh nên để ở đâu khi bay?"
+  },
+  "from": "team_0_example_client",
+  "to": "team_2_baggage"
+}

@@ -208,10 +208,7 @@ def run_agent(args, adapter, questions):
         if not key:
             raise ValueError("Cần BRAVE_SEARCH_API_KEY để dùng --web.")
         web = OfficialSearch(key)
-    try:
-        trip = Trip.model_validate_json(args.flight.read_bytes()) if args.flight else Trip()
-    except ValidationError:
-        raise ValueError("Tệp hành trình không hợp lệ. Kiểm tra định dạng Trip.") from None
+    trip = read_trip(args.flight)
     diagnostic = Diagnostic() if getattr(args, "diagnostic", False) else None
 
     def observe(event):
@@ -283,7 +280,23 @@ def run_agent(args, adapter, questions):
 
     for text in questions:
         ask(text)
-    while args.chat:
+    if args.chat:
+        def reset():
+            nonlocal shared
+            shared = Session(trip=trip)
+
+        chat_loop(ask, reset, pending)
+
+
+def read_trip(path):
+    try:
+        return Trip.model_validate_json(path.read_bytes()) if path else Trip()
+    except ValidationError:
+        raise ValueError("Tệp hành trình không hợp lệ. Kiểm tra định dạng Trip.") from None
+
+
+def chat_loop(ask, reset, pending):
+    while True:
         try:
             prefix = f"[{len(pending)} ảnh] " if pending else ""
             text = input(prefix + "Bạn › ").strip()
@@ -305,7 +318,7 @@ def run_agent(args, adapter, questions):
             continue
         if text == "/reset":
             pending.clear()
-            shared = Session(trip=trip)
+            reset()
             print("Đã bắt đầu phiên mới.")
         elif text:
             ask(text)

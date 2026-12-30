@@ -39,6 +39,7 @@ class Message(DomainModel):
 
 
 class Request(Message):
+    via: tuple[str, ...] = ()
     service: Service
     question: Annotated[RawText, Field(max_length=12000)]
     reply_to: Text | None = None

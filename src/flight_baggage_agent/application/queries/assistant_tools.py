@@ -7,6 +7,7 @@ from flight_baggage_agent.application.queries.assistant_services import SERVICES
 from flight_baggage_agent.application.queries.assistant_skills import LOAD_SKILL, catalogue
 
 EXPERT = "consult_baggage_agent"
+CLARIFY = "ask_for_details"
 
 
 def _tool(name, description, field, schema):
@@ -20,11 +21,13 @@ def _agent(name, purpose):
                  "question", {"type": "string"})
 
 
-def declarations(available, *, specialist=True, loaded=()):
+def declarations(available, *, specialist=True, loaded=(), inbound=False):
     tools = []
     if specialist:
         tools.append(_agent(EXPERT, "Kiểm tra vật phẩm, quản lý hành lý và tra cứu quy định hàng không."))
     tools.extend(_agent(key, SERVICES[key].purpose) for key in available)
+    if inbound:
+        tools.append(_agent(CLARIFY, "Kết thúc lượt với một câu hỏi làm rõ cho bên gọi. Gọi riêng."))
     skills = [s for s in catalogue(available).values() if s.name not in loaded]
     if skills:
         descriptions = "\n".join(f"{s.name} — {s.description}" for s in skills)

@@ -1,6 +1,20 @@
 # Flight Baggage Agent
 
-Agent hỗ trợ hành khách chuẩn bị hành lý đi máy bay, kiểm tra từng vật phẩm hoặc cả kiện, phân biệt xách tay và ký gửi. Khi cần thêm thông tin, hành khách có thể trả lời tiếp trong cùng phiên.
+**Baggage Agent** kiểm tra cách mang từng món, từng kiện và hạn mức theo vé. Agent gốc dùng kho quy định và thông tin khách cung cấp, có thể hoạt động độc lập với các nhóm khác.
+
+**Baggage Assistant** giúp chọn đồ cho chuyến đi. Ví dụ, khi khách hỏi nên mang gì cho ba ngày đi bộ ở Hà Nội, Assistant có thể hỏi nhóm thời tiết về mưa và nhóm du lịch về hoạt động. Nếu khách hỏi tiếp chiếc ô có thể để trong ba lô xách tay hay không, Assistant chuyển phần đó cho Agent gốc.
+
+## Dịch vụ cho nhóm khác
+
+Một ID `team_2_baggage` trên Registry, ba capability qua Broker Pull. Xem [Agent Card](ops/registry/agent-card.md) và [hợp đồng v1](contracts/v1/README.md).
+
+| Cần biết | Mã dịch vụ | Nơi xử lý |
+| --- | --- | --- |
+| Mang được món nào, để đâu và cần đóng gói thế nào? | `baggage_check` | Agent gốc |
+| Vé cho mang bao nhiêu, hiện còn dư hoặc vượt bao nhiêu? | `baggage_allowance` | Agent gốc |
+| Nên mang gì, mua gì về và sắp xếp ra sao? | `baggage_packing_advice` | Assistant, có thể hỏi đối tác và Agent gốc |
+
+## Chạy tại máy
 
 | Bạn muốn làm gì? | Bắt đầu từ đâu? |
 | --- | --- |
@@ -8,7 +22,7 @@ Agent hỗ trợ hành khách chuẩn bị hành lý đi máy bay, kiểm tra t�
 | Kiểm tra vật phẩm, ảnh nhãn sản phẩm, số kiện, khối lượng hoặc quy định | [Baggage Agent gốc](#baggage-agent-gốc) chạy trực tiếp từ CLI |
 | Tìm hiểu cách chọn công cụ, nạp skill và giữ ngữ cảnh giữa các lượt | [Kiến trúc Baggage Assistant](human-doc/baggage-assistant-architecture.md) |
 
-**Phạm vi demo** — Model điều phối và Agent gốc gọi API thật. Các nhóm đối tác trong demo được mô phỏng bằng [dữ liệu mẫu](tests/fixtures/messages/assistant-partners.json). Việc trao đổi qua Registry, Identity và Broker thật chưa được nghiệm thu. Kho quy định vẫn cần xác minh nguồn và phạm vi áp dụng.
+CLI chạy với model đã cấu hình và kho quy định hiện có. Khi chưa có kết nối `Partners`, Assistant dùng dữ kiện người hỏi và Agent gốc. Việc kết nối các nhóm qua Registry, Identity và Broker còn chờ tích hợp và nghiệm thu. Kho quy định cần tiếp tục xác minh nguồn và phạm vi áp dụng.
 
 ## Cài đặt
 
@@ -19,26 +33,20 @@ uv sync --extra dev
 test -f .env || cp .env.example .env
 ```
 
-Để chạy demo, đặt `LLM_PROVIDER=openrouter` và điền `OPENROUTER_API_KEY` trong `.env` theo [mẫu cấu hình](.env.example). Một câu hỏi có thể phát sinh nhiều lần gọi API tính phí. Có thể [kiểm thử cục bộ](#kiểm-thử-cục-bộ) trước khi cấu hình khóa.
+Để dùng OpenRouter, đặt `LLM_PROVIDER=openrouter` và điền `OPENROUTER_API_KEY` trong `.env` theo [mẫu cấu hình](.env.example). Một câu hỏi có thể phát sinh nhiều lần gọi API tính phí. Có thể [kiểm thử cục bộ](#kiểm-thử-cục-bộ) trước khi cấu hình khóa.
 
 ## Baggage Assistant
 
-Mở hội thoại văn bản với DeepSeek V4.1 Flash và các nhóm mô phỏng đang bật.
+Chạy tư vấn theo chuyến đi bằng `flight-baggage-assistant`. Bỏ `--text` để bắt đầu bằng một phiên trống.
 
 ```bash
-LLM_MODEL=deepseek/deepseek-v4.1-flash uv run --env-file .env \
-  python -m scripts.demo.assistant --run-model --chat --case many
+uv run --env-file .env flight-baggage-assistant --chat \
+  --text 'Mình đi bộ ở Hà Nội ba ngày, dự báo có mưa. Nên soạn đồ thế nào cho gọn?'
 ```
 
-Thử hỏi hai lượt trong cùng phiên.
+Có thể hỏi tiếp “Nếu mang ô gấp trong ba lô xách tay thì sao?”. Assistant giữ mạch hội thoại và có thể nhờ Agent gốc kiểm tra. Dùng `/image đường-dẫn-ảnh` để gửi ảnh cho chuyên gia ở lượt sau, `/reset` để mở phiên mới và `/exit` để thoát.
 
-> Mình sắp bay Vietjet từ Hà Nội về Đà Nẵng, mua gì về làm quà cho bố mẹ cho tiện nhỉ?
->
-> Vali với túi của mình đang 6,2 kg rồi. Vé có 7 kg xách tay, thêm hộp bánh nửa ký thì sao?
-
-Model tự chọn công cụ và soạn câu hỏi cho từng Agent. Trong phiên chat, dùng `/none` để tắt các nhóm ngoài, `/one-8` để bật riêng nhóm ẩm thực, `/one-13` để bật riêng nhóm thời tiết hoặc `/many` để bật lại tất cả. Đổi nhóm vẫn giữ hội thoại. Dùng `/reset` để tạo phiên mới và `/exit` để thoát.
-
-Demo dùng BM25 cục bộ, Agent gốc chạy `parallel` và bật `strict`. Xem [cách ghi và đọc báo cáo từng lượt](human-doc/baggage-assistant-architecture.md#quan-sát-một-lượt-demo) để đối chiếu câu hỏi đã gửi, phản hồi từng Agent và câu trả lời cuối.
+Assistant mặc định tra cứu bằng BM25 tại máy và dùng Agent gốc ở chế độ `parallel`, `strict`. Model vẫn gọi API. Công cụ đối tác và skill tương ứng chỉ hiện khi có nhà cung cấp phù hợp. CLI độc lập chưa kết nối Broker và không nạp đối tác mẫu. Xem [kiểm thử đối tác mô phỏng](human-doc/baggage-assistant-architecture.md#kiểm-thử-với-đối-tác-mô-phỏng) để thử các tình huống thay đổi trạng thái.
 
 ## Baggage Agent gốc
 
@@ -72,7 +80,7 @@ Với cấu hình OpenRouter mặc định, CLI dùng DeepSeek V4 Flash cho văn
 Các lệnh sau chạy kiểm thử điều phối, xem trước [bộ so sánh câu trả lời](data/eval/domain/answer-comparison-v1.json) và kiểm tra cấu hình benchmark mà không gọi model thật.
 
 ```bash
-uv run --extra dev python -m pytest -q tests/unit/application/test_baggage_assistant.py
+uv run --extra dev python -m pytest -q tests/unit/application/test_baggage_assistant.py tests/unit/application/test_baggage_services.py tests/contract/test_contract_v1.py
 uv run python scripts/dev/compare_answers.py
 ./scripts/dev/bench.sh --dry-run
 ```

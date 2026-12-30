@@ -10,13 +10,14 @@ from time import monotonic
 
 from flight_baggage_agent.application.orchestrators.baggage_agent import Answer, BaggageAgent, Session
 from flight_baggage_agent.application.ports.agent import AgentModel, Call, InputImage
+from flight_baggage_agent.application.ports.baggage import AGENT_ID, MAX_PATH
 from flight_baggage_agent.application.ports.language_model import ModelError
 from flight_baggage_agent.application.ports.partners import Partners, Reply, new_id
 from flight_baggage_agent.application.queries.agent_sources import redact
 from flight_baggage_agent.application.queries.assistant_services import Conversation, discover, fetch
 from flight_baggage_agent.application.queries.assistant_skills import LOAD_SKILL, catalogue
 from flight_baggage_agent.application.queries.assistant_tools import (
-    EXPERT, agent_question, declarations, evidence_error, missing_fare, unsupported_claim,
+    CLARIFY, EXPERT, agent_question, declarations, evidence_error, missing_fare, unsupported_claim,
 )
 
 FAILURES = (ModelError, OSError, ValueError)
@@ -64,6 +65,8 @@ class AssistantReply:
     message: str
     answer: Answer | None = None
     facts: tuple[Reply, ...] = ()
+    checks: tuple[Answer, ...] = ()
+    clarification: str | None = None
 
     def render(self):
         return self.message
@@ -89,7 +92,7 @@ def _verified(answer):
 
 
 class BaggageAssistant:
-    def __init__(self, core: BaggageAgent, planner: AgentModel, partners: Partners, *,
+    def __init__(self, core: BaggageAgent, planner: AgentModel, partners: Partners | None = None, *,
                  clock=utcnow, observe=None, timeout=300, max_tool_rounds=MAX_TOOL_ROUNDS,
                  max_recoveries=1):
         if not core.strict:
@@ -102,26 +105,45 @@ class BaggageAssistant:
         self.max_recoveries = max_recoveries
         self._lock = Lock()
 
-    def check(self, question, state, *, images=()) -> Answer:
+    def commit_consultation(self, state: AssistantSession, work: AssistantSession) -> None:
+        """Publish only a complete, validated response to the original caller session."""
+        with self._lock:
+            if state.revision + 1 != work.revision:
+                raise ValueError("Phiên vừa thay đổi.")
+            state.__dict__.update(vars(work))
+
+    def check(self, question, state, *, images=(), focus="") -> Answer:
         """Inbound provider path. No assistant, discovery or fan-out."""
         with self._lock:
             revision, session = state.revision, deepcopy(state.core)
-        answer = _verified(self.core.ask(question, session, images=images))
+            if focus and state.history and not session.image_history:
+                session.history = [(h["user"], h["response"]) for h in state.history]
+        answer = _verified(self.core.ask(question, session, images=images, focus=focus))
         if unsupported_claim(answer):
             raise ModelError("Chưa có căn cứ xác nhận quy định.")
         with self._lock:
             if state.revision != revision:
                 raise ValueError("Phiên vừa thay đổi.")
             state.core, state.revision = session, revision + 1
+            state.history.append(dict(turn=state.revision, user=redact(question),
+                                      response=_excerpt(redact(answer.text))))
+            state.history = state.history[-HISTORY_TURNS:]
         return answer
 
     def ask(self, question: str, state: AssistantSession, *,
             images: tuple[InputImage, ...] = ()) -> AssistantReply:
+        return self._ask(question, state, images, inbound=False, via=(AGENT_ID,))
+
+    def advise(self, question: str, state: AssistantSession, *, via, trace_id) -> AssistantReply:
+        """Use the same planner, excluding agents already on this request path."""
+        return self._ask(question, state, (), inbound=True, via=via, trace_id=trace_id)
+
+    def _ask(self, question, state, images, *, inbound, via=(), trace_id=None):
         if not question.strip() or len(question) > 12000:
             raise ValueError("Câu hỏi cần từ 1 đến 12000 ký tự.")
         with self._lock:
             work = deepcopy(state)
-        turn = _Turn(self, work, question, images)
+        turn = _Turn(self, work, question, images, inbound=inbound, via=via, trace_id=trace_id)
         reply = turn.run()
         if not turn.completed:
             return reply
@@ -143,11 +165,13 @@ class BaggageAssistant:
 
 
 class _Turn:
-    def __init__(self, agent, state, question, images):
+    def __init__(self, agent, state, question, images, *, inbound=False, via=(), trace_id=None):
+        self.inbound = inbound
         self.agent, self.state, self.question = agent, state, question
         self.number = state.revision + 1
         self.images = images
-        self.trace_id = new_id()
+        self.via = via
+        self.trace_id = trace_id or new_id()
         self.loaded = set()
         self.observations = []
         self.answers: list[Answer] = []
@@ -175,13 +199,15 @@ class _Turn:
         return json.dumps(payload, ensure_ascii=False)
 
     def _live(self):
-        if len(self.requests) >= MAX_PEERS:
+        if (self.agent.partners is None or len(self.via) >= MAX_PATH
+                or len(self.requests) >= MAX_PEERS):
             return {}
-        return discover(self.agent.partners, self.agent.clock())
+        return discover(self.agent.partners, self.agent.clock(), via=self.via)
 
     def _tools(self):
         self.available = self._live()
-        return declarations(self.available, specialist=len(self.checked) < MAX_CHECKS, loaded=self.loaded)
+        return declarations(self.available, specialist=len(self.checked) < MAX_CHECKS,
+                            loaded=self.loaded, inbound=self.inbound)
 
     def _load_skill(self, args):
         name = args.get("name")
@@ -207,6 +233,8 @@ class _Turn:
             question = agent_question(call.args, external=call.name != EXPERT)
             if call.name == EXPERT:
                 return self._expert(question)
+            if call.name == CLARIFY:
+                raise ValueError
             return self._partner(call.name, question)
         except ValueError:
             return {"error": "Tham số, dữ kiện hoặc công cụ không hợp lệ."}
@@ -220,6 +248,13 @@ class _Turn:
     def run(self):
         chat, feedback, results = None, None, []
         history = tuple((h["user"], h["response"]) for h in self.state.history)
+        instructions = INSTRUCTIONS
+        if self.inbound:
+            instructions += (
+                "\nKhi cần làm rõ, gọi riêng ask_for_details với một câu hỏi. "
+                "Chỉ gửi đối tác dữ kiện cần thiết, không gửi thông tin định danh. "
+                "Dùng phản hồi làm bối cảnh. Kết luận vận chuyển cần căn cứ từ chuyên gia nội bộ."
+            )
         tool_rounds = recoveries = 0
         # A round is spent only when tools are selected. After the last round
         # there is still a text-only decision, with its own retry allowance.
@@ -230,7 +265,7 @@ class _Turn:
             try:
                 prompt = None
                 if chat is None:
-                    chat = self.agent.planner.start(INSTRUCTIONS, tools, history=history)
+                    chat = self.agent.planner.start(instructions, tools, history=history)
                     prompt, results = self._input(feedback), []
                 else:
                     chat.set_functions(tools)
@@ -239,13 +274,23 @@ class _Turn:
                 self._emit("failure", error=type(exc).__name__)
                 feedback = "Lần trả lời trước bị gián đoạn."
             else:
+                clarification = None
+                if (CLARIFY in names and isinstance(calls, list) and len(calls) == 1
+                        and isinstance(calls[0], Call) and calls[0].name == CLARIFY
+                        and isinstance(calls[0].args, dict)):
+                    try:
+                        clarification = agent_question(calls[0].args, external=True)
+                        calls = clarification
+                    except ValueError:
+                        calls = []
                 if isinstance(calls, str):
                     feedback = (evidence_error(calls, self.answers) if calls.strip()
                                 else "Cần phản hồi cho khách.")
                     if not feedback:
                         self._emit("final", tools=names, text=calls)
                         self.completed = True
-                        return AssistantReply(calls, self.answers[-1] if self.answers else None, tuple(self.facts))
+                        return AssistantReply(calls, self.answers[-1] if self.answers else None,
+                                              tuple(self.facts), tuple(self.answers), clarification)
                 elif (not tools or not isinstance(calls, list) or not 1 <= len(calls) <= 6
                       or not all(isinstance(c, Call) and isinstance(c.args, dict) for c in calls)):
                     feedback = "Cần phản hồi hợp lệ."
@@ -271,6 +316,8 @@ class _Turn:
                 self.observations.append(observation)
                 results.append(result)
         # Never turn a tool response into the passenger's reply on behalf of the model.
+        if self.inbound:
+            raise ModelError("Không hoàn tất được tư vấn.")
         self.completed = bool(self.answers or self.facts)
         self._emit("failure", error="no_final_reply")
         return AssistantReply(RETRY, self.answers[-1] if self.answers else None, tuple(self.facts))
@@ -288,7 +335,7 @@ class _Turn:
 
         reply = fetch(self.agent.partners, service, question, self.available[service], self.agent.clock,
                       conversations=self.state.conversations, trace_id=self.trace_id,
-                      turn=self.number, observe=record)
+                      turn=self.number, observe=record, via=self.via)
         if reply is None:
             return {"error": "Không có kết quả dùng được cho yêu cầu này."}
         self.facts.append(reply)

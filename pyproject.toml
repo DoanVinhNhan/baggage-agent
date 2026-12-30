@@ -21,6 +21,7 @@ dependencies = [
 
 [project.scripts]
 flight-baggage-agent = "flight_baggage_agent.__main__:main"
+flight-baggage-assistant = "flight_baggage_agent.interfaces.cli.assistant:main"
 
 [project.optional-dependencies]
 colab-gpu = [

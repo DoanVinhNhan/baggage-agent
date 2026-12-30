@@ -304,6 +304,7 @@ class BaggageAgent:
 
     def ask(
         self, question: str, session: Session | None = None, *, images: tuple[InputImage, ...] = (),
+        focus: str = "",
     ) -> Answer:
         if not question.strip() or len(question) > 12000:
             raise ValueError("Câu hỏi cần từ 1 đến 12000 ký tự.")
@@ -317,6 +318,8 @@ class BaggageAgent:
         turn = Turn(session, sources)
         skills = files("flight_baggage_agent.application.skills")
         common = skills.joinpath("agent.md").read_text(encoding="utf-8")
+        if focus:
+            common += "\n" + focus
         instructions = common + "\n" + skills.joinpath("research.md").read_text(encoding="utf-8")
         if self.strict:
             instructions += "\n" + skills.joinpath("finish.md").read_text(encoding="utf-8")
@@ -399,7 +402,7 @@ class BaggageAgent:
                 turn, self.model, history=history, text=text, has_date=bool(has_date_hint),
                 images=image_turns if any(image_turns) else (),
                 budget=self.max_requests, strict=self.strict, compact=self.compact_results,
-                trace=self.trace, common=common, functions=declarations,
+                trace=self.trace, common=common, functions=declarations, focus=focus,
             )
             return commit(flow.run())
 

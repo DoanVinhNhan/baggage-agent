@@ -1,12 +1,29 @@
 # Kiến trúc hệ thống
 
-## Luồng xử lý hiện tại
+## Hai đường xử lý trong cùng Agent ID
+
+```mermaid
+flowchart LR
+    Caller["Nhóm gọi"] --> Service["team_2_baggage"]
+    Service -->|baggage_check| Core["Baggage Agent"]
+    Service -->|baggage_allowance| Core
+    Service -->|baggage_packing_advice| Assistant["Baggage Assistant"]
+    Assistant <-->|"Câu hỏi chuyên môn và căn cứ"| Core
+    Core <--> Store["Kho quy định, thông tin vé và kiện"]
+    Assistant <-->|"Ngữ cảnh chuyến đi"| Peers["Partners · dịch vụ khả dụng"]
+```
+
+[Điểm vào nghiệp vụ](../src/flight_baggage_agent/interfaces/broker/baggage_handler.py) kiểm tra payload v1. [Bộ định tuyến](../src/flight_baggage_agent/application/orchestrators/baggage_services.py) chọn lớp xử lý theo mục tiêu. Hai lớp chia sẻ phiên để tiếp tục từ tư vấn sang kiểm tra. Câu hỏi về hạn mức đi thẳng vào chuyên môn ngay cả khi có dịch vụ du lịch đang hoạt động.
+
+[Assistant](baggage-assistant-architecture.md) dựng lại danh sách công cụ mỗi vòng. Trong luồng tư vấn, nhóm gọi và các bên đã chuyển câu hỏi bị loại theo ID. Một nhà cung cấp khác của cùng dịch vụ vẫn có thể xuất hiện. Ứng dụng phụ trách tách phiên theo bên gửi và hội thoại. Tầng hạ tầng phụ trách giao nhận tin. CLI `flight-baggage-assistant` khởi tạo Assistant độc lập. Chỉ bộ kiểm thử dùng đối tác mô phỏng.
+
+## Luồng trong Agent gốc
 
 ```text
 Câu hỏi gốc và hồ sơ phiên
            │
            ▼
-    Agent điều phối ◄──── Kết quả công cụ đã lọc
+    Model chuyên môn ◄──── Kết quả công cụ đã lọc
            │                        ▲
            ├─ Tra cứu, đọc thêm ─────┤
            ├─ Xem vé và hành lý ─────┤

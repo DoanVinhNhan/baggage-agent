@@ -154,7 +154,7 @@ def tree(topics: tuple[Topic, ...]) -> str:
 class ParallelResearch:
     def __init__(
         self, turn: Turn, model: AgentModel, *, history, text, has_date, budget, strict,
-        compact, trace, common, functions, images: ImageTurns = (),
+        compact, trace, common, functions, images: ImageTurns = (), focus: str = "",
     ):
         self.turn = turn
         self.sources = turn.sources
@@ -169,6 +169,7 @@ class ParallelResearch:
         self.compact = compact
         self.trace = trace
         self.common = common + f"\nHôm nay {date.today()}."
+        self.focus = focus
         self.functions = functions
         if budget is None:
             self.functions["read"]["description"] += (
@@ -216,6 +217,7 @@ class ParallelResearch:
     def run(self) -> Answer:
         self.root = self.stage(
             "conversation",
+            (self.focus + "\n" if self.focus else "") +
             'Chọn hướng xử lý từ toàn bộ hội thoại, chưa trả lời hành khách. '
             'Ưu tiên urgent nếu cần hành động ngay. Dùng research cho câu hỏi quy định, '
             'kể cả khi khách vừa bổ sung dữ kiện. Chỉ clarify nếu cần hỏi trước khi tra cứu. '

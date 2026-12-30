@@ -4,6 +4,7 @@ from dataclasses import dataclass, field
 from datetime import datetime
 from typing import Callable
 
+from flight_baggage_agent.application.ports.baggage import AGENT_ID
 from flight_baggage_agent.application.ports.partners import (
     Endpoint, Partners, Reply, Request, Service, new_id,
 )
@@ -27,10 +28,10 @@ SERVICES: dict[Service, Spec] = {
 }
 
 
-def discover(partners: Partners, now: datetime) -> dict[Service, list[Endpoint]]:
+def discover(partners: Partners, now: datetime, *, via=()) -> dict[Service, list[Endpoint]]:
     try:
         live = {h.endpoint for h in partners.health()
-                if h.ready(now) and h.endpoint.agent_id != "team_2_baggage"}
+                if h.ready(now) and h.endpoint.agent_id not in via and h.endpoint.agent_id != AGENT_ID}
     except (OSError, ValueError):
         return {}
     available = {}
@@ -51,17 +52,17 @@ class Conversation:
 
 def fetch(partners: Partners, service: Service, question: str, offered: list[Endpoint],
           clock: Callable[[], datetime], *, conversations: dict[str, Conversation],
-          trace_id: str, turn: int, observe=None) -> Reply | None:
-    # Prefer the last participant in this service. Never forward another agent's history or IDs.
+          trace_id: str, turn: int, observe=None, via=()) -> Reply | None:
+    # Prefer the last participant in this service. Keep conversation IDs private to each peer.
     def last_used(endpoint):
         thread = conversations.get(endpoint.agent_id)
         return thread.last_turn.get(service, -1) if thread else -1
 
     for endpoint in sorted(offered, key=last_used, reverse=True):
-        if endpoint not in discover(partners, clock()).get(service, []):
+        if endpoint not in discover(partners, clock(), via=via).get(service, []):
             continue
         thread = conversations.get(endpoint.agent_id) or Conversation()
-        request = Request(service=service, question=question, conversation_id=thread.conversation_id,
+        request = Request(service=service, via=via, question=question, conversation_id=thread.conversation_id,
                           trace_id=trace_id, timestamp=clock(), reply_to=thread.last_reply)
         accepted = None
         try:
