@@ -1,0 +1,176 @@
+# Kiến trúc Baggage Assistant
+
+[Baggage Assistant](../src/flight_baggage_agent/application/orchestrators/baggage_assistant.py) là lớp hội thoại bên ngoài [Baggage Agent gốc](../src/flight_baggage_agent/application/orchestrators/baggage_agent.py). Hành khách có thể bắt đầu bằng việc chọn đồ cho một chuyến đi, sau đó hỏi về điều kiện xách tay của một món cụ thể. Lớp điều phối giữ mạch hội thoại. Agent gốc tiếp tục quản lý kiện, tính toán và đối chiếu quy định.
+
+Bản hiện tại chạy được trên dòng lệnh với model thật và các đối tác mô phỏng. [README](../README.md#baggage-assistant) hướng dẫn mở phiên. Tài liệu này mô tả mã đang chạy và chỉ rõ phần còn thiếu để kết nối liên nhóm.
+
+## Hai chiều giao tiếp
+
+```mermaid
+flowchart LR
+    User["Hành khách"] --> Ask["BaggageAssistant.ask"]
+    Ask <--> Model["Model điều phối"]
+    Ask -->|load_skill| Skills["Hướng dẫn nghiệp vụ"]
+    Ask -->|consult_baggage_agent| Core["BaggageAgent"]
+    Ask -->|weather, travel, food, news| Port["Partners"]
+    Port <--> Demo["SamplePartners"]
+    Core --> Data["Kho quy định và phiên hành lý"]
+    Caller["Ứng dụng gọi dịch vụ"] --> Check["BaggageAssistant.check"]
+    Check --> Core
+```
+
+| Điểm vào | Ai sử dụng? | Kết quả |
+| --- | --- | --- |
+| `ask(question, state, images=...)` | Ứng dụng hội thoại với hành khách. Model có thể trả lời ngay, hỏi thêm hoặc chọn công cụ. | `AssistantReply.message` là lời tư vấn cuối. `answer` giữ kết quả chuyên môn cuối được chấp nhận nếu có. `facts` chứa các phản hồi đối tác được chấp nhận trong lượt. |
+| `check(question, state, images=...)` | Ứng dụng cần dịch vụ hành lý trực tiếp. Gọi thẳng Agent gốc, bỏ qua model điều phối và việc tìm đối tác. | `Answer` đã qua kiểm tra hoặc lỗi để ứng dụng gọi xử lý. Đường này tránh vòng gọi qua lại khi phục vụ nhóm khác. |
+
+**Khi nhóm 2 gọi nhóm khác**, điều phối tự soạn câu hỏi. Backend tìm bên cung cấp công cụ, gửi câu hỏi và chuyển nội dung nhận được về cho model.
+
+**Khi nhóm khác cần hỏi nhóm 2**, mã tích hợp có thể gọi `check` với một phiên riêng của bên hỏi. Ví dụ, Travel Agent gửi thông tin một vật phẩm cùng chặng bay rồi dùng kết quả để bổ sung vào kế hoạch. Nếu Agent gốc cần làm rõ, bên hỏi có thể gửi lượt tiếp theo trong cùng phiên. Hiện `check` là phương thức Python. Demo chưa có endpoint hay worker nhận yêu cầu này từ Broker.
+
+Lệnh `flight-baggage-agent` vẫn chạy trực tiếp Agent gốc. Người dùng CLI này giữ nguyên cách nhập ảnh, tra cứu và thao tác với kiện hành lý.
+
+## Ai quyết định điều gì?
+
+[System prompt](../src/flight_baggage_agent/application/skills/assistant.md) của lớp điều phối gồm hai câu.
+
+> Bạn là nhân viên tư vấn hành lý hàng không. Bạn hỗ trợ hành khách chuẩn bị hành lý phù hợp với chuyến đi và kiểm tra các điều kiện vận chuyển hàng không.
+
+**Model** đọc câu hỏi và ngữ cảnh, chọn công cụ, đặt câu hỏi cho từng Agent rồi đọc kết quả trước khi quyết định bước tiếp theo. Khi đã đủ thông tin, model tự viết câu trả lời. Backend trả nguyên văn nội dung hợp lệ qua `AssistantReply.render()`.
+
+**Backend** dựng danh sách công cụ khả dụng, kiểm tra tham số, thực thi lời gọi, nối phiên, đối chiếu mã tin nhắn và giới hạn số vòng. Một bước có thể chứa nhiều lời gọi. Backend hiện thực thi lần lượt theo thứ tự model đưa ra. `parallel` là cách **Agent gốc** đọc và đối chiếu tài liệu theo từng vấn đề.
+
+### Skill được nạp khi có nhu cầu
+
+Backend đưa tên và mô tả các skill khả dụng vào `load_skill(name)`. Model đọc phần hướng dẫn chi tiết khi gọi công cụ này. Backend kiểm tra lại điều kiện lúc nạp và ẩn skill đã nạp trong lượt. Điều kiện hiển thị nằm trong [assistant_skills.py](../src/flight_baggage_agent/application/queries/assistant_skills.py).
+
+| Skill | Tình huống sử dụng | Khi nào xuất hiện? |
+| --- | --- | --- |
+| [advise-passenger](../src/flight_baggage_agent/application/skills/advise-passenger/SKILL.md) | Khách bổ sung thông tin, thay đổi ý định, so sánh phương án hoặc hỏi tiếp về món đã nhắc. | Luôn có ở đầu lượt. |
+| [advise-baggage-preparation](../src/flight_baggage_agent/application/skills/advise-baggage-preparation/SKILL.md) | Chọn đồ theo điểm đến, thời gian ở lại, thời tiết và hoạt động. | Có `weather` hoặc `travel`. |
+| [assess-travel-purchases](../src/flight_baggage_agent/application/skills/assess-travel-purchases/SKILL.md) | Chọn quà mang về, cân nhắc bao bì, khối lượng và chặng thực sự mang món đó. | Có `food`. |
+
+Ví dụ, nếu chỉ nhóm thời tiết hoạt động, model thấy hai skill đầu. Nếu tất cả đối tác đều vắng mặt, model vẫn có `advise-passenger` và Agent gốc. Riêng `news` không mở thêm skill.
+
+### Công cụ Agent nhận một câu hỏi
+
+[Mô tả công cụ](../src/flight_baggage_agent/application/queries/assistant_tools.py) gồm chức năng trong bảng và câu “Hãy nhập câu hỏi hoàn chỉnh để sử dụng.” Mỗi công cụ Agent nhận duy nhất trường `question`. Backend tự chọn địa chỉ và tạo mã tin nhắn.
+
+| Công cụ | Chức năng | Capability nhận diện theo thứ tự ưu tiên | Nhóm trong demo |
+| --- | --- | --- | --- |
+| `consult_baggage_agent` | Kiểm tra vật phẩm, quản lý hành lý và tra cứu quy định hàng không. | Gọi Agent gốc trong tiến trình | 2 |
+| `weather` | Cung cấp dự báo thời tiết theo địa điểm và thời gian. | `forecast`, `rainfall_risk` | 13 |
+| `travel` | Cung cấp thông tin điểm đến, hoạt động và gợi ý lịch trình du lịch. | `destination_info`, `build_itinerary`, `travel_plan`, `plan_trip` | 4, 5, 9 |
+| `food` | Gợi ý đặc sản địa phương để mang về làm quà. | `food_recommendation`, `suggest_dish` | 8 |
+| `news` | Tìm tin tức và thông báo mới theo chủ đề. | `news_search` | 10 |
+
+Các số nhóm và tên Agent trong [dữ liệu mẫu](../tests/fixtures/messages/assistant-partners.json) phục vụ thử nghiệm. [Bộ chọn dịch vụ](../src/flight_baggage_agent/application/queries/assistant_services.py) xét capability và tình trạng hoạt động. Một đối tác cần có `online` và `healthy` cùng đúng, `expires_at` còn hạn và `agent_id` khác `team_2_baggage`.
+
+Mỗi vòng, backend cập nhật lại danh sách công cụ và kiểm tra tình trạng lần nữa ngay trước khi gửi. Khi nhiều nhóm cùng cung cấp một dịch vụ, backend ưu tiên bên vừa trò chuyện về dịch vụ đó, sau đó xét thứ tự capability và `agent_id`. Nếu bên được chọn mất kết nối hoặc phản hồi sai, backend có thể thử bên khả dụng tiếp theo. Khi không còn bên phù hợp, model nhận lỗi của công cụ để quyết định tiếp.
+
+## Một cuộc trò chuyện nhiều lượt
+
+Sơ đồ minh họa một đường đi có thể xảy ra. Model cũng có thể hỏi khách về ngày đi ngay từ đầu. Ngày và dự báo bên dưới là dữ liệu giả lập.
+
+```mermaid
+sequenceDiagram
+    participant U as Hành khách
+    participant A as Baggage Assistant
+    participant W as Weather Agent
+    participant B as Baggage Agent gốc
+    U->>A: Mình bay ra Hà Nội chơi, mang gì cho gọn nhỉ?
+    A->>W: Thời tiết Hà Nội sắp tới thế nào?
+    W-->>A: Bạn muốn xem dự báo từ ngày nào đến ngày nào?
+    A-->>U: Bạn ở Hà Nội từ ngày nào đến ngày nào?
+    U->>A: Từ 2 đến 4 tháng 1 năm 2027.
+    A->>W: Hà Nội từ 02/01/2027 đến 04/01/2027 có mưa không?
+    W-->>A: Dự báo có mưa, khoảng 14–19°C.
+    A-->>U: Mang áo khoác nhẹ, giày đế bám và ô gấp nhé.
+    U->>A: Ô của mình đầu nhọn bọc kim loại, cho vào ba lô xách tay được không?
+    A->>B: Ô gấp đầu nhọn bọc kim loại trong ba lô xách tay trên chuyến bay đến Hà Nội cần kiểm tra điều kiện gì?
+    B-->>A: Kết quả đối chiếu hoặc câu hỏi làm rõ
+    A-->>U: Tư vấn riêng về chiếc ô theo căn cứ hiện có
+```
+
+Weather Agent có thể hỏi lại bằng văn bản như khi trò chuyện với người dùng. Nếu lịch sử đã có ngày, điều phối có thể trả lời Weather ngay trong lượt. Nếu chưa biết, model hỏi khách và dùng dữ kiện bổ sung ở lượt sau. Chuỗi tin nhắn này dùng chung cơ chế cho mọi dịch vụ.
+
+Với câu hỏi tiếp theo về chiếc ô, thông tin mưa giải thích vì sao khách muốn mang ô. Điều kiện vận chuyển cần căn cứ từ Agent gốc. Ngày ở Hà Nội chưa xác định được ngày bay hoặc hãng khai thác.
+
+## Ngữ cảnh nằm ở đâu?
+
+Ứng dụng tạo một `AssistantSession` riêng cho mỗi hội thoại và dùng lại đối tượng đó khi khách hỏi tiếp. Trạng thái hiện nằm trong bộ nhớ của tiến trình.
+
+| Phạm vi | Dữ liệu giữ lại | Dữ liệu được chuyển tiếp |
+| --- | --- | --- |
+| Hành khách và điều phối | `history` giữ tối đa 5 cặp câu hỏi và câu trả lời gần nhất. | Model nhận lịch sử theo vai trò người dùng và trợ lý, ngày hiện tại, số lượt, câu hỏi mới, số ảnh và bản tóm tắt hành trình, kiện, số lượt của Agent gốc. |
+| Điều phối và các công cụ | `exchanges` giữ tối đa 10 cặp hỏi đáp công cụ còn hạn trong 5 lượt gần nhất. | Model thấy tên công cụ, lượt, câu hỏi và nội dung trả về. Với đoạn dài hơn 2.000 ký tự, giữ phần đầu và cuối để còn thấy câu hỏi bổ sung. |
+| Agent gốc | `state.core` là `Session` riêng gồm hành trình, kiện, lịch sử chuyên môn, bộ nhớ nguồn và ảnh. | Nhận câu hỏi do model chọn và ảnh của lượt hiện tại nếu có. Khi thành công, model điều phối đọc `Answer.render()`, gồm nội dung và nguồn đi kèm. |
+| Từng đối tác | `conversations` lưu mã hội thoại, mã phản hồi gần nhất và lượt dùng theo dịch vụ, tách theo `agent_id`. | Đối tác nhận câu hỏi mới và thông tin nối phiên. Backend không tự chuyển toàn bộ lịch sử khách, ảnh hay hội thoại với nhóm khác. |
+
+Ví dụ, sau câu “Mình bay Vietjet từ Hà Nội về Đà Nẵng, mua gì về làm quà nhỉ?”, khách có thể hỏi tiếp “Vé có 7 kg xách tay, đồ mình đang 6,2 kg rồi, thêm hộp chè lam nửa ký có ổn không?”. Điều phối có thể dùng hãng và chặng đã biết để hỏi Agent gốc mà không cần gọi lại `food`. Nếu nửa ký đã tính cả hộp thì tổng là 6,7 kg, còn 0,3 kg theo hạn mức khách nêu. Phép tính này chỉ trả lời phần khối lượng. Việc áp dụng quy định cho vật phẩm và chuyến bay cần đối chiếu riêng.
+
+### Nối đúng phiên giữa các nhóm
+
+[Cổng Partners](../src/flight_baggage_agent/application/ports/partners.py) có hai phương thức, `health()` để tìm dịch vụ và `query(endpoint, request)` để hỏi một bên cung cấp. `Request` và `Reply` dùng phiên bản nội bộ `"1"`. Nội dung nghiệp vụ là văn bản tự nhiên trong `question` và `text`. Câu trả lời và câu hỏi ngược đều đi qua `text`.
+
+| Trường | Quy tắc |
+| --- | --- |
+| `conversation_id` | Dùng lại khi hỏi tiếp cùng một Agent trong phiên khách. Chuyển sang Agent khác thì dùng phiên riêng của bên đó. |
+| `trace_id` | Chung cho các trao đổi với đối tác trong một lượt khách. Lượt khách tiếp theo có mã mới. |
+| `message_id` | Mỗi tin nhắn có mã riêng. |
+| `reply_to` | Yêu cầu đầu tiên để trống. Yêu cầu sau trỏ đến phản hồi trước của chính đối tác. Phản hồi trỏ về yêu cầu đang chờ. |
+| `timestamp`, `expires_at` | Thời gian có múi giờ. Phản hồi có thể có hạn sử dụng. Backend loại kết quả đã hết hạn khi nhận và khi dựng lại ngữ cảnh công cụ. |
+
+Backend đối chiếu phiên bản, bên trả lời, hội thoại, lượt và yêu cầu trước khi nhận nội dung. Mã hội thoại cũ được dọn khi đối tác không còn xuất hiện trong 5 lượt gần nhất. Demo có kiểm tra một số mẫu định danh và URL trong câu hỏi gửi ngoài. Khi dùng dữ liệu thật vẫn cần kiểm soát dữ liệu cá nhân ở lớp tích hợp.
+
+### Thay đổi trạng thái hành lý
+
+Điều phối có thể chuyển nguyên câu của khách hoặc soạn câu riêng cho Agent gốc. Backend chạy trên bản sao của phiên chuyên môn. Nếu câu do model viết lại làm thay đổi danh sách kiện, backend loại thay đổi và yêu cầu chuyển nguyên văn ý của khách. Có thêm kiểm tra một số trường hợp tự suy hạng vé.
+
+Mỗi lượt làm việc trên bản sao của `AssistantSession`. Khi ghi lại, backend so sánh `revision` dưới khóa. Nếu một lượt khác đã cập nhật phiên, kết quả đến muộn không ghi đè dữ liệu mới. Cơ chế này áp dụng trong cùng đối tượng điều phối. Khi triển khai nhiều tiến trình cần xử lý phiên ở tầng lưu trữ chung.
+
+## Kết quả chuyên môn và xử lý lỗi
+
+- **Kiểm tra nguồn.** Điều phối yêu cầu Agent gốc bật `strict=True`. `kind=policy` đánh dấu câu trả lời về quy định có trích dẫn. Giá trị này không biểu thị khách được phép mang vật phẩm. Các loại khác gồm `clarify`, `insufficient`, `calculation` và `inventory`. Bản `draft` bị loại.
+- **Trả lời khách.** Lời khuyên soạn đồ có thể kết thúc mà không trích nguồn. [Bộ kiểm tra](../src/flight_baggage_agent/application/queries/assistant_tools.py) phát hiện mã trích dẫn chưa được cấp trong lượt và một số dạng kết luận thiếu căn cứ. Kiểm tra theo mẫu vẫn có thể bỏ sót diễn giải sai. Dự báo, tin tức và gợi ý từ đối tác chỉ bổ sung ngữ cảnh.
+- **Công cụ gặp lỗi.** Backend trả lỗi cho model nếu tham số sai, câu hỏi trùng trong lượt hoặc không lấy được kết quả hợp lệ. Model có thể đổi câu hỏi, hỏi khách hoặc trả lời với dữ kiện còn dùng được.
+- **Tổng hợp bị gián đoạn.** Khi còn lượt phục hồi, backend chuyển lại kết quả đã có cho model. Nếu vẫn thiếu câu trả lời hợp lệ, khách nhận thông báo thử lại. Phiên vẫn có thể lưu kết quả chuyên môn hoặc phản hồi đối tác đã được chấp nhận. Khi chưa nhận kết quả nào và lượt thất bại, phiên giữ nguyên.
+
+| Giới hạn mặc định của `ask` | Giá trị |
+| --- | --- |
+| Câu hỏi của khách và câu hỏi cho từng Agent | Tối đa 12.000 ký tự mỗi câu, từ chối nội dung trống |
+| Chọn công cụ | 4 vòng, tối đa 6 lời gọi trong một vòng |
+| Câu hỏi trong một lượt khách | Tối đa 4 câu cho dịch vụ ngoài và 2 câu cho Agent gốc. Một câu dịch vụ ngoài có thể thử nhiều nhà cung cấp. |
+| Tổng hợp và phục hồi | Sau vòng công cụ cuối vẫn có một bước chỉ trả lời bằng văn bản. Có thêm 1 lần phục hồi cho cả lượt. |
+| Thời gian | Sau 300 giây, backend ngừng bắt đầu bước mới. Lớp kết nối cần tự giới hạn thời gian chờ của từng yêu cầu đang chạy. |
+
+## Quan sát một lượt demo
+
+[Chương trình demo](../scripts/demo/assistant.py) dùng `SamplePartners` và cố định ngày của điều phối ở 30/12/2026 để chạy dữ liệu mẫu. Có thể chọn các ca sau bằng `--case`.
+
+| Ca | Điều cần quan sát |
+| --- | --- |
+| `none`, `one-13`, `many` | So sánh công cụ khi không có nhóm ngoài, chỉ có Weather hoặc có nhiều nhóm. Dùng thêm `--compare` để đặt cùng một câu hỏi cho các ca được chọn. |
+| `one-4`, `one-5`, `one-8`, `one-9`, `one-10`, `one-13` | Bật riêng từng nhóm. `--case one` chạy cả sáu ca độc lập và phát sinh nhiều lượt gọi model. |
+| `follow-up` | Khách hỏi thời tiết rồi bổ sung ngày. Kiểm tra câu hỏi gửi ra ngoài và cách nối phiên nếu đối tác hỏi lại. |
+| `direct` | Khách hỏi về pin dự phòng xách tay rồi chuyển sang ký gửi. Kiểm tra model có giữ nguyên vật, thông số và chặng hay không. |
+| `new-bag` | Khách tạo kiện, hỏi giả định bỏ bớt đồ rồi yêu cầu đọc lại kiện thực tế. Kiểm tra danh sách đã lưu. |
+
+Sau khi [cài đặt](../README.md#cài-đặt), chạy một ca mẫu hai lượt. Lệnh đầu **gọi OpenRouter có tính phí**. Lệnh thứ hai chỉ đọc tệp đã ghi và tạo báo cáo tại máy.
+
+```bash
+LLM_MODEL=deepseek/deepseek-v4.1-flash uv run --env-file .env \
+  python -m scripts.demo.assistant --run-model --case follow-up --report tmp/assistant-demo
+uv run python -m scripts.demo.assistant_report tmp/assistant-demo
+```
+
+Mở `tmp/assistant-demo/index.html` hoặc `results.md`. Mỗi tệp JSON tương ứng một lượt khách. Đọc `decision` để xem model chọn công cụ nào, `partner` hoặc `expert` để đối chiếu nội dung gửi và nhận, `observation` để biết model thực sự nhìn thấy gì, sau cùng là `result`. Với Agent gốc, `expert.received.render` chứa toàn bộ câu trả lời đã kết xuất khi có kết quả. Phần này giúp phân biệt nội dung chuyên môn với lời tư vấn cuối cùng.
+
+`--report` chỉ áp dụng cho ca mẫu, không dùng cùng `--chat` hoặc `--question`. Giữ báo cáo ngoài Git. [Unit test điều phối](../tests/unit/application/test_baggage_assistant.py) kiểm tra chọn công cụ, nối phiên, đổi đối tác, tách dữ liệu giữa khách, bảo vệ kiện, phục hồi lỗi và xuất báo cáo mà không gọi model thật.
+
+## Phần còn lại để kết nối thật
+
+1. **Mạnh** đối chiếu [hướng dẫn tích hợp](integration-guide.md) và [hợp đồng dùng chung](../contracts/), triển khai `Partners` cho Registry, Identity và Broker, ánh xạ mã tin nhắn, xác thực bên gửi và đặt thời gian chờ. Phía nhận cần ánh xạ yêu cầu đến `check`, tách phiên và xử lý tin gửi lặp trước khi ACK.
+2. **Nhân và Huy** rà soát câu hỏi chuyển cho Agent gốc, phạm vi nguồn và điều kiện áp dụng trên từng chặng. Đối chiếu kết quả chuyên môn với câu trả lời cuối trong cùng lượt.
+3. **Huệ** kiểm tra cách ứng dụng duy trì phiên khi hỏi tiếp, hiển thị nguồn, nhận ảnh và báo lỗi. CLI demo điều phối hiện nhận văn bản. Phương thức Python hỗ trợ chuyển ảnh cho Agent gốc.
+4. Khi chốt giao thức, cập nhật `contracts/`, `human-doc/integration-guide.md` và `human-doc/testing-and-acceptance.md` cùng thay đổi. Nghiệm thu trên hạ tầng thật cần kiểm tra thành công, 401, 403, retry, gửi lặp và ACK.
