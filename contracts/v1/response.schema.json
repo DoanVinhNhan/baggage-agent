@@ -57,6 +57,7 @@
     },
     "Capability": {
       "enum": [
+        "baggage_agent",
         "baggage_check",
         "baggage_allowance",
         "baggage_packing_advice"

@@ -8,6 +8,7 @@ CONTEXT_PREFIX = "\nBối cảnh do bên hỏi cung cấp (chưa xác minh): "
 
 
 class Capability(StrEnum):
+    AGENT = "baggage_agent"
     CHECK = "baggage_check"
     ALLOWANCE = "baggage_allowance"
     PACKING = "baggage_packing_advice"

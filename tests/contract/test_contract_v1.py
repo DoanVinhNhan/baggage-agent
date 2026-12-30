@@ -14,7 +14,7 @@ DOCS = ROOT / "contracts/v1"
 
 
 def test_schema_and_card_publish_exactly_the_supported_services():
-    codes = ["baggage_check", "baggage_allowance", "baggage_packing_advice"]
+    codes = ["baggage_agent", "baggage_check", "baggage_allowance", "baggage_packing_advice"]
     assert list(Capability) == codes
     card = (ROOT / "ops/registry/agent-card.md").read_text(encoding="utf-8")
     assert f"| Capabilities | `{', '.join(codes)}` |" in card

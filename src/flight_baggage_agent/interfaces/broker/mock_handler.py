@@ -123,6 +123,7 @@ class MockBaggageHandlerV1:
         else:
             request, _ = parsed
             subject = {
+                Capability.AGENT: "kiểm tra tổng hợp hành lý theo hành trình",
                 Capability.CHECK: "kiểm tra cách mang vật phẩm",
                 Capability.ALLOWANCE: "đối chiếu hạn mức theo vé",
                 Capability.PACKING: "tư vấn soạn đồ theo chuyến đi",

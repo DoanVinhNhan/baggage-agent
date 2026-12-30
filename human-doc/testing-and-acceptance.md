@@ -1,9 +1,11 @@
 # Kiểm thử và nghiệm thu
 
-## Ba dịch vụ liên nhóm
+## Bốn dịch vụ liên nhóm
 
 | Tình huống | Dấu hiệu đạt |
 | --- | --- |
+| `baggage_agent` với máy ảnh, pin rời và số cân còn dư | Kiểm tra cả vật phẩm và hạn mức trong cùng lượt, tách căn cứ cho từng ý. Không gọi đối tác. |
+| Đổi phạm vi giữa các lượt | Giữ dữ kiện khách cung cấp. Ẩn đoạn ngoài phạm vi ở kết quả tìm kiếm, mục lục, đoạn liền kề và nguồn đã lưu. |
 | `baggage_check` với hai món và hai cách mang | Giữ đủ dữ kiện, tách điều kiện, trả nguồn hoặc nêu phần chưa xác minh. Không gọi đối tác. |
 | `baggage_allowance` với cân nặng đã biết | Phép tính theo số liệu người hỏi tách khỏi quyền lợi vé. Không tự suy ra hạng vé. |
 | Travel gọi `baggage_packing_advice` | Baggage Assistant dùng dự báo của Weather để tư vấn, có thể nhờ Baggage Agent kiểm tra hành lý và không gọi ngược lại Travel. |

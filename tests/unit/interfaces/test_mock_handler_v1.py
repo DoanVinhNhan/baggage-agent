@@ -14,8 +14,8 @@ from flight_baggage_agent.interfaces.contracts.v1 import RESPONSE
 EXAMPLES = Path(__file__).resolve().parents[3] / "contracts/v1/examples"
 
 
-@pytest.mark.parametrize("name", ["check", "allowance", "packing", "followup"])
-def test_three_services_on_existing_worker(name):
+@pytest.mark.parametrize("name", ["agent", "check", "allowance", "packing", "followup"])
+def test_supported_services_on_existing_worker(name):
     data = json.loads((EXAMPLES / f"request-{name}.json").read_text(encoding="utf-8"))
     request = Envelope.from_wire(dict(data, trace_id="test-trace"))
     broker = InMemoryBroker()
