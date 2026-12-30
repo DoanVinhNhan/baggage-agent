@@ -42,18 +42,15 @@ def submit(agent, capability=Capability.PACKING, *, session=None, sender="caller
     return answer
 
 
-@pytest.mark.parametrize("capability,focus", [
-    (Capability.CHECK, "từng vật"),
-    (Capability.ALLOWANCE, "hạn mức"),
-])
-def test_direct_services_pass_whole_input_and_citations_without_discovery(capability, focus):
+@pytest.mark.parametrize("capability", [Capability.AGENT, Capability.CHECK, Capability.ALLOWANCE])
+def test_direct_services_pass_whole_input_and_citations_without_discovery(capability):
     agent = setup()
     agent.partners.health = Mock(side_effect=AssertionError("unexpected discovery"))
     question = "Một vali và túi máy ảnh, xách tay hay ký gửi?"
     body = submit(agent, capability, question=question, context="Vé ghi 7 kg, PNR ABC123")
     args, kwargs = agent.core.ask.call_args
     assert question in args[0] and "7 kg" in args[0] and "ABC123" not in args[0]
-    assert focus in kwargs["focus"]
+    assert kwargs["capability"] is capability
     assert body["capability"] == capability and body["status"] == "ok"
     assert body["sources"] == [dict(label="D1, tr. 1", title=SOURCE.title, url=SOURCE.url,
                                     locator=SOURCE.locator, version="1", advisory=True)]

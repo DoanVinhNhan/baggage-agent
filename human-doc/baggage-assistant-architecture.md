@@ -15,7 +15,7 @@ flowchart LR
     Ask -->|weather, travel, food, news| Port["Partners"]
     Port <--> Peers["Nhà cung cấp đang khả dụng"]
     Core --> Data["Kho quy định và phiên hành lý"]
-    Caller["Nhóm gọi"] -->|baggage_check, baggage_allowance| Check["BaggageAssistant.check"]
+    Caller["Nhóm gọi"] -->|baggage_agent, baggage_check, baggage_allowance| Check["BaggageAssistant.check"]
     Caller -->|baggage_packing_advice| Advice["BaggageAssistant.advise"]
     Advice <--> Model
     Advice --> Skills
@@ -27,12 +27,12 @@ flowchart LR
 | Điểm vào | Ai sử dụng? | Kết quả |
 | --- | --- | --- |
 | `ask(question, state, images=...)` | Ứng dụng hội thoại với hành khách. Model có thể trả lời ngay, hỏi thêm hoặc chọn công cụ. | `AssistantReply.message` là lời tư vấn cuối. `answer` giữ kết quả chuyên môn cuối được chấp nhận nếu có. `facts` chứa các phản hồi đối tác được chấp nhận trong lượt. |
-| `check(question, state, images=...)` | Ứng dụng cần dịch vụ hành lý trực tiếp. Gọi thẳng Baggage Agent, bỏ qua model điều phối và việc tìm đối tác. | `Answer` đã qua kiểm tra hoặc lỗi để ứng dụng gọi xử lý. Dùng cho `baggage_check` và `baggage_allowance`. |
+| `check(question, state, images=..., capability=...)` | Ứng dụng cần dịch vụ hành lý trực tiếp. Gọi thẳng Baggage Agent, bỏ qua model điều phối và việc tìm đối tác. | `Answer` đã qua kiểm tra hoặc lỗi để ứng dụng gọi xử lý. Mặc định kiểm tra tổng hợp qua `baggage_agent`. Chọn `baggage_check` hoặc `baggage_allowance` để giới hạn phạm vi từng lượt. |
 | `advise(question, state, via=..., trace_id=...)` | Nhóm khác cần tư vấn theo chuyến đi. Dùng chung vòng điều phối với `ask`, lọc các Agent đã tham gia yêu cầu. | Lời tư vấn, câu hỏi làm rõ nếu cần, kết quả đối tác và căn cứ chuyên môn. |
 
 **Khi nhóm 2 gọi nhóm khác**, điều phối tự soạn câu hỏi. Backend tìm bên cung cấp công cụ, gửi câu hỏi và chuyển nội dung nhận được về cho model.
 
-**Khi nhóm khác hỏi nhóm 2**, [hợp đồng v1](../contracts/v1/README.md) phân biệt ba mục tiêu. Travel có thể gửi lịch đi bộ và hỏi `baggage_packing_advice`. Assistant vẫn được hỏi Weather, Food hoặc một nhà cung cấp du lịch khác. Khi khách hỏi tiếp về một vật cụ thể hoặc cân nặng còn dư, nhóm gọi có thể đổi sang `baggage_check` hoặc `baggage_allowance` và giữ hội thoại.
+**Khi nhóm khác hỏi nhóm 2**, [hợp đồng v1](../contracts/v1/README.md) công bố bốn mã dịch vụ. Travel có thể gửi lịch đi bộ và hỏi `baggage_packing_advice`. Assistant vẫn được hỏi Weather, Food hoặc một nhà cung cấp du lịch khác. Khi khách hỏi tiếp về một vật cụ thể hoặc cân nặng còn dư, nhóm gọi có thể đổi sang `baggage_check` hoặc `baggage_allowance` và giữ hội thoại.
 
 [`answer_request`](../src/flight_baggage_agent/interfaces/broker/baggage_handler.py) nhận payload, bên gửi, trace và một `AssistantSession` do bên tích hợp quản lý. Kết quả tách `contributors` (dịch vụ cung cấp ngữ cảnh trong lượt) khỏi `sources` (căn cứ chuyên môn). `mock` đánh dấu phản hồi có sử dụng đối tác mô phỏng. Đây là điểm ghép bằng Python. Kết nối Broker thật chưa được nghiệm thu.
 

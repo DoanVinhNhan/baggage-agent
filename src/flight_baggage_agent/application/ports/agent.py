@@ -3,6 +3,7 @@
 from dataclasses import dataclass, field
 from typing import Callable, Literal, Protocol
 
+from flight_baggage_agent.application.ports.baggage import Capability
 from flight_baggage_agent.application.ports.retriever import ResearchBatch, Retriever, SearchOptions
 from flight_baggage_agent.domain.models.evidence import Evidence
 from flight_baggage_agent.domain.models.retrieval import SearchQuery
@@ -75,6 +76,10 @@ class Topic:
 
 
 class Library(Retriever, Protocol):
+    def for_capability(self, capability: Capability) -> "Library":
+        """Select a view for one call without modifying shared indexes."""
+        ...
+
     def reference(self, kind: str, key: str) -> str: ...
 
     def topics(self) -> tuple[Topic, ...]: ...

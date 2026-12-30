@@ -1,4 +1,4 @@
-"""Export the three baggage capabilities as JSON Schema (2020-12)."""
+"""Export the supported baggage capabilities as JSON Schema (2020-12)."""
 
 import json
 from pathlib import Path

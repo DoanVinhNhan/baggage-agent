@@ -6,13 +6,16 @@
 
 ## Dịch vụ cho nhóm khác
 
-Một ID `team_2_baggage` trên Registry, ba capability qua Broker Pull. Xem [Agent Card](ops/registry/agent-card.md) và [hợp đồng v1](contracts/v1/README.md).
+Một ID `team_2_baggage` trên Registry, bốn capability qua Broker Pull. Xem [Agent Card](ops/registry/agent-card.md) và [hợp đồng v1](contracts/v1/README.md).
 
 | Cần biết | Mã dịch vụ | Nơi xử lý |
 | --- | --- | --- |
+| Cần kiểm tra cả vật phẩm, hạn mức hoặc quy định tại điểm đến? | `baggage_agent` | Baggage Agent · tổng hợp |
 | Mang được món nào, để đâu và cần đóng gói thế nào? | `baggage_check` | Baggage Agent |
 | Vé cho mang bao nhiêu, hiện còn dư hoặc vượt bao nhiêu? | `baggage_allowance` | Baggage Agent |
 | Nên mang gì, mua gì về và sắp xếp ra sao? | `baggage_packing_advice` | Baggage Assistant |
+
+Ba mã đầu cùng gọi Baggage Agent. Ví dụ, nếu khách hỏi vừa mang máy ảnh thế nào vừa còn dư bao nhiêu cân, gửi một câu qua `baggage_agent`. Khi ứng dụng đã biết chính xác việc cần làm, chọn một trong hai mã chuyên biệt để chỉ nạp hướng dẫn và tra tài liệu liên quan. Chỉ Baggage Assistant có thể hỏi dịch vụ đối tác.
 
 ## Chạy tại máy
 
@@ -49,6 +52,8 @@ Có thể hỏi tiếp “Nếu mang ô gấp trong ba lô xách tay thì sao?�
 Theo mặc định, Assistant gọi Baggage Agent với chế độ `parallel`, bật `strict` và tra cứu bằng BM25 tại máy. Model vẫn gọi API. Công cụ đối tác và skill tương ứng chỉ hiện khi có nhà cung cấp phù hợp. CLI độc lập chưa kết nối Broker và không nạp đối tác mẫu. Xem [kiểm thử đối tác mô phỏng](human-doc/baggage-assistant-architecture.md#kiểm-thử-với-đối-tác-mô-phỏng) để thử các tình huống thay đổi trạng thái.
 
 ## Baggage Agent
+
+Mặc định dùng `baggage_agent`. Thêm `--capability baggage_check` hoặc `--capability baggage_allowance` để chọn phạm vi chuyên biệt cho cả phiên.
 
 Mở phiên kiểm tra hành lý bằng `uv run --env-file .env flight-baggage-agent`. Dùng `--text` để hỏi một câu, thêm `--chat` để tiếp tục sau câu đầu.
 

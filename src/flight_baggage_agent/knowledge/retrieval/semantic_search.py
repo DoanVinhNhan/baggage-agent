@@ -58,21 +58,23 @@ def _overlaps(node, previous, explicit):
     return f" {a} " in f" {b} " or f" {b} " in f" {a} "
 
 
-def resolve(index: SemanticIndex, inputs, options: SearchOptions) -> Directions:
+def resolve(index: SemanticIndex, inputs, options: SearchOptions, *, vocabulary=None) -> Directions:
     """Max-pool across paraphrases so a repeated theme doesn't outvote the passenger."""
-    vocab = index.vocab
+    vocab = vocabulary or index.vocab
     nodes = vocab.nodes
+    lexical_ids = set(nodes) if vocabulary is not None else None
+    dense_ids = lexical_ids.union(vocab.questions) if lexical_ids is not None else None
     lexical, dense, questions = {}, {}, {}
     originals = set()
     for text, vector in inputs:
         originals.add(_words(text))
         if options.ontology:
-            scores = index.bm25.score_candidates(text)
+            scores = index.bm25.score_candidates(text, allowed_chunk_ids=lexical_ids)
             peak = max(scores.values(), default=1)
             for key, value in scores.items():
                 lexical[key] = max(lexical.get(key, 0), value / peak)
         if vector is not None:
-            for key, score in index.vectors.score_candidates(vector).items():
+            for key, score in index.vectors.score_candidates(vector, allowed_chunk_ids=dense_ids).items():
                 if key in nodes:
                     if options.ontology:
                         dense[key] = max(dense.get(key, 0), score)

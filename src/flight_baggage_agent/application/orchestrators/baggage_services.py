@@ -29,7 +29,7 @@ def format_question(question: str, context: str | None) -> str:
 
 def consult(assistant: BaggageAssistant, session: AssistantSession, capability: Capability,
             question: str, context: str | None, *, via, trace_id) -> Consultation:
-    """Preserve mixed questions. Capability sets the focus, never the verdict."""
+    """Keep the full question. The requested capability selects a per-turn view."""
     prompt = format_question(question, context)
     follow_up = None
     contributors = ()
@@ -42,13 +42,7 @@ def consult(assistant: BaggageAssistant, session: AssistantSession, capability: 
         ))
         text, checks, follow_up = reply.message, reply.checks, reply.clarification
     else:
-        focus = (
-            "Đối chiếu hạn mức theo vé và chặng. Tách phép tính theo số liệu đã cho "
-            "khỏi hạn mức do hãng quy định. Không suy ra hạng vé."
-            if capability is Capability.ALLOWANCE else
-            "Kiểm tra từng vật hoặc cả kiện. Khi cần, so sánh xách tay và ký gửi theo từng chặng."
-        )
-        answer = assistant.check(prompt, session, focus=focus)
+        answer = assistant.check(prompt, session, capability=capability)
         text, checks = answer.text, (answer,)
 
     citations = {}

@@ -18,6 +18,7 @@ from flight_baggage_agent.application.orchestrators.baggage_agent import (
     Session,
 )
 from flight_baggage_agent.application.ports.agent import InputImage
+from flight_baggage_agent.application.ports.baggage import Capability
 from flight_baggage_agent.application.ports.retriever import CandidateThresholds, SearchOptions
 from flight_baggage_agent.application.queries.agent_sources import redact
 from flight_baggage_agent.domain.models.trip import Trip
@@ -81,6 +82,11 @@ def read_image(path: Path) -> InputImage:
 
 def add_agent_arguments(parser):
     parser.add_argument(
+        "--capability", type=Capability, default=Capability.AGENT,
+        choices=(Capability.AGENT, Capability.CHECK, Capability.ALLOWANCE),
+        help="Phạm vi Baggage Agent. Mặc định dùng baggage_agent để kiểm tra tổng hợp.",
+    )
+    parser.add_argument(
         "--image", type=Path, action="append", default=[], metavar="FILE",
         help="Đính kèm ảnh JPEG, PNG hoặc WebP cho câu đầu. Lặp --image để gửi nhiều ảnh.",
     )
@@ -112,6 +118,8 @@ def add_agent_arguments(parser):
 
 
 def validate_agent_arguments(parser, args):
+    if args.web and args.capability is not Capability.AGENT:
+        parser.error("--web chỉ dùng với baggage_agent trong luồng single.")
     if args.image and getattr(args, "cases", False):
         parser.error("--image chỉ dùng cho một câu hỏi hoặc phiên trò chuyện.")
     if args.no_request_limit and (args.pipeline != "parallel" or args.max_requests is not None):
@@ -258,7 +266,7 @@ def run_agent(args, adapter, questions):
             }
 
         try:
-            answer = agent.ask(question, session, images=images)
+            answer = agent.ask(question, session, images=images, capability=args.capability)
             pending.clear()
         except (Exception, KeyboardInterrupt):
             if diagnostic:

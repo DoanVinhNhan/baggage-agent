@@ -5,7 +5,6 @@ import re
 from collections import Counter
 from dataclasses import dataclass, field
 from datetime import date
-from importlib.resources import files
 
 from pydantic import ValidationError
 from pydantic_core import to_jsonable_python
@@ -17,8 +16,10 @@ from flight_baggage_agent.application.orchestrators.parallel_research import (
 from flight_baggage_agent.application.ports.agent import (
     AgentModel, ImageTurns, InputImage, Library, ToolChoice, WebSearch,
 )
+from flight_baggage_agent.application.ports.baggage import Capability
 from flight_baggage_agent.application.ports.language_model import ModelError
 from flight_baggage_agent.application.ports.retriever import CandidateThresholds, SearchOptions
+from flight_baggage_agent.application.queries.agent_profiles import SKILLS, AgentProfile, profile_for
 from flight_baggage_agent.application.queries.agent_sources import (
     CITATION,
     REFERENCE_MARK,
@@ -91,14 +92,15 @@ class Answer:
 
 
 class Turn:
-    def __init__(self, session: Session, sources: Sources):
+    def __init__(self, session: Session, sources: Sources, profile: AgentProfile):
+        self.profile = profile
         self.trip = session.trip
         self.bags = {p.name: p for p in session.pieces}
         self.sources = sources
         self.actions = []
         self.calculated = []
         self.updated = False
-        self.loaded_guidance = set()
+        self.loaded_guidance = set(profile.guides) if profile.focus else set()
 
     def update(self, args: Update):
         previous = self.bags.get(args.name)
@@ -154,6 +156,10 @@ class Turn:
         )
 
     def execute(self, args, *, visible: set[str] | None = None):
+        if isinstance(args, Query) and args.scope not in self.profile.scopes:
+            raise ValueError("Nguồn nằm ngoài phạm vi dịch vụ.")
+        if isinstance(args, (Query, Calculate)) and args.guidance and args.guidance not in self.profile.guides:
+            raise ValueError("Hướng dẫn nằm ngoài phạm vi dịch vụ.")
         if isinstance(args, (Web, Query)):
             terms = args.queries if isinstance(args, Query) else (args.query,)
             validate_terms(terms)
@@ -222,7 +228,7 @@ class Turn:
             raise ValueError("Cần thực hiện phép tính trước khi trả kết quả.")
         if args.kind == "inventory" and not (self.bags or self.updated):
             raise ValueError("Chưa có thông tin kiểm kê.")
-        if args.kind == "policy":
+        if args.kind == "policy" and self.profile.capability is not Capability.ALLOWANCE:
             # Cover the latest inventory per type, even when the same items appear in different bags.
             by_type = {c["baggage_type"]: c for c in self.calculated}
             expected = Counter(
@@ -304,25 +310,26 @@ class BaggageAgent:
 
     def ask(
         self, question: str, session: Session | None = None, *, images: tuple[InputImage, ...] = (),
-        focus: str = "",
+        capability: Capability = Capability.AGENT,
     ) -> Answer:
         if not question.strip() or len(question) > 12000:
             raise ValueError("Câu hỏi cần từ 1 đến 12000 ký tự.")
         session = session or Session()
+        capability = Capability(capability)
+        profile = profile_for(capability)
+        library = self.library if capability is Capability.AGENT else self.library.for_capability(capability)
+        web = self.web if profile.allows("search_web") else None
         sources = Sources(
-            self.library, session.trip, self.top_k, self.web,
+            library, session.trip, self.top_k, web,
             document_context=self.document_context, memory=session.memory,
             question=question, options=self.search_options,
         )
         recalled = sources.restore()
-        turn = Turn(session, sources)
-        skills = files("flight_baggage_agent.application.skills")
-        common = skills.joinpath("agent.md").read_text(encoding="utf-8")
-        if focus:
-            common += "\n" + focus
-        instructions = common + "\n" + skills.joinpath("research.md").read_text(encoding="utf-8")
+        turn = Turn(session, sources, profile)
+        common = profile.instructions(parallel=self.pipeline == "parallel")
+        instructions = common + "\n" + profile.research_instructions()
         if self.strict:
-            instructions += "\n" + skills.joinpath("finish.md").read_text(encoding="utf-8")
+            instructions += "\n" + profile.finish_instructions()
             ending = "dành lượt cuối cho finish."
         else:
             ending = "trả lời bằng văn bản, chép nguyên citation ngay sau ý có nguồn."
@@ -335,10 +342,11 @@ class BaggageAgent:
             instructions = synthesis
         segments = tuple(s.segment_id for s in session.trip.segments)
         declarations = {
-            name: declaration(name, segments=segments, parallel=self.pipeline == "parallel")
+            name: profile.adapt(declaration(name, segments=segments, parallel=self.pipeline == "parallel"))
             for name in TOOLS
             if (name not in ("search_knowledge", "research") or name == self.search_tool)
-            and (self.web or name != "search_web")
+            and profile.allows(name)
+            and (web or name != "search_web")
             and (self.strict or name != "finish")
             and (name != "get_flight_context" or turn.trip != Trip())
         }
@@ -357,6 +365,8 @@ class BaggageAgent:
         def prior_answer(answer: str) -> str:
             # Inactive references must not look like usable evidence.
             valid = sources.citations(answer)
+            if profile.focus and any(label not in valid for label in CITATION.findall(answer)):
+                return "Căn cứ của lượt trước không khả dụng trong phạm vi hiện tại."
             return REFERENCE_MARK.sub(lambda m: m[0] if m[1] in valid else "", redact(answer))
 
         history = tuple((redact(q), prior_answer(a)) for q, a in session.history[-HISTORY_TURNS:])
@@ -402,7 +412,7 @@ class BaggageAgent:
                 turn, self.model, history=history, text=text, has_date=bool(has_date_hint),
                 images=image_turns if any(image_turns) else (),
                 budget=self.max_requests, strict=self.strict, compact=self.compact_results,
-                trace=self.trace, common=common, functions=declarations, focus=focus,
+                trace=self.trace, common=common, functions=declarations, focus=profile.focus,
             )
             return commit(flow.run())
 
@@ -530,8 +540,7 @@ class BaggageAgent:
                         # Keep guidance out of the stored calculation used for synthesis.
                         data = data.copy()
                         data["guidance"] = (
-                            files("flight_baggage_agent.application.skills")
-                            .joinpath("guides", args.guidance + ".md")
+                            SKILLS.joinpath("guides", args.guidance + ".md")
                             .read_text(encoding="utf-8")
                             .strip()
                         )

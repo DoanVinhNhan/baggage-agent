@@ -16,6 +16,7 @@ from flight_baggage_agent.application.orchestrators.retrieval_planner import (
     PlanningError,
     RetrievalPlanner,
 )
+from flight_baggage_agent.application.ports.baggage import Capability
 from flight_baggage_agent.application.ports.language_model import ModelError
 from flight_baggage_agent.application.ports.retriever import SearchOptions
 from flight_baggage_agent.domain.models.input import AgentInput, NormalizedInput
@@ -187,7 +188,7 @@ def main() -> None:
     )
     if (
         args.chat or args.web or args.trace or args.diagnostic or args.flight or args.strict or args.image
-        or args.max_requests is not None
+        or args.capability is not Capability.AGENT or args.max_requests is not None
         or args.compact_results is not None or args.document_context is not None
         or args.search_tool is not None or args.retrieval is not None or args.pipeline is not None
         or args.min_cosine is not None or args.min_bm25 is not None

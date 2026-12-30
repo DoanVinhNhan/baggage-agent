@@ -8,6 +8,7 @@ import pytest
 
 from flight_baggage_agent.application.orchestrators.baggage_agent import BaggageAgent
 from flight_baggage_agent.application.ports.agent import Call
+from flight_baggage_agent.application.ports.baggage import Capability
 from flight_baggage_agent.application.ports.retriever import ResearchBatch, SearchOptions, SearchResponse
 from flight_baggage_agent.application.queries.agent_sources import Sources
 from flight_baggage_agent.application.queries.agent_tools import Query, Research
@@ -15,6 +16,7 @@ from flight_baggage_agent.application.queries.fusion import combine
 from flight_baggage_agent.domain.models.retrieval import SearchQuery
 from flight_baggage_agent.domain.models.evidence import Evidence
 from flight_baggage_agent.domain.models.trip import Trip
+from flight_baggage_agent.knowledge.retrieval.baggage_scopes import select_vocabulary
 from flight_baggage_agent.knowledge.retrieval.semantic_index import SemanticIndex, Vocabulary
 from flight_baggage_agent.knowledge.retrieval.semantic_search import resolve
 from flight_baggage_agent.knowledge.retrieval.vector_index import VectorIndex
@@ -169,3 +171,16 @@ def test_repeating_an_expansion_cannot_outvote_a_direct_result():
     for expansions in (repeated[:1], repeated):
         ranked = combine(direct + expansions, lambda e, q: True, {}, 3)
         assert [hit.chunk_id for _, _, hit in ranked] == ["a", "b", "c"]
+
+
+def test_dense_and_lexical_expansion_respect_specialist_vocabulary(vocab):
+    food = next(k for k, n in vocab.nodes.items() if n.labels[-1] == "bánh mì")
+    qid = next(k for k, q in vocab.questions.items()
+               if q == "Tôi có được ăn thức ăn tự mang trên chuyến bay không?")
+    index = SemanticIndex(vocab, VectorIndex(chunk_ids=[food, qid], vectors=np.array([[1, 0], [1, 0]])))
+    options = SearchOptions.profile("v4")
+    inputs = [(USER, [1, 0])]
+    check = resolve(index, inputs, options, vocabulary=select_vocabulary(vocab, Capability.CHECK))
+    assert BREAD in check.concepts and vocab.questions[qid] in check.suggestions
+    limits = resolve(index, inputs, options, vocabulary=select_vocabulary(vocab, Capability.ALLOWANCE))
+    assert BREAD not in limits.concepts and not limits.suggestions

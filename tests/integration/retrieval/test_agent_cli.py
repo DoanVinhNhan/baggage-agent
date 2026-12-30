@@ -165,7 +165,12 @@ def test_chat_is_session_scoped(monkeypatch, capsys):
     assert snapshots[2] == [("user", "Câu thứ ba")]
 
 
-@pytest.mark.parametrize("args", [["--max-requests", "0"], ["--web"], ["--legacy", "--chat"]])
+@pytest.mark.parametrize("args", [
+    ["--max-requests", "0"], ["--web"], ["--legacy", "--chat"],
+    ["--capability", "baggage_check", "--web"],
+    ["--capability", "baggage_packing_advice"],
+    ["--capability", "baggage_allowance", "--legacy"],
+])
 def test_invalid_options_do_not_call_gemini(monkeypatch, args):
     request = Mock()
     monkeypatch.setattr(httpx, "post", request)
@@ -686,3 +691,15 @@ def test_assistant_default_chat_remembers_answers_until_reset(monkeypatch, capsy
     assert history == [[], ["Mang cái này được không?", "Bạn mang gì?"], []]
     assert "Đã bắt đầu phiên mới" in output.out
     assert output.err.count("không giới hạn lượt sinh") == 3
+
+
+def test_service_flag_reaches_agent(monkeypatch):
+    def post(url, **kwargs):
+        body = kwargs["json"]
+        names = {fn["name"] for fn in body["tools"][0]["functionDeclarations"]}
+        assert "research" in names and "calculate_baggage" not in names
+        return response(("finish", {"kind": "clarify", "answer": "Bạn mang vật gì?"}))
+
+    monkeypatch.setattr(httpx, "post", post)
+    run(monkeypatch, "--answer", "--strict", "--backend", "bm25",
+        "--capability", "baggage_check", "--text", QUESTION)

@@ -1,0 +1,202 @@
+{
+  "version": 1,
+  "baggage_check": [
+    "eu-air-luggage-guide",
+    "eu-sec",
+    "iata-lithium-battery-guidance",
+    "vj-alcohol-packaging",
+    "vj-codeshare-vi",
+    "vj-cosmetics-guide",
+    "vj-international-liquids",
+    "vj-perfume-duty-free",
+    "vj-power-banks",
+    "vj-sharp-objects",
+    "vj-sky-pet",
+    "vj-stroller-faq",
+    "vj-thailand-baggage-check",
+    "vn-caav-ct-3557-lithium",
+    "vn-caav-qd-1541",
+    "vna-additional-cabin-items",
+    "vna-ashes-remains",
+    "vna-box-packing",
+    "vna-bulky-bike",
+    "vna-cabin-accessories",
+    "vna-cabin-seat-baggage",
+    "vna-dry-ice",
+    "vna-extra-seat-allowance",
+    "vna-food-and-drinks",
+    "vna-liquids",
+    "vna-lithium-batteries",
+    "vna-medical-faq",
+    "vna-medical-requirements",
+    "vna-medicine-cosmetics-aerosols",
+    "vna-oversize-instruments",
+    "vna-pets",
+    "vna-portable-electronic-devices",
+    "vna-restricted-baggage",
+    "vna-self-prepared-meal",
+    "vna-smart-luggage",
+    "vna-smoking-devices",
+    "vna-special-baggage",
+    "vna-sports-booking",
+    "vna-sports-equipment",
+    "vna-strollers-wheelchairs",
+    "vna-wheelchairs"
+  ],
+  "baggage_allowance": [
+    "vj-additional-services-faq",
+    "vj-baggage-at-booking",
+    "vj-booking-add-services",
+    "vj-business-baggage",
+    "vj-codeshare-vi",
+    "vj-fare",
+    "vj-sky-pet",
+    "vj-skyboss-baggage",
+    "vj-stroller-faq",
+    "vna-add-baggage-at-booking",
+    "vna-additional-cabin-items",
+    "vna-advance-upgrade-baggage",
+    "vna-airport-baggage-terms",
+    "vna-airport-excess-fees",
+    "vna-allowance-calculator",
+    "vna-app-checkin-baggage",
+    "vna-baggage-awards",
+    "vna-baggage-cash-miles",
+    "vna-baggage-miles-howto",
+    "vna-booking-add-services",
+    "vna-box-packing",
+    "vna-bulky-bike",
+    "vna-bulky-bike-fees",
+    "vna-cabin-accessories",
+    "vna-cabin-allowance-details",
+    "vna-cabin-classes",
+    "vna-cabin-excess",
+    "vna-cabin-issue-date",
+    "vna-cabin-routes",
+    "vna-cabin-seat-baggage",
+    "vna-cabin-weighing",
+    "vna-carry-on-baggage",
+    "vna-checked-baggage",
+    "vna-extra-seat-allowance",
+    "vna-gold-baggage",
+    "vna-infant-seat-allowance",
+    "vna-kiosk-baggage-payment",
+    "vna-last-minute-baggage",
+    "vna-lotusmiles-allowance",
+    "vna-miles-upgrade-baggage",
+    "vna-million-miler-baggage",
+    "vna-oversize-instruments",
+    "vna-pets-cabin-fees",
+    "vna-pets-checked-fees",
+    "vna-platinum-baggage",
+    "vna-prepaid-baggage",
+    "vna-prepaid-fees",
+    "vna-prepaid-terms",
+    "vna-rebook-baggage",
+    "vna-skypriority-baggage",
+    "vna-special-baggage",
+    "vna-special-service-baggage",
+    "vna-sports-equipment",
+    "vna-strollers-wheelchairs",
+    "vna-titanium-baggage",
+    "vna-upgrade-baggage",
+    "vna-web-checkin-baggage"
+  ],
+  "mixed": {
+    "vj-baggage-and-dg-policy": {
+      "chunks_sha256": "574a028f433992d64082181a4063cdcc050d65e73677feec8c141ee0f7a5f715",
+      "baggage_check": [[2, 3], [8, 19]],
+      "baggage_allowance": [[1, 7]]
+    },
+    "vj-baggage-faq": {
+      "chunks_sha256": "1d81dc49854da7e41cf5c8b09398e3f3eb95f1c266dc3df8d64157fadf2554a9",
+      "baggage_check": [[5, 7]],
+      "baggage_allowance": [[2, 4]]
+    },
+    "vj-baggage-rules-vi": {
+      "chunks_sha256": "ea6f733d278790cefc9cf3c007884d0c4d32325f09ccdd147f4bf00022519f23",
+      "baggage_check": [[4, 5], [8, 17]],
+      "baggage_allowance": [[1, 7]]
+    },
+    "vj-cabin-practical": {
+      "chunks_sha256": "2b70ca643476b1ba6f6c27a0bc08a22a412fa357804182dd7062534b6de3a7ee",
+      "baggage_check": [[1, 3]],
+      "baggage_allowance": [[0, 1], [3, 4]]
+    },
+    "vj-checked-guide": {
+      "chunks_sha256": "56830b7de1ba8495a6753d062e9cdafe7b1867b203c5f2af06dc14e07e437176",
+      "baggage_check": [[3, 4]],
+      "baggage_allowance": [[0, 1]]
+    },
+    "vj-codeshare": {
+      "chunks_sha256": "47fa8a3a0c888166a24662f0a1662df64ca435d700d6dfe46f0f5afa85a04d92",
+      "baggage_check": [[0, 2]],
+      "baggage_allowance": [[0, 1]]
+    },
+    "vj-conditions-of-carriage": {
+      "chunks_sha256": "ffe33f625c65bb521ccb8a27f700fb4530a26ce68520bb10ce803a51c833b222",
+      "baggage_check": [[7, 9], [36, 48], [52, 53], [69, 70]],
+      "baggage_allowance": [[7, 9], [49, 53]]
+    },
+    "vj-connecting-faq": {
+      "chunks_sha256": "5d3ca4864f741a97fad0e8772764226aa4d7c26ae677c5488be2e6b0edb61a93",
+      "baggage_check": [[3, 3], [5, 5]],
+      "baggage_allowance": [[3, 3], [5, 5], [11, 11]]
+    },
+    "vj-fee": {
+      "chunks_sha256": "c5edff0d5e39b03ee72cb34e9661b2c46cd6a239a9a8b9d36b9e3224aa7619d0",
+      "baggage_check": [],
+      "baggage_allowance": [[0, 18]]
+    },
+    "vj-laptop-guide": {
+      "chunks_sha256": "e187da16d5cce2ea6abea658dd8e3791ff6d459bbb423f72457b187a01986ca2",
+      "baggage_check": [[0, 4]],
+      "baggage_allowance": [[0, 1]]
+    },
+    "vj-med": {
+      "chunks_sha256": "5a05239538bd3c4c77f84c02aca053a74e7ba353469a436c8096894de538b439",
+      "baggage_check": [[0, 3], [6, 8]],
+      "baggage_allowance": []
+    },
+    "vj-terms": {
+      "chunks_sha256": "4fa0967ae6cb6dca883fa4876ec070b029657757a5a433c981a6fae4c6fecb84",
+      "baggage_check": [[10, 11], [36, 44], [47, 47], [61, 63]],
+      "baggage_allowance": [[10, 11], [45, 48]]
+    },
+    "vn-bca-tt-14-2026-avsec": {
+      "chunks_sha256": "5455e099f38421f77707d2826314e5080c7723f55d45ddba9e2a6440e6261f68",
+      "baggage_check": [[5, 14], [40, 42], [57, 74], [108, 110], [127, 133], [167, 170], [194, 197]],
+      "baggage_allowance": []
+    },
+    "vn-han-baggage-guide": {
+      "chunks_sha256": "5c60f00ea9444ecfe3272ff2c03a9904861ad5d40a3f48063c5d052567eda42e",
+      "baggage_check": [[0, 26]],
+      "baggage_allowance": []
+    },
+    "vna-cabin-faq": {
+      "chunks_sha256": "c45af6c03d563337a33f08dca23ce94aee6837a7bd79e681e42fa605a2d0ca6f",
+      "baggage_check": [[3, 5], [7, 8]],
+      "baggage_allowance": [[0, 3], [6, 6]]
+    },
+    "vna-carriage-full-terms": {
+      "chunks_sha256": "2c6e2d6f4f4ffe68c45b1026b0647776872803384a8219f6d23eea426c058365",
+      "baggage_check": [[11, 13], [47, 52], [54, 55], [57, 59], [70, 72]],
+      "baggage_allowance": [[11, 13], [47, 47], [53, 55], [82, 82]]
+    },
+    "vna-checked-size-faq": {
+      "chunks_sha256": "bc1e6a8818d32db898c3172becf9844582c192e2f05a35ded9fae46728719427",
+      "baggage_check": [[3, 3]],
+      "baggage_allowance": [[0, 3]]
+    },
+    "vna-infants-children": {
+      "chunks_sha256": "fecef8913f1d04da4933fb6e2b6aa17d40517d579d698e818f51c5033952747c",
+      "baggage_check": [[7, 7], [10, 11]],
+      "baggage_allowance": [[7, 7]]
+    },
+    "vna-reduced-mobility": {
+      "chunks_sha256": "8981929258897840c3588a633a7af91073a6fefd55b09317cde7eaf707db6061",
+      "baggage_check": [[0, 2], [4, 7]],
+      "baggage_allowance": []
+    }
+  }
+}

@@ -12,6 +12,7 @@ from flight_baggage_agent.application.orchestrators.baggage_agent import (
     Session,
 )
 from flight_baggage_agent.application.ports.agent import Call, WebHit
+from flight_baggage_agent.application.ports.baggage import Capability
 from flight_baggage_agent.application.ports.language_model import ModelError
 from flight_baggage_agent.application.ports.retriever import SearchResponse
 from flight_baggage_agent.application.queries.agent_sources import Sources, redact
@@ -1168,3 +1169,32 @@ def test_research_accepts_date_from_earlier_passenger_turn():
     session = Session(history=[("Bay ngày 5/4/2027.", "Hãng nào ạ?")])
     BaggageAgent(Fake([call], finish()), lib, search_tool="research").ask("Vietjet", session)
     assert lib.search.call_args.args[0].flight_date == date(2027, 4, 5)
+
+
+@pytest.mark.parametrize("cap", [Capability.AGENT, Capability.CHECK, Capability.ALLOWANCE])
+def test_single_service_exposes_only_its_tools_and_guides(cap):
+    model = Fake(finish("Bạn bay chuyến nào?", "clarify"))
+    lib = library()
+    BaggageAgent(model, lib, web=Mock()).ask("Tôi cần kiểm tra hành lý.", capability=cap)
+    tools = {f["name"]: f["parametersJsonSchema"]["properties"] for f in model.functions}
+    assert ("search_web" in tools) == (cap == Capability.AGENT)
+    assert ("calculate_baggage" in tools) == (cap != Capability.CHECK)
+    assert ("checked_items" in tools["finish"]) == (cap != Capability.ALLOWANCE)
+    assert ("calculation" in tools["finish"]["kind"]["enum"]) == (cap != Capability.CHECK)
+    assert ("customs" in tools["research"]["scope"]["enum"]) == (cap == Capability.AGENT)
+    assert ("minimum_transfer_kg" in model.prompt) == (cap == Capability.ALLOWANCE)
+    assert ("Wh từ mAh" in model.prompt) == (cap == Capability.CHECK)
+
+
+def test_hidden_tools_and_internal_guides_cannot_be_requested_by_name():
+    lib = library()
+    session = Session()
+    model = Fake([Call("calculate_baggage", {"baggage_type": "cabin"})])
+    with pytest.raises(ModelError, match="không khả dụng"):
+        BaggageAgent(model, lib).ask("Thử", session, capability=Capability.CHECK)
+    assert not session.history
+    model = Fake([search(guidance="dangerous-goods"), search(scope="customs")],
+                 finish("Bạn bay hãng nào?", "clarify"))
+    BaggageAgent(model, lib).ask("Thử", capability=Capability.ALLOWANCE)
+    assert all("ngoài phạm vi" in row["error"] for row in model.turns[1][1])
+    lib.for_capability.return_value.search.assert_not_called()

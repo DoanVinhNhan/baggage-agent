@@ -30,7 +30,7 @@ Tài liệu Broker cũ ghi URL `http://103.81.84.102:8080`. Luồng có JWT ph�
 
 ## Đăng ký Agent Card
 
-Dùng [Agent Card của nhóm 2](../ops/registry/agent-card.md) với ID `team_2_baggage`, domain `baggage` và endpoint quy ước `https://pull.invalid`. Giữ ID khi chuyển từ bản nháp sáu mã sang [ba capability v1](../contracts/v1/README.md). Cập nhật card đang quản lý và kiểm tra từng mã sau khi triển khai.
+Dùng [Agent Card của nhóm 2](../ops/registry/agent-card.md) với ID `team_2_baggage`, domain `baggage` và endpoint quy ước `https://pull.invalid`. Giữ ID khi cập nhật [bốn capability v1](../contracts/v1/README.md). Cập nhật card đang quản lý và kiểm tra từng mã sau khi triển khai.
 
 Sau khi tạo thành công, tải và cất riêng:
 
@@ -85,7 +85,7 @@ Tra cứu Agent ONLINE theo capability hoặc domain tại Registry. Không dùn
 
 | Nhóm gửi câu hỏi | Đường xử lý | Kết quả cần giữ |
 | --- | --- | --- |
-| Nhóm khác gọi `baggage_check` hoặc `baggage_allowance` | Baggage Agent đối chiếu dữ kiện với kho quy định mà không cần tìm đối tác | Câu trả lời, căn cứ, điều kiện hoặc câu hỏi bổ sung |
+| Nhóm khác gọi `baggage_agent`, `baggage_check` hoặc `baggage_allowance` | Baggage Agent tra kho đầy đủ hoặc phần được chọn theo mã. Cả ba đều xử lý trực tiếp, không tìm đối tác. | Câu trả lời, căn cứ, điều kiện hoặc câu hỏi bổ sung |
 | Nhóm khác gọi `baggage_packing_advice` | Baggage Assistant có thể hỏi đối tác qua `Partners` và nhờ Baggage Agent kiểm tra điều kiện vận chuyển hoặc hạn mức | Gợi ý theo chuyến đi, đối tác đã cung cấp ngữ cảnh và nguồn chuyên môn tách riêng |
 | Nhóm 2 cần dữ kiện bên ngoài | Tìm capability phù hợp của đối tác, xác minh trạng thái, chuyển câu hỏi con | Đúng bên gửi, phiên đối tác, trace, `reply_to` và hạn sử dụng |
 

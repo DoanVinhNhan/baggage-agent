@@ -9,10 +9,11 @@
 
 ## Dịch vụ trên Registry
 
-[Agent Card](../ops/registry/agent-card.md) của `team_2_baggage` công bố ba mã theo [contract 1.0.0](../contracts/v1/README.md).
+[Agent Card](../ops/registry/agent-card.md) của `team_2_baggage` công bố bốn mã theo [contract 1.0.0](../contracts/v1/README.md).
 
 | Mã | Phạm vi |
 | --- | --- |
+| `baggage_agent` | Kiểm tra tổng hợp theo hành trình, gồm cả vật phẩm, hạn mức và nhập cảnh |
 | `baggage_check` | Điều kiện vận chuyển cho từng vật hoặc cả kiện |
 | `baggage_allowance` | Quyền lợi theo vé, số kiện, khối lượng và kích thước |
 | `baggage_packing_advice` | Chọn đồ, quà và cách sắp xếp theo chuyến đi, có thể hỏi đối tác |

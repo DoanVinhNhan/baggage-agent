@@ -4,9 +4,12 @@ Nhóm gọi tìm `team_2_baggage` trên Registry theo nhu cầu và gửi một 
 
 | Khi cần | Capability | Ví dụ |
 | --- | --- | --- |
+| Kiểm tra tổng hợp, kết hợp nhiều nghiệp vụ hoặc cần quy định theo điểm đến | `baggage_agent` | [Còn dư bao nhiêu cân và pin máy ảnh để đâu?](examples/request-agent.json) |
 | Kiểm tra vật phẩm, cách mang, điều kiện đóng gói | `baggage_check` | [Pin và máy ảnh nên để ở đâu?](examples/request-check.json) |
 | Tính phần còn lại hoặc đối chiếu số kiện, cân nặng và kích thước theo vé | `baggage_allowance` | [Mang thêm hộp quà thì còn bao nhiêu cân?](examples/request-allowance.json) |
 | Chọn đồ hoặc quà theo chuyến đi | `baggage_packing_advice` | [Đi bộ ở Hà Nội, nên mang gì nếu trời mưa?](examples/request-packing.json) |
+
+Ba mã đầu gọi cùng Baggage Agent, không tìm đối tác. Dùng `baggage_agent` để giải quyết nhiều yêu cầu trong một lượt. Hai mã chuyên biệt chỉ tra phần kho tương ứng và không tự mở rộng phạm vi. Chỉ `baggage_packing_advice` dùng Baggage Assistant để hỏi các dịch vụ khác khi cần.
 
 ## Gửi và hỏi tiếp
 
@@ -35,7 +38,7 @@ Lỗi `invalid_payload`, `unsupported_capability`, `unsupported_contract_version
 | Mã cũ | Cách chuyển |
 | --- | --- |
 | `baggage_check_cabin_item`, `baggage_check_checked_item` | Dùng `baggage_check`, giữ tên món, thông số và vị trí muốn mang trong câu hỏi. |
-| `baggage_check_cabin`, `baggage_check_checked` | Chọn `baggage_allowance` nếu trọng tâm là hạn mức. Chọn `baggage_check` khi kiểm tra các món trong kiện. |
+| `baggage_check_cabin`, `baggage_check_checked` | Chọn `baggage_agent` khi cần cả hai. Chọn `baggage_allowance` nếu chỉ cần hạn mức. Chọn `baggage_check` khi kiểm tra các món trong kiện. |
 | `baggage_detect_items` | Nhận diện là bước nội bộ. Gửi nguyên câu hỏi bằng văn bản. |
 | `baggage_policy_sources` | Đọc `sources` kèm kết quả. |
 

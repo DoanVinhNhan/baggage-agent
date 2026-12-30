@@ -2,8 +2,10 @@
 
 from collections import defaultdict
 from collections.abc import Callable
+from copy import copy
 
 from flight_baggage_agent.application.ports.agent import Topic
+from flight_baggage_agent.application.ports.baggage import Capability
 from flight_baggage_agent.application.ports.retriever import GuideMatch, ResearchBatch, SearchOptions, SearchResponse
 from flight_baggage_agent.domain.models.evidence import Evidence
 from flight_baggage_agent.domain.models.retrieval import SearchQuery
@@ -12,7 +14,8 @@ from ..metadata.schema import (
     DocumentChunk,
     SourceDocumentMetadata,
 )
-from .semantic_index import SemanticIndex
+from .baggage_scopes import Selection, select_vocabulary
+from .semantic_index import SemanticIndex, Vocabulary
 from .semantic_search import resolve
 from .navigation import public_document
 from .retriever import KnowledgeRetriever, RetrievalQuery, RetrievalResponse, RetrievedHit
@@ -71,7 +74,26 @@ class KnowledgeRetrievalAdapter:
         }
         self.search_options = SearchOptions()
         self.semantic_index: SemanticIndex | None = None
+        self._selection: Selection | None = None
+        self._vocabulary: Vocabulary | None = None
         self.on_retrieval: Callable[[SearchQuery, RetrievalResponse], None] | None = None
+
+    def for_capability(self, capability: Capability) -> "KnowledgeRetrievalAdapter":
+        if self._selection is not None:
+            raise ValueError("Cần chọn phạm vi từ kho đầy đủ.")
+        if capability is Capability.AGENT:
+            return self
+        view = copy(self)
+        view._selection = Selection.build(self.retriever.navigation, capability)
+        if self.semantic_index is not None:
+            view._vocabulary = select_vocabulary(self.semantic_index.vocab, capability)
+        return view
+
+    def _visible(self, chunk_id):
+        return self._selection is None or chunk_id in self._selection.chunks
+
+    def _complete(self, key):
+        return self._selection is None or key in self._selection.complete
 
     def reference(self, kind: str, key: str) -> str:
         try:
@@ -82,7 +104,7 @@ class KnowledgeRetrievalAdapter:
     def topics(self) -> tuple[Topic, ...]:
         if self.semantic_index is None:
             return ()
-        vocab = self.semantic_index.vocab
+        vocab = self._vocabulary or self.semantic_index.vocab
         questions = defaultdict(list)
         for qid, owner in vocab.owners.items():
             questions[owner].append(vocab.questions[qid])
@@ -121,7 +143,7 @@ class KnowledgeRetrievalAdapter:
             results.append((query, self._search(
                 query, vector, encode=not dense, thresholds=options.thresholds,
             )))
-        directions = resolve(index, inputs, options)
+        directions = resolve(index, inputs, options, vocabulary=self._vocabulary)
         for key, text in directions.expansions:
             query = queries[0].model_copy(update={"query_id": "expanded/" + key, "query_text": text})
             results.append((query, self._search(
@@ -140,7 +162,7 @@ class KnowledgeRetrievalAdapter:
         payload = query.model_dump(mode="json", exclude={"query_id"})
         response = self.retriever.retrieve(
             RetrievalQuery.model_validate({**payload, "query_vector": vector}),
-            encode=encode, rerank=rerank, thresholds=thresholds,
+            encode=encode, rerank=rerank, thresholds=thresholds, selection=self._selection,
         )
         if self.on_retrieval is not None:
             self.on_retrieval(query, response)
@@ -174,7 +196,7 @@ class KnowledgeRetrievalAdapter:
 
     def _center(self, chunk_id):
         center = self.retriever.chunks_by_id.get(chunk_id)
-        if center is None or not public_document(self.retriever.docs_by_id[center.source_id]):
+        if center is None or not self._visible(chunk_id) or not public_document(self.retriever.docs_by_id[center.source_id]):
             raise ValueError("Không đọc được nguồn này.")
         return center
 
@@ -183,19 +205,19 @@ class KnowledgeRetrievalAdapter:
         nav = self.retriever.navigation
         info = {
             "summary": nav.chunk_summaries.get(chunk_id, ""),
-            "doc_summary": nav.summaries.get(center.source_id, ""),
+            "doc_summary": nav.summaries.get(center.source_id, "") if self._complete(center.source_id) else "",
         }
         section = nav.sections.get(nav.reading_section.get(chunk_id))
         if section:
             info.update(section_id=section.key, section_title=section.title,
-                        section_summary=nav.section_summary(section))
+                        section_summary=nav.section_summary(section) if self._complete(section.key) else "")
         return info
 
     def read_summary(self, chunk_id):
         center = self._center(chunk_id)
         nav = self.retriever.navigation
         summary = nav.summaries.get(center.source_id)
-        if not summary:
+        if not summary or not self._complete(center.source_id):
             raise ValueError("Tài liệu chưa có tóm tắt.")
         return {"title": self.retriever.docs_by_id[center.source_id].title, "summary": summary}
 
@@ -205,13 +227,13 @@ class KnowledgeRetrievalAdapter:
         sections = []
         for entry in nav.by_document.get(center.source_id, ()):
             if any(
-                c.chunk_id in nav.citable for c in nav.group(entry)
+                c.chunk_id in nav.citable and self._visible(c.chunk_id) for c in nav.group(entry)
             ):
                 group = nav.by_source[center.source_id]
                 sections.append(
                     {
                         "section_id": entry.key,
-                        "summary": nav.section_summary(entry),
+                        "summary": nav.section_summary(entry) if self._complete(entry.key) else "",
                         "title": entry.title,
                         "page_start": group[entry.start].locator.page_start,
                         "page_end": group[entry.end].locator.page_end,
@@ -238,7 +260,7 @@ class KnowledgeRetrievalAdapter:
         return tuple(
             _passage(doc, c)
             for c in group
-            if c.chunk_id in nav.citable
+            if c.chunk_id in nav.citable and self._visible(c.chunk_id)
             and (
                 doc.scope.baggage_scope.value == "both"
                 or c.baggage_scope.value in ("both", doc.scope.baggage_scope.value)

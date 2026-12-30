@@ -6,11 +6,14 @@ Baggage Agent trả lời câu hỏi về vật phẩm, kiện và quyền lợi
 
 | Câu hỏi | Capability | Cách xử lý |
 | --- | --- | --- |
+| “Thêm máy ảnh có vượt cân không? Pin rời để đâu? Đến nơi có cần khai báo?” | `baggage_agent` | Đối chiếu hạn mức, điều kiện vận chuyển và quy định tại điểm đến trong một lượt. Tách căn cứ và phần chưa rõ cho từng ý. |
 | “Pin và máy ảnh để đâu? Có thể ký gửi cả vali không?” | `baggage_check` | Xét từng món và vị trí cất giữ. Nêu điều kiện riêng theo chặng, dẫn nguồn và hỏi đúng thông số còn thiếu. |
 | “Vé ghi 7 kg, túi 6,2 kg. Thêm hộp quà 0,5 kg thì sao?” | `baggage_allowance` | Tính 6,7 kg, còn 0,3 kg theo số liệu khách nêu. Kiểm tra riêng số kiện, kích thước và hiệu lực quyền lợi nếu cần. |
 | “Đi bộ ở Hà Nội ba ngày, mang gì cho gọn, mua gì về?” | `baggage_packing_advice` | Dùng lịch đã biết. Khi cần, hỏi về thời tiết, hoạt động, đặc sản hoặc thông báo mới. Đề xuất món cụ thể, cách xếp và phương án thay thế. |
 
-Một câu có thể chứa cả ba nhu cầu. Bên gọi chọn dịch vụ theo mục tiêu chính và giữ nguyên các ý phụ. Khi cần xác định điều kiện vận chuyển hoặc hạn mức, Baggage Assistant chuyển phần câu hỏi đó cho Baggage Agent kiểm tra. Tin tức, dự báo và gợi ý của nhóm khác chỉ dùng làm bối cảnh. Khi thiếu đối tác, tư vấn trên dữ kiện đã biết, nói rõ phần chưa xác minh và chỉ hỏi thêm nếu có thể thay đổi gợi ý.
+Chọn `baggage_agent` nếu câu hỏi kết hợp nhiều nghiệp vụ, cần kiểm tra nhập cảnh hoặc chưa xác định rõ phạm vi. Hai chế độ chuyên biệt của cùng Baggage Agent thu hẹp cả hướng dẫn lẫn kho tra cứu. Ví dụ, giới hạn dung tích của một món vẫn thuộc `baggage_check`, còn giới hạn khối lượng theo hạng vé thuộc `baggage_allowance`. Khi câu hỏi vượt phạm vi đã chọn, trả lời phần thuộc phạm vi, nêu phần còn lại và gợi ý kiểm tra tổng hợp. Bên gọi có thể đổi mã ở lượt tiếp theo và giữ `conversation_id`.
+
+Chọn `baggage_packing_advice` khi mục tiêu là chọn đồ theo lịch trình. Khi cần xác định điều kiện vận chuyển hoặc hạn mức, Baggage Assistant chuyển phần câu hỏi đó cho Baggage Agent kiểm tra. Tin tức, dự báo và gợi ý của nhóm khác chỉ dùng làm bối cảnh. Khi thiếu đối tác, tư vấn trên dữ kiện đã biết, nói rõ phần chưa xác minh và chỉ hỏi thêm nếu có thể thay đổi gợi ý.
 
 ## Bốn ý định kiểm tra hành lý
 

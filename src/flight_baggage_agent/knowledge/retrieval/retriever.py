@@ -23,6 +23,7 @@ from flight_baggage_agent.knowledge.metadata.schema import (
     VerificationStatus,
 )
 from flight_baggage_agent.knowledge.ontology.matcher import OntologyMatcher
+from flight_baggage_agent.knowledge.retrieval.baggage_scopes import Selection
 from flight_baggage_agent.knowledge.retrieval.bm25_index import BM25Index, content_hash
 from flight_baggage_agent.knowledge.retrieval.chunk_previews import (
     FILENAME as CHUNK_FILE, SECTION_FILENAME, load_previews, load_sections,
@@ -253,12 +254,14 @@ class KnowledgeRetriever:
 
     def retrieve(
         self, query: RetrievalQuery, *, encode: bool = True, rerank: bool = True,
-        thresholds: CandidateThresholds | None = None,
+        thresholds: CandidateThresholds | None = None, selection: Selection | None = None,
     ) -> RetrievalResponse:
         allowed_chunk_ids: set[str] = set()
         outdated_excluded: set[str] = set()
 
         for chunk in self.chunks:
+            if selection is not None and chunk.chunk_id not in selection.chunks:
+                continue
             doc = self.docs_by_id.get(chunk.source_id)
             if (
                 doc is None
@@ -290,7 +293,7 @@ class KnowledgeRetriever:
             allowed_chunk_ids.add(chunk.chunk_id)
 
         expanded_terms = []
-        if thresholds is None and self.ontology and self.indexes:
+        if thresholds is None and selection is None and self.ontology and self.indexes:
             expanded_terms = self.ontology.expand_query_terms(
                 query.query_text, reliable_only=query.reliable_aliases_only
             )
@@ -312,7 +315,8 @@ class KnowledgeRetriever:
                 eligible[level] = {
                     key
                     for key, entry in nav.entries[level].items()
-                    if any(c.chunk_id in allowed_chunk_ids for c in nav.group(entry))
+                    if (selection is None or key in selection.complete)
+                    and any(c.chunk_id in allowed_chunk_ids for c in nav.group(entry))
                 }
         # Also rank passages inside any document / section selected above.
         lexical = {

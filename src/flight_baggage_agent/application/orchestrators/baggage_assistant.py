@@ -10,7 +10,7 @@ from time import monotonic
 
 from flight_baggage_agent.application.orchestrators.baggage_agent import Answer, BaggageAgent, Session
 from flight_baggage_agent.application.ports.agent import AgentModel, Call, InputImage
-from flight_baggage_agent.application.ports.baggage import AGENT_ID, MAX_PATH
+from flight_baggage_agent.application.ports.baggage import AGENT_ID, MAX_PATH, Capability
 from flight_baggage_agent.application.ports.language_model import ModelError
 from flight_baggage_agent.application.ports.partners import Partners, Reply, new_id
 from flight_baggage_agent.application.queries.agent_sources import redact
@@ -112,13 +112,13 @@ class BaggageAssistant:
                 raise ValueError("Phiên vừa thay đổi.")
             state.__dict__.update(vars(work))
 
-    def check(self, question, state, *, images=(), focus="") -> Answer:
+    def check(self, question, state, *, images=(), capability=Capability.AGENT) -> Answer:
         """Inbound provider path. No assistant, discovery or fan-out."""
         with self._lock:
             revision, session = state.revision, deepcopy(state.core)
-            if focus and state.history and not session.image_history:
+            if state.history and not session.image_history:
                 session.history = [(h["user"], h["response"]) for h in state.history]
-        answer = _verified(self.core.ask(question, session, images=images, focus=focus))
+        answer = _verified(self.core.ask(question, session, images=images, capability=capability))
         if unsupported_claim(answer):
             raise ModelError("Chưa có căn cứ xác nhận quy định.")
         with self._lock:
