@@ -190,7 +190,8 @@ def declaration(name: str, *, segments: tuple[str, ...] = (), parallel=False, pa
             minItems=2, maxItems=2,
             description=(
                 "Hai câu hỏi hoàn chỉnh, độc lập, cùng giữ đúng ý định của khách. "
-                "Câu đầu hỏi theo nhóm, câu sau hỏi trường hợp cụ thể với dữ kiện đã biết."
+                "Câu đầu thay tên vật bằng nhóm và giữ nguyên hành động cần xác minh. "
+                "Câu sau hỏi về chính hành động đó với vật phẩm và dữ kiện cụ thể."
             ),
         )
     if tool is SelectBranches:

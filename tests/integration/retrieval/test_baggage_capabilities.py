@@ -161,8 +161,9 @@ def test_single_shows_only_scoped_tree_without_triggering_a_search(library, monk
     model.start.return_value.step.return_value = [Call("finish", {"kind": "clarify", "answer": "Bạn hỏi về gì?"})]
     BaggageAgent(model, library).ask("Em hỏi chút.", capability=cap)
     prompt = model.start.call_args.args[0]
-    shown = prompt.split("Cây Ontology kèm số nút.\n")[1]
+    shown, guide = prompt.split("Cây Ontology kèm số nút.\n")[1].split("\n\n", 1)
     assert shown == tree(library.for_capability(cap).topics())
+    assert "Gửi câu tổng quát trước, câu cụ thể sau." in guide
     assert ("pin dự phòng" in shown) == (cap != ALLOWANCE)
     assert ("Hạn mức và phí" in shown) == (cap != CHECK)
     on_retrieval.assert_not_called()

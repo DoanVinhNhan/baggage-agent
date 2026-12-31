@@ -780,7 +780,8 @@ def test_single_retires_full_tree_immediately_after_selecting_parent(monkeypatch
         assert "hai câu hỏi hoàn chỉnh bằng ngôn ngữ tự nhiên" in system
         assert "giữ đúng điều khách hỏi" in system
         assert "cùng giữ đúng ý định của khách" in schema["properties"]["questions"]["description"]
-        assert "mua thêm ghế" not in system.split("Cây Ontology kèm số nút.")[0]
+        assert "giữ nguyên hành động cần xác minh" in schema["properties"]["questions"]["description"]
+        assert "mua thêm ghế" not in system[system.index("trích nguyên văn phần lời khách"):]
         if len(requests) == 1:
             assert "nodes" in schema["required"] and "group" in schema["properties"]
             assert "Cây Ontology kèm số nút." in system and "nyckelharpa" not in system
