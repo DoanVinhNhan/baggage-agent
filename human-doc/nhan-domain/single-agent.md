@@ -62,12 +62,14 @@ Chạy `uv run python scripts/data/build_semantic_indexes.py` để kiểm tra c
 
 Khi bật Ontology, model thấy cây vật phẩm và nghiệp vụ của capability đang dùng. [Skill tra cứu](../../src/flight_baggage_agent/application/skills/guides/ontology-research.md) hướng dẫn model phân nhóm theo công dụng và đặc tính khách đã nêu. Nếu cây thiếu tên riêng, model có thể chọn một nhóm cha. Nếu cả nhóm cũng chưa có, model gửi `nodes` rỗng và mô tả nhóm trong `group`. Mô tả này chỉ dùng cho lượt hỏi hiện tại. Nếu chỉ cần tính toán hoặc hỏi lại, model có thể bỏ qua tra cứu.
 
-Ví dụ, khách hỏi “Đàn nyckelharpa dài 80 cm có được xách lên khoang không?”. Dù danh mục chưa có tên đàn, model có thể chọn *Vật phẩm → Nhạc cụ và thiết bị biểu diễn → Nhạc cụ dây* và gửi cả hai câu trong cùng một lần gọi `research`.
+Trước khi viết truy vấn, model trích phần lời khách nêu điều cần xác minh. Mỗi câu hỏi phải đọc được độc lập và giữ đúng yêu cầu đó. Nếu khách chỉ bổ sung số đo, model dùng lại yêu cầu đang làm rõ từ lượt trước. Hướng dẫn này tiếp tục áp dụng khi tra thêm sau khi ẩn cây.
+
+Ví dụ, khách hỏi “Tôi muốn mang cây đàn nyckelharpa dài 80 cm lên khoang. Tôi có cần mua thêm ghế cho đàn không?”. Model có thể chọn *Nhạc cụ dây* và *Vận chuyển trên ghế riêng*. Cả hai câu trong lần gọi `research` đều cần làm rõ việc mua ghế có bắt buộc hay không.
 
 | Câu hỏi | Ví dụ |
 | --- | --- |
-| Tổng quát | Hãng quy định thế nào về nhạc cụ dây trong hành lý xách tay? |
-| Cụ thể | Đàn nyckelharpa dài 80 cm có được mang trong khoang hành khách không? |
+| Tổng quát | Khi nào hành khách cần mua thêm ghế để mang nhạc cụ dây lên khoang? |
+| Cụ thể | Tôi có cần mua thêm ghế để mang đàn nyckelharpa dài 80 cm lên khoang không? |
 
 Khi có nhiều vấn đề, model gửi từng cặp cùng nhánh tương ứng trong một phản hồi. Ngay sau khi chọn nhánh thành công, hệ thống gỡ cây và các trường chọn nút khỏi các lần gọi model còn lại của lượt hỏi. Mỗi kết quả giữ đường dẫn đã chọn, nhóm tự mô tả nếu có và gợi ý của nút nghiệp vụ đã chọn nếu bật. Khi tổng hợp ở lượt cuối, hệ thống chỉ giữ đường dẫn và nhóm bên cạnh dữ kiện và đoạn tài liệu. Tin nhắn tiếp theo của hành khách bắt đầu một lượt chọn mới.
 

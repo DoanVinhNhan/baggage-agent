@@ -69,10 +69,15 @@ class SelectBranches(BranchSearch):
     """Chọn nhóm theo nghĩa của lời khách và tra hai câu theo thứ tự tổng quát, cụ thể."""
 
     nodes: tuple[Annotated[int, Field(strict=True, ge=1)], ...] = Field(
-        max_length=8, description="Số nút vật phẩm hoặc nghiệp vụ. Chọn nhóm cha nếu thiếu tên riêng, để rỗng nếu chưa có nhóm.",
+        max_length=8, description=(
+            "Chọn số nút theo nghĩa của vật phẩm và nghiệp vụ khách hỏi. Nếu thiếu tên riêng, chọn nhóm cha "
+            "phù hợp. Nếu chưa có nhóm phù hợp, gửi danh sách rỗng và mô tả nhóm trong group."
+        ),
     )
     group: Text | None = Field(
-        None, max_length=160, description="Mô tả nhóm tự suy ra từ đặc tính đã biết khi danh mục chưa bao quát.",
+        None, max_length=160, description=(
+            "Mô tả nhóm tự suy ra từ đặc tính đã biết khi danh mục chưa bao quát. Có thể đi kèm nút nghiệp vụ."
+        ),
     )
 
 
@@ -181,7 +186,13 @@ def declaration(name: str, *, segments: tuple[str, ...] = (), parallel=False, pa
     description = tool.__doc__
     parameters = compact(schema)
     if paired and issubclass(tool, BranchSearch):
-        parameters["properties"]["questions"].update(minItems=2, maxItems=2)
+        parameters["properties"]["questions"].update(
+            minItems=2, maxItems=2,
+            description=(
+                "Hai câu hỏi hoàn chỉnh, độc lập, cùng giữ đúng ý định của khách. "
+                "Câu đầu hỏi theo nhóm, câu sau hỏi trường hợp cụ thể với dữ kiện đã biết."
+            ),
+        )
     if tool is SelectBranches:
         parameters["properties"]["nodes"].update(maxItems=8)
     return {"name": name, "description": description, "parametersJsonSchema": parameters}

@@ -350,16 +350,13 @@ class BaggageAgent:
         )
         topics = library.topics() if paired else ()
         branches = []
-        selection_prompt = instructions
         if paired:
             if not topics:
                 raise ValueError("Thiếu cây Ontology cho luồng single.")
-            guide = SKILLS.joinpath("guides", "ontology-research.md").read_text(encoding="utf-8")
-            selection_prompt += f"\n{guide}\nCây Ontology kèm số nút.\n{tree(topics)}"
-            instructions += (
-                "\nCác nhánh và gợi ý chỉ định hướng tra cứu. Nếu cần tra thêm, gửi hai câu trong "
-                "questions, một câu theo nhóm đã chọn và một câu theo trường hợp cụ thể."
-            )
+            instructions += "\n" + SKILLS.joinpath("guides", "ontology-research.md").read_text(encoding="utf-8")
+        selection_prompt = instructions
+        if topics:
+            selection_prompt += f"\nCây Ontology kèm số nút.\n{tree(topics)}"
         segments = tuple(s.segment_id for s in session.trip.segments)
         declarations = {
             name: profile.adapt(declaration(

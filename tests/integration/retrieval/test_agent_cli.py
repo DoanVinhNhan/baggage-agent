@@ -753,8 +753,8 @@ def test_single_retires_full_tree_immediately_after_selecting_parent(monkeypatch
     if provider == "openrouter":
         monkeypatch.setenv("OPENROUTER_API_KEY", "test-router-key")
     requests = []
-    pair = ["Quy định vận chuyển nhạc cụ dây trong khoang hành khách?",
-            "Đàn nyckelharpa dài 80 cm có thể đặt trên ghế hành khách không?"]
+    pair = ["Khi nào hành khách cần mua thêm ghế để mang nhạc cụ dây lên khoang?",
+            "Tôi có cần mua thêm ghế để mang đàn nyckelharpa dài 80 cm lên khoang không?"]
 
     def post(url, **kwargs):
         body = kwargs["json"]
@@ -775,6 +775,12 @@ def test_single_retires_full_tree_immediately_after_selecting_parent(monkeypatch
         assert "lookup_ontology" not in names
         fn = next(fn for fn in tools if fn["name"] == "research")
         schema = fn["parameters" if provider == "openrouter" else "parametersJsonSchema"]
+        # The same intent guidance must reach the model before and after selection.
+        assert "trích nguyên văn phần lời khách" in system
+        assert "hai câu hỏi hoàn chỉnh bằng ngôn ngữ tự nhiên" in system
+        assert "giữ đúng điều khách hỏi" in system
+        assert "cùng giữ đúng ý định của khách" in schema["properties"]["questions"]["description"]
+        assert "mua thêm ghế" not in system.split("Cây Ontology kèm số nút.")[0]
         if len(requests) == 1:
             assert "nodes" in schema["required"] and "group" in schema["properties"]
             assert "Cây Ontology kèm số nút." in system and "nyckelharpa" not in system
@@ -793,7 +799,8 @@ def test_single_retires_full_tree_immediately_after_selecting_parent(monkeypatch
 
     monkeypatch.setattr(httpx, "post", post)
     run(monkeypatch, "--answer", "--pipeline", "single", "--strict", "--diagnostic",
-        "--backend", "bm25", "--text", "Em mang đàn nyckelharpa dài 80 cm bay Vietnam Airlines.")
+        "--backend", "bm25", "--text",
+        "Em bay Vietnam Airlines, có cần mua thêm ghế để mang đàn nyckelharpa dài 80 cm lên khoang không?")
     output = capsys.readouterr()
     assert len(requests) == 2 and "Xem điều kiện [D" in output.out
     assert "Nhạc cụ và thiết bị biểu diễn › Nhạc cụ dây" in output.err and all(q in output.err for q in pair)
