@@ -184,12 +184,18 @@ class OpenRouterChat:
 
     def reset_context(self, instructions: str, history: tuple[tuple[str, str], ...]) -> None:
         self.calls: list[Call] = []
-        self.history = [{"role": "system", "content": self.images.instructions(instructions)}]
+        self.history = [self._system_message(instructions)]
         for index, (question, answer) in enumerate(history):
             self.history.append({"role": "user", "content": self.images.openrouter(question, index)})
             self.history.append({"role": "assistant", "content": answer})
 
         self.question_index = len(self.history)
+
+    def _system_message(self, instructions: str) -> dict:
+        return {"role": "system", "content": self.images.instructions(instructions)}
+
+    def set_instructions(self, instructions: str) -> None:
+        self.history[0] = self._system_message(instructions)
 
     def replace_question(self, question: str) -> None:
         self.history[self.question_index] = {"role": "user", "content": self.images.openrouter(question)}

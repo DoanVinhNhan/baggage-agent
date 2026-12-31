@@ -51,8 +51,11 @@ def reply(search=False, *, research=True, citation="[D1, tr. 1]"):
                     "function": {
                         "name": "research" if research else "search_knowledge",
                         "arguments": json.dumps(
-                            {"questions": ["Điều kiện vận chuyển thực phẩm?",
-                                           "Có được mang đồ ăn trong hành lý xách tay không?"]}
+                            {
+                                "nodes": [], "group": "Thực phẩm",
+                                "questions": ["Điều kiện vận chuyển thực phẩm?",
+                                              "Có được mang đồ ăn trong hành lý xách tay không?"],
+                            }
                             if research else
                             {"query": "Thực phẩm trong hành lý xách tay", "baggage_type": "cabin"}
                         ),

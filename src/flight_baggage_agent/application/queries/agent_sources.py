@@ -711,7 +711,9 @@ class Sources:
             if len(keys) > 1:
                 extra["by_query"] = {term: self.cache[key] for term, key in keys.items()}
             self.batch_refs[batch_key] = [row["ref"] for row in matches if "ref" in row]
-            if self.options.suggestions:
+            # For paired single research the model already chose the branches.
+            # Semantic expansion may rank passages, but cannot add new paths to the chat.
+            if self.options.suggestions and not isinstance(request, BranchSearch):
                 hints = {"navigation_only": True}
                 for name, values in (("concepts", batch.concepts), ("questions", batch.questions)):
                     for item in values:

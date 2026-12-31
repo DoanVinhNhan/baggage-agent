@@ -14,11 +14,12 @@ from unicodedata import normalize
 from pydantic import Field, ValidationError
 from pydantic_core import to_jsonable_python
 
-from flight_baggage_agent.application.ports.agent import AgentModel, Call, Chat, ImageTurns, Topic
+from flight_baggage_agent.application.ports.agent import AgentModel, Call, Chat, ImageTurns
 from flight_baggage_agent.application.ports.baggage import Capability
 from flight_baggage_agent.application.ports.language_model import InvalidExtraction, ModelError
 from flight_baggage_agent.application.queries.agent_sources import deduplicate_summaries, model_result
 from flight_baggage_agent.application.queries.agent_tools import TOOLS, BranchSearch, Finish, Read
+from flight_baggage_agent.application.queries.ontology import tree
 from flight_baggage_agent.application.queries.reader_navigation import ReaderNavigation
 from flight_baggage_agent.domain.models.base import DomainModel, Text
 
@@ -143,13 +144,6 @@ def planned_search(task, entry):
 
 def dump(data) -> str:
     return json.dumps(to_jsonable_python(data), ensure_ascii=False, separators=(",", ":"))
-
-
-def tree(topics: tuple[Topic, ...]) -> str:
-    # Numbers are local to this immutable snapshot, never permanent ontology IDs.
-    return "\n".join(
-        "  " * (len(t.path) - 1) + f"{i} {t.path[-1]}" for i, t in enumerate(topics, 1)
-    )
 
 
 class ParallelResearch:

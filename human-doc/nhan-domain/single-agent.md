@@ -48,28 +48,30 @@ Với `single`, CLI và lượt benchmark mới mặc định dùng `v4` cho bac
 | `v1` | Thêm lời hành khách sau khi che dữ liệu định danh, một lần khi Agent bắt đầu tìm trong lượt hỏi |
 | `v2` | Tìm và mở rộng theo cây vật phẩm, cây nghiệp vụ |
 | `v3` | Dùng BGE-M3 đối chiếu với các câu đại diện của từng nút |
-| `v4` | Gửi đường dẫn đầy đủ của các nút và câu hỏi gợi ý cho Agent |
+| `v4` | Thêm gợi ý Doc2Query từ các nút nghiệp vụ đã chọn |
 
 Từ `v1`, mỗi lần tìm trả tối đa `--top-k` đoạn sau khi gộp và lọc theo phạm vi. Ba nhóm gồm câu gốc, câu Agent và câu mở rộng. Mỗi nhóm chỉ đóng góp thứ hạng tốt nhất cho mỗi đoạn. Các câu tự động thêm không chiếm ngân sách tám truy vấn của Agent.
 
-Câu đại diện của vật phẩm giúp chọn nút. Để dùng câu đó làm truy vấn mở rộng, hệ thống kiểm tra cả dấu hiệu nghiệp vụ đã nhận diện trong đầu vào. Cách nói gián tiếp có thể chưa khớp tên hoặc từ đồng nghĩa. Tìm kiếm trực tiếp vẫn chạy độc lập. Chỉ đoạn gốc được cấp mã trích dẫn.
+Khi hệ thống mở rộng truy vấn tại chỉ mục, câu đại diện của vật phẩm giúp xếp hạng các nút. Để dùng câu đó làm truy vấn mở rộng, hệ thống kiểm tra cả dấu hiệu nghiệp vụ đã nhận diện trong đầu vào. Cách nói gián tiếp có thể chưa khớp tên hoặc từ đồng nghĩa. Tìm kiếm trực tiếp vẫn chạy độc lập. Chỉ đoạn gốc được cấp mã trích dẫn.
 
-Mặc định `--nodes-per-axis 3` giới hạn riêng từng cây. Mỗi đường dẫn từ gốc đến nút được chọn tính một lần. `--expansions 3` giới hạn truy vấn mở rộng và `--hints 3` giới hạn câu gợi ý. Dùng `--trace` để xem nguồn gốc của từng truy vấn. Có thể tắt riêng bằng `--no-original`, `--no-ontology`, `--no-doc2query` hoặc `--no-suggestions`.
+Khi mở rộng truy vấn tự động, `--nodes-per-axis 3` giới hạn riêng từng cây. Mỗi đường dẫn từ gốc đến nút được chọn tính một lần. `--expansions 3` giới hạn truy vấn mở rộng và `--hints 3` giới hạn câu gợi ý. Dùng `--trace` để xem nguồn gốc của từng truy vấn. Có thể tắt riêng bằng `--no-original`, `--no-ontology`, `--no-doc2query` hoặc `--no-suggestions`.
 
 Chạy `uv run python scripts/data/build_semantic_indexes.py` để kiểm tra cây tại máy. Khi dữ liệu thay đổi, dùng `uv run --env-file .env python scripts/data/build_semantic_indexes.py --embed` để cập nhật vector BGE-M3 qua OpenRouter. Dịch vụ có tính phí.
 
 ### Tra cứu theo câu hỏi
 
-Khi bật Ontology, [skill tra cứu](../../src/flight_baggage_agent/application/skills/guides/ontology-research.md) hướng dẫn model tự chọn thời điểm gọi `lookup_ontology`. Chỉ các nhánh khớp với cụm từ được hỏi và thuộc phạm vi của capability mới được trả lại. Tool ưu tiên tên và bí danh khớp nguyên cụm. Khi đã biết nhóm, model có thể gọi thẳng `research`. Khi chỉ cần tính toán hoặc hỏi lại, model có thể bỏ qua cả hai.
+Khi bật Ontology, model thấy cây vật phẩm và nghiệp vụ của capability đang dùng. [Skill tra cứu](../../src/flight_baggage_agent/application/skills/guides/ontology-research.md) hướng dẫn model phân nhóm theo công dụng và đặc tính khách đã nêu. Nếu cây thiếu tên riêng, model có thể chọn một nhóm cha. Nếu cả nhóm cũng chưa có, model gửi `nodes` rỗng và mô tả nhóm trong `group`. Mô tả này chỉ dùng cho lượt hỏi hiện tại. Nếu chỉ cần tính toán hoặc hỏi lại, model có thể bỏ qua tra cứu.
 
-Ví dụ, khách hỏi “Đàn violin dài 80 cm có được xách lên khoang không?”. Tra “đàn violin” cho đường dẫn *Vật phẩm → Nhạc cụ và thiết bị biểu diễn → Nhạc cụ dây → đàn violin*. Model có thể gửi hai câu trong cùng một lần gọi `research`.
+Ví dụ, khách hỏi “Đàn nyckelharpa dài 80 cm có được xách lên khoang không?”. Dù danh mục chưa có tên đàn, model có thể chọn *Vật phẩm → Nhạc cụ và thiết bị biểu diễn → Nhạc cụ dây* và gửi cả hai câu trong cùng một lần gọi `research`.
 
 | Câu hỏi | Ví dụ |
 | --- | --- |
 | Tổng quát | Hãng quy định thế nào về nhạc cụ dây trong hành lý xách tay? |
-| Cụ thể | Đàn violin dài 80 cm có được mang trong khoang hành khách không? |
+| Cụ thể | Đàn nyckelharpa dài 80 cm có được mang trong khoang hành khách không? |
 
-`lookup_ontology` chạy cục bộ, không gọi embedding. Nếu cần xem kết quả trước khi viết truy vấn, model dùng thêm một lượt hội thoại. Với backend có embedding, lần tìm đầu có thể cần ba lượt mã hóa riêng cho câu gốc và hai câu của model. Nếu có kết quả phù hợp phạm vi cho câu cụ thể, hệ thống dành một vị trí cho đoạn đứng đầu của câu đó. Dùng `--diagnostic` để xem đường dẫn và cặp câu hỏi. Chỉ đoạn gốc trong kho mới có thể làm căn cứ cho kết quả tra cứu này.
+Khi có nhiều vấn đề, model gửi từng cặp cùng nhánh tương ứng trong một phản hồi. Ngay sau khi chọn nhánh thành công, hệ thống gỡ cây và các trường chọn nút khỏi các lần gọi model còn lại của lượt hỏi. Mỗi kết quả giữ đường dẫn đã chọn, nhóm tự mô tả nếu có và gợi ý của nút nghiệp vụ đã chọn nếu bật. Khi tổng hợp ở lượt cuối, hệ thống chỉ giữ đường dẫn và nhóm bên cạnh dữ kiện và đoạn tài liệu. Tin nhắn tiếp theo của hành khách bắt đầu một lượt chọn mới.
+
+Cây làm tăng số token đầu vào ở bước chọn nhóm. Việc chọn và lập truy vấn diễn ra trong cùng lần gọi model. Với backend có embedding, lần tìm đầu có thể cần ba lượt mã hóa riêng cho câu gốc và hai câu của model. Nếu có kết quả phù hợp phạm vi cho câu cụ thể, hệ thống dành một vị trí cho đoạn đứng đầu của câu đó. Dùng `--diagnostic` để xem đường dẫn, nhóm suy ra và cặp câu hỏi. Chỉ đoạn gốc trong kho mới có thể làm căn cứ cho kết quả tra cứu này.
 
 Hệ thống chuẩn hóa cách ghi như CO₂ và CO2, giữ số đo và tách tên hãng trùng bộ lọc ra khỏi câu khi có thể. BGE-M3 nhận câu hỏi đã xử lý. BM25 dùng thêm tên gọi trong danh mục khi khớp đủ tin cậy. Cả hai chỉ tìm trong phạm vi đã lọc.
 
@@ -119,8 +121,7 @@ Trong chế độ `--chat`, phiên giữ danh sách kiện, năm lượt hội t
 
 | Công cụ | Dữ liệu và hành vi |
 | --- | --- |
-| `lookup_ontology` | Tra 1–8 cụm từ trong `terms`. Chỉ hiện cùng `research` khi bật Ontology. Có thể trả gợi ý Doc2Query cho nghiệp vụ khớp khi bật gợi ý. |
-| `research` | Với Ontology, gửi hai câu độc lập theo thứ tự tổng quát, cụ thể. Khi tắt Ontology, gửi 1–8 câu trong `questions`. Mỗi câu tối đa 512 ký tự. |
+| `research` | Với Ontology, gửi hai câu độc lập theo thứ tự tổng quát, cụ thể. Khi cây còn hiển thị, chọn tối đa 8 số nút trong `nodes` và dùng `group` nếu cần mô tả nhóm mới. Khi tắt Ontology từ cấu hình, gửi 1–8 câu trong `questions`. Mỗi câu tối đa 512 ký tự. |
 | `search_knowledge` | Nhận danh sách `queries` gồm 1–8 câu hoàn chỉnh, tìm trên cả ba cấp và gộp các đoạn trùng nhau. Lọc theo dữ kiện đã biết và chọn chặng khi có nhiều chặng. |
 | `read(refs=["D1"])` | Tóm tắt tài liệu và mục lục kèm mã H của từng đề mục. |
 | `read(refs=["H2"])` | Tóm tắt đề mục, mã C và tóm tắt từng đoạn. |

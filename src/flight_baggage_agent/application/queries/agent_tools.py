@@ -65,11 +65,14 @@ class BranchSearch(Research):
     queries: QuestionPair = Field(alias="questions")
 
 
-class LookupOntology(DomainModel):
-    """Tra nhóm vật phẩm và nghiệp vụ trong danh mục cục bộ. Chỉ dùng để định hướng tìm tài liệu."""
+class SelectBranches(BranchSearch):
+    """Chọn nhóm theo nghĩa của lời khách và tra hai câu theo thứ tự tổng quát, cụ thể."""
 
-    terms: tuple[Annotated[Text, Field(max_length=160)], ...] = Field(
-        min_length=1, max_length=8, description="Tên vật, từ đồng nghĩa hoặc hành động, mỗi cụm một phần tử.",
+    nodes: tuple[Annotated[int, Field(strict=True, ge=1)], ...] = Field(
+        max_length=8, description="Số nút vật phẩm hoặc nghiệp vụ. Chọn nhóm cha nếu thiếu tên riêng, để rỗng nếu chưa có nhóm.",
+    )
+    group: Text | None = Field(
+        None, max_length=160, description="Mô tả nhóm tự suy ra từ đặc tính đã biết khi danh mục chưa bao quát.",
     )
 
 
@@ -124,7 +127,6 @@ class Finish(DomainModel):
 TOOLS = {
     "search_knowledge": Query,
     "research": Research,
-    "lookup_ontology": LookupOntology,
     "read": Read,
     "get_flight_context": GetFlight,
     "get_baggage": GetBags,
@@ -135,9 +137,11 @@ TOOLS = {
 }
 
 
-def declaration(name: str, *, segments: tuple[str, ...] = (), parallel=False, paired=False) -> dict:
+def declaration(name: str, *, segments: tuple[str, ...] = (), parallel=False, paired=False, selecting=False) -> dict:
     """Inline the short acyclic argument types. Keep validation constraints local."""
-    if (parallel or paired) and name == "research":
+    if selecting and name == "research":
+        tool = SelectBranches
+    elif (parallel or paired) and name == "research":
         tool = BranchSearch
     else:
         tool = TOOLS[name]
@@ -176,8 +180,8 @@ def declaration(name: str, *, segments: tuple[str, ...] = (), parallel=False, pa
 
     description = tool.__doc__
     parameters = compact(schema)
-    if paired and tool is BranchSearch:
+    if paired and issubclass(tool, BranchSearch):
         parameters["properties"]["questions"].update(minItems=2, maxItems=2)
-    elif tool is LookupOntology:
-        parameters["properties"]["terms"].update(minItems=1, maxItems=8)
+    if tool is SelectBranches:
+        parameters["properties"]["nodes"].update(maxItems=8)
     return {"name": name, "description": description, "parametersJsonSchema": parameters}

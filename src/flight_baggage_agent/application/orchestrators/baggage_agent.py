@@ -38,13 +38,14 @@ from flight_baggage_agent.application.queries.agent_tools import (
     Finish,
     GetBags,
     GetFlight,
-    LookupOntology,
     Query,
     Read,
+    SelectBranches,
     Update,
     Web,
     declaration,
 )
+from flight_baggage_agent.application.queries.ontology import selected_branches, tree
 from flight_baggage_agent.domain.models.base import unique_ids
 from flight_baggage_agent.domain.models.trip import Trip
 from flight_baggage_agent.domain.services.packing import Limits, Piece, assess
@@ -162,10 +163,6 @@ class Turn:
             raise ValueError("Nguồn nằm ngoài phạm vi dịch vụ.")
         if isinstance(args, (Query, Calculate)) and args.guidance and args.guidance not in self.profile.guides:
             raise ValueError("Hướng dẫn nằm ngoài phạm vi dịch vụ.")
-        if isinstance(args, LookupOntology):
-            validate_terms(args.terms)
-            topics = self.sources.library.lookup_ontology(args.terms, self.sources.options)
-            return {"navigation_only": True, "topics": topics}
         if isinstance(args, (Web, Query)):
             terms = args.queries if isinstance(args, Query) else (args.query,)
             validate_terms(terms)
@@ -351,16 +348,25 @@ class BaggageAgent:
             self.pipeline == "single" and self.search_tool == "research"
             and self.search_options.ontology and (self.strict or self.max_requests != 1)
         )
+        topics = library.topics() if paired else ()
+        branches = []
+        selection_prompt = instructions
         if paired:
-            instructions += "\n" + SKILLS.joinpath("guides", "ontology-research.md").read_text(encoding="utf-8")
+            if not topics:
+                raise ValueError("Thiếu cây Ontology cho luồng single.")
+            guide = SKILLS.joinpath("guides", "ontology-research.md").read_text(encoding="utf-8")
+            selection_prompt += f"\n{guide}\nCây Ontology kèm số nút.\n{tree(topics)}"
+            instructions += (
+                "\nCác nhánh và gợi ý chỉ định hướng tra cứu. Nếu cần tra thêm, gửi hai câu trong "
+                "questions, một câu theo nhóm đã chọn và một câu theo trường hợp cụ thể."
+            )
         segments = tuple(s.segment_id for s in session.trip.segments)
         declarations = {
             name: profile.adapt(declaration(
-                name, segments=segments, parallel=self.pipeline == "parallel", paired=paired,
+                name, segments=segments, parallel=self.pipeline == "parallel", paired=paired, selecting=bool(topics),
             ))
             for name in TOOLS
             if (name not in ("search_knowledge", "research") or name == self.search_tool)
-            and (paired or name != "lookup_ontology")
             and profile.allows(name)
             and (web or name != "search_web")
             and (self.strict or name != "finish")
@@ -433,11 +439,11 @@ class BaggageAgent:
             return commit(flow.run())
 
         chat = self.model.start(
-            instructions, functions, history=history, **({"images": image_turns} if any(image_turns) else {}),
+            selection_prompt, functions, history=history, **({"images": image_turns} if any(image_turns) else {}),
         )
         prompt, context = research_input()
         if self.trace:
-            self.trace({"instructions": instructions, "functions": functions})
+            self.trace({"instructions": selection_prompt, "functions": functions})
         results = []
         research_results = []
         for count in range(1, self.max_requests + 1):
@@ -465,6 +471,8 @@ class BaggageAgent:
                     if self.trace:
                         self.trace({"instructions": synthesis, "functions": []})
                 evidence = turn.answer_context(recalled, research_results, self.compact_results)
+                if branches:
+                    evidence["selected_branches"] = {"navigation_only": True, "branches": branches}
                 question_input = text
                 if evidence:
                     question_input += "\n\nDữ liệu phiên: " + json.dumps(evidence, ensure_ascii=False)
@@ -542,18 +550,30 @@ class BaggageAgent:
                         params = {k: v for k, v in params.items() if k != "flight_date"}
                         if self.trace:
                             self.trace({"ignored_filter": "flight_date", "reason": "no_date_hint"})
-                    tool = BranchSearch if paired and call.name == "research" else TOOLS[call.name]
+                    tool = TOOLS[call.name]
+                    if paired and call.name == "research":
+                        tool = SelectBranches if topics else BranchSearch
                     args = tool.model_validate(params)
+                    selection = None
                     if isinstance(args, BranchSearch):
                         if len({" ".join(q.casefold().split()).rstrip("?.! ") for q in args.queries}) != 2:
                             raise ValueError("Dùng hai câu khác nhau, một theo nhóm và một cho trường hợp cụ thể.")
+                        if isinstance(args, SelectBranches):
+                            if args.group:
+                                validate_terms((args.group,))
+                            options = self.search_options
+                            hints = options.hints if options.doc2query and options.suggestions else 0
+                            selection = selected_branches(topics, args.nodes, args.group, hints)
                         if self.trace:
-                            self.trace({"stage": "single_plan", "questions": args.queries})
+                            self.trace({"stage": "single_plan", "questions": args.queries, **(selection or {})})
                     if isinstance(args, Finish):
                         if len(calls) != 1:
                             raise ValueError("Hãy xem kết quả công cụ rồi gọi finish riêng.")
                         return commit(turn.finish(args, count))
                     data = turn.execute(args, visible=offered)
+                    if selection is not None:
+                        data["research_hints"] = selection
+                        branches.append({k: v for k, v in selection.items() if k in ("paths", "group")})
                     if (
                         isinstance(args, (Calculate, Query))
                         and args.guidance
@@ -583,6 +603,14 @@ class BaggageAgent:
                     )
                 except ValueError as exc:
                     results.append({"error": str(exc)})
+            # Process the whole batch against the same numbering, then retire the
+            # tree before the next provider request. Keep call IDs, signatures and images.
+            if topics and branches:
+                topics = ()
+                declarations["research"] = profile.adapt(declaration("research", segments=segments, paired=True))
+                chat.set_instructions(instructions)
+                if self.trace:
+                    self.trace({"instructions": instructions, "stage": "branches_selected", "branches": branches})
             if not self.strict:
                 research_results.extend(results)
             elif count == self.max_requests - 1:

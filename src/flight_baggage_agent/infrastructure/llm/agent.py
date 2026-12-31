@@ -38,13 +38,16 @@ class GeminiChat:
 
     def reset_context(self, instructions: str, history: tuple[tuple[str, str], ...]) -> None:
         self.calls: list[Call] = []
-        self.settings["systemInstruction"] = {"parts": [{"text": self.images.instructions(instructions)}]}
+        self.set_instructions(instructions)
         self.history = []
         for index, (question, answer) in enumerate(history):
             self.history.append({"role": "user", "parts": self.images.gemini(question, index)})
             self.history.append({"role": "model", "parts": [{"text": answer}]})
 
         self.question_index = len(self.history)
+
+    def set_instructions(self, instructions: str) -> None:
+        self.settings["systemInstruction"] = {"parts": [{"text": self.images.instructions(instructions)}]}
 
     def replace_question(self, question: str) -> None:
         self.history[self.question_index] = {"role": "user", "parts": self.images.gemini(question)}

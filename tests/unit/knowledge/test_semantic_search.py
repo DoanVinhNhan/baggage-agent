@@ -1,5 +1,6 @@
 """Prevent synthetic hints leaking into citations or duplicate searches within a turn."""
 
+import json
 from pathlib import Path
 from unittest.mock import Mock
 
@@ -7,7 +8,7 @@ import numpy as np
 import pytest
 
 from flight_baggage_agent.application.orchestrators.baggage_agent import BaggageAgent
-from flight_baggage_agent.application.ports.agent import Call
+from flight_baggage_agent.application.ports.agent import Call, Topic
 from flight_baggage_agent.application.ports.baggage import Capability
 from flight_baggage_agent.application.ports.retriever import ResearchBatch, SearchOptions, SearchResponse
 from flight_baggage_agent.application.queries.agent_sources import Sources
@@ -74,6 +75,11 @@ def passage(key, **updates):
 def library():
     lib = Mock()
     lib.neighbours.return_value = {}
+    lib.topics.return_value = (
+        Topic(("Vật phẩm", "Thực phẩm"), ("Gợi ý sai nghiệp vụ?",)),
+        Topic(("Nghiệp vụ", "Ăn uống"), ("Gợi ý đã chọn?",)),
+        Topic(("Không chọn",), ("Gợi ý khác?",)),
+    )
     lib.reference.side_effect = lambda kind, key: kind + str({"a": 1, "b": 2, "c": 3}.get(key, 1))
     return lib
 
@@ -121,8 +127,7 @@ def test_no_search_without_tool_and_no_suggestions_in_final_context():
                          document_context=False, search_options=SearchOptions.profile("v4"))
     agent.ask("Được không?")
     lib.search_many.assert_not_called()
-    lib.lookup_ontology.assert_not_called()
-    lib.topics.assert_not_called()
+    lib.topics.assert_called_once()
 
     def search(queries, options):
         original, general, focused = queries
@@ -140,15 +145,22 @@ def test_no_search_without_tool_and_no_suggestions_in_final_context():
     call = [Call("research", {"questions": ["Quy định đối với thực phẩm?", "Cho mang thức ăn không?"],
                               "carrier": "VJ"})]
     chat.step.reset_mock()
-    chat.step.side_effect = [call, call, "Đã đọc [D1, tr. 1]."]
+    select = [Call("research", {"nodes": [1, 2], **call[0].args})]
+    chat.step.side_effect = [select, call, "Đã đọc [D1, tr. 1]."]
     answer = agent.ask(USER)
     assert lib.search_many.call_count == 1
     visible = chat.step.call_args_list[1].args[1][0]
-    assert visible["research_hints"]["concepts"] == [BREAD, MEAL]
-    assert visible["research_hints"]["navigation_only"]
+    assert visible["research_hints"] == {
+        "paths": [["Vật phẩm", "Thực phẩm"], ["Nghiệp vụ", "Ăn uống"]],
+        "navigation_only": True, "suggestions": ["Gợi ý đã chọn?"],
+    }
+    chat.set_instructions.assert_called_once()
+    assert "Không chọn" not in chat.set_instructions.call_args.args[0]
     assert len(visible["matches"]) == 2
     final = chat.step.call_args_list[2].args[0]
     assert MEAL not in final and "Câu gợi ý riêng?" not in final and "Đoạn x" not in final
+    assert "Gợi ý đã chọn?" not in final and "Không chọn" not in final
+    assert "Thực phẩm" in final and "Ăn uống" in final
     assert final.count("Đoạn a") == final.count("Đoạn b") == 1
     assert set(answer.citations) == {"D1, tr. 1"}
 
@@ -200,39 +212,51 @@ def test_ontology_skill_only_advertised_with_single_research(profile, tool):
     prompt, specs = model.start.call_args.args
     assert "lookup_ontology" not in prompt
     assert "lookup_ontology" not in {f["name"] for f in specs}
-    lib.lookup_ontology.assert_not_called()
+    assert "Cây Ontology kèm số nút." not in prompt
+    lib.topics.assert_not_called()
     lib.search_many.assert_not_called()
 
 
-def test_invalid_terms_and_question_pairs_do_not_start_retrieval():
+def test_invalid_nodes_groups_and_question_pairs_do_not_start_retrieval():
     lib, model = library(), Mock()
     chat = model.start.return_value
+    pair = ["Thực phẩm xách tay?", USER]
     chat.step.side_effect = [
-        [Call("lookup_ontology", {"terms": ["PNR ABC123"]}),
-         Call("research", {"questions": ["Một câu"]}),
-         Call("research", {"questions": ["Có được mang?", "có được mang"]})],
+        [Call("research", {"nodes": [4], "questions": pair}),
+         Call("research", {"nodes": [], "group": "PNR ABC123", "questions": pair}),
+         Call("research", {"nodes": [], "questions": pair}),
+         Call("research", {"nodes": [1], "questions": ["Một câu"]}),
+         Call("research", {"nodes": [1], "questions": ["Có được mang?", "có được mang"]})],
         "Bạn muốn mang gì?",
     ]
     BaggageAgent(model, lib, strict=False, search_options=SearchOptions.profile("v2")).ask(USER)
-    assert len(chat.step.call_args.args[1]) == 3
+    assert len(chat.step.call_args.args[1]) == 5
     assert all("error" in r for r in chat.step.call_args.args[1])
-    lib.lookup_ontology.assert_not_called()
+    chat.set_instructions.assert_not_called()
     lib.search_many.assert_not_called()
 
 
-def test_lookup_never_becomes_an_original_or_a_citation():
-    from flight_baggage_agent.application.ports.agent import Topic
-
+def test_inferred_group_survives_final_reset_without_becoming_a_citation_or_mutating_the_tree():
     lib, model = library(), Mock()
-    lib.lookup_ontology.return_value = (Topic(("Vật phẩm", "Thực phẩm"), ("Gợi ý tra cứu?",)),)
+    original = lib.topics.return_value
+    lib.search_many.side_effect = lambda queries, options: ResearchBatch(
+        results=tuple((q, response()) for q in queries),
+    )
     chat = model.start.return_value
-    chat.step.side_effect = [[Call("lookup_ontology", {"terms": ["bánh mì"]})], "Cần thêm thông tin."]
+    group = "Dụng cụ biểu diễn bằng kính"
+    chat.step.side_effect = [
+        [Call("research", {"nodes": [], "group": group, "questions": [
+            "Điều kiện vận chuyển dụng cụ biểu diễn bằng kính?", "Tôi xách đàn thủy tinh được không?",
+        ]})],
+        "Cần thêm thông tin.",
+    ]
     answer = BaggageAgent(model, lib, strict=False, max_requests=2,
-                          search_options=SearchOptions.profile("v4")).ask(USER)
-    assert chat.step.call_args.args[0] == USER
-    assert not answer.searches and not answer.citations
-    lib.search_many.assert_not_called()
-    lib.topics.assert_not_called()
+                          search_options=SearchOptions.profile("v4")).ask("Tôi mang đàn thủy tinh.")
+    payload = json.loads(chat.step.call_args.args[0].split("Dữ liệu phiên: ")[1])
+    assert payload["selected_branches"] == {"navigation_only": True, "branches": [{"paths": [], "group": group}]}
+    assert "Không chọn" not in str(payload) + chat.reset_context.call_args.args[0]
+    assert lib.topics.return_value == original and not answer.citations
+    lib.search_many.assert_called_once()
 
 
 def test_pair_budget_never_drops_only_the_concrete_question():
@@ -250,19 +274,13 @@ def test_pair_budget_never_drops_only_the_concrete_question():
     assert lib.search.call_count == before + 1 and lib.search.call_args.args[0].query_id == "agent/specific"
 
 
-def test_ontology_lookup_suggests_only_explicit_actions_without_using_vectors(vocab):
-    from flight_baggage_agent.knowledge.retrieval.adapter import KnowledgeRetrievalAdapter
+def test_only_selected_nodes_contribute_paths_and_optional_suggestions():
+    from flight_baggage_agent.application.queries.ontology import selected_branches
 
-    adapter = KnowledgeRetrievalAdapter(Mock(docs_by_id={}, navigation=Mock(by_source={}, by_document={})))
-    vectors = Mock(spec=VectorIndex)
-    adapter.semantic_index = SemanticIndex(vocab, vectors)
-    options = SearchOptions.profile("v4", hints=1)
-    item, = adapter.lookup_ontology(("bánh mì",), options)
-    assert not item.questions
-    action = "ăn thức ăn tự mang trên chuyến bay"
-    topics = adapter.lookup_ontology(("bánh mì", action), options)
-    assert len(topics) == 2 and topics[1].path[-1] == action
-    assert not topics[0].questions and len(topics[1].questions) == 1
-    disabled = options.model_copy(update={"suggestions": False})
-    assert all(not t.questions for t in adapter.lookup_ontology((action,), disabled))
-    vectors.score_candidates.assert_not_called()
+    topics = library().topics.return_value
+    chosen = selected_branches(topics, (2, 2, 1), "Món ăn đóng gói", 1)
+    assert chosen["paths"] == [["Nghiệp vụ", "Ăn uống"], ["Vật phẩm", "Thực phẩm"]]
+    assert chosen["suggestions"] == ["Gợi ý đã chọn?"]
+    assert chosen["group"] == "Món ăn đóng gói"
+    assert "suggestions" not in selected_branches(topics, (2,), None, 0)
+    assert "suggestions" not in selected_branches(topics, (1,), None, 3)

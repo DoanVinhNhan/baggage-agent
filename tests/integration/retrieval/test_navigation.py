@@ -196,6 +196,9 @@ def test_read_tools_are_called_by_the_agent_and_only_original_passages_create_re
             assert not any(f["name"].startswith("read_") for f in functions)
             return self
 
+        def set_instructions(self, instructions):
+            assert "Cây Ontology kèm số nút." not in instructions
+
         def set_functions(self, functions):
             names = {f["name"] for f in functions}
             assert "read" in names and not {"read_document", "read_section", "read_neighbours"} & names
@@ -204,6 +207,7 @@ def test_read_tools_are_called_by_the_agent_and_only_original_passages_create_re
             if question:
                 # This navigation test opens a specific article of a national regulation.
                 return [Call("research", {
+                    "nodes": [], "group": "Chất lỏng xách tay",
                     "questions": ["An ninh hàng không quy định gì về chất lỏng xách tay?", TEXT],
                     "scope": "regulation", "country": "VN", "baggage_type": "cabin",
                 })]

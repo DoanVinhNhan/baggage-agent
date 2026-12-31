@@ -46,14 +46,7 @@ class Diagnostic:
                 self.line(f"  [{row['ref']}] {row['source']} · {row['summary']}")
         for data_row in (*data.get("documents", ()), *data.get("sections", ())):
             self.passages(data_row)
-        if "topics" in data:
-            for topic in data["topics"]:
-                self.line("  Ontology · " + " › ".join(topic["path"]))
-                for question in topic["questions"]:
-                    self.line("    Gợi ý · " + question)
-            if not data["topics"]:
-                self.line("  Ontology · Chưa tìm được nhóm phù hợp")
-        elif data.get("navigation_only"):
+        if data.get("navigation_only") and "ref" in data:
             self.line(f"  [{data['ref']}] {data['title']} · {data['summary']}")
             for row in data.get("outline", ()):
                 self.line(f"  [{row['ref']}] {row['title']}")
@@ -89,6 +82,10 @@ class Diagnostic:
             self.line(f"  Ảnh · {current} mới · {sum(prior)} trong lịch sử")
         stage = event.get("stage")
         if stage == "single_plan":
+            for path in event.get("paths", ()):
+                self.line("  Ontology · " + " › ".join(path))
+            if event.get("group"):
+                self.line("  Nhóm suy ra · " + event["group"])
             general, specific = event["questions"]
             self.line("  Theo nhóm · " + general)
             self.line("  Cụ thể · " + specific)

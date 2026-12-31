@@ -36,7 +36,6 @@ def _matches(names, originals):
 
 @dataclass(frozen=True)
 class Directions:
-    node_ids: tuple[str, ...]
     concepts: tuple[str, ...]
     suggestions: tuple[str, ...]
     expansions: tuple[tuple[str, str], ...]
@@ -57,36 +56,6 @@ def _overlaps(node, previous, explicit):
         return True
     a, b = _words(node.labels[-1]), _words(previous.labels[-1])
     return f" {a} " in f" {b} " or f" {b} " in f" {a} "
-
-
-def lookup_nodes(index: SemanticIndex, terms, options: SearchOptions, *, vocabulary=None):
-    """Look up short terms locally. A full alias beats overlapping fragments."""
-    vocab = vocabulary or index.vocab
-    originals = list(dict.fromkeys(filter(None, map(_words, terms))))
-    exact = defaultdict(list)
-    for key, node in vocab.nodes.items():
-        if len(node.path) < 2:
-            continue
-        for name in node.names:
-            label = _words(name)
-            if label in originals:
-                exact[label].append(key)
-            # Single words can change meaning without accents.
-            if " " in label and not label.isascii():
-                folded = fold_vietnamese_accents(label)
-                if folded in originals:
-                    exact[folded].append(key)
-
-    selected = {}
-    counts = defaultdict(int)
-    for term in originals:
-        matches = exact[term] or resolve(index, [(term, None)], options, vocabulary=vocabulary).node_ids
-        for key in matches:
-            axis = vocab.nodes[key].path[0]
-            if key not in selected and counts[axis] < options.nodes_per_axis:
-                selected[key] = None
-                counts[axis] += 1
-    return tuple(selected)
 
 
 def resolve(index: SemanticIndex, inputs, options: SearchOptions, *, vocabulary=None) -> Directions:
@@ -214,7 +183,6 @@ def resolve(index: SemanticIndex, inputs, options: SearchOptions, *, vocabulary=
             expansions.append((key, text))
             originals.add(_words(text))
     return Directions(
-        tuple(selected),
         tuple(" › ".join(nodes[key].labels) for key in selected),
         tuple(vocab.questions[q] for q in ordered[:options.hints]),
         tuple(expansions),
