@@ -1,0 +1,109 @@
+{
+  "version": "1.0.0",
+  "model": "deepseek/deepseek-v4-flash",
+  "source_id": "vna-airport-excess-fees",
+  "source_sha256": "fbd867be48ea173184ef44fd49d8f4c83c575c67109565880a4aa2d069f4d6f1",
+  "chunks_sha256": "bb89cf1eb70a48267602e27f2118e35275b77bd4214a1ec9d76419bde2dada09",
+  "summary": "Tài liệu quy định mức phí mua thêm hành lý ký gửi tại sân bay của Vietnam Airlines, áp dụng cho các loại kiện tiêu chuẩn, quá kích thước và quá trọng lượng. Phạm vi bao gồm hành trình nội địa và quốc tế, phân biệt theo thời điểm mua và giai đoạn bay. Cần tra cứu bảng giá chi tiết theo khu vực và loại kiện. Giới hạn quan trọng: mức giá chưa bao gồm thuế và phí, và có sự khác biệt giữa các giai đoạn cao điểm và thường.",
+  "outline": [
+    {
+      "section_id": "vna-airport-excess-fees-s001",
+      "title": "Mức giá hành lý tính cước tại sân bay / Kiện mua thêm tiêu chuẩn",
+      "anchor": "# Mức giá hành lý tính cước tại sân bay",
+      "page_start": 1,
+      "page_end": 1,
+      "chunk_start": 0,
+      "chunk_end": 0,
+      "first_chunk_id": "vna-airport-excess-fees-p01-c000-487cd4b7",
+      "last_chunk_id": "vna-airport-excess-fees-p01-c000-487cd4b7"
+    },
+    {
+      "section_id": "vna-airport-excess-fees-s002",
+      "title": "Trên hành trình nội địa",
+      "anchor": "### Trên hành trình nội địa",
+      "page_start": 1,
+      "page_end": 1,
+      "chunk_start": 1,
+      "chunk_end": 1,
+      "first_chunk_id": "vna-airport-excess-fees-p01-c001-8b7947bc",
+      "last_chunk_id": "vna-airport-excess-fees-p01-c001-8b7947bc"
+    },
+    {
+      "section_id": "vna-airport-excess-fees-s003",
+      "title": "Trên hành trình quốc tế",
+      "anchor": "### Trên hành trình quốc tế",
+      "page_start": 1,
+      "page_end": 1,
+      "chunk_start": 2,
+      "chunk_end": 3,
+      "first_chunk_id": "vna-airport-excess-fees-p01-c002-ccb585b2",
+      "last_chunk_id": "vna-airport-excess-fees-p01-c003-8b38c62e"
+    },
+    {
+      "section_id": "vna-airport-excess-fees-s004",
+      "title": "Kiện quá kích thước chuẩn",
+      "anchor": "## Kiện quá kích thước chuẩn",
+      "page_start": 1,
+      "page_end": 1,
+      "chunk_start": 4,
+      "chunk_end": 4,
+      "first_chunk_id": "vna-airport-excess-fees-p01-c004-02c3afcf",
+      "last_chunk_id": "vna-airport-excess-fees-p01-c004-02c3afcf"
+    },
+    {
+      "section_id": "vna-airport-excess-fees-s005",
+      "title": "Trên hành trình nội địa",
+      "anchor": "### Trên hành trình nội địa",
+      "page_start": 1,
+      "page_end": 1,
+      "chunk_start": 5,
+      "chunk_end": 5,
+      "first_chunk_id": "vna-airport-excess-fees-p01-c005-1bb00a33",
+      "last_chunk_id": "vna-airport-excess-fees-p01-c005-1bb00a33"
+    },
+    {
+      "section_id": "vna-airport-excess-fees-s006",
+      "title": "Trên hành trình quốc tế",
+      "anchor": "### Trên hành trình quốc tế",
+      "page_start": 1,
+      "page_end": 1,
+      "chunk_start": 6,
+      "chunk_end": 7,
+      "first_chunk_id": "vna-airport-excess-fees-p01-c006-4da6ac0d",
+      "last_chunk_id": "vna-airport-excess-fees-p01-c007-f0ddb59b"
+    },
+    {
+      "section_id": "vna-airport-excess-fees-s007",
+      "title": "Kiện quá trọng lượng chuẩn",
+      "anchor": "## Kiện quá trọng lượng chuẩn",
+      "page_start": 1,
+      "page_end": 1,
+      "chunk_start": 8,
+      "chunk_end": 8,
+      "first_chunk_id": "vna-airport-excess-fees-p01-c008-d999ba17",
+      "last_chunk_id": "vna-airport-excess-fees-p01-c008-d999ba17"
+    },
+    {
+      "section_id": "vna-airport-excess-fees-s008",
+      "title": "Trên hành trình nội địa",
+      "anchor": "### Trên hành trình nội địa",
+      "page_start": 1,
+      "page_end": 1,
+      "chunk_start": 9,
+      "chunk_end": 9,
+      "first_chunk_id": "vna-airport-excess-fees-p01-c009-d5e430e6",
+      "last_chunk_id": "vna-airport-excess-fees-p01-c009-d5e430e6"
+    },
+    {
+      "section_id": "vna-airport-excess-fees-s009",
+      "title": "Trên hành trình quốc tế",
+      "anchor": "### Trên hành trình quốc tế",
+      "page_start": 1,
+      "page_end": 1,
+      "chunk_start": 10,
+      "chunk_end": 12,
+      "first_chunk_id": "vna-airport-excess-fees-p01-c010-56324900",
+      "last_chunk_id": "vna-airport-excess-fees-p01-c012-a24bfe30"
+    }
+  ]
+}

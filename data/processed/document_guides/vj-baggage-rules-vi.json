@@ -1,0 +1,252 @@
+{
+  "version": "1.0.0",
+  "model": "deepseek/deepseek-v4-flash",
+  "source_id": "vj-baggage-rules-vi",
+  "source_sha256": "6501a4a7f4582eb2209ca178820fbbd591e05bbfc4f6f66f0d10febad39b7ef0",
+  "chunks_sha256": "ea6f733d278790cefc9cf3c007884d0c4d32325f09ccdd147f4bf00022519f23",
+  "summary": "Tài liệu quy định hành lý của Vietjet Air bao gồm các điều kiện về hành lý xách tay và ký gửi, vật phẩm vận chuyển có điều kiện, trách nhiệm bồi thường và tìm kiếm hành lý. Nội dung phân biệt rõ quy định chi tiết về trọng lượng, kích thước, nhãn hành lý và các vật phẩm bị cấm hoặc hạn chế. Tài liệu không đưa ra kết luận hay lời khuyên cho hành khách.",
+  "outline": [
+    {
+      "section_id": "vj-baggage-rules-vi-s001",
+      "title": "I. Hành lý xách tay",
+      "anchor": "Hành lý xách tay đúng quy định được phép mang lên tàu bay",
+      "page_start": 1,
+      "page_end": 1,
+      "chunk_start": 1,
+      "chunk_end": 1,
+      "first_chunk_id": "vj-baggage-rules-vi-p01-c001-b225242f",
+      "last_chunk_id": "vj-baggage-rules-vi-p01-c001-b225242f"
+    },
+    {
+      "section_id": "vj-baggage-rules-vi-s002",
+      "title": "1. Điều kiện về trọng lượng",
+      "anchor": "Mỗi hành khách (ngoại trừ em bé dưới 2 tuổi) được phép mang",
+      "page_start": 1,
+      "page_end": 1,
+      "chunk_start": 2,
+      "chunk_end": 2,
+      "first_chunk_id": "vj-baggage-rules-vi-p01-c002-54a57ef1",
+      "last_chunk_id": "vj-baggage-rules-vi-p01-c002-54a57ef1"
+    },
+    {
+      "section_id": "vj-baggage-rules-vi-s003",
+      "title": "2. Điều kiện về kích thước",
+      "anchor": "01 kiện hành lý xách tay chính có kích thước tối đa",
+      "page_start": 1,
+      "page_end": 1,
+      "chunk_start": 3,
+      "chunk_end": 3,
+      "first_chunk_id": "vj-baggage-rules-vi-p01-c003-3088abc8",
+      "last_chunk_id": "vj-baggage-rules-vi-p01-c003-3088abc8"
+    },
+    {
+      "section_id": "vj-baggage-rules-vi-s004",
+      "title": "3. Điều kiện về nhãn hành lý xách tay",
+      "anchor": "Hành lý xách tay phải được dán nhãn hành lý xách tay",
+      "page_start": 1,
+      "page_end": 1,
+      "chunk_start": 4,
+      "chunk_end": 4,
+      "first_chunk_id": "vj-baggage-rules-vi-p01-c004-0bfa43b4",
+      "last_chunk_id": "vj-baggage-rules-vi-p01-c004-0bfa43b4"
+    },
+    {
+      "section_id": "vj-baggage-rules-vi-s005",
+      "title": "Lưu ý quan trọng về hành lý xách tay",
+      "anchor": "Hành lý xách tay mang lên máy bay phải đúng quy định",
+      "page_start": 1,
+      "page_end": 1,
+      "chunk_start": 5,
+      "chunk_end": 5,
+      "first_chunk_id": "vj-baggage-rules-vi-p01-c005-6b6ef4e3",
+      "last_chunk_id": "vj-baggage-rules-vi-p01-c005-6b6ef4e3"
+    },
+    {
+      "section_id": "vj-baggage-rules-vi-s006",
+      "title": "II. Hành lý ký gửi / 1. Hành lý ký gửi tiêu chuẩn / 2. Hành lý ký gửi quá khổ",
+      "anchor": "Quy định về Hành lý ký gửi",
+      "page_start": 1,
+      "page_end": 1,
+      "chunk_start": 6,
+      "chunk_end": 6,
+      "first_chunk_id": "vj-baggage-rules-vi-p01-c006-12cf7e76",
+      "last_chunk_id": "vj-baggage-rules-vi-p01-c006-12cf7e76"
+    },
+    {
+      "section_id": "vj-baggage-rules-vi-s007",
+      "title": "Lưu ý về hành lý quá khổ",
+      "anchor": "Hành khách đặt mua trước gói Hành lý quá khổ được ký gửi",
+      "page_start": 1,
+      "page_end": 1,
+      "chunk_start": 7,
+      "chunk_end": 7,
+      "first_chunk_id": "vj-baggage-rules-vi-p01-c007-cf6f18df",
+      "last_chunk_id": "vj-baggage-rules-vi-p01-c007-cf6f18df"
+    },
+    {
+      "section_id": "vj-baggage-rules-vi-s008",
+      "title": "3. Điều kiện chung của Hành lý ký gửi",
+      "anchor": "Các vật phẩm không được chấp nhận vận chuyển dưới dạng Hành lý ký gửi",
+      "page_start": 1,
+      "page_end": 1,
+      "chunk_start": 8,
+      "chunk_end": 8,
+      "first_chunk_id": "vj-baggage-rules-vi-p01-c008-c4b292bc",
+      "last_chunk_id": "vj-baggage-rules-vi-p01-c008-c4b292bc"
+    },
+    {
+      "section_id": "vj-baggage-rules-vi-s009",
+      "title": "3.1 Các vật phẩm không được chấp nhận vận chuyển",
+      "anchor": "Vật phẩm không được đóng gói đúng quy cách",
+      "page_start": 1,
+      "page_end": 1,
+      "chunk_start": 9,
+      "chunk_end": 9,
+      "first_chunk_id": "vj-baggage-rules-vi-p01-c009-15043117",
+      "last_chunk_id": "vj-baggage-rules-vi-p01-c009-15043117"
+    },
+    {
+      "section_id": "vj-baggage-rules-vi-s010",
+      "title": "Các vật phẩm bị cấm chi tiết",
+      "anchor": "Chất nổ, khí gas dễ cháy hoặc không cháy",
+      "page_start": 1,
+      "page_end": 1,
+      "chunk_start": 10,
+      "chunk_end": 10,
+      "first_chunk_id": "vj-baggage-rules-vi-p01-c010-7354216b",
+      "last_chunk_id": "vj-baggage-rules-vi-p01-c010-7354216b"
+    },
+    {
+      "section_id": "vj-baggage-rules-vi-s011",
+      "title": "Lưu ý về hành lý ký gửi",
+      "anchor": "Xe đẩy trẻ em, xe lăn tay, các thiết bị hỗ trợ di chuyển",
+      "page_start": 1,
+      "page_end": 1,
+      "chunk_start": 11,
+      "chunk_end": 11,
+      "first_chunk_id": "vj-baggage-rules-vi-p01-c011-61d0b66b",
+      "last_chunk_id": "vj-baggage-rules-vi-p01-c011-61d0b66b"
+    },
+    {
+      "section_id": "vj-baggage-rules-vi-s012",
+      "title": "III. Vật phẩm vận chuyển có điều kiện / 1. Tiền mặt / 2. Pin Lithium",
+      "anchor": "Vietjet Air khuyến cáo hành khách nên để tiền mặt trong hành lý xách tay",
+      "page_start": 1,
+      "page_end": 1,
+      "chunk_start": 12,
+      "chunk_end": 12,
+      "first_chunk_id": "vj-baggage-rules-vi-p01-c012-33e5e818",
+      "last_chunk_id": "vj-baggage-rules-vi-p01-c012-33e5e818"
+    },
+    {
+      "section_id": "vj-baggage-rules-vi-s013",
+      "title": "Bảng dung lượng pin Lithium",
+      "anchor": "Dung lượng (Wh) đối với pin lithium ion",
+      "page_start": 1,
+      "page_end": 1,
+      "chunk_start": 13,
+      "chunk_end": 13,
+      "first_chunk_id": "vj-baggage-rules-vi-p01-c013-791e8721",
+      "last_chunk_id": "vj-baggage-rules-vi-p01-c013-791e8721"
+    },
+    {
+      "section_id": "vj-baggage-rules-vi-s014",
+      "title": "3. Chất lỏng - Đối với chuyến bay quốc tế",
+      "anchor": "Quy định về việc vận chuyển chất lỏng",
+      "page_start": 1,
+      "page_end": 1,
+      "chunk_start": 14,
+      "chunk_end": 14,
+      "first_chunk_id": "vj-baggage-rules-vi-p01-c014-a11d79c3",
+      "last_chunk_id": "vj-baggage-rules-vi-p01-c014-a11d79c3"
+    },
+    {
+      "section_id": "vj-baggage-rules-vi-s015",
+      "title": "Trường hợp ngoại trừ chất lỏng / Chất lỏng - Đối với chuyến bay nội địa / 4. Thuốc lá và thuốc lá điện tử",
+      "anchor": "Thuốc chữa bệnh có kèm theo đơn thuốc",
+      "page_start": 1,
+      "page_end": 1,
+      "chunk_start": 15,
+      "chunk_end": 15,
+      "first_chunk_id": "vj-baggage-rules-vi-p01-c015-843ea5db",
+      "last_chunk_id": "vj-baggage-rules-vi-p01-c015-843ea5db"
+    },
+    {
+      "section_id": "vj-baggage-rules-vi-s016",
+      "title": "Thuốc lá điện tử / 5. Xe lăn và thiết bị hỗ trợ di chuyển",
+      "anchor": "Vietjet Air không chấp nhận vận chuyển dưới mọi hình thức",
+      "page_start": 1,
+      "page_end": 1,
+      "chunk_start": 16,
+      "chunk_end": 16,
+      "first_chunk_id": "vj-baggage-rules-vi-p01-c016-04d35207",
+      "last_chunk_id": "vj-baggage-rules-vi-p01-c016-04d35207"
+    },
+    {
+      "section_id": "vj-baggage-rules-vi-s017",
+      "title": "Điều kiện vận chuyển xe lăn / 6. Hành lý là tro, hài cốt",
+      "anchor": "Để được vận chuyển theo hành lý xách tay hoặc hành lý ký gửi",
+      "page_start": 1,
+      "page_end": 1,
+      "chunk_start": 17,
+      "chunk_end": 17,
+      "first_chunk_id": "vj-baggage-rules-vi-p01-c017-f3bd5ec5",
+      "last_chunk_id": "vj-baggage-rules-vi-p01-c017-f3bd5ec5"
+    },
+    {
+      "section_id": "vj-baggage-rules-vi-s018",
+      "title": "IV. Trách nhiệm, giới hạn trách nhiệm và bồi thường đối với Hành lý / 1. Trách nhiệm đối với thiệt hại về hành lý ký gửi / a. Quy định chung về bồi thường hành lý thất lạc",
+      "anchor": "Chúng tôi không chịu trách nhiệm đối với những thiệt hại gây ra",
+      "page_start": 1,
+      "page_end": 1,
+      "chunk_start": 18,
+      "chunk_end": 18,
+      "first_chunk_id": "vj-baggage-rules-vi-p01-c018-a4c640b4",
+      "last_chunk_id": "vj-baggage-rules-vi-p01-c018-a4c640b4"
+    },
+    {
+      "section_id": "vj-baggage-rules-vi-s019",
+      "title": "b. Bồi thường hành lý ký gửi bị hư hỏng từng phần",
+      "anchor": "Gãy tay kéo 150.000",
+      "page_start": 1,
+      "page_end": 1,
+      "chunk_start": 19,
+      "chunk_end": 19,
+      "first_chunk_id": "vj-baggage-rules-vi-p01-c019-aa5428c5",
+      "last_chunk_id": "vj-baggage-rules-vi-p01-c019-aa5428c5"
+    },
+    {
+      "section_id": "vj-baggage-rules-vi-s020",
+      "title": "c. Giới hạn trách nhiệm / 2. Trách nhiệm đối với các Thiệt hại xảy ra do Hành lý bị chậm chuyến / a. Bồi thường thiện chí trong trường hợp chậm hành lý",
+      "anchor": "Mức giới hạn trách nhiệm bồi thường thiệt hại do mất mát",
+      "page_start": 1,
+      "page_end": 1,
+      "chunk_start": 20,
+      "chunk_end": 20,
+      "first_chunk_id": "vj-baggage-rules-vi-p01-c020-ea1b7df2",
+      "last_chunk_id": "vj-baggage-rules-vi-p01-c020-ea1b7df2"
+    },
+    {
+      "section_id": "vj-baggage-rules-vi-s021",
+      "title": "b. Miễn trừ trách nhiệm",
+      "anchor": "Hãng không chịu trách nhiệm đối với những thiệt hại về Hành lý",
+      "page_start": 1,
+      "page_end": 1,
+      "chunk_start": 21,
+      "chunk_end": 21,
+      "first_chunk_id": "vj-baggage-rules-vi-p01-c021-d41371d8",
+      "last_chunk_id": "vj-baggage-rules-vi-p01-c021-d41371d8"
+    },
+    {
+      "section_id": "vj-baggage-rules-vi-s022",
+      "title": "V. Tìm kiếm hành lý",
+      "anchor": "Theo nội dung tại đây",
+      "page_start": 1,
+      "page_end": 1,
+      "chunk_start": 22,
+      "chunk_end": 22,
+      "first_chunk_id": "vj-baggage-rules-vi-p01-c022-817930e0",
+      "last_chunk_id": "vj-baggage-rules-vi-p01-c022-817930e0"
+    }
+  ]
+}

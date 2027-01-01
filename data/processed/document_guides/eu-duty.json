@@ -1,0 +1,142 @@
+{
+  "version": "1.0.0",
+  "model": "deepseek/deepseek-v4-flash",
+  "source_id": "eu-duty",
+  "source_sha256": "07330c0bae16aa197eb4151c12f2b6145304e1e1f42de5bc05c11af80d816716",
+  "chunks_sha256": "2223da544d5d48e1f1488c80391cb8b4f8f5cf28fcc5250ee6dcb3123791dfc2",
+  "summary": "Tài liệu hướng dẫn về quy định mang rượu và thuốc lá khi di chuyển trong EU và từ ngoài EU vào EU, bao gồm các miễn trừ thuế tiêu thụ đặc biệt và VAT cho hàng hóa cá nhân không nhằm mục đích thương mại. Nội dung nêu rõ các ngưỡng hướng dẫn về số lượng, điều kiện áp dụng và cảnh báo về kiểm tra hải quan. Cần phân biệt giữa quy định trong EU (dựa trên tiêu chí sử dụng cá nhân) và quy định khi nhập cảnh từ nước ngoài (dựa trên hạn mức cố định). Tài liệu không đưa ra kết luận hay lời khuyên cho hành khách.",
+  "outline": [
+    {
+      "section_id": "eu-duty-s001",
+      "title": "1. Mang rượu và thuốc lá khi đi lại giữa các nước EU",
+      "anchor": "As a rule, excise duties must be paid",
+      "page_start": 1,
+      "page_end": 1,
+      "chunk_start": 0,
+      "chunk_end": 0,
+      "first_chunk_id": "eu-duty-p01-c000-8799b0f5",
+      "last_chunk_id": "eu-duty-p01-c000-8799b0f5"
+    },
+    {
+      "section_id": "eu-duty-s002",
+      "title": "2. Ngưỡng hướng dẫn của EU về số lượng",
+      "anchor": "Goods  |  EU guideline values",
+      "page_start": 1,
+      "page_end": 1,
+      "chunk_start": 1,
+      "chunk_end": 1,
+      "first_chunk_id": "eu-duty-p01-c001-a39688b4",
+      "last_chunk_id": "eu-duty-p01-c001-a39688b4"
+    },
+    {
+      "section_id": "eu-duty-s003",
+      "title": "3. Cảnh báo về ngưỡng hướng dẫn",
+      "anchor": "As the values mentioned above are purely indicative",
+      "page_start": 1,
+      "page_end": 1,
+      "chunk_start": 2,
+      "chunk_end": 2,
+      "first_chunk_id": "eu-duty-p01-c002-8d03ac9d",
+      "last_chunk_id": "eu-duty-p01-c002-8d03ac9d"
+    },
+    {
+      "section_id": "eu-duty-s004",
+      "title": "4. Mang số lượng vượt ngưỡng hướng dẫn",
+      "anchor": "If customs authorities suspect that you are carrying",
+      "page_start": 1,
+      "page_end": 1,
+      "chunk_start": 3,
+      "chunk_end": 3,
+      "first_chunk_id": "eu-duty-p01-c003-bef749fd",
+      "last_chunk_id": "eu-duty-p01-c003-bef749fd"
+    },
+    {
+      "section_id": "eu-duty-s005",
+      "title": "5. Quy định nghiêm ngặt hơn cho hành khách dưới 17 tuổi",
+      "anchor": "Stricter rules apply to travellers under 17 years old",
+      "page_start": 1,
+      "page_end": 1,
+      "chunk_start": 4,
+      "chunk_end": 4,
+      "first_chunk_id": "eu-duty-p01-c004-26bedfd6",
+      "last_chunk_id": "eu-duty-p01-c004-26bedfd6"
+    },
+    {
+      "section_id": "eu-duty-s006",
+      "title": "6. VAT và thuế tiêu thụ đặc biệt khi nhập cảnh EU từ nước ngoài",
+      "anchor": "If you enter the EU from a non-EU country",
+      "page_start": 1,
+      "page_end": 1,
+      "chunk_start": 5,
+      "chunk_end": 5,
+      "first_chunk_id": "eu-duty-p01-c005-b4a295b9",
+      "last_chunk_id": "eu-duty-p01-c005-b4a295b9"
+    },
+    {
+      "section_id": "eu-duty-s007",
+      "title": "7. Hạn mức rượu khi nhập cảnh EU từ nước ngoài",
+      "anchor": "You can bring in**a)** :",
+      "page_start": 1,
+      "page_end": 1,
+      "chunk_start": 6,
+      "chunk_end": 8,
+      "first_chunk_id": "eu-duty-p01-c006-af25d9da",
+      "last_chunk_id": "eu-duty-p01-c008-39efaba3"
+    },
+    {
+      "section_id": "eu-duty-s008",
+      "title": "8. Hạn mức thuốc lá khi nhập cảnh EU từ nước ngoài",
+      "anchor": "Depending on the EU country you are visiting",
+      "page_start": 1,
+      "page_end": 1,
+      "chunk_start": 9,
+      "chunk_end": 11,
+      "first_chunk_id": "eu-duty-p01-c009-130e66b2",
+      "last_chunk_id": "eu-duty-p01-c011-0762661c"
+    },
+    {
+      "section_id": "eu-duty-s009",
+      "title": "9. Hàng hóa khác bao gồm nước hoa",
+      "anchor": "You may carry other goods up to a value",
+      "page_start": 1,
+      "page_end": 1,
+      "chunk_start": 12,
+      "chunk_end": 12,
+      "first_chunk_id": "eu-duty-p01-c012-bbc55349",
+      "last_chunk_id": "eu-duty-p01-c012-bbc55349"
+    },
+    {
+      "section_id": "eu-duty-s010",
+      "title": "10. Nhiên liệu",
+      "anchor": "You can carry 10 litres (maximum) in a portable container",
+      "page_start": 1,
+      "page_end": 1,
+      "chunk_start": 13,
+      "chunk_end": 13,
+      "first_chunk_id": "eu-duty-p01-c013-f0dff078",
+      "last_chunk_id": "eu-duty-p01-c013-f0dff078"
+    },
+    {
+      "section_id": "eu-duty-s011",
+      "title": "11. Thuế tiêu thụ đặc biệt khi rời EU",
+      "anchor": "If you are **travelling to a destination outside the EU**",
+      "page_start": 1,
+      "page_end": 1,
+      "chunk_start": 14,
+      "chunk_end": 14,
+      "first_chunk_id": "eu-duty-p01-c014-d94db087",
+      "last_chunk_id": "eu-duty-p01-c014-d94db087"
+    },
+    {
+      "section_id": "eu-duty-s012",
+      "title": "12. Quá cảnh trong EU qua Thụy Sĩ hoặc nước ngoài khác",
+      "anchor": "If you travel from one EU country to another EU country",
+      "page_start": 1,
+      "page_end": 1,
+      "chunk_start": 15,
+      "chunk_end": 17,
+      "first_chunk_id": "eu-duty-p01-c015-2b48fa1d",
+      "last_chunk_id": "eu-duty-p01-c017-b94f6aaa"
+    }
+  ]
+}

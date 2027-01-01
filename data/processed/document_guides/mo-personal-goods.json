@@ -1,0 +1,32 @@
+{
+  "version": "1.0.0",
+  "model": "deepseek/deepseek-v4-flash",
+  "source_id": "mo-personal-goods",
+  "source_sha256": "beb8cda840f90413bf1d4b8eee48351564e4b6fcab9835ae2e20e27087d4b5c9",
+  "chunks_sha256": "65213d0e68fd2854df8f92ade29f77730d4f467bc2ac2fc4178e9d3a99fbd2d0",
+  "summary": "Tài liệu của Hải quan Ma Cao quy định danh mục hàng hóa được mang theo cho mục đích cá nhân khi nhập cảnh, bao gồm các mặt hàng thông thường và trường hợp đặc biệt tại cửa khẩu Hoành Cầm. Nội dung nêu rõ số lượng miễn khai báo cho từng loại, kèm theo các điều kiện chi tiết về trọng lượng và giới hạn. Cần phân biệt trang dẫn liên kết với văn bản quy định cụ thể, không tự thêm quy định hay kết luận cho hành khách.",
+  "outline": [
+    {
+      "section_id": "mo-personal-goods-s001",
+      "title": "Giới thiệu chung về danh mục hàng dùng cá nhân",
+      "anchor": "供個人自用或消費之貨物表",
+      "page_start": 1,
+      "page_end": 1,
+      "chunk_start": 0,
+      "chunk_end": 0,
+      "first_chunk_id": "mo-personal-goods-p01-c000-99b99a2a",
+      "last_chunk_id": "mo-personal-goods-p01-c000-99b99a2a"
+    },
+    {
+      "section_id": "mo-personal-goods-s002",
+      "title": "Danh mục hàng hóa thông thường và số lượng được phép mang theo / Quy định đặc biệt tại cửa khẩu Hoành Cầm",
+      "anchor": "每人每日可攜帶下列數量物品",
+      "page_start": 1,
+      "page_end": 1,
+      "chunk_start": 1,
+      "chunk_end": 1,
+      "first_chunk_id": "mo-personal-goods-p01-c001-714d8b79",
+      "last_chunk_id": "mo-personal-goods-p01-c001-714d8b79"
+    }
+  ]
+}

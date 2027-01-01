@@ -1,0 +1,65 @@
+{
+  "version": "1.0.0",
+  "model": "deepseek/deepseek-v4-flash",
+  "source_id": "vj-laptop-guide",
+  "source_sha256": "ad86e230a12e1c32f8b144ef901c00285eec076436a6e3bcc16b5f5eac8f1771",
+  "chunks_sha256": "e187da16d5cce2ea6abea658dd8e3791ff6d459bbb423f72457b187a01986ca2",
+  "summary": "Tài liệu hướng dẫn hành khách của Vietjet Air về việc mang laptop và sạc lên máy bay, bao gồm quy định xách tay, ký gửi và cách tính trọng lượng. Phạm vi đề cập đến các lưu ý khi sử dụng laptop trên chuyến bay, như thời điểm được phép dùng và chế độ máy bay. Cần tra cứu các mục về hành lý xách tay, quy định an toàn và ngoại lệ liên quan đến thiết bị điện tử. Tài liệu không đề cập đến hạn mức cụ thể ngoài 7kg hành lý xách tay chung.",
+  "outline": [
+    {
+      "section_id": "vj-laptop-guide-s001",
+      "title": "Có được mang laptop lên máy bay không? Nên xách tay hay ký gửi?",
+      "anchor": "# Có được mang laptop lên máy bay không? Nên xách tay hay ký gửi?",
+      "page_start": 1,
+      "page_end": 1,
+      "chunk_start": 0,
+      "chunk_end": 0,
+      "first_chunk_id": "vj-laptop-guide-p01-c000-8332e5a8",
+      "last_chunk_id": "vj-laptop-guide-p01-c000-8332e5a8"
+    },
+    {
+      "section_id": "vj-laptop-guide-s002",
+      "title": "Nên để laptop ở hành lý xách tay hay hành lý ký gửi?",
+      "anchor": "## 2\\. Nên để laptop ở hành lý xách tay hay hành lý ký gửi?",
+      "page_start": 1,
+      "page_end": 1,
+      "chunk_start": 1,
+      "chunk_end": 1,
+      "first_chunk_id": "vj-laptop-guide-p01-c001-b67ec8b8",
+      "last_chunk_id": "vj-laptop-guide-p01-c001-b67ec8b8"
+    },
+    {
+      "section_id": "vj-laptop-guide-s003",
+      "title": "Các lưu ý khi sử dụng laptop trên máy bay",
+      "anchor": "## 3\\. Các lưu ý khi sử dụng laptop trên máy bay",
+      "page_start": 1,
+      "page_end": 1,
+      "chunk_start": 2,
+      "chunk_end": 2,
+      "first_chunk_id": "vj-laptop-guide-p01-c002-d0e84ab8",
+      "last_chunk_id": "vj-laptop-guide-p01-c002-d0e84ab8"
+    },
+    {
+      "section_id": "vj-laptop-guide-s004",
+      "title": "Cần hỏi tiếp viên lúc nào nên sử dụng laptop trong chuyến bay",
+      "anchor": "### 3.1. Cần hỏi tiếp viên lúc nào nên sử dụng laptop trong chuyến bay",
+      "page_start": 1,
+      "page_end": 1,
+      "chunk_start": 3,
+      "chunk_end": 3,
+      "first_chunk_id": "vj-laptop-guide-p01-c003-70e2a475",
+      "last_chunk_id": "vj-laptop-guide-p01-c003-70e2a475"
+    },
+    {
+      "section_id": "vj-laptop-guide-s005",
+      "title": "Tắt quyền truy cập internet hoặc để máy ở chế độ máy bay",
+      "anchor": "### 3.2. Tắt quyền truy cập internet hoặc để máy ở chế độ máy bay",
+      "page_start": 1,
+      "page_end": 1,
+      "chunk_start": 4,
+      "chunk_end": 4,
+      "first_chunk_id": "vj-laptop-guide-p01-c004-16539b4f",
+      "last_chunk_id": "vj-laptop-guide-p01-c004-16539b4f"
+    }
+  ]
+}

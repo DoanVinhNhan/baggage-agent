@@ -1,0 +1,43 @@
+{
+  "version": "1.0.0",
+  "model": "deepseek/deepseek-v4-flash",
+  "source_id": "ph-meat",
+  "source_sha256": "e400d37fffd68215946c198c24cc54683a1a440190dc709be8d59a5326433899",
+  "chunks_sha256": "4968a41429aa5d15ce8f2f7b7c9437a1ab272839e99e66f1418a7bc4f46c05f5",
+  "summary": "Tài liệu hướng dẫn hành khách mang thịt và sản phẩm từ thịt vào Philippines cho mục đích cá nhân hoặc phi thương mại, theo quy định của BAI Memorandum Circular 48 năm 2021. Nội dung phân loại sản phẩm theo mức độ chế biến và tình trạng dịch bệnh động vật xuyên biên giới, quy định giấy tờ cần xuất trình và hạn chế về khối lượng. Cần lưu ý rằng sản phẩm từ nước có dịch bệnh sẽ bị tịch thu ngay tại cửa khẩu, và thịt chưa qua chế biến bắt buộc phải có SPS Import Clearance.",
+  "outline": [
+    {
+      "section_id": "ph-meat-s001",
+      "title": "Quy định chung cho hành khách mang thịt vào Philippines",
+      "anchor": "All travelers who intend to bring meat into the Philippines for personal or non-commercial use",
+      "page_start": 1,
+      "page_end": 1,
+      "chunk_start": 0,
+      "chunk_end": 0,
+      "first_chunk_id": "ph-meat-p01-c000-5344d674",
+      "last_chunk_id": "ph-meat-p01-c000-5344d674"
+    },
+    {
+      "section_id": "ph-meat-s002",
+      "title": "Sản phẩm thịt chế biến đã qua xử lý nhiệt hoàn toàn (bao gồm thịt hộp) từ nước không có dịch bệnh động vật xuyên biên giới / Sản phẩm thịt chế biến nhưng chưa nấu chín từ nước không có dịch bệnh động vật xuyên biên giới",
+      "anchor": "Processed fully heat-treated meat products, including canned meat, regardless of weight from countries free from transboundary animal diseases",
+      "page_start": 1,
+      "page_end": 1,
+      "chunk_start": 1,
+      "chunk_end": 1,
+      "first_chunk_id": "ph-meat-p01-c001-6fb79b4b",
+      "last_chunk_id": "ph-meat-p01-c001-6fb79b4b"
+    },
+    {
+      "section_id": "ph-meat-s003",
+      "title": "Hướng dẫn nộp đơn xin SPS Import Clearance",
+      "anchor": "Application for SPS Import Clearance",
+      "page_start": 1,
+      "page_end": 1,
+      "chunk_start": 2,
+      "chunk_end": 2,
+      "first_chunk_id": "ph-meat-p01-c002-30ac3315",
+      "last_chunk_id": "ph-meat-p01-c002-30ac3315"
+    }
+  ]
+}

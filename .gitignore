@@ -25,3 +25,5 @@ agent-*.json
 .mypy_cache/
 tmp/
 
+# Restricted source snapshots stay local. Track their catalog only.
+/data/raw/collection/reference/

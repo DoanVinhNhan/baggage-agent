@@ -1,0 +1,76 @@
+{
+  "version": "1.0.0",
+  "model": "deepseek/deepseek-v4-flash",
+  "source_id": "vna-bulky-bike-fees",
+  "source_sha256": "18d79aae4a7ba68090ca8c253fa6dab863c8e57d4bf357ad81f3feae6ee7913c",
+  "chunks_sha256": "cd5afb1c3dd2419fa6b69d124a98ca84fdac2839040742712793153d1d812af5",
+  "summary": "Tài liệu quy định mức phí hành lý cồng kềnh và xe đạp của Vietnam Airlines, áp dụng cho hành trình nội địa và quốc tế. Nội dung bao gồm hai giai đoạn: mua trước và từ ngày 10/12/2026, với bảng giá chi tiết theo trọng lượng, kích thước và khu vực. Cần tra cứu mức phí cụ thể cho từng loại hành lý, lưu ý các giai đoạn cao điểm và ngoại lệ vận chuyển. Giới hạn quan trọng: hành lý nặng trên 32kg đến/đi từ Châu Âu hoặc Úc không được chấp nhận, trừ trường hợp ưu tiên.",
+  "outline": [
+    {
+      "section_id": "vna-bulky-bike-fees-s001",
+      "title": "Mức phí hành lý cồng kềnh và xe đạp",
+      "anchor": "# Mức phí hành lý cồng kềnh và xe đạp",
+      "page_start": 1,
+      "page_end": 1,
+      "chunk_start": 0,
+      "chunk_end": 0,
+      "first_chunk_id": "vna-bulky-bike-fees-p01-c000-141802ab",
+      "last_chunk_id": "vna-bulky-bike-fees-p01-c000-141802ab"
+    },
+    {
+      "section_id": "vna-bulky-bike-fees-s002",
+      "title": "Đối với hành lý mua trước 10/12/2026 / Trên hành trình nội địa",
+      "anchor": "## Đối với hành lý mua trước 10/12/2026",
+      "page_start": 1,
+      "page_end": 1,
+      "chunk_start": 1,
+      "chunk_end": 1,
+      "first_chunk_id": "vna-bulky-bike-fees-p01-c001-9dfad219",
+      "last_chunk_id": "vna-bulky-bike-fees-p01-c001-9dfad219"
+    },
+    {
+      "section_id": "vna-bulky-bike-fees-s003",
+      "title": "Trên hành trình quốc tế",
+      "anchor": "### Trên hành trình quốc tế",
+      "page_start": 1,
+      "page_end": 1,
+      "chunk_start": 2,
+      "chunk_end": 2,
+      "first_chunk_id": "vna-bulky-bike-fees-p01-c002-218d487f",
+      "last_chunk_id": "vna-bulky-bike-fees-p01-c002-218d487f"
+    },
+    {
+      "section_id": "vna-bulky-bike-fees-s004",
+      "title": "Đối với hành lý mua từ 10/12/2026 / Trên hành trình nội địa",
+      "anchor": "## Đối với hành lý mua từ 10/12/2026",
+      "page_start": 1,
+      "page_end": 1,
+      "chunk_start": 3,
+      "chunk_end": 3,
+      "first_chunk_id": "vna-bulky-bike-fees-p01-c003-64a5fa04",
+      "last_chunk_id": "vna-bulky-bike-fees-p01-c003-64a5fa04"
+    },
+    {
+      "section_id": "vna-bulky-bike-fees-s005",
+      "title": "Trên hành trình quốc tế",
+      "anchor": "### Trên hành trình quốc tế",
+      "page_start": 1,
+      "page_end": 1,
+      "chunk_start": 4,
+      "chunk_end": 6,
+      "first_chunk_id": "vna-bulky-bike-fees-p01-c004-d16d39fa",
+      "last_chunk_id": "vna-bulky-bike-fees-p01-c006-f6cc5917"
+    },
+    {
+      "section_id": "vna-bulky-bike-fees-s006",
+      "title": "Khu vực bao gồm các quốc gia / Mức phí cho xe đạp",
+      "anchor": "Khu vực bao gồm các quốc gia sau:",
+      "page_start": 1,
+      "page_end": 1,
+      "chunk_start": 7,
+      "chunk_end": 8,
+      "first_chunk_id": "vna-bulky-bike-fees-p01-c007-bc364911",
+      "last_chunk_id": "vna-bulky-bike-fees-p01-c008-3770d15c"
+    }
+  ]
+}

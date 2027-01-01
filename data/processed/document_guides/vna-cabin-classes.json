@@ -1,0 +1,21 @@
+{
+  "version": "1.0.0",
+  "model": "deepseek/deepseek-v4-flash",
+  "source_id": "vna-cabin-classes",
+  "source_sha256": "549ccbd10922674b5c3c0730a9fbeb7c4797df16a4b19dc209ce7f833ccbe4e1",
+  "chunks_sha256": "d4a6ebc440d7afb72db523409a710d5ce602d239b6dc31857a8f8de5bbb0921d",
+  "summary": "Tài liệu của Vietnam Airlines trình bày chính sách hành lý xách tay mới, áp dụng cho hạng phổ thông và phổ thông đặc biệt, trong khi hạng Thương gia giữ nguyên tiêu chuẩn cũ. Nội dung bao quát phạm vi áp dụng và điểm cần tra cứu về sự thay đổi tiêu chuẩn hành lý xách tay.",
+  "outline": [
+    {
+      "section_id": "vna-cabin-classes-s001",
+      "title": "Phạm vi áp dụng chính sách hành lý xách tay mới",
+      "anchor": "# Chính sách hành lý xách tay mới có áp dụng cho tất cả các hạng vé không, hay chỉ với vé phổ thông?",
+      "page_start": 1,
+      "page_end": 1,
+      "chunk_start": 0,
+      "chunk_end": 0,
+      "first_chunk_id": "vna-cabin-classes-p01-c000-a1e90340",
+      "last_chunk_id": "vna-cabin-classes-p01-c000-a1e90340"
+    }
+  ]
+}

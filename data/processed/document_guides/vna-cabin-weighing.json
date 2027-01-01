@@ -1,0 +1,21 @@
+{
+  "version": "1.0.0",
+  "model": "deepseek/deepseek-v4-flash",
+  "source_id": "vna-cabin-weighing",
+  "source_sha256": "f675d9c26401eafc074054a225a854242b42bfe19c7cef7daddce65b3485b2bd",
+  "chunks_sha256": "57955a59304681cf4697ed2443d722824a25472f3068ae5073079997ca7f3856",
+  "summary": "Tài liệu hướng dẫn về việc kiểm tra cân nặng kiện chính và phụ kiện của Vietnam Airlines, giải thích trách nhiệm của nhân viên sân bay trong việc kiểm tra cân và kích thước hành lý. Nội dung khuyến nghị hành khách chủ động kiểm tra hành lý trước khởi hành và xử lý nếu quá trọng lượng hoặc kích thước. Tài liệu tập trung vào quy trình kiểm tra và lời khuyên thực tế, không đề cập đến hạn mức cụ thể hay quy định chi tiết.",
+  "outline": [
+    {
+      "section_id": "vna-cabin-weighing-s001",
+      "title": "Kiểm tra cân nặng kiện chính và phụ kiện",
+      "anchor": "# Việc kiểm tra có chặt chẽ và nhất quán không? Nhân viên sân bay sẽ kiểm tra cân nặng của cả kiện chính và phụ kiện?",
+      "page_start": 1,
+      "page_end": 1,
+      "chunk_start": 0,
+      "chunk_end": 0,
+      "first_chunk_id": "vna-cabin-weighing-p01-c000-72124d84",
+      "last_chunk_id": "vna-cabin-weighing-p01-c000-72124d84"
+    }
+  ]
+}

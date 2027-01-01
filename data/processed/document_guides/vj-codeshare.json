@@ -1,0 +1,43 @@
+{
+  "version": "1.0.0",
+  "model": "deepseek/deepseek-v4-flash",
+  "source_id": "vj-codeshare",
+  "source_sha256": "f768c5f863dd7e11f15ba56dc85ad2e539d138f5f8b3926b12ee80759d450f57",
+  "chunks_sha256": "47fa8a3a0c888166a24662f0a1662df64ca435d700d6dfe46f0f5afa85a04d92",
+  "summary": "Tài liệu hướng dẫn về chuyến bay liên danh và liên hãng của Vietjet Air, bao gồm thông tin về dịch vụ sân bay, hành lý, thủ tục check-in và các quy định áp dụng. Nội dung phân biệt rõ chuyến bay do Vietjet Air tiếp thị nhưng do hãng đối tác khai thác, và chuyến bay do hãng khác tiếp thị nhưng do Vietjet Air khai thác. Tài liệu nhấn mạnh việc tuân theo chính sách của hãng khai thác và quy tắc hành lý của hãng vận chuyển chính (MSC) theo IATA, đồng thời lưu ý các hạn chế về vật phẩm nguy hiểm.",
+  "outline": [
+    {
+      "section_id": "vj-codeshare-s001",
+      "title": "Hướng dẫn chung về chuyến bay liên danh / Chuyến bay liên danh Vietjet do hãng đối tác khai thác / Chuyến bay liên danh của hãng đối tác do Vietjet khai thác / Dịch vụ sân bay và trên chuyến bay",
+      "anchor": "Guide to Codeshare Flights A codeshare flight is a flight marketed by one airline",
+      "page_start": 1,
+      "page_end": 1,
+      "chunk_start": 0,
+      "chunk_end": 0,
+      "first_chunk_id": "vj-codeshare-p01-c000-55ba97fc",
+      "last_chunk_id": "vj-codeshare-p01-c000-55ba97fc"
+    },
+    {
+      "section_id": "vj-codeshare-s002",
+      "title": "Hành lý và thủ tục check-in",
+      "anchor": "2. Baggage Allowance and Check-in Baggage allowance and through check-in conditions may vary",
+      "page_start": 1,
+      "page_end": 1,
+      "chunk_start": 1,
+      "chunk_end": 1,
+      "first_chunk_id": "vj-codeshare-p01-c001-4453778f",
+      "last_chunk_id": "vj-codeshare-p01-c001-4453778f"
+    },
+    {
+      "section_id": "vj-codeshare-s003",
+      "title": "Vật phẩm nguy hiểm bị cấm / Quầy check-in cho chuyến bay liên danh / Danh sách hãng đối tác",
+      "anchor": "The carriage of certain hazardous materials, like aerosols, fireworks, and flammable liquids",
+      "page_start": 1,
+      "page_end": 1,
+      "chunk_start": 2,
+      "chunk_end": 2,
+      "first_chunk_id": "vj-codeshare-p01-c002-676fd262",
+      "last_chunk_id": "vj-codeshare-p01-c002-676fd262"
+    }
+  ]
+}

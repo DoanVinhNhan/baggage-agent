@@ -1,0 +1,1 @@
+Đối chiếu danh sách đồ, số kiện, từng chiều, tổng các chiều, khối lượng từng kiện và tổng theo đúng hạn mức được cung cấp. Nêu rõ phần nào đã tính được và phần còn thiếu. Kết quả cân đo chưa đủ để kết luận về các vật bên trong.

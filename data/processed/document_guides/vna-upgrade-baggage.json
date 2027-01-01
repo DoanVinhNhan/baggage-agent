@@ -1,0 +1,21 @@
+{
+  "version": "1.0.0",
+  "model": "deepseek/deepseek-v4-flash",
+  "source_id": "vna-upgrade-baggage",
+  "source_sha256": "daec903a2e4ceed30392fba98baa36a1334bc793d61d1b8729d9c72a358da5c1",
+  "chunks_sha256": "04eca7bb92d1cedd255bc4ceb93297438aadc0392ab813a611da2ba97821585a",
+  "summary": "Tài liệu của Vietnam Airlines quy định về tiêu chuẩn hành lý và ưu tiên chất xếp khi hành khách được nâng hạng vé máy bay. Nội dung bao gồm các dịch vụ được hưởng theo hạng mới như ưu tiên làm thủ tục, thẻ hành lý và chất xếp, suất ăn, lối đi ưu tiên. Các dịch vụ khác như hành lý miễn cước, cộng dặm thưởng vẫn áp dụng theo hạng ban đầu. Tài liệu không đề cập đến hạn mức cụ thể hay quy định chi tiết cho hành khách.",
+  "outline": [
+    {
+      "section_id": "vna-upgrade-baggage-s001",
+      "title": "Nâng hạng và dịch vụ tiêu chuẩn",
+      "anchor": "# Nâng hạng",
+      "page_start": 1,
+      "page_end": 1,
+      "chunk_start": 0,
+      "chunk_end": 0,
+      "first_chunk_id": "vna-upgrade-baggage-p01-c000-0cc04ca7",
+      "last_chunk_id": "vna-upgrade-baggage-p01-c000-0cc04ca7"
+    }
+  ]
+}

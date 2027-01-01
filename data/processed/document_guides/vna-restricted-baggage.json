@@ -1,0 +1,76 @@
+{
+  "version": "1.0.0",
+  "model": "deepseek/deepseek-v4-flash",
+  "source_id": "vna-restricted-baggage",
+  "source_sha256": "8e23e265c037f65a44671602a50a3a9f4f5787570b30ac40a7d77bacc8157535",
+  "chunks_sha256": "97bdd025714b02698437dabef31f751cb2cdae3de88fce426f1bb7b31a0f6388",
+  "summary": "Tài liệu này của Vietnam Airlines quy định về các loại hành lý hạn chế vận chuyển và hàng nguy hiểm, bao gồm vật phẩm bị cấm hoàn toàn, vật phẩm chỉ được ký gửi, vật phẩm không nên ký gửi và vật phẩm vận chuyển có điều kiện. Hành khách cần phân biệt rõ các quy định áp dụng cho hành lý xách tay và ký gửi, đồng thời tham khảo thêm thông tin cấm nhập cảnh từ cơ quan có thẩm quyền. Tài liệu không liệt kê chi tiết hạn mức, số liệu hay thời hạn cụ thể.",
+  "outline": [
+    {
+      "section_id": "vna-restricted-baggage-s001",
+      "title": "1. Vật phẩm bị cấm mang trong hành lý xách tay và hành lý ký gửi",
+      "anchor": "Vật phẩm bị cấm mang theo trong hành lý xách tay và hành lý ký gửi",
+      "page_start": 1,
+      "page_end": 1,
+      "chunk_start": 1,
+      "chunk_end": 1,
+      "first_chunk_id": "vna-restricted-baggage-p01-c001-808a61f2",
+      "last_chunk_id": "vna-restricted-baggage-p01-c001-808a61f2"
+    },
+    {
+      "section_id": "vna-restricted-baggage-s002",
+      "title": "2. Vật phẩm bị cấm mang trong hành lý xách tay nhưng được ký gửi",
+      "anchor": "Danh sách vật phẩm bị cấm mang theo trong hành lý xách tay nhưng được ký gửi",
+      "page_start": 1,
+      "page_end": 1,
+      "chunk_start": 2,
+      "chunk_end": 2,
+      "first_chunk_id": "vna-restricted-baggage-p01-c002-2bdfa949",
+      "last_chunk_id": "vna-restricted-baggage-p01-c002-2bdfa949"
+    },
+    {
+      "section_id": "vna-restricted-baggage-s003",
+      "title": "3. Vật phẩm không nên ký gửi",
+      "anchor": "Các vật phẩm có giá trị như tiền, đồ trang sức, máy ảnh",
+      "page_start": 1,
+      "page_end": 1,
+      "chunk_start": 3,
+      "chunk_end": 3,
+      "first_chunk_id": "vna-restricted-baggage-p01-c003-5dbf4e8e",
+      "last_chunk_id": "vna-restricted-baggage-p01-c003-5dbf4e8e"
+    },
+    {
+      "section_id": "vna-restricted-baggage-s004",
+      "title": "4. Vật phẩm vận chuyển có điều kiện",
+      "anchor": "Một số vật phẩm được mang theo trong hành lý xách tay và/hoặc ký gửi",
+      "page_start": 1,
+      "page_end": 1,
+      "chunk_start": 4,
+      "chunk_end": 4,
+      "first_chunk_id": "vna-restricted-baggage-p01-c004-47ee721f",
+      "last_chunk_id": "vna-restricted-baggage-p01-c004-47ee721f"
+    },
+    {
+      "section_id": "vna-restricted-baggage-s005",
+      "title": "5. Thông tin hỗ trợ",
+      "anchor": "Để được tư vấn về hành lý hạn chế vận chuyển, hành khách vui lòng liên hệ",
+      "page_start": 1,
+      "page_end": 1,
+      "chunk_start": 5,
+      "chunk_end": 5,
+      "first_chunk_id": "vna-restricted-baggage-p01-c005-255b520b",
+      "last_chunk_id": "vna-restricted-baggage-p01-c005-255b520b"
+    },
+    {
+      "section_id": "vna-restricted-baggage-s006",
+      "title": "6. Thông tin liên quan",
+      "anchor": "Gặp vấn đề với hành lý",
+      "page_start": 1,
+      "page_end": 1,
+      "chunk_start": 6,
+      "chunk_end": 6,
+      "first_chunk_id": "vna-restricted-baggage-p01-c006-e81c99b9",
+      "last_chunk_id": "vna-restricted-baggage-p01-c006-e81c99b9"
+    }
+  ]
+}

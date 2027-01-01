@@ -1,0 +1,43 @@
+{
+  "version": "1.0.0",
+  "model": "deepseek/deepseek-v4-flash",
+  "source_id": "vna-food-and-drinks",
+  "source_sha256": "4c87019c153d9dcbe871152080fdd31aa4266b2cfbe4e5739915b86ef42000d4",
+  "chunks_sha256": "0bf83477d65a6a876d2c381197191492ee719c75c8e33044587fd73f1e717c14",
+  "summary": "Tài liệu này của Vietnam Airlines quy định về việc mang thực phẩm, đồ uống và vật phẩm có mùi lên máy bay. Nội dung bao gồm các điều kiện vận chuyển đối với thực phẩm thông thường, vật phẩm có mùi như nước mắm và sầu riêng, đồ uống không cồn và đồ uống có cồn. Tài liệu phân biệt rõ quy định cho hành lý xách tay và ký gửi, đồng thời lưu ý hành khách về các quy định của hãng bay khác và yêu cầu kiểm dịch khi bay quốc tế.",
+  "outline": [
+    {
+      "section_id": "vna-food-and-drinks-s001",
+      "title": "Thực phẩm / Vật phẩm có mùi / Điều kiện vận chuyển mắm/nước mắm và chất lỏng có mùi",
+      "anchor": "Vietnam Airlines không hạn chế các loại thực phẩm",
+      "page_start": 1,
+      "page_end": 1,
+      "chunk_start": 0,
+      "chunk_end": 0,
+      "first_chunk_id": "vna-food-and-drinks-p01-c000-b82efc07",
+      "last_chunk_id": "vna-food-and-drinks-p01-c000-b82efc07"
+    },
+    {
+      "section_id": "vna-food-and-drinks-s002",
+      "title": "Điều kiện vận chuyển trái sầu riêng và vật phẩm có mùi khác / Lưu ý về hãng hàng không khác / Đồ uống / Đồ uống có cồn",
+      "anchor": "Trái sầu riêng và các vật phẩm có mùi",
+      "page_start": 1,
+      "page_end": 1,
+      "chunk_start": 1,
+      "chunk_end": 1,
+      "first_chunk_id": "vna-food-and-drinks-p01-c001-ea60e67b",
+      "last_chunk_id": "vna-food-and-drinks-p01-c001-ea60e67b"
+    },
+    {
+      "section_id": "vna-food-and-drinks-s003",
+      "title": "Quy định chi tiết về nồng độ cồn / Lưu ý cho chuyến bay quốc tế và kiểm dịch",
+      "anchor": "Đồ uống có nồng độ cồn từ 24%",
+      "page_start": 1,
+      "page_end": 1,
+      "chunk_start": 2,
+      "chunk_end": 3,
+      "first_chunk_id": "vna-food-and-drinks-p01-c002-b1ba783b",
+      "last_chunk_id": "vna-food-and-drinks-p01-c003-e8aa10ea"
+    }
+  ]
+}

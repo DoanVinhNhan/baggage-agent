@@ -1,0 +1,32 @@
+{
+  "version": "1.0.0",
+  "model": "deepseek/deepseek-v4-flash",
+  "source_id": "vj-sharp-objects",
+  "source_sha256": "3cea5591e043a6cbbe603ef80ccfee5d263a3c3f0aed32ebf17b7ca5ecbd7fc0",
+  "chunks_sha256": "db7a8ad028aadf9763ea2caf2dd8f13c2191f9e43ee13d7333b47e553aefcd42",
+  "summary": "Tài liệu của Vietjet Air liệt kê các vật sắc nhọn và vật giống vũ khí bị cấm mang trên người hoặc trong hành lý xách tay, áp dụng cho cả chặng nội địa và quốc tế. Nội dung bao gồm danh sách chi tiết các loại vũ khí, dao, kéo, dụng cụ gây thương tích và các vật dụng có đầu nhọn. Tài liệu nhấn mạnh việc không vận chuyển vũ khí và thiết bị hỗ trợ, đồng thời hướng dẫn hành khách đến phòng vé để được tư vấn thêm.",
+  "outline": [
+    {
+      "section_id": "vj-sharp-objects-s001",
+      "title": "Danh sách đồ vật cấm mang lên máy bay Vietjet",
+      "anchor": "# Tìm hiểu những món đồ cấm mang lên máy bay",
+      "page_start": 1,
+      "page_end": 1,
+      "chunk_start": 0,
+      "chunk_end": 0,
+      "first_chunk_id": "vj-sharp-objects-p01-c000-7695a638",
+      "last_chunk_id": "vj-sharp-objects-p01-c000-7695a638"
+    },
+    {
+      "section_id": "vj-sharp-objects-s002",
+      "title": "Đồ vật cấm mang lên máy bay dưới dạng hành lý xách tay và mang trên người / Lưu ý về vận chuyển vũ khí và thiết bị hỗ trợ",
+      "anchor": "### 1.2. Đồ vật cấm mang lên máy bay dưới dạng hành lý xách tay và mang trên người",
+      "page_start": 1,
+      "page_end": 1,
+      "chunk_start": 1,
+      "chunk_end": 2,
+      "first_chunk_id": "vj-sharp-objects-p01-c001-45354354",
+      "last_chunk_id": "vj-sharp-objects-p01-c002-f4065121"
+    }
+  ]
+}

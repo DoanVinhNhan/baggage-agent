@@ -1,0 +1,98 @@
+{
+  "version": "1.0.0",
+  "model": "deepseek/deepseek-v4-flash",
+  "source_id": "vn-caav-qd-1541",
+  "source_sha256": "acedacde64d55539728c1cfb4c1482a6574440340582f17ea2011075a3527d0a",
+  "chunks_sha256": "aaf0d830a0c3365d67482c55f647de44b261ad3e6b6b358ee482a7627558c2d1",
+  "summary": "Quyết định 1541/QĐ-CHK của Cục Hàng không Việt Nam ban hành danh mục vật phẩm nguy hiểm bị cấm hoặc hạn chế mang vào khu vực hạn chế và lên tàu bay. Tài liệu phân loại vật phẩm thành các nhóm cấm tuyệt đối và hạn chế có điều kiện, bao gồm chất nổ, vũ khí, chất lỏng, dụng cụ sắc nhọn và các thiết bị điện tử. Các quy định chi tiết về điều kiện vận chuyển, ngoại lệ cho lực lượng chức năng và hàng hóa phục vụ hàng không cũng được nêu rõ.",
+  "outline": [
+    {
+      "section_id": "vn-caav-qd-1541-s001",
+      "title": "Điều 1: Ban hành danh mục vật phẩm nguy hiểm / Điều 2: Hiệu lực và thay thế quyết định cũ",
+      "anchor": "Ban hành kèm theo Quyết định này Danh mục",
+      "page_start": 1,
+      "page_end": 1,
+      "chunk_start": 1,
+      "chunk_end": 1,
+      "first_chunk_id": "vn-caav-qd-1541-p01-c001-8d8d4f47",
+      "last_chunk_id": "vn-caav-qd-1541-p01-c001-8d8d4f47"
+    },
+    {
+      "section_id": "vn-caav-qd-1541-s002",
+      "title": "Điều 3: Trách nhiệm thi hành",
+      "anchor": "Thủ trưởng các cơ quan, đơn vị, tổ chức",
+      "page_start": 1,
+      "page_end": 1,
+      "chunk_start": 2,
+      "chunk_end": 2,
+      "first_chunk_id": "vn-caav-qd-1541-p01-c002-ba6f366d",
+      "last_chunk_id": "vn-caav-qd-1541-p01-c002-ba6f366d"
+    },
+    {
+      "section_id": "vn-caav-qd-1541-s003",
+      "title": "I. Danh mục vật phẩm nguy hiểm cấm mang vào khu vực hạn chế, khoang hành khách",
+      "anchor": "Chất nô và các chất gây cháy, nổ",
+      "page_start": 1,
+      "page_end": 1,
+      "chunk_start": 3,
+      "chunk_end": 5,
+      "first_chunk_id": "vn-caav-qd-1541-p01-c003-ec3293da",
+      "last_chunk_id": "vn-caav-qd-1541-p01-c005-326d0c0e"
+    },
+    {
+      "section_id": "vn-caav-qd-1541-s004",
+      "title": "II. Danh mục vật phẩm nguy hiểm cấm mang lên khoang hàng tàu bay",
+      "anchor": "Chất nổ, chất cháy hoặc các loại khác",
+      "page_start": 1,
+      "page_end": 1,
+      "chunk_start": 6,
+      "chunk_end": 6,
+      "first_chunk_id": "vn-caav-qd-1541-p01-c006-5d9923ab",
+      "last_chunk_id": "vn-caav-qd-1541-p01-c006-5d9923ab"
+    },
+    {
+      "section_id": "vn-caav-qd-1541-s005",
+      "title": "III. Danh mục vật phẩm nguy hiểm hạn chế mang theo người, hành lý lên tàu bay",
+      "anchor": "Các dụng cụ y tế thiết yếu",
+      "page_start": 1,
+      "page_end": 1,
+      "chunk_start": 7,
+      "chunk_end": 28,
+      "first_chunk_id": "vn-caav-qd-1541-p01-c007-8e41584a",
+      "last_chunk_id": "vn-caav-qd-1541-p01-c028-a553c846"
+    },
+    {
+      "section_id": "vn-caav-qd-1541-s006",
+      "title": "IV. Quy định này không áp dụng trong các trường hợp",
+      "anchor": "Đối với vũ khí, công cụ hỗ trợ, trang thiết bị",
+      "page_start": 1,
+      "page_end": 1,
+      "chunk_start": 29,
+      "chunk_end": 29,
+      "first_chunk_id": "vn-caav-qd-1541-p01-c029-a64d51fa",
+      "last_chunk_id": "vn-caav-qd-1541-p01-c029-a64d51fa"
+    },
+    {
+      "section_id": "vn-caav-qd-1541-s007",
+      "title": "V. Vận chuyển hàng hóa nguy hiểm",
+      "anchor": "Việc vận chuyển hàng hóa nguy hiểm ngoài danh mục",
+      "page_start": 1,
+      "page_end": 1,
+      "chunk_start": 30,
+      "chunk_end": 30,
+      "first_chunk_id": "vn-caav-qd-1541-p01-c030-eb91722d",
+      "last_chunk_id": "vn-caav-qd-1541-p01-c030-eb91722d"
+    },
+    {
+      "section_id": "vn-caav-qd-1541-s008",
+      "title": "VI. Trường hợp đặc biệt",
+      "anchor": "Trường hợp đặc biệt, được sự chấp thuận của cơ quan",
+      "page_start": 1,
+      "page_end": 1,
+      "chunk_start": 31,
+      "chunk_end": 31,
+      "first_chunk_id": "vn-caav-qd-1541-p01-c031-3d01546d",
+      "last_chunk_id": "vn-caav-qd-1541-p01-c031-3d01546d"
+    }
+  ]
+}

@@ -1,0 +1,32 @@
+{
+  "version": "1.0.0",
+  "model": "deepseek/deepseek-v4-flash",
+  "source_id": "vna-booking-add-services",
+  "source_sha256": "b0ff934fc82bf5c8ac2708dccf25235641017760e489ed89ef6fad2d956a8cbc",
+  "chunks_sha256": "f25b786e089d2ba53cf96b66c299c4f7bdaaf5909c54e242f3404d7a9a9483a0",
+  "summary": "Tài liệu hướng dẫn hành khách cách kiểm tra vé máy bay Vietnam Airlines qua website, bao gồm các bước truy cập, nhập thông tin mã đặt chỗ hoặc số vé, và kiểm tra chi tiết chuyến bay. Nội dung cũng đề cập đến việc mua dịch vụ bổ trợ như hành lý trả trước. Tài liệu tập trung vào quy trình tra cứu trực tuyến, không bao gồm các quy định chi tiết về hạn mức hay thời hạn cụ thể.",
+  "outline": [
+    {
+      "section_id": "vna-booking-add-services-s001",
+      "title": "Cách kiểm tra vé máy bay Vietnam Airlines / Các cách kiểm tra vé máy bay Vietnam Airlines chi tiết",
+      "anchor": "# Cách kiểm tra vé máy bay Vietnam Airlines nhanh chóng, chính xác",
+      "page_start": 1,
+      "page_end": 1,
+      "chunk_start": 0,
+      "chunk_end": 0,
+      "first_chunk_id": "vna-booking-add-services-p01-c000-89bd0bb5",
+      "last_chunk_id": "vna-booking-add-services-p01-c000-89bd0bb5"
+    },
+    {
+      "section_id": "vna-booking-add-services-s002",
+      "title": "Hành lý và dịch vụ bổ trợ",
+      "anchor": "* **Hành lý:** Tránh phát sinh chi phí về hành lý quá khổ.",
+      "page_start": 1,
+      "page_end": 1,
+      "chunk_start": 1,
+      "chunk_end": 1,
+      "first_chunk_id": "vna-booking-add-services-p01-c001-05ae6100",
+      "last_chunk_id": "vna-booking-add-services-p01-c001-05ae6100"
+    }
+  ]
+}

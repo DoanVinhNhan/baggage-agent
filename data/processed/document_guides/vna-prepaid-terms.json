@@ -1,0 +1,54 @@
+{
+  "version": "1.0.0",
+  "model": "deepseek/deepseek-v4-flash",
+  "source_id": "vna-prepaid-terms",
+  "source_sha256": "1986e5b042560ade6e42623677eebdb52627f99b2d4abacd224115f84126669f",
+  "chunks_sha256": "b382d1fa32e9b4726e7233d29ee54aba4fc0ac66ff2515be932e74670eab28ad",
+  "summary": "Tài liệu hướng dẫn về dịch vụ hành lý trả trước của Vietnam Airlines, bao gồm quy định về trọng lượng, kích thước, cách mua, mức giá và các câu hỏi thường gặp. Phạm vi áp dụng cho vé của Vietnam Airlines (738) do Vietnam Airlines hoặc Pacific Airlines khai thác, trừ chặng bay ATR 72. Cần tra cứu các điều kiện về thay đổi, hoàn hủy và mua hành lý sau khi làm thủ tục trực tuyến. Giới hạn quan trọng: hành lý trả trước không được chuyển nhượng, hoàn trừ trường hợp xuất phát từ Hàn Quốc và vé chưa sử dụng.",
+  "outline": [
+    {
+      "section_id": "vna-prepaid-terms-s001",
+      "title": "Quy định về trọng lượng, kích thước của hành lý trả trước",
+      "anchor": "Hành lý trả trước phải đáp ứng quy định về kích thước và trọng lượng của kiện tiêu chuẩn như sau:",
+      "page_start": 1,
+      "page_end": 1,
+      "chunk_start": 0,
+      "chunk_end": 0,
+      "first_chunk_id": "vna-prepaid-terms-p01-c000-040bb2bf",
+      "last_chunk_id": "vna-prepaid-terms-p01-c000-040bb2bf"
+    },
+    {
+      "section_id": "vna-prepaid-terms-s002",
+      "title": "Cách mua hành lý trả trước",
+      "anchor": "Hành khách có thể mua tối đa 15 kiện hành lý trả trước qua các hình thức sau:",
+      "page_start": 1,
+      "page_end": 1,
+      "chunk_start": 1,
+      "chunk_end": 1,
+      "first_chunk_id": "vna-prepaid-terms-p01-c001-ff17ab64",
+      "last_chunk_id": "vna-prepaid-terms-p01-c001-ff17ab64"
+    },
+    {
+      "section_id": "vna-prepaid-terms-s003",
+      "title": "Mức giá mua hành lý trả trước",
+      "anchor": "Để tìm hiểu tiêu chuẩn và mức giá mua hành lý trả trước, hành khách sử dụng tính năng Tra cứu hành lý hoặc tham khảo bản",
+      "page_start": 1,
+      "page_end": 1,
+      "chunk_start": 2,
+      "chunk_end": 2,
+      "first_chunk_id": "vna-prepaid-terms-p01-c002-b57ee244",
+      "last_chunk_id": "vna-prepaid-terms-p01-c002-b57ee244"
+    },
+    {
+      "section_id": "vna-prepaid-terms-s004",
+      "title": "Câu hỏi thường gặp",
+      "anchor": "Khi có nhu cầu thay đổi chuyến bay/hành trình, hành lý trả trước của tôi có được thay đổi tương ứng không?",
+      "page_start": 1,
+      "page_end": 1,
+      "chunk_start": 3,
+      "chunk_end": 5,
+      "first_chunk_id": "vna-prepaid-terms-p01-c003-933ea448",
+      "last_chunk_id": "vna-prepaid-terms-p01-c005-dfd04f27"
+    }
+  ]
+}

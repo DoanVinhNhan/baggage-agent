@@ -1,0 +1,794 @@
+<!doctype html>
+<html lang="en" style="filter: grayscale(.5);">
+<meta charset="UTF-8">
+<meta http-equiv="X-UA-Compatible" content="IE=edge">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1">
+
+<meta property="og:type" content="article">
+<meta property="og:title" content="Frequently Asked Questions">
+<meta property="og:url" content="https://en.fda.moph.go.th/our-services-new/our-services-frequently-asked-questions">
+<meta property="og:site_name" content="FDA THAI : Food and Drug Administration, Thailand">
+<meta property="article:modified_time" content="2023-05-03 18:28:26">
+<meta property="og:image" content="https://cms-media.fda.moph.go.th/461115214646091776/2023/04/GjJmfj9gbuG79pbAH4v9Xw5M.jpg">
+<meta property="og:image:width" content="560">
+<meta property="og:image:height" content="252">
+<meta property="og:image:type" content="image/jpeg">
+<head>
+	<title>FDA THAI : Food and Drug Administration, Thailand</title>
+	<!-- bootstrap css -->
+	<link rel="stylesheet" href="https://en.fda.moph.go.th/themes/fda2_v1/assets/css/style.bootstrap.css?v=1.1" />
+
+	<!-- Owl Carousel css -->
+	<link rel="stylesheet" href="https://en.fda.moph.go.th/themes/fda2_v1/assets/plugins/owlCarousel/assets/owl.carousel.min.css" />
+    <link rel="stylesheet" href="https://en.fda.moph.go.th/themes/fda2_v1/assets/plugins/owlCarousel/assets/owl.theme.default.min.css" />
+
+	<!-- Bootstrap select css -->
+	<link rel="stylesheet" href="https://en.fda.moph.go.th/themes/fda2_v1/assets/plugins/bootstap-select/bootstrap-select.min.css" />
+
+	<!-- Bootstrap datepicker css -->
+	<link rel="stylesheet" href="https://en.fda.moph.go.th/themes/fda2_v1/assets/plugins/bootstrap-datepicker/css/bootstrap-datepicker.min.css" />
+
+	<!-- Perfect-scrollbar css -->
+	<link rel="stylesheet" href="https://en.fda.moph.go.th/themes/fda2_v1/assets/plugins/perfect-scrollbar/css/perfect-scrollbar.css?ver=1.5.5" />
+
+	<!-- Quill css -->
+	<link rel="stylesheet" href="https://en.fda.moph.go.th/themes/fda2_v1/assets/plugins/quill/css/quill.snow.css">
+	
+	<!-- lightbox css -->
+	<link rel="stylesheet" href="https://en.fda.moph.go.th/themes/fda2_v1/assets/plugins/lightbox/magnific-popup.css">
+	
+	<!-- sweetalert css -->
+	<link rel="stylesheet" href="https://en.fda.moph.go.th/themes/fda2_v1/assets/plugins/sweetalert/src/sweetalert2.min.css">
+
+	<!-- custom css -->
+	<link rel="stylesheet" href="https://en.fda.moph.go.th/themes/fda2_v1/assets/css/style.css?v=1798035143" />
+	<link rel="stylesheet" href="https://en.fda.moph.go.th/website/461115214646091776/themes/fda2_v1/assets/css/custom-styles.css?v=1798035143" />
+	<link rel="stylesheet" href="https://en.fda.moph.go.th/themes/fda2_v1/assets/css/popup.css?v=1798035143" />
+
+    <link rel="stylesheet" href="https://en.fda.moph.go.th/custom_form/assets/css/style.css"><link rel="stylesheet" href="https://en.fda.moph.go.th/themes/fda2_v1/custom_form/assets/css/style.css">
+	<!-- Plugin Jquery -->
+	<script type="text/javascript" src="https://en.fda.moph.go.th/themes/fda2_v1/assets/plugins/jquery/jquery.min.js"></script>
+	
+	<script type="text/javascript">
+		var home_path = 'https://en.fda.moph.go.th';
+		var api_path_local = 'https://en.fda.moph.go.th/services';
+		var path_url = 'https://en.fda.moph.go.th/themes/fda2_v1/assets/plugins/3d-flip-book/';
+		window.PDFJS_LOCALE = {
+			pdfJsWorker: path_url + 'js/pdf.worker.js',
+			pdfJsCMapUrl: 'cmaps'
+		};
+	</script>
+	<!-- Google tag (gtag.js) -->
+		<script async src="https://www.googletagmanager.com/gtag/js?id=G-XRE0D27CCD"></script>
+		<script>
+			window.dataLayer = window.dataLayer || [];
+			function gtag(){dataLayer.push(arguments);}
+			gtag("js", new Date());
+
+			gtag("config", "G-XRE0D27CCD", { "anonymize_ip": true });
+		</script>
+	<style>
+		
+		#modal_subscriber{
+			position: fixed;
+			top: 0;
+			left: 0;
+			width: 100vw;
+			height: 100vh;
+			z-index: 8;
+			pointer-events:none;
+			opacity: 0;
+		}
+		#modal_subscriber_inner{
+			width: calc(100vw - 30px);
+			max-width: 600px;
+			max-height: 80vh;
+			overflow-y: auto;
+			background-color: #fff;
+			padding: 2rem 3rem;
+			border-radius: 4px;
+			left: 50%;
+			top: 50%;
+			position: absolute;
+			transform: translate(-50%,-50%);
+		}
+		#modal_subscriber.active{
+			opacity: 1;
+			pointer-events:painted;
+			background: rgba(0,0,0,0.5);
+		}
+		#modal_subscriber .btn-close{
+			position: absolute;
+			top: 0.75rem;
+    		right: 1rem;
+			background: none;
+		}
+		#modal_subscriber .bi-x-lg::before {
+			font-size: 1.25rem;
+			color: #6C6C6C;
+			cursor: pointer;
+		}
+		#modal_subscriber .btn-subscriber {
+			margin-top:3.75rem;
+		}
+		#modal_subscriber .btn-subscriber .btn {
+			width:96px;
+		}
+		#modal_subscriber .btn-subscriber .btn-reset-subscriber {
+			background-color:#ECECEC;
+			border-color:#ECECEC;
+		}
+		#modal_subscriber .btn-subscriber .btn-reset-subscriber:hover {
+			color:#006EB6;
+		}
+		#modal_subscriber .btn-subscriber .btn {
+			width:96px;
+		}
+		#modal_subscriber .checkmark {
+			position: absolute;
+			top: 4px;
+			left: 10px;
+			height: 18px;
+			width: 18px;
+			border-radius: 0.25rem;
+  			border:1px solid #9A9A9A;
+			background-color: #FFF;
+		}
+		#modal_subscriber .checkmark:after {
+			content: '';
+			position: absolute;
+			display: none;
+		}
+		#modal_subscriber .container input:checked ~ .checkmark {
+			background-color: #3369BD;
+  			border:1px solid #3369BD;
+		}
+		#modal_subscriber .container .checkmark:after {
+			position: absolute;
+			top: 2px;
+    		left: 2px;
+			width: 12px;
+			height: 12px;
+			background-image: url(https://en.fda.moph.go.th/themes/fda2_v1/assets/images/icon/checkbox.svg);
+			background-size: contain;
+			background-repeat: no-repeat;
+			background-position: center;
+		}
+		#modal_subscriber .container input:checked ~ .checkmark:after {
+			display: block;
+		}
+		#modal_subscriber .item-check {
+			position: relative;
+			margin-bottom: 1rem;
+		}
+		#newsletter_group_list{
+			padding:0;
+		}
+		#newsletter_group_list li{
+			list-style-type:none;
+		}
+		#newsletter_group_list li input{
+			margin-right: 0.5rem;
+		}
+		
+	</style>
+
+</head>
+
+<body>
+	
+	<div id="wrapper" class="wrapper">
+	<header class="header">
+		<div class="container">
+			<div class="d-flex">
+				<div class="header__logo">
+					<div class="logo">
+						<a href="https://en.fda.moph.go.th">
+						<div class="logo__image">
+							<img src="https://cms-media.fda.moph.go.th/461115214646091776/2023/03/bXr7EY7YtdUZGzN1zVycx9k8.svg"  class="img-fluid" style="object-position:top"   alt="อย">						</div>
+						<div class="logo__name website-461115214646091776">
+							<div class="logo__name--text1">สำนักงานคณะกรรมการอาหารและยา</div>
+							<hr>
+							<div class="logo__name--text2"> FOOD AND DRUG ADMINISTRATION</div>
+						</div>
+						</a>
+					</div>
+				</div>
+				<div class="header__right">
+					<div class="header__links d-none d-xl-flex">
+						<ul class='nav-menu menu-location-en'><li class="nav-menu-item"><div class="menu-item__link"><a href="https://www.fda.moph.go.th/web-link/" title="Web Link" target="_blank">Web Link</a></div></li><li class="nav-menu-item"><div class="menu-item__link"><a href="https://en.fda.moph.go.th/home-contact-us/" title="Contact us" >Contact us</a></div></li><li class="nav-menu-item"><div class="menu-item__link"><a href="https://privus.fda.moph.go.th/Frm_Response.aspx?Type=109" title="Appeal" target="_blank">Appeal</a></div></li></ul>			
+					</div>
+					<div class="header__btn">
+						<a href="https://en.fda.moph.go.th?s"><i class="icon-search"></i></a>
+					</div>
+					<div class="header__btn d-none d-xl-flex align-items-center justify-content-center ms-2">
+							<a href="https://fda.moph.go.th/" class="fs-6">
+								TH
+							</a>
+						</div>
+											
+					<div class="hamburger d-xl-none" id="hamburger">
+						<span></span>
+					</div>
+				</div>
+			</div>
+		</div>
+		<nav class="header__menu--desktop d-none d-xl-flex ">
+			<div class="container-fluid">
+				<div class="desktop-nav__menu">
+					<ul class='nav-menu menu-location-en'><li class="nav-menu-item"><div class="menu-item__link"><a href="https://en.fda.moph.go.th/" title="" ></a></div></li><li class="nav-menu-item is-parent"><div class="menu-item__link"><a href="https://en.fda.moph.go.th/about-us/category/cat-vision-mission/" title="About us" >About us</a></div><ul class='nav-submenu'><li class="nav-menu-item"><div class="menu-item__link"><a href="https://en.fda.moph.go.th/about-us/category/cat-vision-mission/" title="Vision&Mission" >Vision&Mission</a></div></li><li class="nav-menu-item"><div class="menu-item__link"><a href="https://en.fda.moph.go.th/about-us/category/cat-historical-background/" title="Historical Background" >Historical Background</a></div></li><li class="nav-menu-item"><div class="menu-item__link"><a href="https://en.fda.moph.go.th/about-us/category/cat-organization-structure/" title="Organization Structure" >Organization Structure</a></div></li><li class="nav-menu-item"><div class="menu-item__link"><a href="https://en.fda.moph.go.th/about-us/category/cat-executives/" title="Executives" >Executives</a></div></li><li class="nav-menu-item"><div class="menu-item__link"><a href="https://en.fda.moph.go.th/about-us/category/cat-roles-and-responsibilities/" title="Roles and Responsibilities" >Roles and Responsibilities</a></div></li><li class="nav-menu-item"><div class="menu-item__link"><a href="https://en.fda.moph.go.th/about-us/category/cat-secretary-generals-message/" title="Secretary-General’s Message" >Secretary-General’s Message</a></div></li></ul></li><li class="nav-menu-item no-hyperlink is-parent"><div class="menu-item__link"><a href="" title="Our Services" >Our Services</a></div><ul class='nav-submenu'><li class="nav-menu-item no-hyperlink is-parent"><div class="menu-item__link"><a href="" title="Entrepreneur" >Entrepreneur</a></div><ul class='nav-submenu'><li class="nav-menu-item is-parent"><div class="menu-item__link"><a href="https://en.fda.moph.go.th/entrepreneurs-medicines/category/what-are-drugs/" title="Medicines" >Medicines</a></div><ul class='nav-submenu'><li class="nav-menu-item"><div class="menu-item__link"><a href="https://en.fda.moph.go.th/entrepreneurs-medicines/category/what-are-drugs/" title="What are Drugs?" >What are Drugs?</a></div></li><li class="nav-menu-item"><div class="menu-item__link"><a href="https://en.fda.moph.go.th/entrepreneurs-medicines/category/how-to-apply-for-drug-approval/" title="How to Apply for Drug Approval? " >How to Apply for Drug Approval? </a></div></li><li class="nav-menu-item"><div class="menu-item__link"><a href="https://en.fda.moph.go.th/entrepreneurs-medicines/category/faqs-medicines/" title="FAQs" >FAQs</a></div></li></ul></li><li class="nav-menu-item https://en.fda.moph.go.th/entrepreneurs-cosmetics/category/what-are-cosmetics/ is-parent"><div class="menu-item__link"><a href="https://en.fda.moph.go.th/entrepreneurs-cosmetics/category/what-are-cosmetics/" title="Cosmetics" >Cosmetics</a></div><ul class='nav-submenu'><li class="nav-menu-item"><div class="menu-item__link"><a href="https://en.fda.moph.go.th/entrepreneurs-cosmetics/category/what-are-cosmetics/" title="What are Cosmetics?" >What are Cosmetics?</a></div></li><li class="nav-menu-item"><div class="menu-item__link"><a href="https://en.fda.moph.go.th/entrepreneurs-cosmetics/category/how-to-apply-for-permission-on-cosmetics/" title="How to Apply for Permission on Cosmetics? " >How to Apply for Permission on Cosmetics? </a></div></li><li class="nav-menu-item"><div class="menu-item__link"><a href="https://en.fda.moph.go.th/entrepreneurs-cosmetics/category/cosmetic_faqs" title="FAQs" >FAQs</a></div></li></ul></li><li class="nav-menu-item is-parent"><div class="menu-item__link"><a href="https://en.fda.moph.go.th/entrepreneurs-food/category/food-what-is-food-and-how-to-categorize-food/" title="Food" >Food</a></div><ul class='nav-submenu'><li class="nav-menu-item"><div class="menu-item__link"><a href="https://en.fda.moph.go.th/entrepreneurs-food/category/food-what-is-food-and-how-to-categorize-food/" title="What is Food and How to Categorize Food?" >What is Food and How to Categorize Food?</a></div></li><li class="nav-menu-item"><div class="menu-item__link"><a href="https://en.fda.moph.go.th/entrepreneurs-food/category/how-to-apply-for-permission-on-food/" title="How to Apply for Permission on Food?" >How to Apply for Permission on Food?</a></div></li><li class="nav-menu-item"><div class="menu-item__link"><a href="https://en.fda.moph.go.th/entrepreneurs-food/category/food-faqs/" title="FAQs" >FAQs</a></div></li></ul></li><li class="nav-menu-item is-parent"><div class="menu-item__link"><a href="https://en.fda.moph.go.th/entrepreneurs-herbal-products/category/what-are-herbal-products-/" title="Herbal Products" >Herbal Products</a></div><ul class='nav-submenu'><li class="nav-menu-item"><div class="menu-item__link"><a href="https://en.fda.moph.go.th/entrepreneurs-herbal-products/category/what-are-herbal-products-/" title="What are Herbal Products?" >What are Herbal Products?</a></div></li><li class="nav-menu-item"><div class="menu-item__link"><a href="https://en.fda.moph.go.th/entrepreneurs-herbal-products/category/food-how-to-apply-for-herbal-products-permission/" title="How to Apply for Herbal Products Permission?" >How to Apply for Herbal Products Permission?</a></div></li></ul></li><li class="nav-menu-item is-parent"><div class="menu-item__link"><a href="https://en.fda.moph.go.th/entrepreneurs-medical-devices/category/what-are-medical-devices/" title="Medical Devices" >Medical Devices</a></div><ul class='nav-submenu'><li class="nav-menu-item"><div class="menu-item__link"><a href="https://en.fda.moph.go.th/entrepreneurs-medical-devices/category/what-are-medical-devices/" title="What are Medical Devices?" >What are Medical Devices?</a></div></li><li class="nav-menu-item"><div class="menu-item__link"><a href="https://en.fda.moph.go.th/entrepreneurs-medical-devices/category/how-to-apply-for-permission-on-medical-devices/" title="How to Apply for Permission on Medical Devices?" >How to Apply for Permission on Medical Devices?</a></div></li><li class="nav-menu-item"><div class="menu-item__link"><a href="https://en.fda.moph.go.th/entrepreneurs-medical-devices/category/fadms2/" title="FAQ" >FAQ</a></div></li></ul></li><li class="nav-menu-item is-parent"><div class="menu-item__link"><a href="https://en.fda.moph.go.th/entrepreneurs-hazardous-substances/category/what-are-hazardous-substances02/" title="Hazardous Substances" >Hazardous Substances</a></div><ul class='nav-submenu'><li class="nav-menu-item"><div class="menu-item__link"><a href="https://en.fda.moph.go.th/entrepreneurs-hazardous-substances/category/what-are-hazardous-substances02/" title="What are Hazardous Substances?" >What are Hazardous Substances?</a></div></li><li class="nav-menu-item"><div class="menu-item__link"><a href="https://en.fda.moph.go.th/entrepreneurs-hazardous-substances/category/how-to-apply-for-permission-on-hazardous-substance-products/" title="How to Apply for Permission on Hazardous Substance Products?" >How to Apply for Permission on Hazardous Substance Products?</a></div></li><li class="nav-menu-item"><div class="menu-item__link"><a href="https://en.fda.moph.go.th/entrepreneurs-hazardous-substances/category/faqs-for-hazardous-substances" title="FAQs" >FAQs</a></div></li></ul></li><li class="nav-menu-item is-parent"><div class="menu-item__link"><a href="https://en.fda.moph.go.th/entrepreneurs-narcotic-drugs-and-psychotropic-substances/category/control-of-narcotics-psychotropic-substances-and-volatile-substances" title="Narcotic Drugs and Psychotropic Substances" >Narcotic Drugs and Psychotropic Substances</a></div><ul class='nav-submenu'><li class="nav-menu-item"><div class="menu-item__link"><a href="https://en.fda.moph.go.th/entrepreneurs-narcotic-drugs-and-psychotropic-substances/category/control-of-narcotics-psychotropic-substances-and-volatile-substances/" title="Control of Narcotics, Psychotropic Substances and Volatile Substances" >Control of Narcotics, Psychotropic Substances and Volatile Substances</a></div></li><li class="nav-menu-item"><div class="menu-item__link"><a href="https://en.fda.moph.go.th/entrepreneurs-narcotic-drugs-and-psychotropic-substances/category/guidance-for-travelers-under-treatment-carrying-personal-medications-containing-narcotic-drugs-into-/" title="Guidance for Travelers under Treatment Carrying Personal Medications Containing Narcotic Drugs into/out of Thailand" >Guidance for Travelers under Treatment Carrying Personal Medications Containing Narcotic Drugs into/out of Thailand</a></div></li></ul></li><li class="nav-menu-item is-parent"><div class="menu-item__link"><a href="https://en.fda.moph.go.th/entrepreneurs-e-cer" title="e-Certificate" >e-Certificate</a></div><ul class='nav-submenu'><li class="nav-menu-item"><div class="menu-item__link"><a href="https://en.fda.moph.go.th/entrepreneurs-e-cer/category/e-cerannoucement/" title="e-Certificate Announcement" >e-Certificate Announcement</a></div></li><li class="nav-menu-item"><div class="menu-item__link"><a href="https://en.fda.moph.go.th/entrepreneurs-e-cer/category/sample" title="Sample format of e-Certificate" >Sample format of e-Certificate</a></div></li><li class="nav-menu-item"><div class="menu-item__link"><a href="https://porta.fda.moph.go.th/e-Verification/" title="e-Certificate Verification System" target="_blank">e-Certificate Verification System</a></div></li></ul></li></ul></li><li class="nav-menu-item no-hyperlink is-parent"><div class="menu-item__link"><a href="" title="Consumer" >Consumer</a></div><ul class='nav-submenu'><li class="nav-menu-item is-parent"><div class="menu-item__link"><a href="https://en.fda.moph.go.th/guideline-of-importation-for-personal-use/category/bringing-of-health-products-01/" title="Guideline of importation for personal use" >Guideline of importation for personal use</a></div><ul class='nav-submenu'><li class="nav-menu-item"><div class="menu-item__link"><a href="https://en.fda.moph.go.th/guideline-of-importation-for-personal-use/category/bringing-of-health-products-01/" title="Bringing of health products" >Bringing of health products</a></div></li><li class="nav-menu-item"><div class="menu-item__link"><a href="https://en.fda.moph.go.th/guideline-of-importation-for-personal-use/category/importation-of-health-products-01/" title="Importation of health products" >Importation of health products</a></div></li></ul></li><li class="nav-menu-item"><div class="menu-item__link"><a href="https://en.fda.moph.go.th/consumer-complaint/" title="Consumer complaint" >Consumer complaint</a></div></li></ul></li></ul></li><li class="nav-menu-item"><div class="menu-item__link"><a href="https://en.fda.moph.go.th/cat2-health-products" title="Laws and Regulations" >Laws and Regulations</a></div></li><li class="nav-menu-item"><div class="menu-item__link"><a href="https://en.fda.moph.go.th/?ww=" title="Health Products Search" target="_blank">Health Products Search</a></div></li><li class="nav-menu-item is-parent"><div class="menu-item__link"><a href="https://en.fda.moph.go.th/international-relation/" title="International relation" >International relation</a></div><ul class='nav-submenu'><li class="nav-menu-item"><div class="menu-item__link"><a href="https://en.fda.moph.go.th/international-relation/category/cat-international-strategy/" title="International Strategy" >International Strategy</a></div></li><li class="nav-menu-item"><div class="menu-item__link"><a href="https://en.fda.moph.go.th/international-relation/category/cat-international-cooperation/" title="International Cooperation" >International Cooperation</a></div></li></ul></li><li class="nav-menu-item"><div class="menu-item__link"><a href="https://en.fda.moph.go.th/oryor-quality-award/" title="ThaiFDA Quality Award" >ThaiFDA Quality Award</a></div></li><li class="nav-menu-item"><div class="menu-item__link"><a href="https://en.fda.moph.go.th/news/" title="News" >News</a></div></li></ul>				</div>
+			
+			</div>
+		</nav>
+		<nav class="header__menu--mobile d-xl-none ">
+			<div class="container">
+				<div class="mobile-nav__menu item">
+					<ul class='nav-menu menu-location-en'><li class="nav-menu-item"><div class="menu-item__link"><a href="https://en.fda.moph.go.th/" title="" ></a></div></li><li class="nav-menu-item is-parent"><div class="menu-item__link"><a href="https://en.fda.moph.go.th/about-us/category/cat-vision-mission/" title="About us" >About us</a></div><ul class='nav-submenu'><li class="nav-menu-item"><div class="menu-item__link"><a href="https://en.fda.moph.go.th/about-us/category/cat-vision-mission/" title="Vision&Mission" >Vision&Mission</a></div></li><li class="nav-menu-item"><div class="menu-item__link"><a href="https://en.fda.moph.go.th/about-us/category/cat-historical-background/" title="Historical Background" >Historical Background</a></div></li><li class="nav-menu-item"><div class="menu-item__link"><a href="https://en.fda.moph.go.th/about-us/category/cat-organization-structure/" title="Organization Structure" >Organization Structure</a></div></li><li class="nav-menu-item"><div class="menu-item__link"><a href="https://en.fda.moph.go.th/about-us/category/cat-executives/" title="Executives" >Executives</a></div></li><li class="nav-menu-item"><div class="menu-item__link"><a href="https://en.fda.moph.go.th/about-us/category/cat-roles-and-responsibilities/" title="Roles and Responsibilities" >Roles and Responsibilities</a></div></li><li class="nav-menu-item"><div class="menu-item__link"><a href="https://en.fda.moph.go.th/about-us/category/cat-secretary-generals-message/" title="Secretary-General’s Message" >Secretary-General’s Message</a></div></li></ul></li><li class="nav-menu-item no-hyperlink is-parent"><div class="menu-item__link"><a href="" title="Our Services" >Our Services</a></div><ul class='nav-submenu'><li class="nav-menu-item no-hyperlink is-parent"><div class="menu-item__link"><a href="" title="Entrepreneur" >Entrepreneur</a></div><ul class='nav-submenu'><li class="nav-menu-item is-parent"><div class="menu-item__link"><a href="https://en.fda.moph.go.th/entrepreneurs-medicines/category/what-are-drugs/" title="Medicines" >Medicines</a></div><ul class='nav-submenu'><li class="nav-menu-item"><div class="menu-item__link"><a href="https://en.fda.moph.go.th/entrepreneurs-medicines/category/what-are-drugs/" title="What are Drugs?" >What are Drugs?</a></div></li><li class="nav-menu-item"><div class="menu-item__link"><a href="https://en.fda.moph.go.th/entrepreneurs-medicines/category/how-to-apply-for-drug-approval/" title="How to Apply for Drug Approval? " >How to Apply for Drug Approval? </a></div></li><li class="nav-menu-item"><div class="menu-item__link"><a href="https://en.fda.moph.go.th/entrepreneurs-medicines/category/faqs-medicines/" title="FAQs" >FAQs</a></div></li></ul></li><li class="nav-menu-item https://en.fda.moph.go.th/entrepreneurs-cosmetics/category/what-are-cosmetics/ is-parent"><div class="menu-item__link"><a href="https://en.fda.moph.go.th/entrepreneurs-cosmetics/category/what-are-cosmetics/" title="Cosmetics" >Cosmetics</a></div><ul class='nav-submenu'><li class="nav-menu-item"><div class="menu-item__link"><a href="https://en.fda.moph.go.th/entrepreneurs-cosmetics/category/what-are-cosmetics/" title="What are Cosmetics?" >What are Cosmetics?</a></div></li><li class="nav-menu-item"><div class="menu-item__link"><a href="https://en.fda.moph.go.th/entrepreneurs-cosmetics/category/how-to-apply-for-permission-on-cosmetics/" title="How to Apply for Permission on Cosmetics? " >How to Apply for Permission on Cosmetics? </a></div></li><li class="nav-menu-item"><div class="menu-item__link"><a href="https://en.fda.moph.go.th/entrepreneurs-cosmetics/category/cosmetic_faqs" title="FAQs" >FAQs</a></div></li></ul></li><li class="nav-menu-item is-parent"><div class="menu-item__link"><a href="https://en.fda.moph.go.th/entrepreneurs-food/category/food-what-is-food-and-how-to-categorize-food/" title="Food" >Food</a></div><ul class='nav-submenu'><li class="nav-menu-item"><div class="menu-item__link"><a href="https://en.fda.moph.go.th/entrepreneurs-food/category/food-what-is-food-and-how-to-categorize-food/" title="What is Food and How to Categorize Food?" >What is Food and How to Categorize Food?</a></div></li><li class="nav-menu-item"><div class="menu-item__link"><a href="https://en.fda.moph.go.th/entrepreneurs-food/category/how-to-apply-for-permission-on-food/" title="How to Apply for Permission on Food?" >How to Apply for Permission on Food?</a></div></li><li class="nav-menu-item"><div class="menu-item__link"><a href="https://en.fda.moph.go.th/entrepreneurs-food/category/food-faqs/" title="FAQs" >FAQs</a></div></li></ul></li><li class="nav-menu-item is-parent"><div class="menu-item__link"><a href="https://en.fda.moph.go.th/entrepreneurs-herbal-products/category/what-are-herbal-products-/" title="Herbal Products" >Herbal Products</a></div><ul class='nav-submenu'><li class="nav-menu-item"><div class="menu-item__link"><a href="https://en.fda.moph.go.th/entrepreneurs-herbal-products/category/what-are-herbal-products-/" title="What are Herbal Products?" >What are Herbal Products?</a></div></li><li class="nav-menu-item"><div class="menu-item__link"><a href="https://en.fda.moph.go.th/entrepreneurs-herbal-products/category/food-how-to-apply-for-herbal-products-permission/" title="How to Apply for Herbal Products Permission?" >How to Apply for Herbal Products Permission?</a></div></li></ul></li><li class="nav-menu-item is-parent"><div class="menu-item__link"><a href="https://en.fda.moph.go.th/entrepreneurs-medical-devices/category/what-are-medical-devices/" title="Medical Devices" >Medical Devices</a></div><ul class='nav-submenu'><li class="nav-menu-item"><div class="menu-item__link"><a href="https://en.fda.moph.go.th/entrepreneurs-medical-devices/category/what-are-medical-devices/" title="What are Medical Devices?" >What are Medical Devices?</a></div></li><li class="nav-menu-item"><div class="menu-item__link"><a href="https://en.fda.moph.go.th/entrepreneurs-medical-devices/category/how-to-apply-for-permission-on-medical-devices/" title="How to Apply for Permission on Medical Devices?" >How to Apply for Permission on Medical Devices?</a></div></li><li class="nav-menu-item"><div class="menu-item__link"><a href="https://en.fda.moph.go.th/entrepreneurs-medical-devices/category/fadms2/" title="FAQ" >FAQ</a></div></li></ul></li><li class="nav-menu-item is-parent"><div class="menu-item__link"><a href="https://en.fda.moph.go.th/entrepreneurs-hazardous-substances/category/what-are-hazardous-substances02/" title="Hazardous Substances" >Hazardous Substances</a></div><ul class='nav-submenu'><li class="nav-menu-item"><div class="menu-item__link"><a href="https://en.fda.moph.go.th/entrepreneurs-hazardous-substances/category/what-are-hazardous-substances02/" title="What are Hazardous Substances?" >What are Hazardous Substances?</a></div></li><li class="nav-menu-item"><div class="menu-item__link"><a href="https://en.fda.moph.go.th/entrepreneurs-hazardous-substances/category/how-to-apply-for-permission-on-hazardous-substance-products/" title="How to Apply for Permission on Hazardous Substance Products?" >How to Apply for Permission on Hazardous Substance Products?</a></div></li><li class="nav-menu-item"><div class="menu-item__link"><a href="https://en.fda.moph.go.th/entrepreneurs-hazardous-substances/category/faqs-for-hazardous-substances" title="FAQs" >FAQs</a></div></li></ul></li><li class="nav-menu-item is-parent"><div class="menu-item__link"><a href="https://en.fda.moph.go.th/entrepreneurs-narcotic-drugs-and-psychotropic-substances/category/control-of-narcotics-psychotropic-substances-and-volatile-substances" title="Narcotic Drugs and Psychotropic Substances" >Narcotic Drugs and Psychotropic Substances</a></div><ul class='nav-submenu'><li class="nav-menu-item"><div class="menu-item__link"><a href="https://en.fda.moph.go.th/entrepreneurs-narcotic-drugs-and-psychotropic-substances/category/control-of-narcotics-psychotropic-substances-and-volatile-substances/" title="Control of Narcotics, Psychotropic Substances and Volatile Substances" >Control of Narcotics, Psychotropic Substances and Volatile Substances</a></div></li><li class="nav-menu-item"><div class="menu-item__link"><a href="https://en.fda.moph.go.th/entrepreneurs-narcotic-drugs-and-psychotropic-substances/category/guidance-for-travelers-under-treatment-carrying-personal-medications-containing-narcotic-drugs-into-/" title="Guidance for Travelers under Treatment Carrying Personal Medications Containing Narcotic Drugs into/out of Thailand" >Guidance for Travelers under Treatment Carrying Personal Medications Containing Narcotic Drugs into/out of Thailand</a></div></li></ul></li><li class="nav-menu-item is-parent"><div class="menu-item__link"><a href="https://en.fda.moph.go.th/entrepreneurs-e-cer" title="e-Certificate" >e-Certificate</a></div><ul class='nav-submenu'><li class="nav-menu-item"><div class="menu-item__link"><a href="https://en.fda.moph.go.th/entrepreneurs-e-cer/category/e-cerannoucement/" title="e-Certificate Announcement" >e-Certificate Announcement</a></div></li><li class="nav-menu-item"><div class="menu-item__link"><a href="https://en.fda.moph.go.th/entrepreneurs-e-cer/category/sample" title="Sample format of e-Certificate" >Sample format of e-Certificate</a></div></li><li class="nav-menu-item"><div class="menu-item__link"><a href="https://porta.fda.moph.go.th/e-Verification/" title="e-Certificate Verification System" target="_blank">e-Certificate Verification System</a></div></li></ul></li></ul></li><li class="nav-menu-item no-hyperlink is-parent"><div class="menu-item__link"><a href="" title="Consumer" >Consumer</a></div><ul class='nav-submenu'><li class="nav-menu-item is-parent"><div class="menu-item__link"><a href="https://en.fda.moph.go.th/guideline-of-importation-for-personal-use/category/bringing-of-health-products-01/" title="Guideline of importation for personal use" >Guideline of importation for personal use</a></div><ul class='nav-submenu'><li class="nav-menu-item"><div class="menu-item__link"><a href="https://en.fda.moph.go.th/guideline-of-importation-for-personal-use/category/bringing-of-health-products-01/" title="Bringing of health products" >Bringing of health products</a></div></li><li class="nav-menu-item"><div class="menu-item__link"><a href="https://en.fda.moph.go.th/guideline-of-importation-for-personal-use/category/importation-of-health-products-01/" title="Importation of health products" >Importation of health products</a></div></li></ul></li><li class="nav-menu-item"><div class="menu-item__link"><a href="https://en.fda.moph.go.th/consumer-complaint/" title="Consumer complaint" >Consumer complaint</a></div></li></ul></li></ul></li><li class="nav-menu-item"><div class="menu-item__link"><a href="https://en.fda.moph.go.th/cat2-health-products" title="Laws and Regulations" >Laws and Regulations</a></div></li><li class="nav-menu-item"><div class="menu-item__link"><a href="https://en.fda.moph.go.th/?ww=" title="Health Products Search" target="_blank">Health Products Search</a></div></li><li class="nav-menu-item is-parent"><div class="menu-item__link"><a href="https://en.fda.moph.go.th/international-relation/" title="International relation" >International relation</a></div><ul class='nav-submenu'><li class="nav-menu-item"><div class="menu-item__link"><a href="https://en.fda.moph.go.th/international-relation/category/cat-international-strategy/" title="International Strategy" >International Strategy</a></div></li><li class="nav-menu-item"><div class="menu-item__link"><a href="https://en.fda.moph.go.th/international-relation/category/cat-international-cooperation/" title="International Cooperation" >International Cooperation</a></div></li></ul></li><li class="nav-menu-item"><div class="menu-item__link"><a href="https://en.fda.moph.go.th/oryor-quality-award/" title="ThaiFDA Quality Award" >ThaiFDA Quality Award</a></div></li><li class="nav-menu-item"><div class="menu-item__link"><a href="https://en.fda.moph.go.th/news/" title="News" >News</a></div></li></ul>				</div>
+
+				<div class="header__links item d-flex d-xl-none">
+					<ul class='nav-menu menu-location-en'><li class="nav-menu-item"><div class="menu-item__link"><a href="https://www.fda.moph.go.th/web-link/" title="Web Link" target="_blank">Web Link</a></div></li><li class="nav-menu-item"><div class="menu-item__link"><a href="https://en.fda.moph.go.th/home-contact-us/" title="Contact us" >Contact us</a></div></li><li class="nav-menu-item"><div class="menu-item__link"><a href="https://privus.fda.moph.go.th/Frm_Response.aspx?Type=109" title="Appeal" target="_blank">Appeal</a></div></li></ul>				</div>
+				<div class="mobile-nav__setting item col-8 col-md-7 col-lg-5 mt-3">
+					<div class="title ">Language</div>
+					<div class="setting mt-3">
+						<div class="col-5 col-sm-3 px0">
+						<div class="setting__item setting__item--language">
+										<a href="https://fda.moph.go.th/" class=" d-block w-100 text-center" target="_blank">TH</a>
+									</div>
+						
+						</div>
+
+					</div>
+				</div>
+									
+			</div>
+
+		</nav>
+		<button class="btn assembly__btn" data-js="openAssembly" type="button">
+			<img src="https://en.fda.moph.go.th/themes/fda2_v1/assets/images/icon/icon-assembly.png" alt="image assembly">
+		</button>
+		<div class="box-assembly">
+			<div class="assembly-head">
+				<img src="https://en.fda.moph.go.th/themes/fda2_v1/assets/images/icon/icon-assembly.png" alt="image assembly">
+				<h6>การเข้าถึง</h6>
+				<img data-js="closeAssembly" src="https://en.fda.moph.go.th/themes/fda2_v1/assets/images/icon/icon-close.png" alt="close assembly">
+			</div>
+			<div class="assembly-body">
+				<ul class="list-tool-setting">
+					<li>
+						<span>ขนาดตัวอักษร</span>
+						<ul>
+							<li data-js="sizeFont" data-size="14">ก</li>
+							<li data-js="sizeFont" data-size="16">ก</li>
+							<li data-js="sizeFont" data-size="18">ก</li>
+						</ul>
+					</li>
+					<li>
+						<span>การเว้นระยะห่าง</span>
+						<ul>
+							<li data-js="sizeSpace" data-size=""><img src="https://en.fda.moph.go.th/themes/fda2_v1/assets/images/icon/icon-space-1.png" alt="icon space 1"></li>
+							<li data-js="sizeSpace" data-size="spaceplus"><img src="https://en.fda.moph.go.th/themes/fda2_v1/assets/images/icon/icon-space-2.png" alt="icon space 2"></li>
+							<li data-js="sizeSpace" data-size="spaceplus-lg"><img src="https://en.fda.moph.go.th/themes/fda2_v1/assets/images/icon/icon-space-2.png" alt="icon space 3"></li>
+						</ul>
+					</li>
+					<li>
+						<span>ความตัดกันของสี</span>
+						<ul>
+							<li data-js="themeColor" data-theme=""><img src="https://en.fda.moph.go.th/themes/fda2_v1/assets/images/icon/icon-color-1.png" alt="icon color 1">สีปกติ</li>
+							<li data-js="themeColor" data-theme="theme-dark"><img src="https://en.fda.moph.go.th/themes/fda2_v1/assets/images/icon/icon-color-2.png" alt="icon color 2">ขาวดำ</li>
+							<li data-js="themeColor" data-theme="theme-blindness"><img src="https://en.fda.moph.go.th/themes/fda2_v1/assets/images/icon/icon-color-3.png" alt="icon color 3">ดำ-เหลือง</li>
+						</ul>
+					</li>
+				</ul>
+			</div>
+		</div>
+	</header><!--- Main Banner -->
+<div class="main-banner "  id="mainBanner">
+    <div class="banner__slide owl-carousel owl-theme" data-autoplaytime="10000">
+                <div class="banner__item d-flex align-items-center justify-content-center">
+                <a >
+           
+                <picture class="banner"><source srcset="https://cms-media.fda.moph.go.th/461115214646091776/2023/04/VKkoSYvUBZuLr0KweptbqYVM.png" media="(max-width: 600px)"><img src="https://cms-media.fda.moph.go.th/461115214646091776/2023/04/VKkoSYvUBZuLr0KweptbqYVM.png" class="img-fluid"  style="object-position: center" alt="banner"></picture>         
+            <h2 class="fadeInUp ">Our Services</h2>
+            </a>
+        </div>
+            </div>
+    
+    <button type="button" class="banner__btn" onclick="scrollDiv('.main-content')"><span class="icon-down-open-1" aria-hidden="true"></span></button>
+</div>
+
+<!--- Main Content -->
+<div class="main-content">
+	<div class="container">
+		  <!--- Breadcrumb -->
+      <div class="breadcrumb">
+      <ul class="breadcrumb__ul">
+          <li class="breadcrumb__link"><a href="https://en.fda.moph.go.th"><span>Home</span></a></li>
+          <li class="breadcrumb__link"><a href="https://en.fda.moph.go.th/our-services-new"><span> Our Services </span></a></li>
+          <li class="breadcrumb__link"><a href="https://en.fda.moph.go.th/our-services-new/category/cat-entrepreneurs/" title="Entrepreneurs"><span>Entrepreneurs</span></a></li><li class="breadcrumb__link"><a href="https://en.fda.moph.go.th/our-services-new/category/cat-medicines/" title="Medicines"><span>Medicines</span></a></li><li class="breadcrumb__link" ><a href="https://en.fda.moph.go.th/our-services-new/category/cat2-frequently-asked-questions/" title="FAQs"><span>FAQs</span></a></li>          <li class="breadcrumb__link active" title="Frequently Asked Questions"><span>Frequently Asked Questions</span></li>
+      </ul>
+  </div>
+	</div>
+			<div class="container">
+			<div class="single single-news">
+				<div class="single__title">
+					Frequently Asked Questions				</div>
+				<div class="single__date">
+					<i class="icon-calendar2 me-1"></i> 29 March 2023				</div>
+				<hr class="single__line">
+				<div class="row gx-xl-8 gx-xl-11 ">
+					<div class="col-12 col-lg-8 mb-4">
+						<div class="single__content ql-editor">
+							<div style="white-space:pre-wrap">
+								<h2><strong style="background-color: transparent; color: rgb(0, 102, 204);">Frequently Asked Questions</strong></h2><p><br></p><h3><strong style="background-color: transparent;">1) Issues relating to drug importation for personal use	</strong></h3><p><br></p><p class="ql-align-justify"><strong style="background-color: transparent;">Q1: What should I do if I need to bring drugs from abroad for personal use when traveling to Thailand?</strong></p><p class="ql-align-justify"><span style="color: rgb(0, 0, 0); background-color: transparent;">A1: The type of health product being imported determines which law is applicable to its importation:</span></p><ol><li data-list="bullet"><span class="ql-ui" contenteditable="false"></span><span style="color: rgb(0, 0, 0); background-color: transparent;">Where the product is a psychotropic substance and/or a narcotic, you should obtain an approval before bringing the product into the country. Lists of substances which fall into these types of products can be found at: </span><u style="color: rgb(0, 0, 0); background-color: transparent;"><a href="http://permitfortraveler.fda.moph.go.th/" rel="noopener noreferrer" target="_blank">http://permitfortraveler.fda.moph.go.th/</a></u><span style="color: rgb(0, 0, 0); background-color: transparent;"> or you may contact: </span><u style="color: rgb(0, 0, 0); background-color: transparent;"><a href="narcotic@fda.moph.go.th" rel="noopener noreferrer" target="_blank">narcotic@fda.moph.go.th</a></u><span style="color: rgb(0, 0, 0); background-color: transparent;">.</span></li><li data-list="bullet"><span class="ql-ui" contenteditable="false"></span><span style="color: rgb(0, 0, 0); background-color: transparent;">Where the product is an herbal product for human use, please contact the relevant division at herbaldivision@fda.moph.go.th</span></li><li data-list="bullet"><span class="ql-ui" contenteditable="false"></span><span style="color: rgb(0, 0, 0); background-color: transparent;">Where the product is a modern drug that is a finished pharmaceutical product, the following steps shall be taken:</span></li></ol><p class="ql-align-justify"><span style="color: rgb(0, 0, 0); background-color: transparent;"> Under section 12 of the Drugs Act, B.E. 2510 (1967), no person shall manufacture, sell, import or order into the kingdom any modern drug unless such person receives a license from the licensing authority. Thus, bringing drugs or ordering drugs to be shipped into Thailand by post is not allowed. If it is necessary for you to use any drug:</span></p><p class="ql-align-justify"><span style="color: rgb(0, 0, 0); background-color: transparent;"> 1) In the case of a traveler traveling into Thailand, you may bring with you any modern drug for personal use for no longer than 30 days according to section 13 (4) of the Drugs Act, B.E. 2510 (1967) and its amendments. The drug should be kept in its original container and should be accompanied by its prescription from the doctor.</span></p><p><span style="color: rgb(0, 0, 0); background-color: transparent;"> 2) In the cases other than a traveler traveling into Thailand: </span></p><p class="ql-align-justify"><span style="color: rgb(0, 0, 0); background-color: transparent;"> 2.1) You may buy drugs which are available for sale in Thailand. You may check whether the drug of your desired trade name is available for sale in Thailand by checking the drug trade name on the website of the Food and Drug Administration under the topic </span><span style="color: rgb(0, 102, 204); background-color: transparent;">“</span><a href="http://porta.fda.moph.go.th/FDA_SEARCH_ALL/MAIN/SEARCH_CENTER_MAIN.aspx/embed/pg_fHB1YF7g" rel="noopener noreferrer" target="_blank" style="color: rgb(0, 102, 204); background-color: transparent;">Health Products Search</a><span style="color: rgb(0, 102, 204); background-color: transparent;">”</span><span style="color: rgb(0, 0, 0); background-color: transparent;">.</span></p><p class="ql-align-justify"><span style="color: rgb(0, 0, 0); background-color: transparent;"> 2.2) Where the drug under that trade name is not available for sale in Thailand, you may visit a hospital to consult a doctor for an alternative drug. Where no alternative drug is available, it is recommended that you consult expert doctors in a university’s faculty of medicine hospital to find other suitable treatments. Where it is of the utmost necessity, hospitals under ministries, sub-ministries and departments with the duty of preventing or treating diseases may be able to import drugs for use in their specific patients in accordance with section 13 (5) of the Drugs Act, B.E. 2510 (1967) as amended by the Drugs Act (No.3), B.E. 2522 (1979). </span></p><p class="ql-align-justify"><span style="color: rgb(0, 0, 0); background-color: transparent;"> </span><strong style="color: rgb(0, 0, 0); background-color: transparent;"><br></strong></p><h3><strong style="color: rgb(0, 0, 0); background-color: transparent;">2) Issues relating to drug registration</strong></h3><p class="ql-align-justify"><br></p><p class="ql-align-justify"><strong style="background-color: transparent;">Q2: What is the format of the Certificate of Pharmaceutical Product that needs to be submitted together with the application for vaccine and biological product registration?</strong></p><p class="ql-align-justify"><span style="color: rgb(0, 0, 0); background-color: transparent;">A2: For the format of the Certificate of Pharmaceutical Product, please refer to the CPP&nbsp;examples in the </span><a href="https://drive.google.com/file/d/1It4OVWuCHpL1NSLoK2Bu3hqMCTwoiy7T/view?usp=sharing" rel="noopener noreferrer" target="_blank" style="color: rgb(0, 102, 204); background-color: transparent;">Manual/Rules for the Registration of Biological Products for Human Use in Accordance with ASEAN Harmonization</a><span style="color: rgb(0, 0, 0); background-color: transparent;">, issued under the Notification of the Food and Drug Administration Re: Drug Registration under the Agreement on the ASEAN Harmonization Product on Pharmaceutical Registration (B.E. 2551 (2008)), and the Notification of the Food and Drug Administration Re: Implementation of the ASEAN Harmonized Product on Pharmaceutical Registration (No.2), B.E. 2564 (2021).&nbsp;</span></p><p class="ql-align-justify"><strong style="color: rgb(0, 0, 0); background-color: transparent;"><br></strong></p><p class="ql-align-justify"><strong style="background-color: transparent;">Q3: Is there a special channel for the registration of COVID-19-related drugs and what are the procedures?</strong></p><p class="ql-align-justify"><span style="color: rgb(0, 0, 0); background-color: transparent;">A3: You may learn about the procedures for COVID-19-related drug registration from the Notifications of the Food and Drug Administration Re: Conditional Approval of Modern Pharmaceutical Products for Human Use in Pandemic Emergency Situations.</span></p><p class="ql-align-justify"><a href="https://drive.google.com/file/d/1hu_hEs97RtZMBMuNCv2ymo1BBnByHw7F/view?usp=sharing" rel="noopener noreferrer" target="_blank" style="color: rgb(0, 102, 204);">Condition for emergency use No.1 FDA-20200725</a></p><p class="ql-align-justify"><a href="https://drive.google.com/file/d/1r7lQhRwshFCoeaFrdOupzrOP5pi3Xt2T/view?usp=sharing" rel="noopener noreferrer" target="_blank" style="color: rgb(0, 102, 204);">Condition for emergency use No.2 FDA-20210217</a></p><p class="ql-align-justify"><a href="https://drive.google.com/file/d/1NrVTD0lxmVk8Eq4FPC_w39hITKKiTWSV/view?usp=sharing" rel="noopener noreferrer" target="_blank" style="color: rgb(0, 102, 204);">Condition for emergency use No.3 FDA-20210806</a></p><p class="ql-align-justify"><strong style="color: rgb(0, 0, 0); background-color: transparent;"><br></strong></p><h3><strong style="color: rgb(0, 0, 0); background-color: transparent;">3) Issues relating to registration of modern veterinary drug&nbsp;</strong></h3><p><br></p><p><strong style="background-color: transparent;">Q4: What are the categories of veterinary drug registration?</strong></p><p class="ql-align-justify"><span style="color: rgb(0, 0, 0); background-color: transparent;">A4: Registration of veterinary drugs can be divided into 2 main categories: registration of modern drugs and registration of traditional drugs.</span></p><p class="ql-align-justify"><span style="color: rgb(0, 0, 0); background-color: transparent;">Registration of modern veterinary drugs is divided into chemical drugs and biological products or vaccines. Registration of traditional veterinary drugs is divided into traditional drugs and developed herbal drugs.&nbsp;</span></p><p class="ql-align-justify"><span style="color: rgb(0, 0, 0); background-color: transparent;">You can learn details about the procedures for the registration of each category of veterinary drugs from manuals/rules and accompanying documents for the application for registration on the “Public Manual Information Center” website at: https//www.info.go.th. Type in the names of the public manuals to learn the details, as follows:</span></p><p class="ql-align-justify"><strong style="color: rgb(0, 0, 0); background-color: transparent;"><br></strong></p><div class="quill-better-table-wrapper"><table class="quill-better-table" style="width: 599px;"><colgroup><col width="299"><col width="300"></colgroup><tbody><tr data-row="1"><td data-row="1" rowspan="1" colspan="1"><p class="qlbt-cell-line ql-align-center" data-row="1" data-cell="1" data-rowspan="1" data-colspan="1"><span style="color: rgb(255, 255, 255); background-color: transparent;">Veterinary Drugs</span></p></td><td data-row="1" rowspan="1" colspan="1"><p class="qlbt-cell-line ql-align-center" data-row="1" data-cell="2" data-rowspan="1" data-colspan="1"><span style="color: rgb(255, 255, 255); background-color: transparent;">Names of Public Manuals</span></p></td></tr><tr data-row="2"><td data-row="2" rowspan="1" colspan="2" data-cell-bg="rgb(204, 204, 204)" style="background-color: rgb(204, 204, 204);"><p class="qlbt-cell-line" data-row="2" data-cell="1" data-rowspan="1" data-colspan="2" data-cell-bg="rgb(204, 204, 204)"><span style="color: rgb(0, 0, 0); background-color: transparent;">Modern drugs</span></p></td></tr><tr data-row="3"><td data-row="3" rowspan="1" colspan="1"><p class="qlbt-cell-line" data-row="3" data-cell="1" data-rowspan="1" data-colspan="1"><span style="color: rgb(0, 0, 0); background-color: transparent;">Chemical drugs, which are divided into generic drugs and new drugs</span></p></td><td data-row="3" rowspan="1" colspan="1"><p class="qlbt-cell-line" data-row="3" data-cell="2" data-rowspan="1" data-colspan="1"><span style="color: rgb(0, 0, 0); background-color: transparent;">Registration of veterinary drugs (except biological products for animals)</span></p><p class="qlbt-cell-line" data-row="3" data-cell="2" data-rowspan="1" data-colspan="1"><span style="color: rgb(0, 0, 0); background-color: transparent;">Registration for new veterinary drugs (except biological products for animals)</span></p></td></tr><tr data-row="4"><td data-row="4" rowspan="1" colspan="1"><p class="qlbt-cell-line" data-row="4" data-cell="1" data-rowspan="1" data-colspan="1"><span style="color: rgb(0, 0, 0); background-color: transparent;">Biological products or vaccines</span></p></td><td data-row="4" rowspan="1" colspan="1"><p class="qlbt-cell-line" data-row="4" data-cell="2" data-rowspan="1" data-colspan="1"><span style="color: rgb(0, 0, 0); background-color: transparent;">Registration of biological products for animals</span></p></td></tr><tr data-row="5"><td data-row="5" rowspan="1" colspan="2" data-cell-bg="rgb(204, 204, 204)" style="background-color: rgb(204, 204, 204);"><p class="qlbt-cell-line" data-row="5" data-cell="1" data-rowspan="1" data-colspan="2" data-cell-bg="rgb(204, 204, 204)"><span style="color: rgb(0, 0, 0); background-color: transparent;">Traditional drugs</span></p></td></tr><tr data-row="6"><td data-row="6" rowspan="1" colspan="1"><p class="qlbt-cell-line" data-row="6" data-cell="1" data-rowspan="1" data-colspan="1"><span style="color: rgb(0, 0, 0); background-color: transparent;">Traditional drugs</span></p></td><td data-row="6" rowspan="1" colspan="1"><p class="qlbt-cell-line" data-row="6" data-cell="2" data-rowspan="1" data-colspan="1"><span style="color: rgb(0, 0, 0); background-color: transparent;">Registration of traditional drugs (for animals)</span></p></td></tr><tr data-row="7"><td data-row="7" rowspan="1" colspan="1"><p class="qlbt-cell-line" data-row="7" data-cell="1" data-rowspan="1" data-colspan="1"><span style="color: rgb(0, 0, 0); background-color: transparent;">Developed herbal drugs</span></p></td><td data-row="7" rowspan="1" colspan="1"><p class="qlbt-cell-line" data-row="7" data-cell="2" data-rowspan="1" data-colspan="1"><span style="color: rgb(0, 0, 0); background-color: transparent;">Registration of developed herbal drugs (for animals)</span></p></td></tr></tbody></table></div><p><strong>	</strong></p><p><strong style="color: rgb(0, 0, 0); background-color: transparent;"><br></strong></p><p><strong style="background-color: transparent;">Q5: Where can I download the application forms for veterinary drug registration?</strong></p><p class="ql-align-justify"><span style="color: rgb(0, 0, 0); background-color: transparent;">A5: The documents and forms for the application for veterinary drug registration can be found on the “Public Manual Information Center” website at: https//www.info.go.th. Type in the name of the public manual you are looking for, or search using keywords such as “veterinary drugs”, “drug registration” or “veterinary drug registration.” Select the relevant public manual, and then select “8. Forms, Examples and Manuals for Filling in the Forms”. You will find the form for the application for drug registration, as well as relevant approval/certification documents.</span></p><p class="ql-align-justify"><strong style="color: rgb(0, 0, 0); background-color: transparent;"><br></strong></p><p><strong style="background-color: transparent;">Q6: How long does the process for veterinary drug registration take?</strong></p><p class="ql-align-justify"><span style="color: rgb(0, 0, 0); background-color: transparent;">A6: The time required for a veterinary drug registration will depend on the category of the drug. The public manual for each category of veterinary drug registration will specify the procedures and time required for such procedures under the topic “4. Procedures, Time and Responsible Division”. For example, registration of a modern chemical drug which is a generic drug will take 120 business days, while registration of a modern chemical drug which is a new drug will take 220 business days, given that in both cases accompanying documents required for the registration are correct and complete in accordance with the technical requirements and no additional explanation or document is required to be submitted. Where additional explanation or document is required for the consideration of the authority, this may take longer.&nbsp;</span></p><p class="ql-align-justify"><strong style="color: rgb(0, 0, 0); background-color: transparent;"><br></strong></p><p><strong style="background-color: transparent;">Q7: How much are the fees for veterinary drug registration?</strong></p><p class="ql-align-justify"><span style="color: rgb(0, 0, 0); background-color: transparent;">A7: Registration fees will be collected in accordance with the Notification of the Ministry of Public Health Re: Fees Collectable from Applicants in the Drug Approval Process. The fees may vary depending on the category of the drug formula. Registration fees comprise the application/dossier screening validation fee and technical document evaluation fee. The certificate of registration fee also applies once the registration is approved, for examples:</span></p><p class="ql-align-justify"><strong style="color: rgb(0, 0, 0); background-color: transparent;"><br></strong></p><div class="quill-better-table-wrapper"><table class="quill-better-table" style="width: 418px;"><colgroup><col width="100"><col width="100"><col width="118"><col width="100"></colgroup><tbody><tr data-row="1"><td data-row="1" rowspan="1" colspan="1"><p class="qlbt-cell-line" data-row="1" data-cell="1" data-rowspan="1" data-colspan="1"><span style="background-color: transparent;">Drug Categories</span></p></td><td data-row="1" rowspan="1" colspan="1"><p class="qlbt-cell-line" data-row="1" data-cell="2" data-rowspan="1" data-colspan="1"><span style="background-color: transparent;">Application/Dossier </span></p><p class="qlbt-cell-line" data-row="1" data-cell="2" data-rowspan="1" data-colspan="1"><span style="background-color: transparent;">Screening Validation Fee</span></p></td><td data-row="1" rowspan="1" colspan="1"><p class="qlbt-cell-line" data-row="1" data-cell="3" data-rowspan="1" data-colspan="1"><span style="background-color: transparent;">Technical Document </span></p><p class="qlbt-cell-line" data-row="1" data-cell="3" data-rowspan="1" data-colspan="1"><span style="background-color: transparent;">Evaluation Fee</span></p></td><td data-row="1" rowspan="1" colspan="1"><p class="qlbt-cell-line" data-row="1" data-cell="4" data-rowspan="1" data-colspan="1"><span style="background-color: transparent;">Certificate of Registration Fee</span></p></td></tr><tr data-row="2"><td data-row="2" rowspan="1" colspan="1"><p class="qlbt-cell-line" data-row="2" data-cell="1" data-rowspan="1" data-colspan="1"><span style="color: rgb(0, 0, 0); background-color: transparent;">Modern chemical drug (generic drug)</span></p></td><td data-row="2" rowspan="1" colspan="1"><p class="qlbt-cell-line" data-row="2" data-cell="2" data-rowspan="1" data-colspan="1"><span style="color: rgb(0, 0, 0); background-color: transparent;">1,000 Thai Baht</span></p><p class="qlbt-cell-line" data-row="2" data-cell="2" data-rowspan="1" data-colspan="1"><span style="color: rgb(0, 0, 0); background-color: transparent;">List 1 Article 2.1 (2)</span></p></td><td data-row="2" rowspan="1" colspan="1"><p class="qlbt-cell-line" data-row="2" data-cell="3" data-rowspan="1" data-colspan="1"><span style="color: rgb(0, 0, 0); background-color: transparent;">49,000 Thai Baht</span></p><p class="qlbt-cell-line" data-row="2" data-cell="3" data-rowspan="1" data-colspan="1"><span style="color: rgb(0, 0, 0); background-color: transparent;">List 2 Article 1.3 (2)</span></p></td><td data-row="2" rowspan="1" colspan="1"><p class="qlbt-cell-line" data-row="2" data-cell="4" data-rowspan="1" data-colspan="1"><span style="color: rgb(0, 0, 0); background-color: transparent;">2,000 Thai Baht</span></p></td></tr><tr data-row="3"><td data-row="3" rowspan="1" colspan="1"><p class="qlbt-cell-line" data-row="3" data-cell="1" data-rowspan="1" data-colspan="1"><span style="color: rgb(0, 0, 0); background-color: transparent;">Modern chemical drug (new drug)</span></p></td><td data-row="3" rowspan="1" colspan="1"><p class="qlbt-cell-line" data-row="3" data-cell="2" data-rowspan="1" data-colspan="1"><span style="color: rgb(0, 0, 0); background-color: transparent;">2,500 Thai Baht</span></p><p class="qlbt-cell-line" data-row="3" data-cell="2" data-rowspan="1" data-colspan="1"><span style="color: rgb(0, 0, 0); background-color: transparent;">List 1 Article 2.1 (1)</span></p></td><td data-row="3" rowspan="1" colspan="1"><p class="qlbt-cell-line" data-row="3" data-cell="3" data-rowspan="1" data-colspan="1"><span style="color: rgb(0, 0, 0); background-color: transparent;">- 182,500 Thai Baht</span></p><p class="qlbt-cell-line" data-row="3" data-cell="3" data-rowspan="1" data-colspan="1"><span style="color: rgb(0, 0, 0); background-color: transparent;">List 2 Article 1.2 (1)</span></p><p class="qlbt-cell-line" data-row="3" data-cell="3" data-rowspan="1" data-colspan="1"><span style="color: rgb(0, 0, 0); background-color: transparent;">New drug formula which is a new chemical entity (NCE)</span></p><p class="qlbt-cell-line" data-row="3" data-cell="3" data-rowspan="1" data-colspan="1"><span style="color: rgb(0, 0, 0); background-color: transparent;">- 155,000 Thai Baht</span></p><p class="qlbt-cell-line" data-row="3" data-cell="3" data-rowspan="1" data-colspan="1"><span style="color: rgb(0, 0, 0); background-color: transparent;">List 2 Article 1.2 (3)</span></p><p class="qlbt-cell-line" data-row="3" data-cell="3" data-rowspan="1" data-colspan="1"><span style="color: rgb(0, 0, 0); background-color: transparent;">New drug formula which is </span></p><p class="qlbt-cell-line" data-row="3" data-cell="3" data-rowspan="1" data-colspan="1"><span style="color: rgb(0, 0, 0); background-color: transparent;">not a new chemical entity (NCE)</span></p></td><td data-row="3" rowspan="1" colspan="1"><p class="qlbt-cell-line" data-row="3" data-cell="4" data-rowspan="1" data-colspan="1"><span style="color: rgb(0, 0, 0); background-color: transparent;">2,000 Thai Baht</span></p></td></tr><tr data-row="4"><td data-row="4" rowspan="1" colspan="1"><p class="qlbt-cell-line" data-row="4" data-cell="1" data-rowspan="1" data-colspan="1"><span style="color: rgb(0, 0, 0); background-color: transparent;">Modern drug (vaccine)</span></p></td><td data-row="4" rowspan="1" colspan="1"><p class="qlbt-cell-line" data-row="4" data-cell="2" data-rowspan="1" data-colspan="1"><span style="color: rgb(0, 0, 0); background-color: transparent;">1,000 Thai Baht</span></p><p class="qlbt-cell-line" data-row="4" data-cell="2" data-rowspan="1" data-colspan="1"><span style="color: rgb(0, 0, 0); background-color: transparent;">List 1 Article 2.1 (2)</span></p></td><td data-row="4" rowspan="1" colspan="1"><p class="qlbt-cell-line" data-row="4" data-cell="3" data-rowspan="1" data-colspan="1"><span style="color: rgb(0, 0, 0); background-color: transparent;">123,000 Thai Baht</span></p><p class="qlbt-cell-line" data-row="4" data-cell="3" data-rowspan="1" data-colspan="1"><span style="color: rgb(0, 0, 0); background-color: transparent;">List 2 Article 1.5 (2)</span></p></td><td data-row="4" rowspan="1" colspan="1"><p class="qlbt-cell-line" data-row="4" data-cell="4" data-rowspan="1" data-colspan="1"><span style="color: rgb(0, 0, 0); background-color: transparent;">2,000 Thai Baht</span></p></td></tr></tbody></table></div><p><strong style="color: rgb(0, 0, 0); background-color: transparent;"><br></strong></p><p class="ql-align-justify"><span style="color: rgb(0, 0, 0); background-color: transparent;">In the public manual for each category of veterinary drug registration, fees will be specified under the topic “6. Fees”.</span></p><p class="ql-align-justify"><strong style="color: rgb(0, 0, 0); background-color: transparent;"><br></strong></p><p class="ql-align-justify"><strong style="background-color: transparent;">Q8: What are the procedures for veterinary drug registration?</strong></p><p class="ql-align-justify"><span style="color: rgb(0, 0, 0); background-color: transparent;">A8: Procedures for the registration of modern veterinary drugs consist of both pre-registration procedures and registration procedures, having these essential steps as follows:&nbsp;</span></p><p class="ql-align-justify"><span style="color: rgb(0, 0, 0); background-color: transparent;">1. In the case of domestic manufacturing, the manufacturer must be a licensed manufacturer of the modern drugs:</span></p><p class="ql-align-justify"><span style="color: rgb(0, 0, 0); background-color: transparent;">Step 1: Application for a license to manufacture drug sample for the purpose of drug registration by submitting the application form for a license to manufacture drug sample for the purpose of drug registration (Form Por.Yor.8).</span></p><p class="ql-align-justify"><span style="color: rgb(0, 0, 0); background-color: transparent;">Step 2: Application for drug registration by submitting the application form for drug registration (Form Yor.1), drug sample, technical documents regarding drug quality, efficacy and safety, as well as other evidence as specified by the Medicines Regulation Division;</span></p><p class="ql-align-justify"><span style="color: rgb(0, 0, 0); background-color: transparent;">2. In the case of importation or ordering of modern drugs into the country, the importer or the person ordering must be a licensed importer of the modern drugs:</span></p><p class="ql-align-justify"><span style="color: rgb(0, 0, 0); background-color: transparent;">Step 1: Consideration for the granting of GMP Clearance of Overseas Pharmaceutical Manufacturers;</span></p><p class="ql-align-justify"><span style="color: rgb(0, 0, 0); background-color: transparent;">Step 2: Application for a license to import or order drug sample into the Kingdom for the purpose of drug registration (Form Nor.Yor.8);</span></p><p class="ql-align-justify"><span style="color: rgb(0, 0, 0); background-color: transparent;">Step 3: Application for drug registration and approval by submitting the application form for drug registration (Form Yor.1), drug sample, technical documents regarding drug quality, efficacy and safety, as well as other evidence as specified by the Medicines Regulation Division.&nbsp;</span></p><p class="ql-align-justify"><span style="color: rgb(0, 0, 0); background-color: transparent;">For more information and details regarding each step of the procedures, please refer to the public manual under the specific topic.</span></p><p><strong style="color: rgb(0, 0, 0); background-color: transparent;"><br></strong></p><p><br></p>							</div>
+							
+													</div>
+						
+											</div>
+											<div class="col-12 col-lg-4">
+							<div class="single__share mb-5">
+    <h3>Share</h3>
+    <div class="d-flex align-items-center">
+        <a href="javascript:window.open('https://www.facebook.com/share.php?u=https://en.fda.moph.go.th/our-services-new/our-services-frequently-asked-questions/','','menubar=no,toolbar=no,resizable=yes,scrollbars=yes,height=500,width=600')
+"><span class="icon-fb-share me-2" aria-hidden="true"></span></a>
+        <a href="javascript:window.open('http://www.twitter.com/share?&text=Frequently+Asked+Questions&url=https%3A%2F%2Fen.fda.moph.go.th%2Four-services-new%2Four-services-frequently-asked-questions%2F','','menubar=no,toolbar=no,resizable=yes,scrollbars=yes,height=500,width=600')"><span class="icon-tw-share me-2" aria-hidden="true"></span></a>
+        <a href="javascript:window.open('https://lineit.line.me/share/ui?url=https%3A%2F%2Fen.fda.moph.go.th%2Four-services-new%2Four-services-frequently-asked-questions%2F','','menubar=no,toolbar=no,resizable=yes,scrollbars=yes,height=500,width=600')"><svg width="40" height="40" viewBox="0 0 41 41" fill="none" xmlns="http://www.w3.org/2000/svg">
+                <path d="M34.9255 0H5.51455C2.46895 0 0 2.46895 0 5.51455V34.9255C0 37.9711 2.46895 40.44 5.51455 40.44H34.9255C37.9711 40.44 40.44 37.9711 40.44 34.9255V5.51455C40.44 2.46895 37.9711 0 34.9255 0Z" fill="#006EB6" />
+                <path d="M32.857 18.8391C32.8391 19.0958 32.8061 19.3513 32.7582 19.6042C32.5984 20.5725 32.271 21.5056 31.7909 22.3615C31.5611 22.7705 30.4559 24.3238 30.1181 24.7327C28.2501 26.9822 25.1206 29.5787 19.891 32.1039C19.7806 32.1572 19.6581 32.1801 19.536 32.1703C19.4138 32.1605 19.2965 32.1183 19.1961 32.0481C19.0957 31.9778 19.0158 31.8821 18.9647 31.7708C18.9136 31.6594 18.893 31.5365 18.9052 31.4145L19.1695 29.041C19.1895 28.8594 19.1366 28.6773 19.0224 28.5347C18.9082 28.3921 18.7421 28.3007 18.5606 28.2804C16.8208 28.1064 15.1261 27.6232 13.5561 26.8535C9.97167 25.082 7.58203 21.918 7.58203 18.3129C7.58203 12.7616 13.239 8.26953 20.2195 8.26953C23.7259 8.26953 26.8967 9.4184 29.1807 11.2405C31.3199 12.9523 32.6893 15.2753 32.8364 17.8534C32.8609 18.1813 32.8678 18.5104 32.857 18.8391Z" fill="white" />
+                <path d="M16.7367 20.5334C16.7978 20.5932 16.8462 20.6647 16.879 20.7437C16.9118 20.8227 16.9282 20.9075 16.9274 20.993C16.9277 21.078 16.9112 21.1622 16.8789 21.2408C16.8466 21.3194 16.7991 21.3908 16.7391 21.451C16.6791 21.5112 16.6078 21.559 16.5294 21.5916C16.4509 21.6242 16.3667 21.6409 16.2817 21.6409H13.6968C13.5251 21.6403 13.3607 21.5719 13.2393 21.4505C13.1179 21.3291 13.0494 21.1646 13.0488 20.993V16.1103C13.0483 16.0248 13.0649 15.9401 13.0976 15.8612C13.1304 15.7823 13.1786 15.7107 13.2396 15.6508C13.33 15.56 13.4454 15.4983 13.571 15.4733C13.6967 15.4484 13.8269 15.4613 13.9451 15.5106C14.0634 15.5599 14.1643 15.6432 14.2351 15.75C14.3058 15.8568 14.3432 15.9822 14.3425 16.1103V20.345H16.2817C16.3663 20.3444 16.4502 20.3607 16.5283 20.3931C16.6065 20.4254 16.6773 20.4732 16.7367 20.5334Z" fill="#006EB6" />
+                <path d="M18.8415 15.9704V21.1334C18.8409 21.2672 18.7875 21.3955 18.6928 21.4901C18.5981 21.5848 18.4699 21.6383 18.336 21.6389H18.0465C17.9124 21.6389 17.7839 21.5856 17.6891 21.4908C17.5943 21.396 17.541 21.2674 17.541 21.1334V15.9704C17.541 15.904 17.5541 15.8382 17.5795 15.7769C17.6049 15.7156 17.6421 15.6599 17.6891 15.6129C17.736 15.566 17.7917 15.5287 17.8531 15.5033C17.9144 15.4779 17.9801 15.4649 18.0465 15.4649H18.3291C18.396 15.4643 18.4624 15.4769 18.5243 15.502C18.5863 15.5271 18.6428 15.5642 18.6904 15.6112C18.738 15.6581 18.7758 15.714 18.8018 15.7757C18.8277 15.8373 18.8412 15.9035 18.8415 15.9704Z" fill="#006EB6" />
+                <path d="M24.844 16.1106V20.9657C24.8441 21.1403 24.7763 21.3082 24.655 21.4338C24.5337 21.5594 24.3683 21.633 24.1937 21.6389C24.0302 21.6363 23.8735 21.5723 23.7549 21.4597C23.7319 21.4413 22.8634 20.3108 22.1258 19.3596C21.5743 18.6496 21.0964 18.0292 21.0964 18.0292V20.991C21.0968 21.1165 21.0607 21.2394 20.9923 21.3447C20.924 21.45 20.8264 21.5331 20.7116 21.5838C20.5967 21.6345 20.4696 21.6507 20.3458 21.6303C20.2219 21.6099 20.1067 21.5538 20.0142 21.4689C19.9475 21.4085 19.8942 21.3347 19.8578 21.2524C19.8214 21.17 19.8026 21.081 19.8028 20.991V16.1382C19.8007 15.9676 19.864 15.8026 19.9799 15.6774C20.0957 15.5521 20.2552 15.4761 20.4255 15.4649C20.5218 15.4634 20.6173 15.4831 20.7051 15.5229C20.7929 15.5626 20.8708 15.6213 20.9333 15.6947C20.9608 15.7269 22.2958 17.464 23.0472 18.452C23.3459 18.838 23.5527 19.1091 23.5527 19.1091V16.1221C23.5539 15.9512 23.6223 15.7877 23.7431 15.6669C23.8639 15.546 24.0275 15.4776 24.1983 15.4764C24.3676 15.4764 24.5301 15.5428 24.6509 15.6614C24.7716 15.7801 24.841 15.9414 24.844 16.1106Z" fill="#006EB6" />
+                <path d="M27.113 19.1975V20.3464H29.05C29.1382 20.3411 29.2265 20.3539 29.3096 20.3841C29.3926 20.4142 29.4686 20.461 29.5329 20.5216C29.5972 20.5821 29.6484 20.6552 29.6834 20.7363C29.7185 20.8174 29.7365 20.9048 29.7365 20.9932C29.7365 21.0815 29.7185 21.1689 29.6834 21.25C29.6484 21.3311 29.5972 21.4042 29.5329 21.4648C29.4686 21.5254 29.3926 21.5722 29.3096 21.6023C29.2265 21.6324 29.1382 21.6452 29.05 21.64H26.4582C26.2867 21.6394 26.1225 21.5708 26.0015 21.4494C25.8805 21.3279 25.8125 21.1635 25.8125 20.992V16.1117C25.8131 15.9406 25.8813 15.7767 26.0023 15.6558C26.1232 15.5348 26.2871 15.4666 26.4582 15.466H29.0431C29.1313 15.4607 29.2196 15.4736 29.3027 15.5037C29.3857 15.5338 29.4617 15.5806 29.526 15.6412C29.5903 15.7018 29.6415 15.7749 29.6766 15.856C29.7116 15.9371 29.7296 16.0245 29.7296 16.1128C29.7296 16.2011 29.7116 16.2885 29.6766 16.3697C29.6415 16.4508 29.5903 16.5238 29.526 16.5844C29.4617 16.645 29.3857 16.6918 29.3027 16.7219C29.2196 16.752 29.1313 16.7649 29.0431 16.7596H27.113V17.9085H29.05C29.2212 17.9085 29.3855 17.9765 29.5066 18.0976C29.6276 18.2187 29.6957 18.3829 29.6957 18.5541C29.6957 18.7254 29.6276 18.8896 29.5066 19.0107C29.3855 19.1318 29.2212 19.1998 29.05 19.1998L27.113 19.1975Z" fill="#006EB6" />
+            </svg>
+        </a>
+    </div>
+</div>								<div class="single__related">
+									<h3>Other Our Services</h3>
+									<div class="row">
+																					<div class="col-12 col-sm-10 col-md-7 col-lg-12 col-xxl-11">
+												<div class="card-article card-article-style1 mb-4">
+													<a href="https://en.fda.moph.go.th/our-services-new/roduction-of-food-for-sale">
+														<div class="card-image rounded-start">
+																														<img src="https://cms-media.fda.moph.go.th/461115214646091776/2023/04/TbnLSPXJyXAc9gcHhbau8tKm.png" alt="" class="lazy">
+
+														</div>
+														<div class="card-body bg-white mt-0">
+															<div class="date  p-0 pb-1">08 Apr 23</div>
+															<p>Production of Food for Sale </p>
+														</div>
+													</a>
+												</div>
+											</div>
+																					<div class="col-12 col-sm-10 col-md-7 col-lg-12 col-xxl-11">
+												<div class="card-article card-article-style1 mb-4">
+													<a href="https://en.fda.moph.go.th/our-services-new/our-services-frequently-asked-questionsmd">
+														<div class="card-image rounded-start">
+																														<img src="https://cms-media.fda.moph.go.th/461115214646091776/2023/04/yBKZ5i6p7vHNF75Fmoq6YYV4_400.jpg" alt="" class="lazy">
+
+														</div>
+														<div class="card-body bg-white mt-0">
+															<div class="date  p-0 pb-1">20 Mar 26</div>
+															<p>Frequently Asked Questions</p>
+														</div>
+													</a>
+												</div>
+											</div>
+																					<div class="col-12 col-sm-10 col-md-7 col-lg-12 col-xxl-11">
+												<div class="card-article card-article-style1 mb-4">
+													<a href="https://en.fda.moph.go.th/our-services-new/application-for-permission-relating-to-a-product">
+														<div class="card-image rounded-start">
+																														<img src="https://cms-media.fda.moph.go.th/461115214646091776/2023/04/TbnLSPXJyXAc9gcHhbau8tKm.png" alt="" class="lazy">
+
+														</div>
+														<div class="card-body bg-white mt-0">
+															<div class="date  p-0 pb-1">08 Apr 23</div>
+															<p>Application for Permission Relating to a Product</p>
+														</div>
+													</a>
+												</div>
+											</div>
+																			</div>
+								</div>
+													</div>
+									</div>
+			</div>
+		</div>
+	
+<div class="container mt-5">
+	</div>
+</div>
+			<div class="container">
+		<div class="last-update small text-end pt-3 mb-5">Last updated : 3 May 2023</div>
+	</div>
+		<footer class="footer">
+		<div class="container">
+			<div class="row">
+				<div class="col-10 col-md-7 ">
+					<div class="footer__logo ">
+						<a href="https://goo.gl/maps/1Jc447SQRx21mo7MA" title="Link To Google Map">
+							<div class="logo__image ">
+								<img src="https://cms-media.fda.moph.go.th/461115214646091776/2023/03/bXr7EY7YtdUZGzN1zVycx9k8.svg"  class="img-fluid" style="object-position:top"   alt="อย">							</div>
+							<div class="logo__name website-461115214646091776">
+								<div class="logo__name--text1">สำนักงานคณะกรรมการอาหารและยา</div>
+								<hr>
+								<div class="logo__name--text2"> FOOD AND DRUG ADMINISTRATION</div>
+							</div>
+						</a>
+					</div>
+				</div>
+				<div class="col-10 col-md-7 mt-4 order-md-4">
+					<p class="footer__address">Food and Drug Administration, Ministry of Public Health<br>88/24 Tiwanon Road, Mueang District, Nonthaburi 11000 THAILAND<br><br>Open : Monday – Friday 08.30 – 16.30 hrs.</p>
+					<div class="footer__link">
+						<ul class='nav-menu menu-location-en'><li class="nav-menu-item"><div class="menu-item__link"><a href="" title="Website Policy" >Website Policy</a></div></li><li class="nav-menu-item"><div class="menu-item__link"><a href="" title="Privacy Policy" >Privacy Policy</a></div></li><li class="nav-menu-item"><div class="menu-item__link"><a href="" title="Disclaimer" >Disclaimer</a></div></li></ul>						<p class="mb-md-0">Browser support: Internet Explorer v9+, Firefox v.20+, Safari v.5+, Chrome v.25+, Opera v.10+</p>
+					</div>
+				</div>
+								<div class="col-12 col-md-5 footer__sitemap order-md-2">
+											<div class="sitemap__btn mt-4 mt-md-0">
+							Sitemap
+						</div>
+									</div>
+
+									<div class="footer__sitemap mt-4 mt-md-6 order-md-3" id="footer__sitemap">
+
+						<div class="col-12 col-md-11 mx-auto">
+							<div class="row">
+
+								<div class="col-6 col-md-4 col-lg-3 sitemap__col mb-4">
+				<div class="sitemap__lists">
+					<div class="title"><a href="https://en.fda.moph.go.th/site-map/" target="_blank" title="Site map" >Site map</a></div>
+					<ul></ul>
+				</div>
+				
+			</div>							</div>
+						</div>
+						<hr class="opacity-100">
+					</div>
+								<div class="col-12 col-md-5 order-5">
+											<div class="footer__subscribe mt-3 mt-lg-4 d-flex flex-row">
+							<button type="button" class="btn subscribe__btn ms-auto mt-2 mt-md-0" style="position:relative;" onClick='$("#modal_subscriber").addClass("active");'>Subscribe</button>
+						</div>
+										<div class="footer__followus  mt-4 mt-md-5">
+
+											</div>
+					<div class="footer__visitor mt-4">
+						<div class="visitor__label">Website Visitor: :</div>
+						<div class="visitor__total" id="website_view">
+
+						</div>
+					</div>
+				</div>
+				<div class="col-12 order-6">
+					<hr class="opacity-100 mt-4">
+				</div>
+				<div class="col-12 col-md-5 text-center text-md-start order-7 footer__cert">
+					<a href="https://en.fda.moph.go.th/rss/" target="_blank"><img src="https://en.fda.moph.go.th/themes/fda2_v1/assets/images/icon/rss.png" alt="rss image"></a>
+					<img src="https://en.fda.moph.go.th/themes/fda2_v1/assets/images/icon/ipv6.png" class="ms-xl-3" alt="ipv6 image">
+					<img src="https://en.fda.moph.go.th/themes/fda2_v1/assets/images/icon/w3c-html.png" class="ms-xl-3" alt="w3c html image">
+					<img src="https://en.fda.moph.go.th/themes/fda2_v1/assets/images/icon/w3c-css.png" class="ms-xl-3" alt="w3c css image">
+				</div>
+				<div class="col-12 col-md-7 mt-4 mt-md-1 order-8 d-flex justify-content-center justify-content-md-end">
+					<div class="footer__survey footer__link">
+						<ul class='nav-menu menu-location-en'><li class="nav-menu-item"><div class="menu-item__link"><a href="" title="Website data service survey" >Website data service survey</a></div></li><li class="nav-menu-item"><div class="menu-item__link"><a href="" title="Website Satisfaction Survey" >Website Satisfaction Survey</a></div></li></ul>					</div>
+				</div>
+			</div>
+		</div>
+
+
+	</footer>
+
+	<div class="copyright">Copyright 2020 | FOOD AND DRUG ADMINISTRATION</div>
+	</div><!-- wrapper -->
+
+	
+		<div id='modal_subscriber'>
+			<div id='modal_subscriber_inner'>
+				<div class='d-flex flex-column align-items-center mb-4'>
+					<h2>Subscribe</h2>
+					<p>เลือกหัวข้อที่ท่านต้องการ Subscribe</p>
+				</div>
+				<div class='btn-close' onClick='$("#modal_subscriber").removeClass("active");'>
+					<span class='bi bi-x-lg' aria-hidden='true'></span>
+				</div>
+				
+				<form id='frm_subscribe' name='frm_subscribe' autocomplete='off' method='post'>
+					
+					<label class='d-none' for='email'>email</label>
+					<input type='email' class='form-control' name='email' id='email' placeholder='Enter your E-mail' value='' required />
+					
+					<ul id='newsletter_group_list' class='d-flex flex-row flex-wrap my-3'>
+						
+					</ul>
+
+					<div class='d-flex justify-content-center btn-subscriber'>
+						<label class='d-none' for='reset'>reset</label>
+						<input class='btn btn-outline-primary btn-reset-subscriber' type='reset' id='reset' name='reset'/>
+						<input class='btn btn-primary ms-2' type='submit' value='ยืนยัน'/>
+					</div>
+				</form>
+			</div>
+		</div>
+	<script src="https://gppc-app.onde.go.th/cdn/pdpa-cookieconsent.js"></script>
+    <script src="https://gppc-app.onde.go.th/cdn/pdpa-cookieconsent-init.js?client=ca-pub-220036536220230915&adjust=true"></script> 
+<!-- <script src="https://gppc-cookie-v3.pdpc.or.th//storage/cookie-banner/9bfb0b75-f023-43a8-adae-b232595e2964/publish.js" defer></script> -->
+
+	<!-- <script type="text/javascript" src="https://en.fda.moph.go.th/themes/fda2_v1/assets/plugins/bootstrap/dist/js/bootstrap.bundle.min.js"></script> -->
+	<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.1.3/dist/js/bootstrap.bundle.min.js" integrity="sha384-ka7Sk0Gln4gmtz2MlQnikT1wXgYsOg+OMhuP+IlRH9sENBO0LRn5q+8nbTov4+1p" crossorigin="anonymous"></script>
+
+	<!-- Plugin Bootstrap Select -->
+	<script type="text/javascript" src="https://en.fda.moph.go.th/themes/fda2_v1/assets/plugins/bootstap-select/bootstrap-select.min.js"></script>
+	<!-- Plugin Bootstrap Datepicker -->
+	<script type="text/javascript" src="https://en.fda.moph.go.th/themes/fda2_v1/assets/plugins/bootstrap-datepicker/js/bootstrap-datepicker.min.js"></script>
+	<script type="text/javascript" src="https://en.fda.moph.go.th/themes/fda2_v1/assets/plugins/bootstrap-datepicker/locales/bootstrap-datepicker.th.min.js"></script>
+
+	<!-- Plugin perfect-scrollbar -->
+	<script type="text/javascript" src="https://en.fda.moph.go.th/themes/fda2_v1/assets/plugins/perfect-scrollbar/dist/perfect-scrollbar.min.js?ver=1.5.5"></script>
+
+	<!-- Plugin Owl Carousel -->
+	<script type="text/javascript" src="https://en.fda.moph.go.th/themes/fda2_v1/assets/plugins/owlCarousel/owl.carousel.min.js"></script>
+
+	<script type="text/javascript" src="https://en.fda.moph.go.th/themes/fda2_v1/assets/js/app.js?v=1798035143"></script>
+
+	<!-- Plugin Lightbox -->
+	<script type="text/javascript" src="https://en.fda.moph.go.th/themes/fda2_v1/assets/plugins/lightbox/jquery.magnific-popup.min.js"></script>
+
+	<script type="text/javascript" src="https://en.fda.moph.go.th/themes/fda2_v1/assets/js/moment.min.js"></script>
+
+	<!-- Plugin sweetalert -->
+	<script type="text/javascript" src="https://en.fda.moph.go.th/themes/fda2_v1/assets/plugins/sweetalert/src/sweetalert2.min.js"></script>
+
+	<!-- Plugin masonry -->
+	<script type="text/javascript" src="https://en.fda.moph.go.th/themes/fda2_v1/assets/plugins/masonry/masonry.pkgd.min.js"></script>
+	<script type="text/javascript" src="https://en.fda.moph.go.th/themes/fda2_v1/assets/plugins/masonry/imagesloaded.pkgd.min.js"></script>
+
+	<script type="text/javascript">
+		$('.gallery-item').magnificPopup({
+			type: 'image',
+			gallery: {
+				enabled: true
+			}
+		});
+
+
+		$(function() {
+
+
+		
+			$(".complain-link").on("click", function() {
+				Swal.fire({
+					title: '',
+					html: '<h2 class="mt-4">ผู้ใช้งานจะต้องล็อคอินเข้าสู่ระบบก่อนถึงจะร้องเรียนได้</h2>',
+					confirmButtonText: 'ตกลง',
+					customClass: {
+						popup: 'first_popup',
+						confirmButton: 'btn-subscribed'
+					}
+				}).then((result) => {
+					if (result.isConfirmed) {
+						window.location.href = "https://accounts.egov.go.th/Citizen/Account/Authorize?returnUrl=%2FOpenId%2FAskUser";
+					}
+				})
+			});
+
+						updateView();
+
+			function beforePrint() {
+				// var watermark = document.createElement("div");
+				// watermark.classList.add("watermark");
+				// watermark.innerHTML = "Draft";
+				// document.body.appendChild(watermark);
+
+				var watermark = document.createElement("img");
+				watermark.src = "https://en.fda.moph.go.th/themes/fda2_v1/assets/images/watermark.png";
+				watermark.classList.add("watermark");
+				document.body.appendChild(watermark);
+
+				var elementsToHide = document.querySelectorAll(".no-print");
+				for (var i = 0; i < elementsToHide.length; i++) {
+					elementsToHide[i].style.display = "none";
+				}
+			}
+
+			function afterPrint() {
+				var watermark = document.querySelector(".watermark");
+				watermark.parentNode.removeChild(watermark);
+
+				var elementsToShow = document.querySelectorAll(".no-print");
+				for (var i = 0; i < elementsToShow.length; i++) {
+					elementsToShow[i].style.display = "";
+				}
+			}
+
+			window.onbeforeprint = beforePrint;
+			window.onafterprint = afterPrint;
+		});
+
+		function submitCookie(type) {
+			var data = {
+				cookie1: ($("#cookie1").is(':checked')) ? 1 : 0,
+				cookie2: ($("#cookie2").is(':checked')) ? 1 : 0,
+			};
+			if (type == 1) {
+				data.cookie1 = 1;
+				data.cookie2 = 1;
+			}
+			$("#btn_submit_cookie").addClass("active");
+			setCookie('AcceptCookies', true, '365');
+			$(".cookie-consent").removeClass("show");
+			if (type == 0) {
+				$("#modal_cookie").modal("hide");
+			}
+		}
+
+		function updateView() {
+
+			callAPILocal("POST", "/general/_view.php", {
+				slug: "our-services-frequently-asked-questions",
+			}).then(function(res) {
+
+				if (res.status == "SUCCESS") {
+					if (res.result.status == "success") {
+
+						let sNumber = res.result.data.website_view_amt.toString();
+						let tpl_website = "";
+						for (var i = 0, len = sNumber.length; i < len; i += 1) {
+							//output.push(+sNumber.charAt(i));
+							tpl_website += "<div class='number'>" + sNumber.charAt(i) + "</div>";
+						}
+
+						$("#website_view").html(tpl_website);
+					}
+				}
+			});
+		}
+
+		$(function() {
+	$('#select_ppp').on('change', function (e) {
+		$('#page').val('1')
+		$('#ppp').val($(this).val())
+		$('#frm_search').submit()
+	});
+	$('#search_btn').on('click', function(e) {
+		$('#page').val('1')
+	})
+});
+$(function(){
+			$("#frm_subscribe").on("submit",function(e){
+				e.preventDefault();
+				$.ajax({
+					type: "POST",
+					url: api_path_local+"/general/_subscribe.php",
+					data: $("#frm_subscribe").serialize()
+				}).done(function(result){
+					if(result.status=="success"){
+						Swal.fire({
+							title: "Success",
+							text: result.data+" subscribed.",
+							icon: "success",
+							confirmButtonText: "OK",
+							customClass: {
+								confirmButton: "btn-subscribed",
+								}
+						});
+						$("#frm_subscribe").find("[name=csrf_token]").val(result.csrf_token);
+						$("#frm_subscribe").find("[name=email]").val("");
+						$("#modal_subscriber").removeClass("active");
+					}else{
+						Swal.fire({
+							title: "Error",
+							text: "Error Occured."+result.code+": "+result.message,
+							icon: "error",
+							confirmButtonText: "OK",
+							customClass: {
+								confirmButton: "btn-subscribed-error",
+							}
+						});
+					}
+				}).fail(function(result){
+					Swal.fire({
+							title: "Error",
+							text: "Error Occured."+result.responseJSON.code+": "+result.responseJSON.message,
+							icon: "error",
+							confirmButtonText: "OK",
+							customClass: {
+								confirmButton: "btn-subscribed-error",
+							}
+						});
+				});
+			});
+			
+		});    $(document).ready(function(){
+
+        function renderOwlCarousel() {
+            $("#owl-carousel-popup").owlCarousel({
+                loop: false,
+                margin: 10,
+                nav: true,
+                center: true, // add this option
+                responsive:{
+                    0:{
+                        items:1,
+                        margin: 20
+                    },
+                    768: {
+                        items: 1,
+                        margin: 20
+                    },
+                    600:{
+                        items:1,
+                        margin: 30,
+                    },
+                    1000:{
+                        items:1
+                    }
+                },
+            });
+        }
+
+        setTimeout(function () {
+            let pop_c = getCookie("popup");
+
+            if (pop_c){
+                let arr = pop_c.split(",");
+                let count = 0;
+                $.each(arr, function (i, e) {
+                    if ($(".popup-content[data-id="+e+"]").length){
+                        $(".popup-content[data-id="+e+"]").remove();
+                        count++;
+                    }
+                });
+
+                let pop_qty = $("#main-content-popup").attr("popup-qty");
+                if ((count < pop_qty) && (count > 0)){
+                    renderOwlCarousel()
+                    $(".main-content-popup").removeClass("d-none");
+                    setTimeout(function () {
+                        $("#main-content-popup").removeClass("opacity-0");
+                    }, 500);
+                }
+            }else {
+
+                renderOwlCarousel();
+                $(".main-content-popup").removeClass("d-none");
+                setTimeout(function () {
+                    $("#main-content-popup").removeClass("opacity-0");
+                }, 500);
+            }
+        }, 500);
+
+    });
+
+    function closePopup() {
+
+        let ids = [];
+        $("#main-content-popup input:checked").each(function () {
+            ids.push($(this).val())
+        });
+
+        if (ids.length){
+            let pop_c = getCookie("popup");
+            if(pop_c){
+                ids.push(pop_c)
+            }
+            setCookie("popup", ids, 1);
+        }
+
+        $(".main-content-popup").addClass("d-none");
+        $("#main-content-popup").addClass("opacity-0");
+    }
+
+	</script>
+		</body>
+
+	</html>
+
+    <p class="d-none">no-popup</p>
+<script type="text/javascript">
+    document.addEventListener('click', function(event) {
+        var clickedElement = event.target;
+        var targetElement = document.getElementById('main-content-popup');
+
+        if (clickedElement.contains(targetElement)) {
+            // closePopup();
+        }
+    });
+</script>

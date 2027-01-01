@@ -1,0 +1,76 @@
+{
+  "version": "1.0.0",
+  "model": "deepseek/deepseek-v4-flash",
+  "source_id": "eu-plant",
+  "source_sha256": "3304e43c2ca540081cf25582b6e75f2b7c8b3e423c54820a2da964517308ec0a",
+  "chunks_sha256": "0c0ad2ef39baca8e5e9c45252442003d4958358f5adde91d1b2a7dfb3150f4b7",
+  "summary": "Tài liệu của Ủy ban châu Âu quy định về kiểm dịch thực vật đối với thực vật, sản phẩm thực vật và các vật thể khác nhập khẩu vào EU, bao gồm yêu cầu về giấy chứng nhận kiểm dịch thực vật và các miễn trừ. Phạm vi áp dụng cho hành lý cá nhân của hành khách, với các ngoại lệ cụ thể như một số loại trái cây. Cần tra cứu các điều kiện chi tiết trong các phụ lục của quy định liên quan. Giới hạn quan trọng là tài liệu không liệt kê đầy đủ danh sách các mặt hàng bị cấm hoặc yêu cầu kiểm tra.",
+  "outline": [
+    {
+      "section_id": "eu-plant-s001",
+      "title": "Giấy chứng nhận kiểm dịch thực vật",
+      "anchor": "Certain plants, plant products and other objects",
+      "page_start": 1,
+      "page_end": 1,
+      "chunk_start": 0,
+      "chunk_end": 0,
+      "first_chunk_id": "eu-plant-p01-c000-094aa6b9",
+      "last_chunk_id": "eu-plant-p01-c000-094aa6b9"
+    },
+    {
+      "section_id": "eu-plant-s002",
+      "title": "Yêu cầu nhập khẩu từ Vương quốc Anh",
+      "anchor": "From 1 January 2021, every import",
+      "page_start": 1,
+      "page_end": 1,
+      "chunk_start": 1,
+      "chunk_end": 1,
+      "first_chunk_id": "eu-plant-p01-c001-3d82598f",
+      "last_chunk_id": "eu-plant-p01-c001-3d82598f"
+    },
+    {
+      "section_id": "eu-plant-s003",
+      "title": "Nội dung bổ sung của giấy chứng nhận",
+      "anchor": "Article 71(2) of Regulation (EU) 2016/2031",
+      "page_start": 1,
+      "page_end": 1,
+      "chunk_start": 2,
+      "chunk_end": 3,
+      "first_chunk_id": "eu-plant-p01-c002-39e33e3e",
+      "last_chunk_id": "eu-plant-p01-c003-6c641741"
+    },
+    {
+      "section_id": "eu-plant-s004",
+      "title": "Miễn trừ yêu cầu kiểm dịch",
+      "anchor": "Exemptions to the above requirements are possible",
+      "page_start": 1,
+      "page_end": 1,
+      "chunk_start": 4,
+      "chunk_end": 5,
+      "first_chunk_id": "eu-plant-p01-c004-ca5a746d",
+      "last_chunk_id": "eu-plant-p01-c005-a11d608a"
+    },
+    {
+      "section_id": "eu-plant-s005",
+      "title": "Hành lý hành khách",
+      "anchor": "It is prohibited to introduce into the EU",
+      "page_start": 1,
+      "page_end": 1,
+      "chunk_start": 6,
+      "chunk_end": 6,
+      "first_chunk_id": "eu-plant-p01-c006-b833a089",
+      "last_chunk_id": "eu-plant-p01-c006-b833a089"
+    },
+    {
+      "section_id": "eu-plant-s006",
+      "title": "Pháp luật về kiểm tra sức khỏe thực vật",
+      "anchor": "Rules for reduced plant health checks at import",
+      "page_start": 1,
+      "page_end": 1,
+      "chunk_start": 7,
+      "chunk_end": 9,
+      "first_chunk_id": "eu-plant-p01-c007-bc210eff",
+      "last_chunk_id": "eu-plant-p01-c009-9091a89c"
+    }
+  ]
+}

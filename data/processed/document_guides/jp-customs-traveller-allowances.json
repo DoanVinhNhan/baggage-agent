@@ -1,0 +1,43 @@
+{
+  "version": "1.0.0",
+  "model": "deepseek/deepseek-v4-flash",
+  "source_id": "jp-customs-traveller-allowances",
+  "source_sha256": "eb4aeaadc2aeee313703ccedd8ceaf79f66baab5d13c1757147e35a60121510d",
+  "chunks_sha256": "cf8ae2ce46861471fb3b4b545b2bf77849a8c665c702578fcaafe1ceac8a7345",
+  "summary": "Tài liệu của Hải quan Nhật Bản quy định định mức miễn thuế cho hành lý cá nhân của hành khách nhập cảnh, bao gồm rượu, thuốc lá, nước hoa và các mặt hàng khác. Nội dung nêu rõ hạn mức cụ thể cho từng loại, điều kiện áp dụng cho trẻ em và người dưới 20 tuổi, cũng như cách tính tổng giá trị hàng hóa. Tài liệu có tính chất tham khảo, không phải văn bản quy phạm pháp luật chi tiết.",
+  "outline": [
+    {
+      "section_id": "jp-customs-traveller-allowances-s001",
+      "title": "Điều 1: Định mức miễn thuế cho hành lý cá nhân của hành khách nước ngoài",
+      "anchor": "7105 Duty-Free Allowance for Accompanied Personal Effects of Overseas Travelers",
+      "page_start": 1,
+      "page_end": 1,
+      "chunk_start": 1,
+      "chunk_end": 1,
+      "first_chunk_id": "jp-customs-traveller-allowances-p01-c001-769cf486",
+      "last_chunk_id": "jp-customs-traveller-allowances-p01-c001-769cf486"
+    },
+    {
+      "section_id": "jp-customs-traveller-allowances-s002",
+      "title": "Điều 2: Các loại hàng hóa và hạn mức cụ thể",
+      "anchor": "1. Alcoholic beverages: Up to three bottles",
+      "page_start": 1,
+      "page_end": 1,
+      "chunk_start": 2,
+      "chunk_end": 2,
+      "first_chunk_id": "jp-customs-traveller-allowances-p01-c002-56e60d5e",
+      "last_chunk_id": "jp-customs-traveller-allowances-p01-c002-56e60d5e"
+    },
+    {
+      "section_id": "jp-customs-traveller-allowances-s003",
+      "title": "Điều 3: Ngoại lệ theo độ tuổi",
+      "anchor": "Persons under 20 years old are not granted allowances",
+      "page_start": 1,
+      "page_end": 1,
+      "chunk_start": 3,
+      "chunk_end": 3,
+      "first_chunk_id": "jp-customs-traveller-allowances-p01-c003-dffe31a6",
+      "last_chunk_id": "jp-customs-traveller-allowances-p01-c003-dffe31a6"
+    }
+  ]
+}

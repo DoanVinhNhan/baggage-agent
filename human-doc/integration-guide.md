@@ -30,14 +30,7 @@ Tài liệu Broker cũ ghi URL `http://103.81.84.102:8080`. Luồng có JWT ph�
 
 ## Đăng ký Agent Card
 
-Thông tin cần chốt trước khi đăng ký:
-
-- `agent_id`: dùng chung ở Registry, Identity và Broker; dài 1-64 ký tự, bắt đầu bằng chữ hoặc số, chỉ gồm ASCII, số, `_` hoặc `-`.
-- Tên Agent và domain.
-- Version.
-- Danh sách capability.
-- Endpoint: `https://pull.invalid` cho Broker Pull.
-- Mô tả ngắn.
+Dùng [Agent Card của nhóm 2](../ops/registry/agent-card.md) với ID `team_2_baggage`, domain `baggage` và endpoint quy ước `https://pull.invalid`. Giữ ID khi cập nhật [bốn capability v1](../contracts/v1/README.md). Cập nhật card đang quản lý và kiểm tra từng mã sau khi triển khai.
 
 Sau khi tạo thành công, tải và cất riêng:
 
@@ -88,6 +81,18 @@ Quy tắc cache:
 
 Tra cứu Agent ONLINE theo capability hoặc domain tại Registry. Không dùng ownership credential cho discovery. Chọn đúng Agent ID của người nhận và gửi qua Broker; không gọi trực tiếp `https://pull.invalid`.
 
+## Chiều gọi dịch vụ
+
+| Nhóm gửi câu hỏi | Đường xử lý | Kết quả cần giữ |
+| --- | --- | --- |
+| Nhóm khác gọi `baggage_agent`, `baggage_check` hoặc `baggage_allowance` | Baggage Agent tra kho đầy đủ hoặc phần được chọn theo mã. Cả ba đều xử lý trực tiếp, không tìm đối tác. | Câu trả lời, căn cứ, điều kiện hoặc câu hỏi bổ sung |
+| Nhóm khác gọi `baggage_packing_advice` | Baggage Assistant có thể hỏi đối tác qua `Partners` và nhờ Baggage Agent kiểm tra điều kiện vận chuyển hoặc hạn mức | Gợi ý theo chuyến đi, đối tác đã cung cấp ngữ cảnh và nguồn chuyên môn tách riêng |
+| Nhóm 2 cần dữ kiện bên ngoài | Tìm capability phù hợp của đối tác, xác minh trạng thái, chuyển câu hỏi con | Đúng bên gửi, phiên đối tác, trace, `reply_to` và hạn sử dụng |
+
+Ví dụ, Travel hỏi nhóm 2 về hành lý cho một lịch đi bộ. Assistant có thể hỏi Weather về mưa. Loại Travel, nhóm 2 và các bên đã có trong `via` khỏi danh sách đích. Mỗi đối tác có phiên riêng. Chỉ chuyển phần câu hỏi cần thiết. Hợp đồng v1 mô tả dịch vụ **nhóm 2 cung cấp**. Đối tác có thể công bố schema khác.
+
+Khi tích hợp, worker chuyển `request` đến dịch vụ theo cặp bên gửi và `conversation_id`. Chuyển `response` về lời gọi đang chờ. Không gửi câu hỏi ngược vào chính phiên chờ. Việc định tuyến phản hồi phải tiếp tục trong lúc Assistant chờ đối tác. Kết nối hạ tầng thật và kiểm tra liên nhóm là bước nghiệm thu riêng.
+
 ## Gửi, nhận và ACK
 
 ### Send
@@ -111,13 +116,15 @@ Tra cứu Agent ONLINE theo capability hoặc domain tại Registry. Không dùn
 - Route: `POST /messages/{message_id}/ack`.
 - Scope: `broker:ack`.
 - `agent_id` trong body phải trùng `sub` và đúng người nhận.
+- Body: `{"agent_id": "<id>", "status": "success"}` hoặc `"failed"`. `success` dừng việc gửi lại; `failed` yêu cầu Broker gửi lại sau khoảng 5 giây.
+- Chưa ACK thì Broker gửi lại sau khoảng 5 giây; Broker giao ít nhất một lần nên vẫn phải lọc trùng.
 - Chỉ ACK sau khi xử lý thành công hoặc sau khi đã ghi nhận trạng thái lỗi theo contract.
 
 ## Response giữa các Agent
 
 Nếu request cần trả lời bất đồng bộ, Agent gửi một message mới về người gửi:
 
-- `type=response` hoặc `type=error`.
+- `type=response`; lỗi nghiệp vụ cũng dùng `type=response` với `payload.status: "error"` vì Broker không chấp nhận type `error` (chỉ `request`, `response`, `final`).
 - Có `reply_to` trỏ tới `message_id` của request.
 - Giữ `conversation_id` và `trace_id`.
 - Không dùng ACK làm response nghiệp vụ; ACK chỉ xác nhận xử lý message.

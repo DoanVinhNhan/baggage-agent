@@ -1,0 +1,21 @@
+{
+  "version": "1.0.0",
+  "model": "deepseek/deepseek-v4-flash",
+  "source_id": "vna-unaccompanied-child-baggage",
+  "source_sha256": "2624ac43f49c9f7f8bb2e6d39edea91982d0c53d8d70b49a848f7622527d0b25",
+  "chunks_sha256": "1acdb873d9cc4d1cdf46101489a5d1dd5922296f6e266bb6bc3c1717a6cd09cf",
+  "summary": "Tài liệu hướng dẫn chuẩn bị và thủ tục cho trẻ em đi một mình trên chuyến bay của Vietnam Airlines. Bao gồm các yêu cầu về giấy tờ tùy thân, giấy tờ chứng minh quan hệ nhân thân và tờ khai hành lý. Nhấn mạnh việc có mặt tại sân bay ít nhất 2 giờ trước giờ khởi hành. Tài liệu không đề cập đến các điều kiện chi tiết về hành lý, nhập cảnh hay miễn trừ.",
+  "outline": [
+    {
+      "section_id": "vna-unaccompanied-child-baggage-s001",
+      "title": "Trẻ em đi một mình / Chuẩn bị trước chuyến bay",
+      "anchor": "# Trẻ em đi một mình",
+      "page_start": 1,
+      "page_end": 1,
+      "chunk_start": 0,
+      "chunk_end": 0,
+      "first_chunk_id": "vna-unaccompanied-child-baggage-p01-c000-8009b010",
+      "last_chunk_id": "vna-unaccompanied-child-baggage-p01-c000-8009b010"
+    }
+  ]
+}

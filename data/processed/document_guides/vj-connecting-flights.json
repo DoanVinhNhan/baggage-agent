@@ -1,0 +1,58 @@
+{
+  "version": "1.0.0",
+  "model": "deepseek/deepseek-v4-flash",
+  "source_id": "vj-connecting-flights",
+  "source_sha256": "a12934ecc746100694d7d6e0bdb9fdc93d670a5ab5443f6f49373142f2b2eea9",
+  "chunks_sha256": "abfc6a012aaaaae81e35028acfa3490e4b69ee45356c02af2a3309a804310b09",
+  "summary": "Tài liệu hướng dẫn quy định nối chuyến và gửi hành lý đến điểm cuối của Vietjet Air, bao gồm các hành trình quốc tế, nội địa và kết hợp. Phạm vi áp dụng tại các sân bay Nội Bài, Tân Sơn Nhất và Đà Nẵng với thời gian nối chuyến tối đa 24 giờ. Cần tra cứu các điều kiện cụ thể về thời gian nối chuyến tối thiểu, thủ tục tại sân bay và chính sách miễn thị thực cho Phú Quốc. Giới hạn quan trọng: chỉ áp dụng cho chuyến bay do Vietjet khai thác, không bao gồm nối chuyến qua hãng khác.",
+  "outline": [
+    {
+      "section_id": "vj-connecting-flights-s001",
+      "title": "A. Nối chuyến giữa các hành trình quốc tế của Vietjet",
+      "anchor": "**A. NỐI CHUYẾN GIỮA CÁC HÀNH TRÌNH QUỐC TẾ CỦA VIETJET**",
+      "page_start": 1,
+      "page_end": 1,
+      "line_start": 10,
+      "chunk_start": 1,
+      "chunk_end": 4,
+      "first_chunk_id": "vj-connecting-flights-p01-c001-d9dc5c90",
+      "last_chunk_id": "vj-connecting-flights-p01-c004-1a73aa7a"
+    },
+    {
+      "section_id": "vj-connecting-flights-s002",
+      "title": "B. Nối chuyến giữa chuyến bay quốc tế và nội địa",
+      "anchor": "**B. NỐI CHUYẾN GIỮA CHUYẾN BAY QUỐC TẾ VÀ NỘI ĐỊA**",
+      "page_start": 1,
+      "page_end": 1,
+      "line_start": 52,
+      "chunk_start": 5,
+      "chunk_end": 6,
+      "first_chunk_id": "vj-connecting-flights-p01-c005-ecc896f3",
+      "last_chunk_id": "vj-connecting-flights-p01-c006-e1962f6e"
+    },
+    {
+      "section_id": "vj-connecting-flights-s003",
+      "title": "C. Nối chuyến giữa chuyến bay nội địa và quốc tế",
+      "anchor": "**C. NỐI CHUYẾN GIỮA CHUYẾN BAY NỘI ĐỊA VÀ QUỐC TẾ**",
+      "page_start": 1,
+      "page_end": 1,
+      "line_start": 93,
+      "chunk_start": 7,
+      "chunk_end": 8,
+      "first_chunk_id": "vj-connecting-flights-p01-c007-f5319d94",
+      "last_chunk_id": "vj-connecting-flights-p01-c008-c9ba0b96"
+    },
+    {
+      "section_id": "vj-connecting-flights-s004",
+      "title": "D. Nối chuyến quốc tế đi Phú Quốc và ngược lại",
+      "anchor": "**D. NỐI CHUYẾN QUỐC TẾ ĐI PHÚ QUỐC VÀ NGƯỢC LẠI**",
+      "page_start": 1,
+      "page_end": 1,
+      "line_start": 134,
+      "chunk_start": 9,
+      "chunk_end": 12,
+      "first_chunk_id": "vj-connecting-flights-p01-c009-d5d2d55e",
+      "last_chunk_id": "vj-connecting-flights-p01-c012-e3ed78e0"
+    }
+  ]
+}

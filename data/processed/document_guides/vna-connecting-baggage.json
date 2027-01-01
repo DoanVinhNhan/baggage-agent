@@ -1,0 +1,65 @@
+{
+  "version": "1.0.0",
+  "model": "deepseek/deepseek-v4-flash",
+  "source_id": "vna-connecting-baggage",
+  "source_sha256": "7fcf3fa88c1bc19c6f79190217c1c5c851cbd22fe719c921de4650b3f5c85687",
+  "chunks_sha256": "4a857aeb63142000856469843bd8c1e2ef9fed813ee75c7b44c7ab0513b4d20d",
+  "summary": "Tài liệu quy định về hỗ trợ hành lý nối chuyến của Vietnam Airlines, bao gồm các trường hợp nối chuyến nội địa, quốc tế và hỗn hợp với một hoặc hai điểm nối chuyến. Nội dung nêu rõ quy trình làm thủ tục hành lý tại sân bay xuất phát và nối chuyến, cùng các quy định đặc biệt khi nối chuyến qua sân bay Phố Đông – Thượng Hải. Tài liệu cũng đề cập đến giới hạn áp dụng chính sách chỉ cho các chuyến bay do Vietnam Airlines khai thác và cung cấp thông tin liên hệ hỗ trợ.",
+  "outline": [
+    {
+      "section_id": "vna-connecting-baggage-s001",
+      "title": "1. Nối chuyến giữa các chuyến bay nội địa, quốc tế, hoặc hỗn hợp với 01 điểm nối chuyến / 2. Nối chuyến giữa chuyến bay quốc tế và nội địa với 01 điểm nối chuyến",
+      "anchor": "Nối chuyến giữa các chuyến bay nội địa, giữa các chuyến bay quốc tế, giữa chuyến bay nội địa và quốc tế do Vietnam Airlines khai thác với 01 điểm nối chuyến",
+      "page_start": 1,
+      "page_end": 1,
+      "chunk_start": 0,
+      "chunk_end": 0,
+      "first_chunk_id": "vna-connecting-baggage-p01-c000-fae538c1",
+      "last_chunk_id": "vna-connecting-baggage-p01-c000-fae538c1"
+    },
+    {
+      "section_id": "vna-connecting-baggage-s002",
+      "title": "3. Nối chuyến giữa các chuyến bay quốc tế với 02 điểm nối chuyến / 4. Quy định đặc biệt khi nối chuyến tại sân bay Phố Đông – Thượng Hải (PVG)",
+      "anchor": "Nối chuyến giữa các chuyến bay quốc tế do Vietnam Airlines khai thác với 02 điểm nối chuyến",
+      "page_start": 1,
+      "page_end": 1,
+      "chunk_start": 1,
+      "chunk_end": 1,
+      "first_chunk_id": "vna-connecting-baggage-p01-c001-3e0c040b",
+      "last_chunk_id": "vna-connecting-baggage-p01-c001-3e0c040b"
+    },
+    {
+      "section_id": "vna-connecting-baggage-s003",
+      "title": "Quy trình làm thủ tục bắt buộc tại PVG",
+      "anchor": "Làm thủ tục nhập cảnh: Hành khách thực hiện thủ tục nhập cảnh vào Trung Quốc tại sân bay PVG",
+      "page_start": 1,
+      "page_end": 1,
+      "chunk_start": 2,
+      "chunk_end": 2,
+      "first_chunk_id": "vna-connecting-baggage-p01-c002-391a2a14",
+      "last_chunk_id": "vna-connecting-baggage-p01-c002-391a2a14"
+    },
+    {
+      "section_id": "vna-connecting-baggage-s004",
+      "title": "Câu hỏi thường gặp",
+      "anchor": "Vietnam Airlines có chính sách hỗ trợ hành lý khi nối chuyến với các hãng hàng không khác không?",
+      "page_start": 1,
+      "page_end": 1,
+      "chunk_start": 3,
+      "chunk_end": 3,
+      "first_chunk_id": "vna-connecting-baggage-p01-c003-2f3f3249",
+      "last_chunk_id": "vna-connecting-baggage-p01-c003-2f3f3249"
+    },
+    {
+      "section_id": "vna-connecting-baggage-s005",
+      "title": "Liên hệ với chúng tôi",
+      "anchor": "Trò chuyện với NEO",
+      "page_start": 1,
+      "page_end": 1,
+      "chunk_start": 4,
+      "chunk_end": 5,
+      "first_chunk_id": "vna-connecting-baggage-p01-c004-de82a35a",
+      "last_chunk_id": "vna-connecting-baggage-p01-c005-de82cbcc"
+    }
+  ]
+}

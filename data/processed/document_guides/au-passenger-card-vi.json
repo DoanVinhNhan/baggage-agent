@@ -1,0 +1,65 @@
+{
+  "version": "1.0.0",
+  "model": "deepseek/deepseek-v4-flash",
+  "source_id": "au-passenger-card-vi",
+  "source_sha256": "c9850caf597ebcf0d13ec148f023c17bbb37abb8b7a19a9013197f9ed94c40f5",
+  "chunks_sha256": "18260175f13bd82e167fb264101bc15e0b80fff4f872250ef1b6c043cecfbe2f",
+  "summary": "Tài liệu là bản dịch tiếng Việt của Phiếu nhập cảnh Úc (Incoming Passenger Card) do Australian Border Force ban hành. Nó hướng dẫn hành khách cách điền thông tin cá nhân, khai báo hàng hóa mang theo và trả lời các câu hỏi về kiểm dịch, tiền tệ, tiền án. Tài liệu bao gồm các phần về thông tin liên lạc tại Úc, mục đích chuyến đi và lời tuyên khai. Cần phân biệt trang dẫn (bản dịch hướng dẫn) với nội dung chi tiết các điều kiện khai báo trên thẻ nhập cảnh.",
+  "outline": [
+    {
+      "section_id": "au-passenger-card-vi-s001",
+      "title": "Hướng dẫn sử dụng bản dịch / Câu hỏi về hàng hóa bị cấm hoặc hạn chế / Câu hỏi về hàng hóa mua miễn thuế / Câu hỏi về hàng hóa kinh doanh / Câu hỏi về tiền mặt và công cụ chuyển nhượng / Câu hỏi về thực phẩm và sản phẩm động thực vật",
+      "anchor": "CAÙCH DUØNG BAÛN DÒCH TIEÁNG VIEÄT NAØY:",
+      "page_start": 1,
+      "page_end": 1,
+      "chunk_start": 0,
+      "chunk_end": 0,
+      "first_chunk_id": "au-passenger-card-vi-p01-c000-4fb284c6",
+      "last_chunk_id": "au-passenger-card-vi-p01-c000-4fb284c6"
+    },
+    {
+      "section_id": "au-passenger-card-vi-s002",
+      "title": "Câu hỏi về hạt giống, cây và gỗ / Câu hỏi về động vật và sản phẩm động vật / Câu hỏi về đất và đồ vật dính đất / Câu hỏi về tiếp xúc nông trại và vùng hoang dã / Câu hỏi về lịch sử du lịch đến châu Phi, Mỹ Latinh",
+      "anchor": "Hạt ngũ cốc, hạt, củ giống, rơm, hột (ví dụ: hột điều),",
+      "page_start": 1,
+      "page_end": 1,
+      "chunk_start": 1,
+      "chunk_end": 1,
+      "first_chunk_id": "au-passenger-card-vi-p01-c001-cf3c75f6",
+      "last_chunk_id": "au-passenger-card-vi-p01-c001-cf3c75f6"
+    },
+    {
+      "section_id": "au-passenger-card-vi-s003",
+      "title": "Câu hỏi về rượu và thuốc lá",
+      "anchor": "Có hơn 2250mL thức uống có rượu;",
+      "page_start": 1,
+      "page_end": 1,
+      "chunk_start": 2,
+      "chunk_end": 2,
+      "first_chunk_id": "au-passenger-card-vi-p01-c002-e1ea8e36",
+      "last_chunk_id": "au-passenger-card-vi-p01-c002-e1ea8e36"
+    },
+    {
+      "section_id": "au-passenger-card-vi-s004",
+      "title": "Chi tiết liên lạc tại Úc và liên lạc khẩn cấp / Mục đích chuyến đi và thời gian lưu trú / Thông báo về quyền riêng tư và thu thập dữ liệu",
+      "anchor": "CHI TIẾT LIÊN LẠC CỦA QUÍ VỊ TẠI ÚC",
+      "page_start": 2,
+      "page_end": 2,
+      "chunk_start": 3,
+      "chunk_end": 3,
+      "first_chunk_id": "au-passenger-card-vi-p02-c003-382c0e13",
+      "last_chunk_id": "au-passenger-card-vi-p02-c003-382c0e13"
+    },
+    {
+      "section_id": "au-passenger-card-vi-s005",
+      "title": "Thông tin chuyến bay và quốc tịch",
+      "anchor": "Quí vị lên chuyến máy bay (hoặc chuyến tầu) này tại nước nào?",
+      "page_start": 2,
+      "page_end": 2,
+      "chunk_start": 4,
+      "chunk_end": 5,
+      "first_chunk_id": "au-passenger-card-vi-p02-c004-cfa3f70f",
+      "last_chunk_id": "au-passenger-card-vi-p02-c005-40c02e68"
+    }
+  ]
+}

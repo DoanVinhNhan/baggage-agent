@@ -1,0 +1,14 @@
+{
+  "message_id": "00000000-0000-0000-0000-000000000002",
+  "timestamp": "2026-12-30T08:00:02Z",
+  "type": "request",
+  "conversation_id": "example-2",
+  "payload": {
+    "contract_version": "1.0.0",
+    "capability": "baggage_allowance",
+    "context": "Vé ghi hạn mức 7 kg.",
+    "question": "Túi nặng 6,2 kg, thêm 0,5 kg quà thì còn dư bao nhiêu?"
+  },
+  "from": "team_0_example_client",
+  "to": "team_2_baggage"
+}

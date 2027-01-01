@@ -1,0 +1,32 @@
+{
+  "version": "1.0.0",
+  "model": "deepseek/deepseek-v4-flash",
+  "source_id": "vna-wheelchairs",
+  "source_sha256": "d323e23a994c7675a3f8df1167f594a5cab9cd5d39e05f147dd16dd08b885247",
+  "chunks_sha256": "af73e30067ace23d7232754c152e6c89a9cc1131018871014230eb3a6d12bd62",
+  "summary": "Tài liệu của Vietnam Airlines quy định về vận chuyển xe lăn và thiết bị hỗ trợ di chuyển, bao gồm điều kiện về loại pin để được ký gửi hoặc xách tay. Hành khách cần liên hệ hãng trước chuyến bay để biết quy định chi tiết về khả năng chịu nhiệt, áp suất. Tài liệu không đề cập đến hạn mức, thời hạn hay mức phí cụ thể.",
+  "outline": [
+    {
+      "section_id": "vna-wheelchairs-s001",
+      "title": "Điều kiện vận chuyển xe lăn và thiết bị hỗ trợ di chuyển",
+      "anchor": "Xe lăn & Thiết bị hỗ trợ di chuyển",
+      "page_start": 1,
+      "page_end": 1,
+      "chunk_start": 0,
+      "chunk_end": 0,
+      "first_chunk_id": "vna-wheelchairs-p01-c000-a4a8c7fc",
+      "last_chunk_id": "vna-wheelchairs-p01-c000-a4a8c7fc"
+    },
+    {
+      "section_id": "vna-wheelchairs-s002",
+      "title": "Thông tin liên quan",
+      "anchor": "Thông tin liên quan",
+      "page_start": 1,
+      "page_end": 1,
+      "chunk_start": 1,
+      "chunk_end": 1,
+      "first_chunk_id": "vna-wheelchairs-p01-c001-7f0caef7",
+      "last_chunk_id": "vna-wheelchairs-p01-c001-7f0caef7"
+    }
+  ]
+}

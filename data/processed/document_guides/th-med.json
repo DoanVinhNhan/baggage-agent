@@ -1,0 +1,118 @@
+{
+  "version": "1.0.0",
+  "model": "deepseek/deepseek-v4-flash",
+  "source_id": "th-med",
+  "source_sha256": "40b1233a1df2b415d1f124ce80ea7409566020bd70c663314bc29dc221e4d6e2",
+  "chunks_sha256": "969294c556018e9b3676b7dbcf80a7184f7f313dc302ba8369afdf2ef500f7eb",
+  "summary": "Tài liệu hướng dẫn hành khách mang sản phẩm sức khỏe (thuốc, mỹ phẩm, thực phẩm, thiết bị y tế, chất hướng thần, ma túy, thảo dược, hóa chất gia dụng) vào Thái Lan với mục đích sử dụng cá nhân. Nêu rõ số lượng tối đa, điều kiện kèm giấy tờ và các mặt hàng bị cấm (cần sa, gai dầu). Cần phân biệt quy định chi tiết cho từng loại sản phẩm với các trang dẫn liên kết đến thủ tục xin phép.",
+  "outline": [
+    {
+      "section_id": "th-med-s001",
+      "title": "Tổng quan về hành lý hành khách liên quan đến sản phẩm sức khỏe",
+      "anchor": "## Consumer",
+      "page_start": 1,
+      "page_end": 1,
+      "line_start": 1,
+      "chunk_start": 0,
+      "chunk_end": 0,
+      "first_chunk_id": "th-med-p01-c000-f1bc7ee4",
+      "last_chunk_id": "th-med-p01-c000-f1bc7ee4"
+    },
+    {
+      "section_id": "th-med-s002",
+      "title": "Thực phẩm và bảng giới hạn số lượng",
+      "anchor": "**Foods",
+      "page_start": 1,
+      "page_end": 1,
+      "line_start": 13,
+      "chunk_start": 1,
+      "chunk_end": 3,
+      "first_chunk_id": "th-med-p01-c001-61473c3a",
+      "last_chunk_id": "th-med-p01-c003-d7c709ea"
+    },
+    {
+      "section_id": "th-med-s003",
+      "title": "Mỹ phẩm",
+      "anchor": "**Cosmetics",
+      "page_start": 1,
+      "page_end": 1,
+      "line_start": 47,
+      "chunk_start": 4,
+      "chunk_end": 4,
+      "first_chunk_id": "th-med-p01-c004-a1fc2fa1",
+      "last_chunk_id": "th-med-p01-c004-a1fc2fa1"
+    },
+    {
+      "section_id": "th-med-s004",
+      "title": "Thiết bị y tế",
+      "anchor": "**Medical devices",
+      "page_start": 1,
+      "page_end": 1,
+      "line_start": 56,
+      "chunk_start": 5,
+      "chunk_end": 5,
+      "first_chunk_id": "th-med-p01-c005-656ae6fe",
+      "last_chunk_id": "th-med-p01-c005-656ae6fe"
+    },
+    {
+      "section_id": "th-med-s005",
+      "title": "Thuốc dùng cho cá nhân",
+      "anchor": "**Medicines",
+      "page_start": 1,
+      "page_end": 1,
+      "line_start": 71,
+      "chunk_start": 6,
+      "chunk_end": 6,
+      "first_chunk_id": "th-med-p01-c006-72659d84",
+      "last_chunk_id": "th-med-p01-c006-72659d84"
+    },
+    {
+      "section_id": "th-med-s006",
+      "title": "Sản phẩm thảo dược",
+      "anchor": "**Herbal products**",
+      "page_start": 1,
+      "page_end": 1,
+      "line_start": 76,
+      "chunk_start": 7,
+      "chunk_end": 7,
+      "first_chunk_id": "th-med-p01-c007-9a6f7819",
+      "last_chunk_id": "th-med-p01-c007-9a6f7819"
+    },
+    {
+      "section_id": "th-med-s007",
+      "title": "Thuốc chứa chất hướng thần",
+      "anchor": "**Medications containing psychotropic substances in Schedule II, III, and IV**",
+      "page_start": 1,
+      "page_end": 1,
+      "line_start": 92,
+      "chunk_start": 8,
+      "chunk_end": 8,
+      "first_chunk_id": "th-med-p01-c008-08483314",
+      "last_chunk_id": "th-med-p01-c008-08483314"
+    },
+    {
+      "section_id": "th-med-s008",
+      "title": "Chất gây nghiện và yêu cầu giấy phép",
+      "anchor": "**Narcotics**",
+      "page_start": 1,
+      "page_end": 1,
+      "line_start": 105,
+      "chunk_start": 9,
+      "chunk_end": 9,
+      "first_chunk_id": "th-med-p01-c009-a8fc9b5a",
+      "last_chunk_id": "th-med-p01-c009-a8fc9b5a"
+    },
+    {
+      "section_id": "th-med-s009",
+      "title": "Hóa chất gia dụng và quy định nhập khẩu",
+      "anchor": "**Hazardous substances use in household**",
+      "page_start": 1,
+      "page_end": 1,
+      "line_start": 108,
+      "chunk_start": 10,
+      "chunk_end": 10,
+      "first_chunk_id": "th-med-p01-c010-57713da7",
+      "last_chunk_id": "th-med-p01-c010-57713da7"
+    }
+  ]
+}

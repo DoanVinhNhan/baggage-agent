@@ -1,0 +1,54 @@
+{
+  "version": "1.0.0",
+  "model": "deepseek/deepseek-v4-flash",
+  "source_id": "vj-checked-guide",
+  "source_sha256": "786d48d3de02bd2f492b8f1e54bdb90cd8077d2c0ecf9747ffffaf89b9d90b7e",
+  "chunks_sha256": "56830b7de1ba8495a6753d062e9cdafe7b1867b203c5f2af06dc14e07e437176",
+  "summary": "Tài liệu hướng dẫn về hành lý ký gửi của Vietjet Air, bao gồm quy định về kích thước, trọng lượng, cách mua thêm hành lý, đổi sang hành lý quá khổ và quy trình nhận hành lý tại sân bay. Nội dung tập trung vào các bước thực tế và lưu ý cho hành khách, không đề cập đến hạn mức cụ thể hay thời hạn. Cần phân biệt các trang dẫn liên kết với văn bản điều kiện chi tiết.",
+  "outline": [
+    {
+      "section_id": "vj-checked-guide-s001",
+      "title": "Hành lý ký gửi là gì? Quy định về hành lý ký gửi tại Vietjet / Hành lý ký gửi có mất chi phí không?",
+      "anchor": "# Hành lý ký gửi là gì? Quy định về hành lý ký gửi tại Vietjet",
+      "page_start": 1,
+      "page_end": 1,
+      "chunk_start": 0,
+      "chunk_end": 0,
+      "first_chunk_id": "vj-checked-guide-p01-c000-cd352243",
+      "last_chunk_id": "vj-checked-guide-p01-c000-cd352243"
+    },
+    {
+      "section_id": "vj-checked-guide-s002",
+      "title": "Quy định về hành lý ký gửi quá khổ trên chuyến bay Vietjet",
+      "anchor": "## 3\\. Quy định về hành lý ký gửi quá khổ trên chuyến bay Vietjet",
+      "page_start": 1,
+      "page_end": 1,
+      "chunk_start": 1,
+      "chunk_end": 1,
+      "first_chunk_id": "vj-checked-guide-p01-c001-41d1a1c0",
+      "last_chunk_id": "vj-checked-guide-p01-c001-41d1a1c0"
+    },
+    {
+      "section_id": "vj-checked-guide-s003",
+      "title": "Hướng dẫn cách lấy hành lý ký gửi ở sân bay",
+      "anchor": "## 6\\. Hướng dẫn cách lấy hành lý ký gửi ở sân bay",
+      "page_start": 1,
+      "page_end": 1,
+      "chunk_start": 2,
+      "chunk_end": 2,
+      "first_chunk_id": "vj-checked-guide-p01-c002-7fa3ecc7",
+      "last_chunk_id": "vj-checked-guide-p01-c002-7fa3ecc7"
+    },
+    {
+      "section_id": "vj-checked-guide-s004",
+      "title": "Mẹo giúp bạn không gặp khó khăn về hành lý ký gửi trong chuyến bay",
+      "anchor": "## 7\\. Mẹo giúp bạn không gặp khó khăn về hành lý ký gửi trong chuyến bay.",
+      "page_start": 1,
+      "page_end": 1,
+      "chunk_start": 3,
+      "chunk_end": 4,
+      "first_chunk_id": "vj-checked-guide-p01-c003-7bc4a5c3",
+      "last_chunk_id": "vj-checked-guide-p01-c004-7bd63a73"
+    }
+  ]
+}

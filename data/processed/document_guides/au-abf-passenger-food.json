@@ -1,0 +1,43 @@
+{
+  "version": "1.0.0",
+  "model": "deepseek/deepseek-v4-flash",
+  "source_id": "au-abf-passenger-food",
+  "source_sha256": "994957ae7e93b3b388f20e0f78fa3a0b0ee38dbdd0334fac05ec1f02c4cec87a",
+  "chunks_sha256": "1e74904b38fbf08dd1e84174dfc1cf4777bab0c6e9c8403583cd300b1d8805d3",
+  "summary": "Tài liệu hướng dẫn hành khách và người nhập khẩu về việc khai báo thực phẩm khi đến Úc, do Australian Border Force ban hành. Nội dung bao quát các quy định về thực phẩm cần khai báo, quy trình kiểm tra của nhân viên an toàn sinh học và các mặt hàng phổ biến cần lưu ý. Điểm cần tra cứu là danh sách các loại thực phẩm thường gặp và hệ thống BICON để kiểm tra yêu cầu bổ sung. Giới hạn quan trọng: tài liệu chỉ liệt kê các thắc mắc phổ biến, không bao gồm mọi mặt hàng.",
+  "outline": [
+    {
+      "section_id": "au-abf-passenger-food-s001",
+      "title": "Giới thiệu về thực phẩm mang vào Úc",
+      "anchor": "Food items brought into Australia need to be declared",
+      "page_start": 1,
+      "page_end": 1,
+      "chunk_start": 1,
+      "chunk_end": 1,
+      "first_chunk_id": "au-abf-passenger-food-p01-c001-1b6a47a9",
+      "last_chunk_id": "au-abf-passenger-food-p01-c001-1b6a47a9"
+    },
+    {
+      "section_id": "au-abf-passenger-food-s002",
+      "title": "Tổng quan về quy trình an toàn sinh học",
+      "anchor": "Australia has very strict biosecurity procedures at our international borders",
+      "page_start": 1,
+      "page_end": 1,
+      "chunk_start": 2,
+      "chunk_end": 2,
+      "first_chunk_id": "au-abf-passenger-food-p01-c002-f769d13c",
+      "last_chunk_id": "au-abf-passenger-food-p01-c002-f769d13c"
+    },
+    {
+      "section_id": "au-abf-passenger-food-s003",
+      "title": "Các mặt hàng thực phẩm phổ biến",
+      "anchor": "Click on the item you would like to bring or mail to Australia",
+      "page_start": 1,
+      "page_end": 1,
+      "chunk_start": 3,
+      "chunk_end": 3,
+      "first_chunk_id": "au-abf-passenger-food-p01-c003-188005ac",
+      "last_chunk_id": "au-abf-passenger-food-p01-c003-188005ac"
+    }
+  ]
+}

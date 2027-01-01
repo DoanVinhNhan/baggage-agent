@@ -1,0 +1,54 @@
+{
+  "version": "1.0.0",
+  "model": "deepseek/deepseek-v4-flash",
+  "source_id": "vj-connecting-separate-tickets",
+  "source_sha256": "233f239d3bfe46fcb3cb163a28d7a31d12e8c0aef852b5afae2c785c1343b05e",
+  "chunks_sha256": "56dfd2cb2260b11e632c47171736f5264f5f44eb255a1aadd33b896f88df5edd",
+  "summary": "Tài liệu hướng dẫn hành khách Vietjet về quy trình nhận và gửi lại hành lý khi bay nối chuyến, phân biệt giữa vé liên chặng (hành lý gửi thẳng) và vé rời (phải tự nhận/gửi lại). Phạm vi bao gồm các loại nối chuyến phổ biến, thủ tục check-in và cách nhận biết loại vé. Cần tra cứu các mục về hành lý, thủ tục và ngoại lệ khi bay tách vé. Giới hạn quan trọng: không áp dụng cho các trường hợp ngoài Vietjet hoặc liên minh không hỗ trợ.",
+  "outline": [
+    {
+      "section_id": "vj-connecting-separate-tickets-s001",
+      "title": "Bay nối chuyến là gì? Các loại phổ biến",
+      "anchor": "# Bay nối chuyến là gì? 5 Kinh nghiệm Transit Quốc tế không lo lỡ chuyến",
+      "page_start": 1,
+      "page_end": 1,
+      "chunk_start": 0,
+      "chunk_end": 0,
+      "first_chunk_id": "vj-connecting-separate-tickets-p01-c000-6be9d9de",
+      "last_chunk_id": "vj-connecting-separate-tickets-p01-c000-6be9d9de"
+    },
+    {
+      "section_id": "vj-connecting-separate-tickets-s002",
+      "title": "Thủ tục check-in và xử lý hành lý",
+      "anchor": "## 2.2 Khi làm thủ tục check-in",
+      "page_start": 1,
+      "page_end": 1,
+      "chunk_start": 1,
+      "chunk_end": 1,
+      "first_chunk_id": "vj-connecting-separate-tickets-p01-c001-6583c37d",
+      "last_chunk_id": "vj-connecting-separate-tickets-p01-c001-6583c37d"
+    },
+    {
+      "section_id": "vj-connecting-separate-tickets-s003",
+      "title": "Có cần lấy lại hành lý khi bay nối chuyến?",
+      "anchor": "## 4.1 Bay nối chuyến có cần lấy lại hành lý không?",
+      "page_start": 1,
+      "page_end": 1,
+      "chunk_start": 2,
+      "chunk_end": 2,
+      "first_chunk_id": "vj-connecting-separate-tickets-p01-c002-205cb4e5",
+      "last_chunk_id": "vj-connecting-separate-tickets-p01-c002-205cb4e5"
+    },
+    {
+      "section_id": "vj-connecting-separate-tickets-s004",
+      "title": "Cách nhận biết vé liên chặng hay tách vé",
+      "anchor": "## 4.5 Làm sao để biết mình bay liên chặng hay tách vé?",
+      "page_start": 1,
+      "page_end": 1,
+      "chunk_start": 3,
+      "chunk_end": 3,
+      "first_chunk_id": "vj-connecting-separate-tickets-p01-c003-71c786af",
+      "last_chunk_id": "vj-connecting-separate-tickets-p01-c003-71c786af"
+    }
+  ]
+}

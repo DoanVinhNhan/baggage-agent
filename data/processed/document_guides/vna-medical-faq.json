@@ -1,0 +1,65 @@
+{
+  "version": "1.0.0",
+  "model": "deepseek/deepseek-v4-flash",
+  "source_id": "vna-medical-faq",
+  "source_sha256": "21643097a1ae7bd66cf12770282ca172b23812854af5c42ee1dc8a8252968dcf",
+  "chunks_sha256": "9525e5a35bb76403511486768cc1f24d13a70d03bb68cf7e3fc783ab1373f254",
+  "summary": "Tài liệu hướng dẫn hành khách cần xác nhận sức khỏe khi mang thiết bị y tế cá nhân hoặc sử dụng dịch vụ đặc biệt trên chuyến bay của Vietnam Airlines. Nội dung bao gồm các trường hợp phải xác nhận, thời hạn chuẩn bị giấy tờ và quy trình nộp mẫu MEDIF. Tài liệu không đề cập đến hạn mức hành lý hay phí dịch vụ cụ thể.",
+  "outline": [
+    {
+      "section_id": "vna-medical-faq-s001",
+      "title": "Dịch vụ dành cho hành khách cần xác nhận sức khỏe",
+      "anchor": "Quý khách đăng ký trước dịch vụ tại phòng vé",
+      "page_start": 1,
+      "page_end": 1,
+      "chunk_start": 0,
+      "chunk_end": 0,
+      "first_chunk_id": "vna-medical-faq-p01-c000-544a8b05",
+      "last_chunk_id": "vna-medical-faq-p01-c000-544a8b05"
+    },
+    {
+      "section_id": "vna-medical-faq-s002",
+      "title": "Câu hỏi thường gặp – Trường hợp cần xác nhận sức khỏe / Câu hỏi thường gặp – Thời gian xác nhận sức khỏe / Câu hỏi thường gặp – Giấy tờ cần chuẩn bị",
+      "anchor": "Những trường hợp hành khách như thế nào cần xác nhận sức khỏe?",
+      "page_start": 1,
+      "page_end": 1,
+      "chunk_start": 1,
+      "chunk_end": 1,
+      "first_chunk_id": "vna-medical-faq-p01-c001-94fc502d",
+      "last_chunk_id": "vna-medical-faq-p01-c001-94fc502d"
+    },
+    {
+      "section_id": "vna-medical-faq-s003",
+      "title": "Hướng dẫn chuẩn bị mẫu MEDIF I và MEDIF II",
+      "anchor": "Để xác nhận sức khỏe trước chuyến bay, Quý khách chuẩn bị các giấy tờ sau",
+      "page_start": 1,
+      "page_end": 1,
+      "chunk_start": 2,
+      "chunk_end": 2,
+      "first_chunk_id": "vna-medical-faq-p01-c002-c2229245",
+      "last_chunk_id": "vna-medical-faq-p01-c002-c2229245"
+    },
+    {
+      "section_id": "vna-medical-faq-s004",
+      "title": "Liên hệ với chúng tôi – Trò chuyện với NEO",
+      "anchor": "NEO là một chatbot thông minh, được thiết kế để hỗ trợ",
+      "page_start": 1,
+      "page_end": 1,
+      "chunk_start": 3,
+      "chunk_end": 3,
+      "first_chunk_id": "vna-medical-faq-p01-c003-bbbf7baa",
+      "last_chunk_id": "vna-medical-faq-p01-c003-bbbf7baa"
+    },
+    {
+      "section_id": "vna-medical-faq-s005",
+      "title": "Liên hệ văn phòng chi nhánh và Trung tâm CSKH",
+      "anchor": "Xem chi tiết",
+      "page_start": 1,
+      "page_end": 1,
+      "chunk_start": 4,
+      "chunk_end": 4,
+      "first_chunk_id": "vna-medical-faq-p01-c004-2f291c3d",
+      "last_chunk_id": "vna-medical-faq-p01-c004-2f291c3d"
+    }
+  ]
+}

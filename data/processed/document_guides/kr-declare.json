@@ -1,0 +1,54 @@
+{
+  "version": "1.0.0",
+  "model": "deepseek/deepseek-v4-flash",
+  "source_id": "kr-declare",
+  "source_sha256": "cbe7368530c50224655ca5a21305ab5ca999ad7a65c9a15e2edb116dc6c73624",
+  "chunks_sha256": "9bf715ef524ce4596981ff45f5a32030aed08b74ef982a88a6e13229fccd07e3",
+  "summary": "Tài liệu hướng dẫn khai báo hải quan tại sân bay Incheon, bao gồm cách điền tờ khai, quy trình kiểm tra, miễn trừ thuế cho hành lý xách tay và các vật phẩm nông lâm sản. Nội dung phân biệt rõ giữa trang tham khảo trực tuyến và các quy định chi tiết có điều kiện áp dụng. Cần lưu ý các giới hạn về số lượng, giá trị và đối tượng được miễn thuế, cũng như hậu quả pháp lý khi khai báo sai.",
+  "outline": [
+    {
+      "section_id": "kr-declare-s001",
+      "title": "Điền tờ khai hải quan",
+      "anchor": "Travelers with items to declare should complete the customs declaration form",
+      "page_start": 1,
+      "page_end": 1,
+      "chunk_start": 1,
+      "chunk_end": 1,
+      "first_chunk_id": "kr-declare-p01-c001-29ea06f8",
+      "last_chunk_id": "kr-declare-p01-c001-29ea06f8"
+    },
+    {
+      "section_id": "kr-declare-s002",
+      "title": "Miễn trừ thuế cho hành lý xách tay",
+      "anchor": "Traveler’s Duty-Free Allowance for Hand-carried Items  Category | Description | Remarks",
+      "page_start": 1,
+      "page_end": 1,
+      "chunk_start": 2,
+      "chunk_end": 3,
+      "first_chunk_id": "kr-declare-p01-c002-57defdf4",
+      "last_chunk_id": "kr-declare-p01-c003-d6fe02a3"
+    },
+    {
+      "section_id": "kr-declare-s003",
+      "title": "Hỗ trợ khai báo tự nguyện",
+      "anchor": "Considering the purpose of the traveler’s trip, duration, quantity, and value of items",
+      "page_start": 1,
+      "page_end": 1,
+      "chunk_start": 4,
+      "chunk_end": 4,
+      "first_chunk_id": "kr-declare-p01-c004-17326635",
+      "last_chunk_id": "kr-declare-p01-c004-17326635"
+    },
+    {
+      "section_id": "kr-declare-s004",
+      "title": "Thông báo và liên hệ",
+      "anchor": "Please note that if you falsely complete the customs declaration or fail to declare items",
+      "page_start": 1,
+      "page_end": 1,
+      "chunk_start": 5,
+      "chunk_end": 5,
+      "first_chunk_id": "kr-declare-p01-c005-ffd73f81",
+      "last_chunk_id": "kr-declare-p01-c005-ffd73f81"
+    }
+  ]
+}

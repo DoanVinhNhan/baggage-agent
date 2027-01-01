@@ -7,56 +7,33 @@
 - Version ứng dụng và contract: Semantic Versioning.
 - Thay đổi contract không tương thích phải tăng major version.
 
-## Capability đề xuất
+## Dịch vụ trên Registry
 
-Danh sách capability ban đầu để đăng ký ở Registry:
+[Agent Card](../ops/registry/agent-card.md) của `team_2_baggage` công bố bốn mã theo [contract 1.0.0](../contracts/v1/README.md).
 
-```text
-baggage_check_cabin_item
-baggage_check_checked_item
-baggage_check_cabin
-baggage_check_checked
-baggage_detect_items
-baggage_policy_sources
-```
+| Mã | Phạm vi |
+| --- | --- |
+| `baggage_agent` | Kiểm tra tổng hợp theo hành trình, gồm cả vật phẩm, hạn mức và nhập cảnh |
+| `baggage_check` | Điều kiện vận chuyển cho từng vật hoặc cả kiện |
+| `baggage_allowance` | Quyền lợi theo vé, số kiện, khối lượng và kích thước |
+| `baggage_packing_advice` | Chọn đồ, quà và cách sắp xếp theo chuyến đi, có thể hỏi đối tác |
 
-Danh sách cần được chốt trước khi đăng ký Agent Card. Sau khi các nhóm khác phụ thuộc vào capability, không đổi tên tùy ý.
+Chọn một `capability` cho mỗi câu hỏi. Loại hành lý, số vật và cách đóng gói là dữ kiện trong câu. Bốn ý định kiểm tra vẫn được dùng bên trong ứng dụng. Nhận diện vật phẩm và liên kết nguồn là các bước dùng chung.
 
-## Loại message nghiệp vụ
+## Tin nhắn và hội thoại
 
-- `request`: yêu cầu xử lý mới.
-- `response`: kết quả tương ứng với request.
-- `error`: không thể xử lý hoặc cần người gửi sửa dữ liệu.
-- ACK là thao tác hạ tầng của Broker, không phải message nghiệp vụ.
-
-## Correlation và trace
-
-Mỗi request cần có:
-
-- `message_id` duy nhất.
-- `conversation_id` để nối các lượt hỏi tăng dần.
-- `reply_to` trong response hoặc error.
-- `trace_id` hoặc `X-Trace-Id` để dò xuyên Agent và Broker.
-- Timestamp UTC theo ISO 8601.
-
-## Operation nghiệp vụ
-
-Operation v1 dự kiến:
-
-```text
-check_cabin_item
-check_checked_item
-check_cabin_baggage
-check_checked_baggage
-detect_items
-get_policy_sources
-```
-
-Contract chi tiết chưa được chốt. Trước khi triển khai liên module, Mạnh cần công bố contract v1 trong `contracts/`, có version, ví dụ hợp lệ, ví dụ lỗi và quy tắc tương thích.
+| Nội dung | Quy ước |
+| --- | --- |
+| Yêu cầu | `type=request` với `contract_version`, `capability` và `question` trong payload |
+| Trả lời | `type=response` cho cả kết quả lẫn lỗi. Lỗi dùng `status=error`. V1 chưa gửi `final` |
+| Hội thoại | Tách phiên theo bên gửi và `conversation_id`. Giữ cùng phiên khi hỏi tiếp hoặc chuyển dịch vụ |
+| Liên kết | Mỗi tin có `message_id` riêng và thời gian UTC. `reply_to` trỏ về tin đang được trả lời |
+| Truy vết | Giữ trace của lượt qua `X-Trace-Id` và `trace_id`. Gửi `via` khi chuyển tiếp câu hỏi con |
+| ACK | Worker xác nhận xử lý ở tầng Broker sau khi hoàn tất |
 
 ## Dữ liệu đầu vào
 
-- Luôn giữ `raw_text` hoặc dữ liệu gốc để kiểm toán.
+- Giữ dữ kiện gốc cần thiết trong phiên, che định danh trước khi gửi câu hỏi con.
 - Thuộc tính suy ra phải có nguồn, phương pháp và độ tin cậy.
 - Không biến giá trị chưa biết thành giá trị mặc định có thể làm thay đổi kết luận.
 - Đơn vị phải được chuẩn hóa nhưng vẫn giữ giá trị gốc.
@@ -64,14 +41,14 @@ Contract chi tiết chưa được chốt. Trước khi triển khai liên modul
 
 ## Kết quả nghiệp vụ
 
-Kết quả cần thể hiện:
+Khi đánh giá vận chuyển, nội dung chuyên môn cần thể hiện các phần phù hợp với câu hỏi.
 
 - Trạng thái quyết định.
 - Loại hành lý và phạm vi hành trình.
 - Điều kiện, vi phạm và dữ liệu còn thiếu.
 - Câu hỏi tiếp theo nếu cần.
 - Nguồn và phiên bản.
-- Confidence và cờ yêu cầu kiểm tra thủ công khi phù hợp.
+- Phần cần kiểm tra thủ công khi nguồn chưa đủ hoặc xung đột.
 
 ## HTTP và API
 

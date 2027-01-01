@@ -1,0 +1,109 @@
+{
+  "version": "1.0.0",
+  "model": "deepseek/deepseek-v4-flash",
+  "source_id": "vna-pets",
+  "source_sha256": "1cc8771f7158ad1e5af40ba434d15a4099a0024770a8c23821c75607e33b9f76",
+  "chunks_sha256": "b96fe27f2da16839306f2c2bbf3419e76b22ac15d65ebf1ff7ebac37069cfd4e",
+  "summary": "Tài liệu này quy định điều kiện vận chuyển thú cưng (chó, mèo, chim cảnh) của Vietnam Airlines, bao gồm ba hình thức: trên khoang hành khách, hành lý ký gửi và hàng hóa. Nội dung chi tiết về loại thú cưng, sức khỏe, trọng lượng, số lượng, quy cách lồng vận chuyển, quy định xuất nhập cảnh, thủ tục sân bay và các trường hợp không được chấp nhận. Cần lưu ý các giới hạn về trọng lượng, kích thước và quy định riêng của từng quốc gia như Singapore, Úc, Anh.",
+  "outline": [
+    {
+      "section_id": "vna-pets-s001",
+      "title": "Vận chuyển thú cưng",
+      "anchor": "# Vận chuyển thú cưng",
+      "page_start": 1,
+      "page_end": 1,
+      "chunk_start": 0,
+      "chunk_end": 0,
+      "first_chunk_id": "vna-pets-p01-c000-650d3504",
+      "last_chunk_id": "vna-pets-p01-c000-650d3504"
+    },
+    {
+      "section_id": "vna-pets-s002",
+      "title": "Điều kiện vận chuyển thú cưng trên khoang hành khách",
+      "anchor": "###  Điều kiện vận chuyển thú cưng trên khoang hành khách",
+      "page_start": 1,
+      "page_end": 1,
+      "chunk_start": 1,
+      "chunk_end": 2,
+      "first_chunk_id": "vna-pets-p01-c001-32778bd5",
+      "last_chunk_id": "vna-pets-p01-c002-8a41e602"
+    },
+    {
+      "section_id": "vna-pets-s003",
+      "title": "Điều kiện vận chuyển thú cưng theo hành lý ký gửi",
+      "anchor": "###  Điều kiện vận chuyển thú cưng theo hành lý ký gửi",
+      "page_start": 1,
+      "page_end": 1,
+      "chunk_start": 3,
+      "chunk_end": 3,
+      "first_chunk_id": "vna-pets-p01-c003-98aa9fab",
+      "last_chunk_id": "vna-pets-p01-c003-98aa9fab"
+    },
+    {
+      "section_id": "vna-pets-s004",
+      "title": "Điều kiện lồng vận chuyển",
+      "anchor": "###  Điều kiện lồng vận chuyển",
+      "page_start": 1,
+      "page_end": 1,
+      "chunk_start": 4,
+      "chunk_end": 6,
+      "first_chunk_id": "vna-pets-p01-c004-d05205cb",
+      "last_chunk_id": "vna-pets-p01-c006-7e7bbc27"
+    },
+    {
+      "section_id": "vna-pets-s005",
+      "title": "Quy định xuất nhập cảnh đối với thú cưng",
+      "anchor": "###  Quy định xuất nhập cảnh đối với thú cưng",
+      "page_start": 1,
+      "page_end": 1,
+      "chunk_start": 7,
+      "chunk_end": 9,
+      "first_chunk_id": "vna-pets-p01-c007-117598c7",
+      "last_chunk_id": "vna-pets-p01-c009-a8521a11"
+    },
+    {
+      "section_id": "vna-pets-s006",
+      "title": "Chuẩn bị trước chuyến bay",
+      "anchor": "## Chuẩn bị trước chuyến bay",
+      "page_start": 1,
+      "page_end": 1,
+      "chunk_start": 10,
+      "chunk_end": 11,
+      "first_chunk_id": "vna-pets-p01-c010-00eb40a7",
+      "last_chunk_id": "vna-pets-p01-c011-c0d7d179"
+    },
+    {
+      "section_id": "vna-pets-s007",
+      "title": "Đặt dịch vụ",
+      "anchor": "## Đặt dịch vụ",
+      "page_start": 1,
+      "page_end": 1,
+      "chunk_start": 12,
+      "chunk_end": 13,
+      "first_chunk_id": "vna-pets-p01-c012-4ecee261",
+      "last_chunk_id": "vna-pets-p01-c013-24f05354"
+    },
+    {
+      "section_id": "vna-pets-s008",
+      "title": "Làm thủ tục tại sân bay",
+      "anchor": "## Làm thủ tục tại sân bay",
+      "page_start": 1,
+      "page_end": 1,
+      "chunk_start": 14,
+      "chunk_end": 15,
+      "first_chunk_id": "vna-pets-p01-c014-ee95c174",
+      "last_chunk_id": "vna-pets-p01-c015-bd914503"
+    },
+    {
+      "section_id": "vna-pets-s009",
+      "title": "Câu hỏi thường gặp",
+      "anchor": "## Câu hỏi thường gặp",
+      "page_start": 1,
+      "page_end": 1,
+      "chunk_start": 16,
+      "chunk_end": 20,
+      "first_chunk_id": "vna-pets-p01-c016-d9f2ce84",
+      "last_chunk_id": "vna-pets-p01-c020-6c2e71c1"
+    }
+  ]
+}

@@ -1,0 +1,54 @@
+{
+  "version": "1.0.0",
+  "model": "deepseek/deepseek-v4-flash",
+  "source_id": "il-guide-text",
+  "source_sha256": "bb1e67aaf9ee32bb56d6606bbeba4797f65a638122f2a0add83b5ee5f7d41165",
+  "chunks_sha256": "809b62f0c3771f5708432b6c488821af7c65c3c516b244cfcc39b235d2ccd652",
+  "summary": "Tài liệu hướng dẫn hải quan của Cơ quan Thuế Israel dành cho khách du lịch và người nước ngoài cư trú, bao gồm quy định về kênh xanh (miễn thuế) và kênh đỏ (khai báo), các mặt hàng được phép mang theo, thuế và bảo lãnh, cũng như nhập khẩu xe cộ và đồ gia dụng. Tài liệu phân biệt rõ các điều kiện miễn thuế với các mặt hàng phải khai báo hoặc bị cấm, đồng thời nêu rõ giới hạn về số lượng và giá trị. Không đưa ra lời khuyên hay kết luận cho hành khách.",
+  "outline": [
+    {
+      "section_id": "il-guide-text-s001",
+      "title": "Giới thiệu và đối tượng áp dụng",
+      "anchor": "Entering Israel as a tourist and not knowing",
+      "page_start": 1,
+      "page_end": 1,
+      "chunk_start": 0,
+      "chunk_end": 0,
+      "first_chunk_id": "il-guide-text-p01-c000-089cb295",
+      "last_chunk_id": "il-guide-text-p01-c000-089cb295"
+    },
+    {
+      "section_id": "il-guide-text-s002",
+      "title": "Kênh xanh – Hàng miễn thuế",
+      "anchor": "Your passing through the green channel is considered",
+      "page_start": 1,
+      "page_end": 1,
+      "chunk_start": 1,
+      "chunk_end": 1,
+      "first_chunk_id": "il-guide-text-p01-c001-8ac70d60",
+      "last_chunk_id": "il-guide-text-p01-c001-8ac70d60"
+    },
+    {
+      "section_id": "il-guide-text-s003",
+      "title": "Chi tiết hàng miễn thuế: quần áo, rượu, thuốc lá, quà tặng",
+      "anchor": "Clothing, footwear and personal toiletries - of the types",
+      "page_start": 1,
+      "page_end": 1,
+      "chunk_start": 2,
+      "chunk_end": 2,
+      "first_chunk_id": "il-guide-text-p01-c002-b80d1437",
+      "last_chunk_id": "il-guide-text-p01-c002-b80d1437"
+    },
+    {
+      "section_id": "il-guide-text-s004",
+      "title": "Hàng miễn thuế khác: đồ dùng cá nhân, thiết bị điện tử, đồ thể thao",
+      "anchor": "Other items - used and portable, with which you may",
+      "page_start": 1,
+      "page_end": 1,
+      "chunk_start": 3,
+      "chunk_end": 4,
+      "first_chunk_id": "il-guide-text-p01-c003-5de6ebbf",
+      "last_chunk_id": "il-guide-text-p01-c004-43ae5bc2"
+    }
+  ]
+}

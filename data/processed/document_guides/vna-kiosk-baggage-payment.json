@@ -1,0 +1,21 @@
+{
+  "version": "1.0.0",
+  "model": "deepseek/deepseek-v4-flash",
+  "source_id": "vna-kiosk-baggage-payment",
+  "source_sha256": "cb1044b7f1f12430f90c91cbf6b643b3a3b9a2580d4d5f4c50c617c4c679b7db",
+  "chunks_sha256": "20a5ade605e248b8ae680f78ba59ce18b737fab2be78a9988a0168f69ac00987",
+  "summary": "Tài liệu hướng dẫn hành khách mua và thanh toán hành lý quá cước tại kiosk của Vietnam Airlines trong quá trình làm thủ tục. Nội dung bao gồm các bước chọn số kiện hành lý, thanh toán và lựa chọn phương thức thanh toán. Cần lưu ý không sử dụng chức năng quét mã QR trên ứng dụng Ngân hàng trực tuyến. Tài liệu chỉ tập trung vào quy trình tại kiosk, không đề cập đến các quy định chi tiết về hạn mức hay thời hạn.",
+  "outline": [
+    {
+      "section_id": "vna-kiosk-baggage-payment-s001",
+      "title": "Hướng dẫn mua hành lý tính cước tại kiosk / Chọn số kiện hành lý ký gửi / Thanh toán hành lý quá cước / Chọn phương thức thanh toán",
+      "anchor": "# Hướng dẫn mua hành lý tính cước tại kiosk",
+      "page_start": 1,
+      "page_end": 1,
+      "chunk_start": 0,
+      "chunk_end": 1,
+      "first_chunk_id": "vna-kiosk-baggage-payment-p01-c000-b64b1a98",
+      "last_chunk_id": "vna-kiosk-baggage-payment-p01-c001-c08c56cb"
+    }
+  ]
+}

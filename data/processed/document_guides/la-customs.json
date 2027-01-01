@@ -1,0 +1,32 @@
+{
+  "version": "1.0.0",
+  "model": "deepseek/deepseek-v4-flash",
+  "source_id": "la-customs",
+  "source_sha256": "c6c149af5805cbc36f2fea2b6c50e1adde819836c077440440657b8dd593371f",
+  "chunks_sha256": "bb6909e5877b1fe55c0e48028daa9bff8c74105dd3465323c595ba3dfa89915f",
+  "summary": "Tài liệu hướng dẫn hành khách đến và rời Lào về các quy định hải quan liên quan đến hành lý cá nhân. Nội dung bao gồm định mức miễn thuế cho các mặt hàng như rượu, bia, thuốc lá và nước hoa, cùng với quy trình khai báo khi mang hàng vượt quá hạn mức hoặc hàng hóa bị hạn chế. Khi rời Lào, hành khách chỉ cần tuân thủ thủ tục hải quan nếu xuất khẩu hàng hóa thuộc diện cấm hoặc cần giấy phép. Tài liệu không đề cập đến các quy định chi tiết về ngoại tệ hay vật phẩm quý giá mà chỉ dẫn chiếu đến ngân hàng trung ương.",
+  "outline": [
+    {
+      "section_id": "la-customs-s001",
+      "title": "Đến Lào",
+      "anchor": "If you are a traveller or passenger arriving at one of Lao's international airports",
+      "page_start": 1,
+      "page_end": 1,
+      "chunk_start": 0,
+      "chunk_end": 1,
+      "first_chunk_id": "la-customs-p01-c000-8ff244a1",
+      "last_chunk_id": "la-customs-p01-c001-5f6fe47e"
+    },
+    {
+      "section_id": "la-customs-s002",
+      "title": "Rời Lào",
+      "anchor": "If you are a traveller or passenger leaving Lao's international airports or border crossing",
+      "page_start": 1,
+      "page_end": 1,
+      "chunk_start": 2,
+      "chunk_end": 3,
+      "first_chunk_id": "la-customs-p01-c002-e40bb266",
+      "last_chunk_id": "la-customs-p01-c003-67c595ae"
+    }
+  ]
+}

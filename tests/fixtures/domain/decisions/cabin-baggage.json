@@ -1,0 +1,166 @@
+{
+  "synthetic": true,
+  "normalized_input": {
+    "original_input": {
+      "conversation_id": "demo-check_cabin_baggage",
+      "raw_text": "Vali xách tay có sạc dự phòng 20.000 mAh và kéo lưỡi 8 cm."
+    },
+    "intent": "check_cabin_baggage",
+    "items": [
+      {
+        "item_id": "pin-1",
+        "raw_name": "sạc dự phòng",
+        "battery": {
+          "capacity_mah": {
+            "state": "provided",
+            "value": "20000",
+            "raw_value": "20.000 mAh"
+          }
+        }
+      },
+      {
+        "raw_name": "kéo",
+        "item_id": "keo-1",
+        "sharp": {
+          "blade_length_cm": {
+            "state": "provided",
+            "value": "8",
+            "raw_value": "8 cm"
+          }
+        }
+      }
+    ],
+    "baggage": {
+      "pieces": [
+        {
+          "baggage_id": "b1",
+          "baggage_type": "cabin",
+          "item_ids": [
+            "pin-1",
+            "keo-1"
+          ]
+        }
+      ]
+    }
+  },
+  "processing_status": "needs_information",
+  "overall_decision": {
+    "status": "prohibited",
+    "reason": "Kịch bản giả lập có một vật vi phạm.",
+    "evidence_ids": [
+      "e1"
+    ],
+    "violations": [
+      {
+        "code": "demo-sharp",
+        "item_id": "keo-1",
+        "reason": "Vật này bị loại trong kịch bản thử.",
+        "evidence_ids": [
+          "e1"
+        ]
+      }
+    ]
+  },
+  "item_results": [
+    {
+      "item_id": "pin-1",
+      "status": "insufficient_information",
+      "reason": "Thiếu thông số năng lượng của viên pin."
+    },
+    {
+      "item_id": "keo-1",
+      "status": "prohibited",
+      "reason": "Kịch bản giả lập có một vật vi phạm.",
+      "evidence_ids": [
+        "e1"
+      ],
+      "violations": [
+        {
+          "code": "demo-sharp",
+          "item_id": "keo-1",
+          "reason": "Vật này bị loại trong kịch bản thử.",
+          "evidence_ids": [
+            "e1"
+          ]
+        }
+      ]
+    }
+  ],
+  "baggage_results": [
+    {
+      "baggage_id": "b1",
+      "status": "prohibited",
+      "reason": "Kịch bản giả lập có một vật vi phạm.",
+      "evidence_ids": [
+        "e1"
+      ],
+      "violations": [
+        {
+          "code": "demo-sharp",
+          "item_id": "keo-1",
+          "reason": "Vật này bị loại trong kịch bản thử.",
+          "evidence_ids": [
+            "e1"
+          ]
+        }
+      ],
+      "item_safety": {
+        "status": "prohibited",
+        "reason": "Kịch bản giả lập có một vật vi phạm.",
+        "evidence_ids": [
+          "e1"
+        ],
+        "violations": [
+          {
+            "code": "demo-sharp",
+            "item_id": "keo-1",
+            "reason": "Vật này bị loại trong kịch bản thử.",
+            "evidence_ids": [
+              "e1"
+            ]
+          }
+        ]
+      }
+    }
+  ],
+  "missing_information": [
+    {
+      "item_id": "pin-1",
+      "attribute_name": "battery.capacity_wh",
+      "reason": "Thiếu thông số năng lượng của viên pin."
+    }
+  ],
+  "next_question": {
+    "item_id": "pin-1",
+    "attribute_name": "battery.capacity_wh",
+    "reason": "Thiếu thông số năng lượng của viên pin.",
+    "question_id": "q1",
+    "question": "Trên nhãn sạc dự phòng ghi bao nhiêu Wh?"
+  },
+  "recommendations": [
+    {
+      "action": "Bỏ vật vi phạm khỏi kiện thử.",
+      "item_id": "keo-1",
+      "reason": "Để kiểm tra lại kiện.",
+      "evidence_ids": [
+        "e1"
+      ]
+    }
+  ],
+  "evidence": [
+    {
+      "evidence_id": "e1",
+      "source_id": "demo-policy",
+      "chunk_id": "demo-e1",
+      "title": "Tài liệu giả lập để kiểm thử",
+      "publisher": "Dữ liệu mẫu",
+      "version": "0.1.0",
+      "locator": "Mục thử nghiệm e1",
+      "excerpt": "Chỉ dùng để thử giao diện và kiểm tra liên kết dữ liệu.",
+      "baggage_scope": "cabin",
+      "verification_status": "synthetic_test_fixture",
+      "effective_status": "active",
+      "authority_tier": 2
+    }
+  ]
+}

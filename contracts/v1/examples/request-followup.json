@@ -1,0 +1,14 @@
+{
+  "message_id": "00000000-0000-0000-0000-000000000005",
+  "timestamp": "2026-12-30T08:00:05Z",
+  "type": "request",
+  "conversation_id": "example-1",
+  "payload": {
+    "contract_version": "1.0.0",
+    "capability": "baggage_check",
+    "question": "Nhãn ghi 74 Wh."
+  },
+  "from": "team_0_example_client",
+  "to": "team_2_baggage",
+  "reply_to": "00000000-0000-0000-0000-000000000004"
+}

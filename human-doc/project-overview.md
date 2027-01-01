@@ -1,10 +1,17 @@
 # Tổng quan dự án
 
-## Mục tiêu
+## Từ chọn đồ đến kiểm tra cách mang
 
-Dự án xây dựng một Agent hỗ trợ hành khách kiểm tra vật phẩm và hành lý trước chuyến bay. Agent không thay thế quyết định của hãng hàng không, cơ quan an ninh hoặc cơ quan nhà nước; nhiệm vụ của Agent là tổng hợp nguồn, xác định phạm vi áp dụng, hỏi thêm khi thiếu dữ liệu và đưa ra câu trả lời có căn cứ.
+Một hành khách sắp đi bộ nhiều ở Hà Nội có thể hỏi nên mang gì, sau đó hỏi liệu chiếc ô vừa được gợi ý có thể để trong ba lô xách tay. Hai câu hỏi cần hai loại thông tin khác nhau.
 
-## Bốn chức năng cốt lõi
+| Lớp | Trách nhiệm | Dữ liệu sử dụng |
+| --- | --- | --- |
+| Baggage Assistant | Gợi ý đồ, quà và cách sắp xếp theo chuyến đi. Giữ mạch khi khách đổi ý hoặc hỏi tiếp. | Lịch trình của hành khách, thông tin từ đối tác và kết quả kiểm tra của Baggage Agent |
+| Baggage Agent | Kiểm tra vật, kiện, cách đóng gói và hạn mức. Phân biệt điều kiện của từng chặng. | Vé, thông số vật phẩm, phép tính và kho quy định. Có thể chạy độc lập khi không có đối tác |
+
+[Bốn dịch vụ](agent-specification.md) dùng chung ID `team_2_baggage`. Baggage Agent kiểm tra tổng hợp qua `baggage_agent`. Cũng có thể giới hạn lượt kiểm tra ở vật phẩm qua `baggage_check` hoặc hạn mức vé qua `baggage_allowance`. Baggage Assistant xử lý `baggage_packing_advice`. Chẳng hạn, khi nhóm du lịch gửi lịch trình, Assistant có thể hỏi nhóm thời tiết về mưa rồi nhờ Baggage Agent kiểm tra cách mang ô. Quyết định cuối tại sân bay thuộc về hãng và cơ quan có thẩm quyền.
+
+## Bốn chức năng kiểm tra của Baggage Agent
 
 | Chức năng | Kết quả mong muốn |
 | --- | --- |
@@ -18,40 +25,13 @@ Dự án xây dựng một Agent hỗ trợ hành khách kiểm tra vật phẩm
 - Hành trình nội địa và quốc tế có liên quan đến Việt Nam.
 - Quy định pháp luật Việt Nam, hướng dẫn an ninh và vận chuyển hàng nguy hiểm có liên quan.
 - Chính sách của Vietnam Airlines và Vietjet Air.
-- Nhập liệu bằng văn bản tự do; ảnh và dữ liệu vé là hướng mở rộng cần thử nghiệm.
+- Dịch vụ liên nhóm nhận văn bản tự do. CLI chuyên môn hỗ trợ thêm ảnh.
 - Câu trả lời bằng tiếng Việt, có nguồn và trạng thái thiếu dữ liệu.
 - Kết nối hạ tầng dùng chung theo mô hình Broker Pull.
 
-## Trạng thái dự án
+## Phạm vi tích hợp
 
-Đã hoàn thành ở mức kế hoạch:
-
-- Xác định bốn nghiệp vụ chính.
-- Mô tả schema nội bộ bằng ngôn ngữ tự nhiên.
-- Mô tả nhóm đầu vào, kho tài liệu và mô hình hỏi tăng dần.
-- Xác định các lớp kiến trúc nghiệp vụ và nhóm endpoint dự kiến.
-- Thu thập tài liệu tích hợp Registry, Identity và Broker.
-
-Chưa hoàn thành:
-
-- Mã nguồn Agent, ứng dụng và worker Broker.
-- Hợp đồng payload chính thức giữa các Agent.
-- Kho tài liệu pháp lý và chính sách hãng có metadata đầy đủ.
-- Rule engine, bộ chỉ mục, bộ đánh giá và bộ kiểm thử hồi quy.
-- Đăng ký Agent Card, cấp secret, kết nối staging và nghiệm thu liên nhóm.
-
-## Các thành phần chính
-
-1. Lớp ứng dụng nhận văn bản, ảnh hoặc thông tin chuyến bay.
-2. Lớp chuẩn hóa vật phẩm và bối cảnh hành trình.
-3. Kho tài liệu, metadata, ontology và chỉ mục tìm kiếm.
-4. Bộ truy xuất nguồn và áp dụng quy tắc.
-5. LLM điều phối hội thoại và diễn giải kết quả.
-6. Bộ kiểm tra kết luận, nguồn, hiệu lực và xung đột.
-7. API ứng dụng và worker nhận/gửi message qua Broker.
-8. Registry Companion hoặc lifecycle manager duy trì trạng thái ONLINE.
-9. Identity client quản lý JWT và Broker client thực hiện send, receive, ACK.
-10. Logging và trace không chứa secret hoặc dữ liệu định danh không cần thiết.
+[Hợp đồng v1](../contracts/v1/README.md) và [Agent Card](../ops/registry/agent-card.md) mô tả dịch vụ nhóm 2 cung cấp. Các công cụ thời tiết, du lịch, ẩm thực và tin tức là dịch vụ nhóm 2 sử dụng. Có thể thử luồng với đối tác mô phỏng trước khi nghiệm thu trên Registry, Identity và Broker thật.
 
 ## Nguyên tắc ra quyết định
 

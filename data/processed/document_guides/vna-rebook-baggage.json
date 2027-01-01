@@ -1,0 +1,21 @@
+{
+  "version": "1.0.0",
+  "model": "deepseek/deepseek-v4-flash",
+  "source_id": "vna-rebook-baggage",
+  "source_sha256": "4d3dd2f92431ffd37edc6eee75bdc80436b7ac13686d488287e4db67c2503cc5",
+  "chunks_sha256": "12838bf27bb44a504bd857ad2884964fd849cb6f91b3bc33fd5630e41a00ed19",
+  "summary": "Tài liệu quy định điều kiện áp dụng tính năng tự đổi chuyến bay dành cho hành khách của Vietnam Airlines khi hãng thay đổi giờ bay trên 15 phút. Phạm vi áp dụng bao gồm số vé 738, chuyến bay VN (trừ số hiệu 2000–4999) trong giai đoạn thấp điểm, với các mốc thời gian thay đổi khác nhau cho nội địa và quốc tế. Cần tra cứu các điều kiện về thời gian thay đổi, trạng thái thủ tục và hành lý. Giới hạn quan trọng: không áp dụng cho một số trường hợp đặc biệt, hành khách phải liên hệ tổng đài.",
+  "outline": [
+    {
+      "section_id": "vna-rebook-baggage-s001",
+      "title": "Điều kiện áp dụng cho tính năng tự đổi chuyến bay",
+      "anchor": "Tính năng tự đổi chuyến chỉ áp dụng cho hành khách nhận được thông báo của Vietnam Airlines qua tin nhắn hoặc email. Để",
+      "page_start": 1,
+      "page_end": 1,
+      "chunk_start": 0,
+      "chunk_end": 1,
+      "first_chunk_id": "vna-rebook-baggage-p01-c000-18ebac2c",
+      "last_chunk_id": "vna-rebook-baggage-p01-c001-a2e4d791"
+    }
+  ]
+}

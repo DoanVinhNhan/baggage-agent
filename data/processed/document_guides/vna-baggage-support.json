@@ -1,0 +1,76 @@
+{
+  "version": "1.0.0",
+  "model": "deepseek/deepseek-v4-flash",
+  "source_id": "vna-baggage-support",
+  "source_sha256": "d9f8cfcbe287aca11b003ad8b8f22ed90dca645b39b4c4a472fc9e94701c5497",
+  "chunks_sha256": "86cdf9d12dd8f961edd9f8a71acc80613eca9127a0980cddc308eafb8e400fea",
+  "summary": "Tài liệu hướng dẫn hành khách xử lý các vấn đề về hành lý như đến chậm, thất lạc, hư hỏng hoặc bỏ quên khi đi máy bay cùng Vietnam Airlines. Nội dung bao gồm quy trình khiếu nại, thời hạn bổ sung thông tin, xử lý khiếu nại và các trường hợp hành lý bỏ quên. Tài liệu nhấn mạnh việc liên hệ ngay tại sân bay đến và lập biên bản bất thường (PIR) làm cơ sở giải quyết. Có đề cập đến miễn trừ trách nhiệm và giới hạn bồi thường theo điều lệ vận chuyển.",
+  "outline": [
+    {
+      "section_id": "vna-baggage-support-s001",
+      "title": "Gặp vấn đề với hành lý",
+      "anchor": "# Gặp vấn đề với hành lý",
+      "page_start": 1,
+      "page_end": 1,
+      "chunk_start": 0,
+      "chunk_end": 0,
+      "first_chunk_id": "vna-baggage-support-p01-c000-aa36b619",
+      "last_chunk_id": "vna-baggage-support-p01-c000-aa36b619"
+    },
+    {
+      "section_id": "vna-baggage-support-s002",
+      "title": "Hành lý đến chậm, thất lạc, mất mát hoặc hư hỏng / Hướng dẫn khiếu nại",
+      "anchor": "## Hành lý đến chậm, thất lạc, mất mát hoặc hư hỏng",
+      "page_start": 1,
+      "page_end": 1,
+      "chunk_start": 1,
+      "chunk_end": 2,
+      "first_chunk_id": "vna-baggage-support-p01-c001-b16c056a",
+      "last_chunk_id": "vna-baggage-support-p01-c002-9b8a42c8"
+    },
+    {
+      "section_id": "vna-baggage-support-s003",
+      "title": "Xử lý khiếu nại",
+      "anchor": "### Xử lý khiếu nại",
+      "page_start": 1,
+      "page_end": 1,
+      "chunk_start": 3,
+      "chunk_end": 3,
+      "first_chunk_id": "vna-baggage-support-p01-c003-7bcc09d1",
+      "last_chunk_id": "vna-baggage-support-p01-c003-7bcc09d1"
+    },
+    {
+      "section_id": "vna-baggage-support-s004",
+      "title": "Hành lý bị bỏ quên / Hành lý bị bỏ quên trên máy bay",
+      "anchor": "## Hành lý bị bỏ quên",
+      "page_start": 1,
+      "page_end": 1,
+      "chunk_start": 4,
+      "chunk_end": 4,
+      "first_chunk_id": "vna-baggage-support-p01-c004-f745813e",
+      "last_chunk_id": "vna-baggage-support-p01-c004-f745813e"
+    },
+    {
+      "section_id": "vna-baggage-support-s005",
+      "title": "Hành lý ký gửi không có người nhận",
+      "anchor": "### Hành lý ký gửi không có người nhận",
+      "page_start": 1,
+      "page_end": 1,
+      "chunk_start": 5,
+      "chunk_end": 5,
+      "first_chunk_id": "vna-baggage-support-p01-c005-8df575a4",
+      "last_chunk_id": "vna-baggage-support-p01-c005-8df575a4"
+    },
+    {
+      "section_id": "vna-baggage-support-s006",
+      "title": "Thông tin liên hệ khi bỏ quên hành lý",
+      "anchor": "### Thông tin liên hệ khi bỏ quên hành lý",
+      "page_start": 1,
+      "page_end": 1,
+      "chunk_start": 6,
+      "chunk_end": 6,
+      "first_chunk_id": "vna-baggage-support-p01-c006-1d010e9f",
+      "last_chunk_id": "vna-baggage-support-p01-c006-1d010e9f"
+    }
+  ]
+}

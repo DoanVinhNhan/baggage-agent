@@ -1,0 +1,12 @@
+{
+  "index_version": "0.1.0",
+  "model_name": "BAAI/bge-m3",
+  "dimension": 1024,
+  "dtype": "float16",
+  "num_chunks": 601,
+  "chunks_sha256": "a0fc3584014f912f5b9aa2d5f0ad064ea193474f7b4d62b9a5b4e046c462a1f4",
+  "compute_device": "cuda",
+  "gpu_name": "Tesla T4",
+  "reused_chunks": 601,
+  "newly_embedded_chunks": 0
+}

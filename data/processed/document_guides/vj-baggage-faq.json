@@ -1,0 +1,120 @@
+{
+  "version": "1.0.0",
+  "model": "deepseek/deepseek-v4-flash",
+  "source_id": "vj-baggage-faq",
+  "source_sha256": "7866346b3d2213fd0857251a9bb11fdfe88d21d081035108da680709e2ddcd97",
+  "chunks_sha256": "1d81dc49854da7e41cf5c8b09398e3f3eb95f1c266dc3df8d64157fadf2554a9",
+  "summary": "Tài liệu là phần Câu hỏi thường gặp về hành lý của Vietjet Air, bao gồm các quy định về hành lý ký gửi, xách tay, vật phẩm cấm, chất lỏng và xử lý thất lạc. Nội dung hướng dẫn hành khách về tiêu chuẩn, cách mua thêm hành lý và quy trình khi gặp sự cố. Tài liệu không đề cập đến hạn mức bồi thường cụ thể hay các quy định chi tiết về nối chuyến.",
+  "outline": [
+    {
+      "section_id": "vj-baggage-faq-s001",
+      "title": "1. Số kiện hành lý ký gửi miễn cước",
+      "anchor": "Tôi được gửi bao nhiêu kiện/cân hành lý ký gửi miễn cước?",
+      "page_start": 1,
+      "page_end": 1,
+      "chunk_start": 2,
+      "chunk_end": 2,
+      "first_chunk_id": "vj-baggage-faq-p01-c002-3b8c317f",
+      "last_chunk_id": "vj-baggage-faq-p01-c002-3b8c317f"
+    },
+    {
+      "section_id": "vj-baggage-faq-s002",
+      "title": "2. Tiêu chuẩn hành lý xách tay",
+      "anchor": "Tiêu chuẩn hành lý xách tay được mang lên máy bay?",
+      "page_start": 1,
+      "page_end": 1,
+      "chunk_start": 3,
+      "chunk_end": 3,
+      "first_chunk_id": "vj-baggage-faq-p01-c003-a72e6099",
+      "last_chunk_id": "vj-baggage-faq-p01-c003-a72e6099"
+    },
+    {
+      "section_id": "vj-baggage-faq-s003",
+      "title": "3. Hành lý trên hành trình nhiều chặng",
+      "anchor": "Trên một hành trình bay gồm nhiều chặng bay do nhiều hãng hàng không khai thác",
+      "page_start": 1,
+      "page_end": 1,
+      "chunk_start": 4,
+      "chunk_end": 4,
+      "first_chunk_id": "vj-baggage-faq-p01-c004-c3fb3d9f",
+      "last_chunk_id": "vj-baggage-faq-p01-c004-c3fb3d9f"
+    },
+    {
+      "section_id": "vj-baggage-faq-s004",
+      "title": "4. Vật dụng không được mang lên máy bay",
+      "anchor": "Những vật dụng nào không được mang lên máy bay?",
+      "page_start": 1,
+      "page_end": 1,
+      "chunk_start": 5,
+      "chunk_end": 5,
+      "first_chunk_id": "vj-baggage-faq-p01-c005-c2dfe82c",
+      "last_chunk_id": "vj-baggage-faq-p01-c005-c2dfe82c"
+    },
+    {
+      "section_id": "vj-baggage-faq-s005",
+      "title": "5. Mang rượu bia và chất lỏng miễn thuế",
+      "anchor": "Tôi có thể mang rượu bia và các chất lỏng mua tại cửa hàng miễn thuế lên máy bay không?",
+      "page_start": 1,
+      "page_end": 1,
+      "chunk_start": 6,
+      "chunk_end": 6,
+      "first_chunk_id": "vj-baggage-faq-p01-c006-433319fc",
+      "last_chunk_id": "vj-baggage-faq-p01-c006-433319fc"
+    },
+    {
+      "section_id": "vj-baggage-faq-s006",
+      "title": "6. Chất lỏng trong hành lý ký gửi",
+      "anchor": "Tôi có thể mang chất lỏng trong hành lý ký gửi không?",
+      "page_start": 1,
+      "page_end": 1,
+      "chunk_start": 7,
+      "chunk_end": 7,
+      "first_chunk_id": "vj-baggage-faq-p01-c007-f9ce805c",
+      "last_chunk_id": "vj-baggage-faq-p01-c007-f9ce805c"
+    },
+    {
+      "section_id": "vj-baggage-faq-s007",
+      "title": "7. Xử lý hành lý ký gửi thất lạc",
+      "anchor": "Hành lý ký gửi của tôi bị thất lạc, tôi phải xử lý như thế nào?",
+      "page_start": 1,
+      "page_end": 1,
+      "chunk_start": 8,
+      "chunk_end": 8,
+      "first_chunk_id": "vj-baggage-faq-p01-c008-3113e396",
+      "last_chunk_id": "vj-baggage-faq-p01-c008-3113e396"
+    },
+    {
+      "section_id": "vj-baggage-faq-s008",
+      "title": "8. Bồi thường hành lý ký gửi thất lạc",
+      "anchor": "Nếu tôi bị mất hành lý ký gửi, Hãng có bồi thường cho tôi không?",
+      "page_start": 1,
+      "page_end": 1,
+      "chunk_start": 9,
+      "chunk_end": 9,
+      "first_chunk_id": "vj-baggage-faq-p01-c009-d1caa17a",
+      "last_chunk_id": "vj-baggage-faq-p01-c009-d1caa17a"
+    },
+    {
+      "section_id": "vj-baggage-faq-s009",
+      "title": "9. Bồi thường hành lý xách tay thất lạc",
+      "anchor": "Nếu tôi bị mất hành lý xách tay, Hãng có bồi thường cho tôi không?",
+      "page_start": 1,
+      "page_end": 1,
+      "chunk_start": 10,
+      "chunk_end": 10,
+      "first_chunk_id": "vj-baggage-faq-p01-c010-62beec04",
+      "last_chunk_id": "vj-baggage-faq-p01-c010-62beec04"
+    },
+    {
+      "section_id": "vj-baggage-faq-s010",
+      "title": "10. Liên hệ khi để quên hành lý xách tay",
+      "anchor": "Nếu tôi để quên hành lý xách tay hoặc vật dụng cá nhân trong quá trình thực hiện chuyến bay",
+      "page_start": 1,
+      "page_end": 1,
+      "chunk_start": 11,
+      "chunk_end": 11,
+      "first_chunk_id": "vj-baggage-faq-p01-c011-ad5ac9af",
+      "last_chunk_id": "vj-baggage-faq-p01-c011-ad5ac9af"
+    }
+  ]
+}

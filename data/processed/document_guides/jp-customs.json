@@ -1,0 +1,120 @@
+{
+  "version": "1.0.0",
+  "model": "deepseek/deepseek-v4-flash",
+  "source_id": "jp-customs",
+  "source_sha256": "baec320db0147621aac6485acdecef5a271d04d99f36d98cb033d74e8a864f2e",
+  "chunks_sha256": "ab5b661c0c6773df546fb13a0f6cbda78c69151d81332c20bae7f84590db9fff",
+  "summary": "Tài liệu do Japan Customs biên soạn hướng dẫn thủ tục hải quan cho hành khách nhập cảnh Nhật Bản. Nội dung bao gồm khai báo hành lý, miễn thuế, thuế suất đơn giản hóa, hành lý gửi sau, khai báo tiền tệ và vàng, hàng cấm, hàng hạn chế, và mua hàng miễn thuế. Tài liệu chỉ mang tính tham khảo, không thay thế tư vấn pháp lý chính thức.",
+  "outline": [
+    {
+      "section_id": "jp-customs-s001",
+      "title": "Thủ tục thông quan hành khách",
+      "anchor": "As a visitor to Japan you are required to perform certain Customs procedures",
+      "page_start": 1,
+      "page_end": 1,
+      "chunk_start": 1,
+      "chunk_end": 1,
+      "first_chunk_id": "jp-customs-p01-c001-6243ccd8",
+      "last_chunk_id": "jp-customs-p01-c001-6243ccd8"
+    },
+    {
+      "section_id": "jp-customs-s002",
+      "title": "Khai báo",
+      "anchor": "All passengers entering Japan are required to declare about your belongings",
+      "page_start": 1,
+      "page_end": 1,
+      "chunk_start": 2,
+      "chunk_end": 3,
+      "first_chunk_id": "jp-customs-p01-c002-66160c99",
+      "last_chunk_id": "jp-customs-p01-c003-7622eac2"
+    },
+    {
+      "section_id": "jp-customs-s003",
+      "title": "Miễn thuế",
+      "anchor": "Personal effects and unaccompanied baggage for personal use are free of duty",
+      "page_start": 1,
+      "page_end": 1,
+      "chunk_start": 4,
+      "chunk_end": 6,
+      "first_chunk_id": "jp-customs-p01-c004-5f5378bd",
+      "last_chunk_id": "jp-customs-p01-c006-808b1d47"
+    },
+    {
+      "section_id": "jp-customs-s004",
+      "title": "Thuế suất hải quan đơn giản hóa",
+      "anchor": "When your belongings exceed the limit of the allowances, the following simplified Customs duty",
+      "page_start": 1,
+      "page_end": 1,
+      "chunk_start": 7,
+      "chunk_end": 7,
+      "first_chunk_id": "jp-customs-p01-c007-4f9d5217",
+      "last_chunk_id": "jp-customs-p01-c007-4f9d5217"
+    },
+    {
+      "section_id": "jp-customs-s005",
+      "title": "Hành lý gửi sau",
+      "anchor": "When you have unaccompanied baggage, two copies of written declaration forms",
+      "page_start": 1,
+      "page_end": 1,
+      "chunk_start": 8,
+      "chunk_end": 8,
+      "first_chunk_id": "jp-customs-p01-c008-7ec6ad5f",
+      "last_chunk_id": "jp-customs-p01-c008-7ec6ad5f"
+    },
+    {
+      "section_id": "jp-customs-s006",
+      "title": "Tiền tệ",
+      "anchor": "If you are carrying cash or other means of payment exceeding 1 million yen",
+      "page_start": 1,
+      "page_end": 1,
+      "chunk_start": 9,
+      "chunk_end": 9,
+      "first_chunk_id": "jp-customs-p01-c009-cf77df43",
+      "last_chunk_id": "jp-customs-p01-c009-cf77df43"
+    },
+    {
+      "section_id": "jp-customs-s007",
+      "title": "Khai báo nhập khẩu vàng",
+      "anchor": "When carrying gold bullion or gold products into Japan, please check",
+      "page_start": 1,
+      "page_end": 1,
+      "chunk_start": 10,
+      "chunk_end": 10,
+      "first_chunk_id": "jp-customs-p01-c010-32b7de87",
+      "last_chunk_id": "jp-customs-p01-c010-32b7de87"
+    },
+    {
+      "section_id": "jp-customs-s008",
+      "title": "Hàng cấm",
+      "anchor": "The following articles are prohibited from entry by law",
+      "page_start": 1,
+      "page_end": 1,
+      "chunk_start": 11,
+      "chunk_end": 11,
+      "first_chunk_id": "jp-customs-p01-c011-95e715ee",
+      "last_chunk_id": "jp-customs-p01-c011-95e715ee"
+    },
+    {
+      "section_id": "jp-customs-s009",
+      "title": "Hàng hạn chế",
+      "anchor": "Some other goods are restricted by other laws and regulations",
+      "page_start": 1,
+      "page_end": 1,
+      "chunk_start": 12,
+      "chunk_end": 12,
+      "first_chunk_id": "jp-customs-p01-c012-af2d5340",
+      "last_chunk_id": "jp-customs-p01-c012-af2d5340"
+    },
+    {
+      "section_id": "jp-customs-s010",
+      "title": "Mua hàng miễn thuế",
+      "anchor": "You are required to export the tax-free goods",
+      "page_start": 1,
+      "page_end": 1,
+      "chunk_start": 13,
+      "chunk_end": 13,
+      "first_chunk_id": "jp-customs-p01-c013-d434f0e6",
+      "last_chunk_id": "jp-customs-p01-c013-d434f0e6"
+    }
+  ]
+}

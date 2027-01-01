@@ -1,0 +1,82 @@
+{
+  "version": "1.0.0",
+  "model": "deepseek/deepseek-v4-flash",
+  "source_id": "jp-maff-plant-import",
+  "source_sha256": "b4c15e4e90cd26d36cf631e9ec75ac2a2c1dd3c8c0011d6bc1c79993c4f7e450",
+  "chunks_sha256": "425e447e323f164a28dedf0d3be8aa945548b386132d3f12005b6881ebab2b6f",
+  "summary": "Tài liệu hướng dẫn về kiểm dịch thực vật khi nhập khẩu vào Nhật Bản, do MAFF ban hành. Nội dung bao gồm các quy định về kiểm tra nhập khẩu, các mặt hàng bị cấm, yêu cầu kiểm tra và miễn trừ, cùng quy trình cho hành lý cá nhân. Cần tra cứu các điều kiện cụ thể theo quốc gia xuất xứ và loại cây trồng. Giới hạn quan trọng: tài liệu chỉ là tờ rơi phổ biến, không thay thế cơ sở dữ liệu chính thức.",
+  "outline": [
+    {
+      "section_id": "jp-maff-plant-import-s001",
+      "title": "Kiểm tra kiểm dịch thực vật / Quy định khi mang thực vật vào Nhật Bản",
+      "anchor": "# Plant Quarantine Inspections",
+      "page_start": 1,
+      "page_end": 1,
+      "line_start": 76,
+      "chunk_start": 1,
+      "chunk_end": 2,
+      "first_chunk_id": "jp-maff-plant-import-p01-c001-ae97a21e",
+      "last_chunk_id": "jp-maff-plant-import-p01-c002-88a00e76"
+    },
+    {
+      "section_id": "jp-maff-plant-import-s002",
+      "title": "Mặt hàng bị cấm nhập khẩu",
+      "anchor": "### **Items Whose Import is Prohibited in Japan (Import-prohibited Items**)",
+      "page_start": 1,
+      "page_end": 1,
+      "line_start": 88,
+      "chunk_start": 3,
+      "chunk_end": 3,
+      "first_chunk_id": "jp-maff-plant-import-p01-c003-c3654774",
+      "last_chunk_id": "jp-maff-plant-import-p01-c003-c3654774"
+    },
+    {
+      "section_id": "jp-maff-plant-import-s003",
+      "title": "Mặt hàng yêu cầu kiểm tra nhập khẩu",
+      "anchor": "### I**tems Requiring Import Inspections**",
+      "page_start": 1,
+      "page_end": 1,
+      "line_start": 103,
+      "chunk_start": 4,
+      "chunk_end": 4,
+      "first_chunk_id": "jp-maff-plant-import-p01-c004-2e957ff9",
+      "last_chunk_id": "jp-maff-plant-import-p01-c004-2e957ff9"
+    },
+    {
+      "section_id": "jp-maff-plant-import-s004",
+      "title": "Mặt hàng không yêu cầu kiểm tra nhập khẩu",
+      "anchor": "### **Items Not Requiring Import Inspections**",
+      "page_start": 1,
+      "page_end": 1,
+      "line_start": 121,
+      "chunk_start": 5,
+      "chunk_end": 5,
+      "first_chunk_id": "jp-maff-plant-import-p01-c005-8d6a75b7",
+      "last_chunk_id": "jp-maff-plant-import-p01-c005-8d6a75b7"
+    },
+    {
+      "section_id": "jp-maff-plant-import-s005",
+      "title": "Quy trình nhập khẩu đối với hành lý cá nhân",
+      "anchor": "### **Import Procedures when Bringing Plants into Japan from Another Country (Plants Transported in Personal Baggage)**",
+      "page_start": 1,
+      "page_end": 1,
+      "line_start": 126,
+      "chunk_start": 6,
+      "chunk_end": 7,
+      "first_chunk_id": "jp-maff-plant-import-p01-c006-ff62c4ac",
+      "last_chunk_id": "jp-maff-plant-import-p01-c007-78042766"
+    },
+    {
+      "section_id": "jp-maff-plant-import-s006",
+      "title": "Câu hỏi thường gặp",
+      "anchor": "### **Frequently Asked Question** s",
+      "page_start": 1,
+      "page_end": 1,
+      "line_start": 142,
+      "chunk_start": 8,
+      "chunk_end": 11,
+      "first_chunk_id": "jp-maff-plant-import-p01-c008-d49553a4",
+      "last_chunk_id": "jp-maff-plant-import-p01-c011-d34a35f7"
+    }
+  ]
+}

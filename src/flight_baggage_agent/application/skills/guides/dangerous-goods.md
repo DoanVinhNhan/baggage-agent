@@ -1,0 +1,1 @@
+Phân biệt hàng mang rời và hàng gắn trong thiết bị. Đối chiếu đúng loại pin, trạng thái, vị trí, số lượng và đơn vị trên nhãn nếu điều khoản yêu cầu. Thiếu điện áp danh định thì không suy ra Wh từ mAh.

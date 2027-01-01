@@ -1,0 +1,192 @@
+{
+  "checked_at": "2026-12-15T19:05:03.543010+00:00",
+  "total_documents": 18,
+  "sla_attention_count": 0,
+  "sla_items": [
+    {
+      "source_id": "proj-baggage-agent-plan",
+      "document_number": null,
+      "effective_status": "active",
+      "verification_status": "verified",
+      "last_verified_at": "2026-12-16",
+      "days_since_verified": 0,
+      "review_interval_days": 180,
+      "status": "OK"
+    },
+    {
+      "source_id": "infra-agent-team-auth-guide",
+      "document_number": null,
+      "effective_status": "active",
+      "verification_status": "verified",
+      "last_verified_at": "2026-12-16",
+      "days_since_verified": 0,
+      "review_interval_days": 180,
+      "status": "OK"
+    },
+    {
+      "source_id": "infra-auth-contract-guide",
+      "document_number": null,
+      "effective_status": "active",
+      "verification_status": "verified",
+      "last_verified_at": "2026-12-16",
+      "days_since_verified": 0,
+      "review_interval_days": 180,
+      "status": "OK"
+    },
+    {
+      "source_id": "infra-agent-registry-guide",
+      "document_number": null,
+      "effective_status": "active",
+      "verification_status": "verified",
+      "last_verified_at": "2026-12-16",
+      "days_since_verified": 0,
+      "review_interval_days": 180,
+      "status": "OK"
+    },
+    {
+      "source_id": "infra-broker-guide-legacy",
+      "document_number": null,
+      "effective_status": "superseded",
+      "verification_status": "verified",
+      "last_verified_at": "2026-12-08",
+      "days_since_verified": 8,
+      "review_interval_days": 180,
+      "status": "INACTIVE_HISTORICAL"
+    },
+    {
+      "source_id": "iata-lithium-battery-guidance",
+      "document_number": "IATA-DGR-LB-2026",
+      "effective_status": "active",
+      "verification_status": "preliminary",
+      "last_verified_at": "2026-12-16",
+      "days_since_verified": 0,
+      "review_interval_days": 180,
+      "status": "UNVERIFIED"
+    },
+    {
+      "source_id": "vna-carry-on-baggage",
+      "document_number": null,
+      "effective_status": "active",
+      "verification_status": "preliminary",
+      "last_verified_at": "2026-12-16",
+      "days_since_verified": 0,
+      "review_interval_days": 60,
+      "status": "UNVERIFIED"
+    },
+    {
+      "source_id": "vna-checked-baggage",
+      "document_number": null,
+      "effective_status": "active",
+      "verification_status": "preliminary",
+      "last_verified_at": "2026-12-16",
+      "days_since_verified": 0,
+      "review_interval_days": 60,
+      "status": "UNVERIFIED"
+    },
+    {
+      "source_id": "vna-restricted-baggage",
+      "document_number": null,
+      "effective_status": "active",
+      "verification_status": "preliminary",
+      "last_verified_at": "2026-12-16",
+      "days_since_verified": 0,
+      "review_interval_days": 60,
+      "status": "UNVERIFIED"
+    },
+    {
+      "source_id": "vna-special-baggage",
+      "document_number": null,
+      "effective_status": "active",
+      "verification_status": "preliminary",
+      "last_verified_at": "2026-12-16",
+      "days_since_verified": 0,
+      "review_interval_days": 60,
+      "status": "UNVERIFIED"
+    },
+    {
+      "source_id": "vna-conditions-of-carriage",
+      "document_number": null,
+      "effective_status": "active",
+      "verification_status": "preliminary",
+      "last_verified_at": "2026-12-16",
+      "days_since_verified": 0,
+      "review_interval_days": 60,
+      "status": "UNVERIFIED"
+    },
+    {
+      "source_id": "vn-bxd-tt-48-2026-transport",
+      "document_number": "48/2026/TT-BXD",
+      "effective_status": "active",
+      "verification_status": "preliminary",
+      "last_verified_at": "2026-12-16",
+      "days_since_verified": 0,
+      "review_interval_days": 90,
+      "status": "UNVERIFIED"
+    },
+    {
+      "source_id": "vn-caav-ct-3557-lithium",
+      "document_number": "3557/CT-CHK",
+      "effective_status": "active",
+      "verification_status": "preliminary",
+      "last_verified_at": "2026-12-16",
+      "days_since_verified": 0,
+      "review_interval_days": 45,
+      "status": "UNVERIFIED"
+    },
+    {
+      "source_id": "vn-caav-qd-1541",
+      "document_number": "1541/QĐ-CHK",
+      "effective_status": "active",
+      "verification_status": "preliminary",
+      "last_verified_at": "2026-12-16",
+      "days_since_verified": 0,
+      "review_interval_days": 90,
+      "status": "UNVERIFIED"
+    },
+    {
+      "source_id": "vn-customs-nd-134-duty-free",
+      "document_number": "134/2016/NĐ-CP",
+      "effective_status": "active",
+      "verification_status": "preliminary",
+      "last_verified_at": "2026-12-16",
+      "days_since_verified": 0,
+      "review_interval_days": 180,
+      "status": "UNVERIFIED"
+    },
+    {
+      "source_id": "vn-bca-tt-14-2026-avsec",
+      "document_number": "14/2026/TT-BCA",
+      "effective_status": "active",
+      "verification_status": "preliminary",
+      "last_verified_at": "2026-12-16",
+      "days_since_verified": 0,
+      "review_interval_days": 90,
+      "status": "UNVERIFIED"
+    },
+    {
+      "source_id": "vj-conditions-of-carriage",
+      "document_number": null,
+      "effective_status": "active",
+      "verification_status": "preliminary",
+      "last_verified_at": "2026-12-16",
+      "days_since_verified": 0,
+      "review_interval_days": 60,
+      "status": "UNVERIFIED"
+    },
+    {
+      "source_id": "vj-baggage-and-dg-policy",
+      "document_number": null,
+      "effective_status": "active",
+      "verification_status": "preliminary",
+      "last_verified_at": "2026-12-16",
+      "days_since_verified": 0,
+      "review_interval_days": 45,
+      "status": "UNVERIFIED"
+    }
+  ],
+  "url_drift_checks": [],
+  "caav_radar": {
+    "candidates": [],
+    "errors": []
+  }
+}

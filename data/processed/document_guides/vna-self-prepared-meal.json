@@ -1,0 +1,21 @@
+{
+  "version": "1.0.0",
+  "model": "deepseek/deepseek-v4-flash",
+  "source_id": "vna-self-prepared-meal",
+  "source_sha256": "e799ea5bca6a26371d0b5d0382ce4956efffd834f4dd7bb658a61d15612554da",
+  "chunks_sha256": "8a189a71433e839eff19bb74d62ae562785e2b5b5448598455a13e64ce75a42e",
+  "summary": "Tài liệu hướng dẫn hành khách tự chuẩn bị suất ăn trên chuyến bay của Vietnam Airlines, bao gồm các quy định về tiêu chuẩn hành lý xách tay. Phạm vi bao quát việc đáp ứng yêu cầu suất ăn và các hạn chế liên quan đến vật phẩm, chất lỏng. Cần tra cứu thông tin chi tiết về vật phẩm bị hạn chế và chất lỏng để đảm bảo tuân thủ.",
+  "outline": [
+    {
+      "section_id": "vna-self-prepared-meal-s001",
+      "title": "Suất ăn đặc biệt / Hành khách tự chuẩn bị suất ăn trên chuyến bay",
+      "anchor": "# Suất ăn đặc biệt",
+      "page_start": 1,
+      "page_end": 1,
+      "chunk_start": 0,
+      "chunk_end": 0,
+      "first_chunk_id": "vna-self-prepared-meal-p01-c000-3f6693c2",
+      "last_chunk_id": "vna-self-prepared-meal-p01-c000-3f6693c2"
+    }
+  ]
+}
