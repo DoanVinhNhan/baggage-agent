@@ -1,0 +1,62 @@
+{
+  "message_id": "d4e5f6a7-b8c9-4d0e-9f1a-2b3c4d5e6f70",
+  "timestamp": "2026-12-09T08:01:02Z",
+  "from": "team_2_baggage",
+  "to": "team_0_example_client",
+  "type": "response",
+  "conversation_id": "conv-7d1f0c2a",
+  "reply_to": "c9e1a7b3-2d4f-4a6b-9c8d-7e6f5a4b3c2d",
+  "trace_id": "trace-3f9a1c",
+  "payload": {
+    "contract_version": "0.1.0",
+    "operation": "check_cabin_item",
+    "status": "ok",
+    "result": {
+      "decision": {
+        "status": "allowed_with_conditions",
+        "summary": "VÍ DỤ MINH HỌA về cấu trúc kết quả; nội dung điều kiện không phải quy định thật."
+      },
+      "baggage_type": "cabin",
+      "trip_scope": "Nội địa HAN-SGN, hãng khai thác VN",
+      "items": [
+        {
+          "item_id": "item-1",
+          "raw_name": "pin dự phòng 20000mAh",
+          "normalized_name": "power_bank",
+          "decision": "allowed_with_conditions",
+          "conditions": [
+            {
+              "code": "example_condition_a",
+              "text": "Điều kiện minh họa A (không phải quy định thật).",
+              "item_id": "item-1",
+              "source_ids": ["example-source-1"]
+            }
+          ],
+          "source_ids": ["example-source-1"]
+        }
+      ],
+      "conditions": [
+        {
+          "code": "example_condition_a",
+          "text": "Điều kiện minh họa A (không phải quy định thật).",
+          "item_id": "item-1",
+          "source_ids": ["example-source-1"]
+        }
+      ],
+      "recommended_actions": ["Hành động minh họa (không phải hướng dẫn thật)."],
+      "sources": [
+        {
+          "source_id": "example-source-1",
+          "title": "Nguồn minh họa (không phải tài liệu thật)",
+          "publisher": "Ví dụ",
+          "version": "0",
+          "effective_date": "2026-01-01",
+          "locator": "Mục 1"
+        }
+      ],
+      "confidence": 0.8,
+      "manual_review_required": false,
+      "warnings": []
+    }
+  }
+}

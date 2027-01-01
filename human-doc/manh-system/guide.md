@@ -18,7 +18,7 @@
 3. Token provider interface cùng fake implementation.
 4. Broker adapter interface cùng in-memory fake.
 5. Message handler loop, dedup và ACK semantics.
-6. Contract v0 và mock business handler.
+6. Kiểm tra [bốn capability v1](../../contracts/v1/README.md) với `MockBaggageHandlerV1` và Broker trong bộ nhớ. Giữ mock v0 cho ca cũ.
 7. Thay fake bằng staging adapter khi có Agent ID, secret và HTTPS Broker URL.
 
 ## Bất biến tích hợp

@@ -1,0 +1,21 @@
+{
+  "message_id": "f0e1d2c3-b4a5-4968-8776-655443322110",
+  "timestamp": "2026-12-09T09:30:01Z",
+  "from": "team_2_baggage",
+  "to": "team_0_example_client",
+  "type": "response",
+  "conversation_id": "conv-9a8b7c6d",
+  "reply_to": "9a8b7c6d-5e4f-4321-8a9b-c0d1e2f3a4b5",
+  "trace_id": "trace-1c2d3e",
+  "payload": {
+    "contract_version": "0.1.0",
+    "operation": "check_cabin_item",
+    "status": "error",
+    "error": {
+      "code": "invalid_payload",
+      "message": "payload does not match contract v0",
+      "retryable": false,
+      "details": [{ "field": "input.raw_text", "error": "missing" }]
+    }
+  }
+}

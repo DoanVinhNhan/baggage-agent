@@ -95,14 +95,16 @@ Khi đổi vị trí JSON hoặc Health URL: dừng Companion, mở launcher và
 ```powershell
 $registry = "https://103-180-134-53.sslip.io"
 Invoke-RestMethod "$registry/v1/agents/team_2_baggage" | Select-Object agent_id, status, last_heartbeat, lease_expires_at
-Invoke-RestMethod "$registry/v1/agents?capability=baggage_check_cabin_item" | Select-Object agent_id, status
+foreach ($capability in "baggage_agent", "baggage_check", "baggage_allowance", "baggage_packing_advice") {
+    Invoke-RestMethod "$registry/v1/agents?capability=$capability" | Select-Object agent_id, status
+}
 ```
 
 Đạt khi:
 
 - `status` là `ONLINE`.
 - `last_heartbeat` tăng khoảng 10 giây sau mỗi lần gọi lại.
-- Discovery theo capability trả về `team_2_baggage`.
+- Discovery theo từng mã trong bốn capability trả về `team_2_baggage`.
 
 | Trạng thái | Ý nghĩa |
 | --- | --- |

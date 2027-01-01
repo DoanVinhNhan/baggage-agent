@@ -1,0 +1,31 @@
+{
+  "message_id": "c9e1a7b3-2d4f-4a6b-9c8d-7e6f5a4b3c2d",
+  "timestamp": "2026-12-09T08:01:00Z",
+  "from": "team_0_example_client",
+  "to": "team_2_baggage",
+  "type": "request",
+  "conversation_id": "conv-7d1f0c2a",
+  "trace_id": "trace-3f9a1c",
+  "payload": {
+    "contract_version": "0.1.0",
+    "operation": "check_cabin_item",
+    "input": {
+      "raw_text": "Pin ghi 3.7V",
+      "items": [
+        {
+          "item_id": "item-1",
+          "raw_name": "pin dự phòng 20000mAh",
+          "attributes": {
+            "capacity_mah": { "value": 20000, "unit": "mAh", "raw": "20000mAh" }
+          }
+        }
+      ]
+    },
+    "answers": [
+      {
+        "question_id": "q-item-1-voltage",
+        "value": { "value": 3.7, "unit": "V", "raw": "3.7V" }
+      }
+    ]
+  }
+}
