@@ -1,0 +1,43 @@
+{
+  "version": "1.0.0",
+  "model": "deepseek/deepseek-v4-flash",
+  "source_id": "vna-miles-upgrade-baggage",
+  "source_sha256": "3c98826dc5c903b58e7cf31fcad8bece6ca0828448c323b35db865c4f196ed12",
+  "chunks_sha256": "fb5dd8abf2cf59d80ad1b30539ee0b9c28018fd9aeccd54a2353277909037936",
+  "summary": "Tài liệu hướng dẫn quyền hành lý khi đổi dặm nâng hạng vé của Vietnam Airlines, bao gồm các điều kiện áp dụng cho hình thức nâng hạng trực tuyến, tại phòng vé và tại sân bay. Phạm vi áp dụng cho chuyến bay nội địa Việt Nam tại ba sân bay lớn, với các ngoại lệ về hành lý và phòng chờ hạng Thương gia. Cần tra cứu các điều kiện cụ thể về thời gian yêu cầu, số hiệu chuyến bay và hạng vé được áp dụng.",
+  "outline": [
+    {
+      "section_id": "vna-miles-upgrade-baggage-s001",
+      "title": "Đổi dặm nâng hạng vé / Điều kiện áp dụng / Đổi dặm nâng hạng trực tuyến trên website hoặc tại phòng vé/chi nhánh của Vietnam Airlines",
+      "anchor": "# Đổi dặm nâng hạng vé",
+      "page_start": 1,
+      "page_end": 1,
+      "chunk_start": 0,
+      "chunk_end": 0,
+      "first_chunk_id": "vna-miles-upgrade-baggage-p01-c000-2a2b17e5",
+      "last_chunk_id": "vna-miles-upgrade-baggage-p01-c000-2a2b17e5"
+    },
+    {
+      "section_id": "vna-miles-upgrade-baggage-s002",
+      "title": "Đổi dặm nâng hạng tại sân bay",
+      "anchor": "### Đổi dặm nâng hạng tại sân bay",
+      "page_start": 1,
+      "page_end": 1,
+      "chunk_start": 1,
+      "chunk_end": 1,
+      "first_chunk_id": "vna-miles-upgrade-baggage-p01-c001-f09334f3",
+      "last_chunk_id": "vna-miles-upgrade-baggage-p01-c001-f09334f3"
+    },
+    {
+      "section_id": "vna-miles-upgrade-baggage-s003",
+      "title": "Quyền lợi sau khi nâng hạng",
+      "anchor": "## Quyền lợi sau khi nâng hạng",
+      "page_start": 1,
+      "page_end": 1,
+      "chunk_start": 2,
+      "chunk_end": 2,
+      "first_chunk_id": "vna-miles-upgrade-baggage-p01-c002-33507454",
+      "last_chunk_id": "vna-miles-upgrade-baggage-p01-c002-33507454"
+    }
+  ]
+}

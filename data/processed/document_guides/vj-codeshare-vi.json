@@ -1,0 +1,32 @@
+{
+  "version": "1.0.0",
+  "model": "deepseek/deepseek-v4-flash",
+  "source_id": "vj-codeshare-vi",
+  "source_sha256": "bce57801487e3c4641f0a302bc6d1bc3fbbdbec22c7d8b3c85a962db729428d6",
+  "chunks_sha256": "d4b80b6f65e670b5e801f3a1695d65f2d22c7150e8043f83a03ccb9a703fafd0",
+  "summary": "Tài liệu hướng dẫn về hành lý và quầy làm thủ tục trên các chuyến bay liên danh (codeshare) của Vietjet Air. Nội dung bao quát quy định áp dụng tiêu chuẩn hành lý theo hãng vận chuyển chính (MSC) và hãng khai thác thực tế, cùng với hướng dẫn về quầy check-in. Cần tra cứu các điều kiện cụ thể về hành lý và thủ tục liên thông, đặc biệt lưu ý quy định riêng cho hành trình đi/đến Hoa Kỳ hoặc Canada. Giới hạn quan trọng: thông tin hành lý chính xác nhất được thể hiện trên vé hoặc do hãng khai thác thực tế cung cấp.",
+  "outline": [
+    {
+      "section_id": "vj-codeshare-vi-s001",
+      "title": "Hướng dẫn về chuyến bay liên danh / Hành lý và Làm thủ tục / Đối với hành trình đi/đến Hoa Kỳ hoặc Canada",
+      "anchor": "# Hướng dẫn về chuyến bay liên danh (Codeshare)",
+      "page_start": 1,
+      "page_end": 1,
+      "chunk_start": 0,
+      "chunk_end": 0,
+      "first_chunk_id": "vj-codeshare-vi-p01-c000-248d95d2",
+      "last_chunk_id": "vj-codeshare-vi-p01-c000-248d95d2"
+    },
+    {
+      "section_id": "vj-codeshare-vi-s002",
+      "title": "Quầy Làm thủ tục",
+      "anchor": "**3\\. Quầy Làm thủ tục (Check-in Counter)**",
+      "page_start": 1,
+      "page_end": 1,
+      "chunk_start": 1,
+      "chunk_end": 1,
+      "first_chunk_id": "vj-codeshare-vi-p01-c001-cb33bfea",
+      "last_chunk_id": "vj-codeshare-vi-p01-c001-cb33bfea"
+    }
+  ]
+}

@@ -1,0 +1,32 @@
+{
+  "version": "1.0.0",
+  "model": "deepseek/deepseek-v4-flash",
+  "source_id": "th-arrival",
+  "source_sha256": "39c27dcebadccfea3f95ab1853912b8c0d00732ba4994112a5235d32e502aaa4",
+  "chunks_sha256": "848768833f33746c1318c7700f27bf974fd88c4e426d8a7eceb24df16ce7eaa2",
+  "summary": "Tài liệu hướng dẫn quy trình nhập cảnh và hải quan tại sân bay Suvarnabhumi (BKK) dành cho hành khách quốc tế. Bao gồm các bước từ khi đến sân bay, kiểm soát hộ chiếu, kiểm dịch, nhận hành lý, đến khai báo hải quan và lựa chọn phương tiện di chuyển. Cần lưu ý các làn ưu tiên, khu vực nhận hành lý riêng cho nội địa và quốc tế, cũng như hai làn hải quan đỏ và xanh.",
+  "outline": [
+    {
+      "section_id": "th-arrival-s001",
+      "title": "Quy trình đến (Nhà ga chính) / Bước 1: Đến sân bay BKK / Bước 2: Kiểm soát hộ chiếu (chỉ hành khách quốc tế) / Bước 3: Kiểm dịch (chỉ hành khách quốc tế) / Bước 4: Nhận hành lý",
+      "anchor": "Arrival Procedure (Main Terminal)",
+      "page_start": 1,
+      "page_end": 1,
+      "chunk_start": 0,
+      "chunk_end": 0,
+      "first_chunk_id": "th-arrival-p01-c000-ed43d19e",
+      "last_chunk_id": "th-arrival-p01-c000-ed43d19e"
+    },
+    {
+      "section_id": "th-arrival-s002",
+      "title": "Bước 5: Hải quan (chỉ hành khách quốc tế) / Bước 6: Phương tiện di chuyển",
+      "anchor": "STEP 5 Customs (International Passenger only)",
+      "page_start": 1,
+      "page_end": 1,
+      "chunk_start": 1,
+      "chunk_end": 1,
+      "first_chunk_id": "th-arrival-p01-c001-b1f15a3d",
+      "last_chunk_id": "th-arrival-p01-c001-b1f15a3d"
+    }
+  ]
+}

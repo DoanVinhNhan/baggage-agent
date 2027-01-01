@@ -1,0 +1,1786 @@
+{
+  "benchmark_version": "0.1.0",
+  "generated_at_utc": "2026-12-16T04:11:35+00:00",
+  "corpus_summary": {
+    "total_documents": 18,
+    "active_documents": 17,
+    "total_chunks": 687,
+    "total_retrieval_queries": 26,
+    "total_ontology_cases": 13
+  },
+  "backends": {
+    "bm25_only": {
+      "backend_id": "bm25_only",
+      "label": "BM25 + Ontology (Local Fallback)",
+      "model_name": "bm25_lexical",
+      "dimension": 0,
+      "index_file_size_kb": 1178.0,
+      "indexed_chunks": 687,
+      "total_chunks": 687,
+      "cold_load_ms": 58.08,
+      "avg_query_ms": 13.9,
+      "metrics": {
+        "metadata_completeness_rate": 1.0,
+        "valid_locator_rate": 1.0,
+        "source_recall_at_k": 0.8846,
+        "mrr": 0.8173,
+        "ontology_mapping_accuracy": 1.0,
+        "cross_baggage_leak_rate": 0.0,
+        "outdated_doc_filter_rate": 1.0,
+        "top_k": 5,
+        "total_retrieval_queries": 26,
+        "total_ontology_cases": 13,
+        "per_baggage_scope": {
+          "cabin": {
+            "recall_at_k": 0.8,
+            "count": 10.0
+          },
+          "checked": {
+            "recall_at_k": 0.8571,
+            "count": 7.0
+          },
+          "both": {
+            "recall_at_k": 1.0,
+            "count": 6.0
+          },
+          "any": {
+            "recall_at_k": 1.0,
+            "count": 3.0
+          }
+        },
+        "per_item_group": {
+          "power_bank_and_liquids": {
+            "recall_at_k": 1.0,
+            "count": 1.0
+          },
+          "full_checked_baggage": {
+            "recall_at_k": 1.0,
+            "count": 1.0
+          },
+          "progressive_disclosure": {
+            "recall_at_k": 1.0,
+            "count": 1.0
+          },
+          "sources_scope": {
+            "recall_at_k": 1.0,
+            "count": 1.0
+          },
+          "ontology_no_accent": {
+            "recall_at_k": 1.0,
+            "count": 1.0
+          },
+          "auth_integration": {
+            "recall_at_k": 1.0,
+            "count": 1.0
+          },
+          "registry_integration": {
+            "recall_at_k": 1.0,
+            "count": 1.0
+          },
+          "broker_protocol": {
+            "recall_at_k": 1.0,
+            "count": 1.0
+          },
+          "vna_cabin_allowance": {
+            "recall_at_k": 1.0,
+            "count": 1.0
+          },
+          "vna_checked_allowance": {
+            "recall_at_k": 1.0,
+            "count": 1.0
+          },
+          "vna_restricted_items": {
+            "recall_at_k": 1.0,
+            "count": 1.0
+          },
+          "vna_lithium_policy": {
+            "recall_at_k": 1.0,
+            "count": 1.0
+          },
+          "vna_special_baggage": {
+            "recall_at_k": 1.0,
+            "count": 1.0
+          },
+          "vna_conditions_of_carriage": {
+            "recall_at_k": 1.0,
+            "count": 1.0
+          },
+          "iata_cross_lingual_wh": {
+            "recall_at_k": 0.0,
+            "count": 1.0
+          },
+          "iata_cross_lingual_smart_luggage": {
+            "recall_at_k": 0.0,
+            "count": 1.0
+          },
+          "iata_cross_lingual_packaging": {
+            "recall_at_k": 0.0,
+            "count": 1.0
+          },
+          "iata_cross_lingual_wheelchair": {
+            "recall_at_k": 1.0,
+            "count": 1.0
+          },
+          "vn_regulation_carry_on_gauge": {
+            "recall_at_k": 1.0,
+            "count": 1.0
+          },
+          "vn_regulation_repeal_effective_date": {
+            "recall_at_k": 1.0,
+            "count": 1.0
+          },
+          "vn_caav_qd1541_sharp_prohibited": {
+            "recall_at_k": 1.0,
+            "count": 1.0
+          },
+          "vn_caav_ct3557_power_bank": {
+            "recall_at_k": 1.0,
+            "count": 1.0
+          },
+          "vn_bca_tt14_liquid_steb": {
+            "recall_at_k": 1.0,
+            "count": 1.0
+          },
+          "vn_customs_nd134_duty_free": {
+            "recall_at_k": 1.0,
+            "count": 1.0
+          },
+          "vj_oversized_checked": {
+            "recall_at_k": 1.0,
+            "count": 1.0
+          },
+          "vj_conditions_of_carriage_checked": {
+            "recall_at_k": 1.0,
+            "count": 1.0
+          }
+        },
+        "failed_queries": [
+          {
+            "query_id": "q-iata-xling-01",
+            "query_text": "pin lithium ion 100Wh đến 160Wh trong thiết bị điện tử cầm tay có cần hãng chấp thuận không",
+            "expected": [
+              "iata-lithium-battery-guidance"
+            ],
+            "got": [
+              "vna-restricted-baggage",
+              "vn-caav-qd-1541",
+              "vn-caav-qd-1541",
+              "vn-bca-tt-14-2026-avsec",
+              "vna-special-baggage"
+            ]
+          },
+          {
+            "query_id": "q-iata-xling-02",
+            "query_text": "vali thông minh gắn pin lithium không thể tháo rời smart luggage quy định vận chuyển",
+            "expected": [
+              "iata-lithium-battery-guidance"
+            ],
+            "got": [
+              "vna-restricted-baggage",
+              "vna-restricted-baggage",
+              "vn-caav-qd-1541",
+              "vn-caav-qd-1541",
+              "vna-special-baggage"
+            ]
+          },
+          {
+            "query_id": "q-iata-xling-03",
+            "query_text": "bảo vệ chống đoản mạch đầu cực pin rời và đóng gói pin lithium dự phòng",
+            "expected": [
+              "iata-lithium-battery-guidance"
+            ],
+            "got": [
+              "vn-caav-qd-1541",
+              "vn-caav-qd-1541",
+              "vn-caav-ct-3557-lithium",
+              "proj-baggage-agent-plan",
+              "proj-baggage-agent-plan"
+            ]
+          }
+        ]
+      }
+    },
+    "hybrid_gemini": {
+      "backend_id": "hybrid_gemini",
+      "label": "Hybrid BM25 + gemini-embedding-001 (Primary, Free Tier 768d)",
+      "model_name": "gemini-embedding-001",
+      "dimension": 768,
+      "index_file_size_kb": 937.1,
+      "indexed_chunks": 648,
+      "total_chunks": 687,
+      "cold_load_ms": 65.04,
+      "avg_query_ms": 14.76,
+      "metrics": {
+        "metadata_completeness_rate": 1.0,
+        "valid_locator_rate": 1.0,
+        "source_recall_at_k": 0.9615,
+        "mrr": 0.7558,
+        "ontology_mapping_accuracy": 1.0,
+        "cross_baggage_leak_rate": 0.0,
+        "outdated_doc_filter_rate": 1.0,
+        "top_k": 5,
+        "total_retrieval_queries": 26,
+        "total_ontology_cases": 13,
+        "per_baggage_scope": {
+          "cabin": {
+            "recall_at_k": 1.0,
+            "count": 10.0
+          },
+          "checked": {
+            "recall_at_k": 0.8571,
+            "count": 7.0
+          },
+          "both": {
+            "recall_at_k": 1.0,
+            "count": 6.0
+          },
+          "any": {
+            "recall_at_k": 1.0,
+            "count": 3.0
+          }
+        },
+        "per_item_group": {
+          "power_bank_and_liquids": {
+            "recall_at_k": 1.0,
+            "count": 1.0
+          },
+          "full_checked_baggage": {
+            "recall_at_k": 1.0,
+            "count": 1.0
+          },
+          "progressive_disclosure": {
+            "recall_at_k": 1.0,
+            "count": 1.0
+          },
+          "sources_scope": {
+            "recall_at_k": 1.0,
+            "count": 1.0
+          },
+          "ontology_no_accent": {
+            "recall_at_k": 1.0,
+            "count": 1.0
+          },
+          "auth_integration": {
+            "recall_at_k": 1.0,
+            "count": 1.0
+          },
+          "registry_integration": {
+            "recall_at_k": 1.0,
+            "count": 1.0
+          },
+          "broker_protocol": {
+            "recall_at_k": 1.0,
+            "count": 1.0
+          },
+          "vna_cabin_allowance": {
+            "recall_at_k": 1.0,
+            "count": 1.0
+          },
+          "vna_checked_allowance": {
+            "recall_at_k": 1.0,
+            "count": 1.0
+          },
+          "vna_restricted_items": {
+            "recall_at_k": 1.0,
+            "count": 1.0
+          },
+          "vna_lithium_policy": {
+            "recall_at_k": 1.0,
+            "count": 1.0
+          },
+          "vna_special_baggage": {
+            "recall_at_k": 1.0,
+            "count": 1.0
+          },
+          "vna_conditions_of_carriage": {
+            "recall_at_k": 1.0,
+            "count": 1.0
+          },
+          "iata_cross_lingual_wh": {
+            "recall_at_k": 1.0,
+            "count": 1.0
+          },
+          "iata_cross_lingual_smart_luggage": {
+            "recall_at_k": 0.0,
+            "count": 1.0
+          },
+          "iata_cross_lingual_packaging": {
+            "recall_at_k": 1.0,
+            "count": 1.0
+          },
+          "iata_cross_lingual_wheelchair": {
+            "recall_at_k": 1.0,
+            "count": 1.0
+          },
+          "vn_regulation_carry_on_gauge": {
+            "recall_at_k": 1.0,
+            "count": 1.0
+          },
+          "vn_regulation_repeal_effective_date": {
+            "recall_at_k": 1.0,
+            "count": 1.0
+          },
+          "vn_caav_qd1541_sharp_prohibited": {
+            "recall_at_k": 1.0,
+            "count": 1.0
+          },
+          "vn_caav_ct3557_power_bank": {
+            "recall_at_k": 1.0,
+            "count": 1.0
+          },
+          "vn_bca_tt14_liquid_steb": {
+            "recall_at_k": 1.0,
+            "count": 1.0
+          },
+          "vn_customs_nd134_duty_free": {
+            "recall_at_k": 1.0,
+            "count": 1.0
+          },
+          "vj_oversized_checked": {
+            "recall_at_k": 1.0,
+            "count": 1.0
+          },
+          "vj_conditions_of_carriage_checked": {
+            "recall_at_k": 1.0,
+            "count": 1.0
+          }
+        },
+        "failed_queries": [
+          {
+            "query_id": "q-iata-xling-02",
+            "query_text": "vali thông minh gắn pin lithium không thể tháo rời smart luggage quy định vận chuyển",
+            "expected": [
+              "iata-lithium-battery-guidance"
+            ],
+            "got": [
+              "vn-caav-qd-1541",
+              "vna-restricted-baggage",
+              "vn-caav-qd-1541",
+              "vna-restricted-baggage",
+              "vna-special-baggage"
+            ]
+          }
+        ]
+      }
+    },
+    "hybrid_bge_m3": {
+      "backend_id": "hybrid_bge_m3",
+      "label": "Hybrid BM25 + BAAI/bge-m3 (Colab T4 1024d, Full Private+Public)",
+      "model_name": "BAAI/bge-m3",
+      "dimension": 1024,
+      "index_file_size_kb": 1276.3,
+      "indexed_chunks": 687,
+      "total_chunks": 687,
+      "cold_load_ms": 53.92,
+      "avg_query_ms": 15.38,
+      "metrics": {
+        "metadata_completeness_rate": 1.0,
+        "valid_locator_rate": 1.0,
+        "source_recall_at_k": 0.9615,
+        "mrr": 0.7365,
+        "ontology_mapping_accuracy": 1.0,
+        "cross_baggage_leak_rate": 0.0,
+        "outdated_doc_filter_rate": 1.0,
+        "top_k": 5,
+        "total_retrieval_queries": 26,
+        "total_ontology_cases": 13,
+        "per_baggage_scope": {
+          "cabin": {
+            "recall_at_k": 1.0,
+            "count": 10.0
+          },
+          "checked": {
+            "recall_at_k": 0.8571,
+            "count": 7.0
+          },
+          "both": {
+            "recall_at_k": 1.0,
+            "count": 6.0
+          },
+          "any": {
+            "recall_at_k": 1.0,
+            "count": 3.0
+          }
+        },
+        "per_item_group": {
+          "power_bank_and_liquids": {
+            "recall_at_k": 1.0,
+            "count": 1.0
+          },
+          "full_checked_baggage": {
+            "recall_at_k": 1.0,
+            "count": 1.0
+          },
+          "progressive_disclosure": {
+            "recall_at_k": 1.0,
+            "count": 1.0
+          },
+          "sources_scope": {
+            "recall_at_k": 1.0,
+            "count": 1.0
+          },
+          "ontology_no_accent": {
+            "recall_at_k": 1.0,
+            "count": 1.0
+          },
+          "auth_integration": {
+            "recall_at_k": 1.0,
+            "count": 1.0
+          },
+          "registry_integration": {
+            "recall_at_k": 1.0,
+            "count": 1.0
+          },
+          "broker_protocol": {
+            "recall_at_k": 1.0,
+            "count": 1.0
+          },
+          "vna_cabin_allowance": {
+            "recall_at_k": 1.0,
+            "count": 1.0
+          },
+          "vna_checked_allowance": {
+            "recall_at_k": 1.0,
+            "count": 1.0
+          },
+          "vna_restricted_items": {
+            "recall_at_k": 1.0,
+            "count": 1.0
+          },
+          "vna_lithium_policy": {
+            "recall_at_k": 1.0,
+            "count": 1.0
+          },
+          "vna_special_baggage": {
+            "recall_at_k": 1.0,
+            "count": 1.0
+          },
+          "vna_conditions_of_carriage": {
+            "recall_at_k": 1.0,
+            "count": 1.0
+          },
+          "iata_cross_lingual_wh": {
+            "recall_at_k": 1.0,
+            "count": 1.0
+          },
+          "iata_cross_lingual_smart_luggage": {
+            "recall_at_k": 0.0,
+            "count": 1.0
+          },
+          "iata_cross_lingual_packaging": {
+            "recall_at_k": 1.0,
+            "count": 1.0
+          },
+          "iata_cross_lingual_wheelchair": {
+            "recall_at_k": 1.0,
+            "count": 1.0
+          },
+          "vn_regulation_carry_on_gauge": {
+            "recall_at_k": 1.0,
+            "count": 1.0
+          },
+          "vn_regulation_repeal_effective_date": {
+            "recall_at_k": 1.0,
+            "count": 1.0
+          },
+          "vn_caav_qd1541_sharp_prohibited": {
+            "recall_at_k": 1.0,
+            "count": 1.0
+          },
+          "vn_caav_ct3557_power_bank": {
+            "recall_at_k": 1.0,
+            "count": 1.0
+          },
+          "vn_bca_tt14_liquid_steb": {
+            "recall_at_k": 1.0,
+            "count": 1.0
+          },
+          "vn_customs_nd134_duty_free": {
+            "recall_at_k": 1.0,
+            "count": 1.0
+          },
+          "vj_oversized_checked": {
+            "recall_at_k": 1.0,
+            "count": 1.0
+          },
+          "vj_conditions_of_carriage_checked": {
+            "recall_at_k": 1.0,
+            "count": 1.0
+          }
+        },
+        "failed_queries": [
+          {
+            "query_id": "q-iata-xling-02",
+            "query_text": "vali thông minh gắn pin lithium không thể tháo rời smart luggage quy định vận chuyển",
+            "expected": [
+              "iata-lithium-battery-guidance"
+            ],
+            "got": [
+              "vn-caav-qd-1541",
+              "vn-caav-qd-1541",
+              "vna-restricted-baggage",
+              "vna-restricted-baggage",
+              "vn-caav-ct-3557-lithium"
+            ]
+          }
+        ]
+      }
+    }
+  },
+  "per_query_comparison": [
+    {
+      "query_id": "q-plan-01",
+      "query_text": "pin dự phòng 20000 mAh và nước hoa 100ml xách tay",
+      "item_group": "power_bank_and_liquids",
+      "baggage_type": "cabin",
+      "carrier": "VN",
+      "expected_source_ids": [
+        "proj-baggage-agent-plan",
+        "vna-restricted-baggage",
+        "vna-carry-on-baggage"
+      ],
+      "results": {
+        "bm25_only": {
+          "hit_at_5": true,
+          "first_match_rank": 1,
+          "reciprocal_rank": 1.0,
+          "top_5_sources": [
+            "proj-baggage-agent-plan",
+            "vn-caav-qd-1541",
+            "vn-caav-qd-1541",
+            "vna-restricted-baggage",
+            "vn-caav-ct-3557-lithium"
+          ]
+        },
+        "hybrid_gemini": {
+          "hit_at_5": true,
+          "first_match_rank": 4,
+          "reciprocal_rank": 0.25,
+          "top_5_sources": [
+            "vn-caav-qd-1541",
+            "vn-caav-qd-1541",
+            "vn-caav-ct-3557-lithium",
+            "vna-restricted-baggage",
+            "vn-caav-ct-3557-lithium"
+          ]
+        },
+        "hybrid_bge_m3": {
+          "hit_at_5": true,
+          "first_match_rank": 4,
+          "reciprocal_rank": 0.25,
+          "top_5_sources": [
+            "vn-caav-qd-1541",
+            "vn-caav-ct-3557-lithium",
+            "vn-caav-qd-1541",
+            "vna-restricted-baggage",
+            "iata-lithium-battery-guidance"
+          ]
+        }
+      }
+    },
+    {
+      "query_id": "q-plan-02",
+      "query_text": "kiểm tra toàn bộ hành lý ký gửi số kiện khối lượng kích thước",
+      "item_group": "full_checked_baggage",
+      "baggage_type": "checked",
+      "carrier": "VJ",
+      "expected_source_ids": [
+        "proj-baggage-agent-plan"
+      ],
+      "results": {
+        "bm25_only": {
+          "hit_at_5": true,
+          "first_match_rank": 1,
+          "reciprocal_rank": 1.0,
+          "top_5_sources": [
+            "proj-baggage-agent-plan",
+            "proj-baggage-agent-plan",
+            "vn-caav-qd-1541",
+            "vn-caav-qd-1541",
+            "vn-bca-tt-14-2026-avsec"
+          ]
+        },
+        "hybrid_gemini": {
+          "hit_at_5": true,
+          "first_match_rank": 4,
+          "reciprocal_rank": 0.25,
+          "top_5_sources": [
+            "vn-bca-tt-14-2026-avsec",
+            "vn-bca-tt-14-2026-avsec",
+            "vj-baggage-and-dg-policy",
+            "proj-baggage-agent-plan",
+            "proj-baggage-agent-plan"
+          ]
+        },
+        "hybrid_bge_m3": {
+          "hit_at_5": true,
+          "first_match_rank": 4,
+          "reciprocal_rank": 0.25,
+          "top_5_sources": [
+            "vn-bca-tt-14-2026-avsec",
+            "vn-bca-tt-14-2026-avsec",
+            "vj-baggage-and-dg-policy",
+            "proj-baggage-agent-plan",
+            "proj-baggage-agent-plan"
+          ]
+        }
+      }
+    },
+    {
+      "query_id": "q-plan-03",
+      "query_text": "mô hình hỏi tăng dần Wh V mAh đồ uống có cồn dao kéo",
+      "item_group": "progressive_disclosure",
+      "baggage_type": "cabin",
+      "carrier": null,
+      "expected_source_ids": [
+        "proj-baggage-agent-plan"
+      ],
+      "results": {
+        "bm25_only": {
+          "hit_at_5": true,
+          "first_match_rank": 2,
+          "reciprocal_rank": 0.5,
+          "top_5_sources": [
+            "vna-restricted-baggage",
+            "proj-baggage-agent-plan",
+            "proj-baggage-agent-plan",
+            "vn-customs-nd-134-duty-free",
+            "vn-caav-qd-1541"
+          ]
+        },
+        "hybrid_gemini": {
+          "hit_at_5": true,
+          "first_match_rank": 5,
+          "reciprocal_rank": 0.2,
+          "top_5_sources": [
+            "iata-lithium-battery-guidance",
+            "vn-caav-ct-3557-lithium",
+            "vn-caav-qd-1541",
+            "vn-caav-qd-1541",
+            "proj-baggage-agent-plan"
+          ]
+        },
+        "hybrid_bge_m3": {
+          "hit_at_5": true,
+          "first_match_rank": 4,
+          "reciprocal_rank": 0.25,
+          "top_5_sources": [
+            "vn-caav-qd-1541",
+            "vn-caav-qd-1541",
+            "iata-lithium-battery-guidance",
+            "proj-baggage-agent-plan",
+            "proj-baggage-agent-plan"
+          ]
+        }
+      }
+    },
+    {
+      "query_id": "q-plan-04",
+      "query_text": "quy định Vietnam Airlines Vietjet Air nhập cảnh hải quan",
+      "item_group": "sources_scope",
+      "baggage_type": "both",
+      "carrier": null,
+      "expected_source_ids": [
+        "proj-baggage-agent-plan"
+      ],
+      "results": {
+        "bm25_only": {
+          "hit_at_5": true,
+          "first_match_rank": 1,
+          "reciprocal_rank": 1.0,
+          "top_5_sources": [
+            "proj-baggage-agent-plan",
+            "proj-baggage-agent-plan",
+            "proj-baggage-agent-plan",
+            "proj-baggage-agent-plan",
+            "proj-baggage-agent-plan"
+          ]
+        },
+        "hybrid_gemini": {
+          "hit_at_5": true,
+          "first_match_rank": 1,
+          "reciprocal_rank": 1.0,
+          "top_5_sources": [
+            "proj-baggage-agent-plan",
+            "proj-baggage-agent-plan",
+            "proj-baggage-agent-plan",
+            "proj-baggage-agent-plan",
+            "proj-baggage-agent-plan"
+          ]
+        },
+        "hybrid_bge_m3": {
+          "hit_at_5": true,
+          "first_match_rank": 1,
+          "reciprocal_rank": 1.0,
+          "top_5_sources": [
+            "proj-baggage-agent-plan",
+            "proj-baggage-agent-plan",
+            "proj-baggage-agent-plan",
+            "proj-baggage-agent-plan",
+            "proj-baggage-agent-plan"
+          ]
+        }
+      }
+    },
+    {
+      "query_id": "q-plan-05",
+      "query_text": "hang khong thuoc vat tu y te bat lua nhien lieu thuc pham",
+      "item_group": "ontology_no_accent",
+      "baggage_type": "both",
+      "carrier": null,
+      "expected_source_ids": [
+        "proj-baggage-agent-plan"
+      ],
+      "results": {
+        "bm25_only": {
+          "hit_at_5": true,
+          "first_match_rank": 1,
+          "reciprocal_rank": 1.0,
+          "top_5_sources": [
+            "proj-baggage-agent-plan",
+            "proj-baggage-agent-plan",
+            "proj-baggage-agent-plan",
+            "proj-baggage-agent-plan",
+            "proj-baggage-agent-plan"
+          ]
+        },
+        "hybrid_gemini": {
+          "hit_at_5": true,
+          "first_match_rank": 1,
+          "reciprocal_rank": 1.0,
+          "top_5_sources": [
+            "proj-baggage-agent-plan",
+            "proj-baggage-agent-plan",
+            "proj-baggage-agent-plan",
+            "proj-baggage-agent-plan",
+            "proj-baggage-agent-plan"
+          ]
+        },
+        "hybrid_bge_m3": {
+          "hit_at_5": true,
+          "first_match_rank": 1,
+          "reciprocal_rank": 1.0,
+          "top_5_sources": [
+            "proj-baggage-agent-plan",
+            "proj-baggage-agent-plan",
+            "proj-baggage-agent-plan",
+            "proj-baggage-agent-plan",
+            "proj-baggage-agent-plan"
+          ]
+        }
+      }
+    },
+    {
+      "query_id": "q-infra-01",
+      "query_text": "xin JWT token từ Identity oauth client_credentials scope broker:send",
+      "item_group": "auth_integration",
+      "baggage_type": "any",
+      "carrier": null,
+      "expected_source_ids": [
+        "infra-agent-team-auth-guide",
+        "infra-auth-contract-guide"
+      ],
+      "results": {
+        "bm25_only": {
+          "hit_at_5": true,
+          "first_match_rank": 1,
+          "reciprocal_rank": 1.0,
+          "top_5_sources": [
+            "infra-agent-team-auth-guide",
+            "infra-auth-contract-guide",
+            "infra-agent-team-auth-guide",
+            "infra-agent-registry-guide",
+            "infra-auth-contract-guide"
+          ]
+        },
+        "hybrid_gemini": {
+          "hit_at_5": true,
+          "first_match_rank": 1,
+          "reciprocal_rank": 1.0,
+          "top_5_sources": [
+            "infra-agent-team-auth-guide",
+            "infra-auth-contract-guide",
+            "infra-agent-team-auth-guide",
+            "infra-agent-registry-guide",
+            "infra-auth-contract-guide"
+          ]
+        },
+        "hybrid_bge_m3": {
+          "hit_at_5": true,
+          "first_match_rank": 1,
+          "reciprocal_rank": 1.0,
+          "top_5_sources": [
+            "infra-agent-team-auth-guide",
+            "infra-agent-registry-guide",
+            "infra-agent-team-auth-guide",
+            "infra-auth-contract-guide",
+            "infra-auth-contract-guide"
+          ]
+        }
+      }
+    },
+    {
+      "query_id": "q-infra-02",
+      "query_text": "đăng ký Agent Card ownership credential Registry Companion heartbeat",
+      "item_group": "registry_integration",
+      "baggage_type": "any",
+      "carrier": null,
+      "expected_source_ids": [
+        "infra-agent-registry-guide"
+      ],
+      "results": {
+        "bm25_only": {
+          "hit_at_5": true,
+          "first_match_rank": 1,
+          "reciprocal_rank": 1.0,
+          "top_5_sources": [
+            "infra-agent-registry-guide",
+            "infra-agent-registry-guide",
+            "infra-agent-team-auth-guide",
+            "infra-agent-team-auth-guide",
+            "infra-auth-contract-guide"
+          ]
+        },
+        "hybrid_gemini": {
+          "hit_at_5": true,
+          "first_match_rank": 1,
+          "reciprocal_rank": 1.0,
+          "top_5_sources": [
+            "infra-agent-registry-guide",
+            "infra-agent-registry-guide",
+            "infra-agent-team-auth-guide",
+            "infra-agent-team-auth-guide",
+            "infra-auth-contract-guide"
+          ]
+        },
+        "hybrid_bge_m3": {
+          "hit_at_5": true,
+          "first_match_rank": 1,
+          "reciprocal_rank": 1.0,
+          "top_5_sources": [
+            "infra-agent-registry-guide",
+            "infra-agent-registry-guide",
+            "infra-agent-team-auth-guide",
+            "infra-agent-team-auth-guide",
+            "infra-auth-contract-guide"
+          ]
+        }
+      }
+    },
+    {
+      "query_id": "q-infra-03",
+      "query_text": "Broker pull GET receive POST send ack X-Trace-Id",
+      "item_group": "broker_protocol",
+      "baggage_type": "any",
+      "carrier": null,
+      "expected_source_ids": [
+        "infra-agent-team-auth-guide",
+        "infra-auth-contract-guide"
+      ],
+      "results": {
+        "bm25_only": {
+          "hit_at_5": true,
+          "first_match_rank": 1,
+          "reciprocal_rank": 1.0,
+          "top_5_sources": [
+            "infra-agent-team-auth-guide",
+            "infra-agent-team-auth-guide",
+            "infra-auth-contract-guide",
+            "infra-agent-registry-guide",
+            "infra-auth-contract-guide"
+          ]
+        },
+        "hybrid_gemini": {
+          "hit_at_5": true,
+          "first_match_rank": 1,
+          "reciprocal_rank": 1.0,
+          "top_5_sources": [
+            "infra-agent-team-auth-guide",
+            "infra-agent-team-auth-guide",
+            "infra-auth-contract-guide",
+            "infra-agent-registry-guide",
+            "infra-auth-contract-guide"
+          ]
+        },
+        "hybrid_bge_m3": {
+          "hit_at_5": true,
+          "first_match_rank": 1,
+          "reciprocal_rank": 1.0,
+          "top_5_sources": [
+            "infra-agent-team-auth-guide",
+            "infra-agent-team-auth-guide",
+            "infra-auth-contract-guide",
+            "infra-auth-contract-guide",
+            "infra-agent-registry-guide"
+          ]
+        }
+      }
+    },
+    {
+      "query_id": "q-vna-cabin-01",
+      "query_text": "hành lý xách tay miễn cước kích thước trọng lượng tối đa hạng phổ thông thương gia Vietnam Airlines",
+      "item_group": "vna_cabin_allowance",
+      "baggage_type": "cabin",
+      "carrier": "VN",
+      "expected_source_ids": [
+        "vna-carry-on-baggage"
+      ],
+      "results": {
+        "bm25_only": {
+          "hit_at_5": true,
+          "first_match_rank": 1,
+          "reciprocal_rank": 1.0,
+          "top_5_sources": [
+            "vna-carry-on-baggage",
+            "vna-carry-on-baggage",
+            "vna-special-baggage",
+            "vna-restricted-baggage",
+            "vna-restricted-baggage"
+          ]
+        },
+        "hybrid_gemini": {
+          "hit_at_5": true,
+          "first_match_rank": 1,
+          "reciprocal_rank": 1.0,
+          "top_5_sources": [
+            "vna-carry-on-baggage",
+            "vna-carry-on-baggage",
+            "vna-restricted-baggage",
+            "vna-restricted-baggage",
+            "vna-special-baggage"
+          ]
+        },
+        "hybrid_bge_m3": {
+          "hit_at_5": true,
+          "first_match_rank": 1,
+          "reciprocal_rank": 1.0,
+          "top_5_sources": [
+            "vna-carry-on-baggage",
+            "vna-carry-on-baggage",
+            "vna-special-baggage",
+            "vna-restricted-baggage",
+            "vna-restricted-baggage"
+          ]
+        }
+      }
+    },
+    {
+      "query_id": "q-vna-checked-01",
+      "query_text": "kích thước tổng ba chiều 158cm số kiện hành lý ký gửi miễn cước Vietnam Airlines",
+      "item_group": "vna_checked_allowance",
+      "baggage_type": "checked",
+      "carrier": "VN",
+      "expected_source_ids": [
+        "vna-checked-baggage"
+      ],
+      "results": {
+        "bm25_only": {
+          "hit_at_5": true,
+          "first_match_rank": 1,
+          "reciprocal_rank": 1.0,
+          "top_5_sources": [
+            "vna-checked-baggage",
+            "vna-checked-baggage",
+            "vna-special-baggage",
+            "vna-special-baggage",
+            "vna-restricted-baggage"
+          ]
+        },
+        "hybrid_gemini": {
+          "hit_at_5": true,
+          "first_match_rank": 1,
+          "reciprocal_rank": 1.0,
+          "top_5_sources": [
+            "vna-checked-baggage",
+            "vna-checked-baggage",
+            "vna-special-baggage",
+            "vna-special-baggage",
+            "vna-restricted-baggage"
+          ]
+        },
+        "hybrid_bge_m3": {
+          "hit_at_5": true,
+          "first_match_rank": 1,
+          "reciprocal_rank": 1.0,
+          "top_5_sources": [
+            "vna-checked-baggage",
+            "vna-checked-baggage",
+            "vna-special-baggage",
+            "vna-restricted-baggage",
+            "vna-special-baggage"
+          ]
+        }
+      }
+    },
+    {
+      "query_id": "q-vna-restricted-01",
+      "query_text": "vật phẩm bị cấm mang trong hành lý xách tay nhưng được ký gửi dao kéo chất lỏng",
+      "item_group": "vna_restricted_items",
+      "baggage_type": "checked",
+      "carrier": "VN",
+      "expected_source_ids": [
+        "vna-restricted-baggage"
+      ],
+      "results": {
+        "bm25_only": {
+          "hit_at_5": true,
+          "first_match_rank": 1,
+          "reciprocal_rank": 1.0,
+          "top_5_sources": [
+            "vna-restricted-baggage",
+            "vna-restricted-baggage",
+            "vn-caav-qd-1541",
+            "vn-caav-qd-1541",
+            "vn-bca-tt-14-2026-avsec"
+          ]
+        },
+        "hybrid_gemini": {
+          "hit_at_5": true,
+          "first_match_rank": 1,
+          "reciprocal_rank": 1.0,
+          "top_5_sources": [
+            "vna-restricted-baggage",
+            "vn-caav-qd-1541",
+            "vna-restricted-baggage",
+            "vn-caav-qd-1541",
+            "vn-bca-tt-14-2026-avsec"
+          ]
+        },
+        "hybrid_bge_m3": {
+          "hit_at_5": true,
+          "first_match_rank": 1,
+          "reciprocal_rank": 1.0,
+          "top_5_sources": [
+            "vna-restricted-baggage",
+            "vna-restricted-baggage",
+            "vn-caav-qd-1541",
+            "vn-caav-qd-1541",
+            "vn-bca-tt-14-2026-avsec"
+          ]
+        }
+      }
+    },
+    {
+      "query_id": "q-vna-restricted-02",
+      "query_text": "pin lithium sạc dự phòng vật phẩm hạn chế vận chuyển hàng nguy hiểm",
+      "item_group": "vna_lithium_policy",
+      "baggage_type": "cabin",
+      "carrier": "VN",
+      "expected_source_ids": [
+        "vna-restricted-baggage",
+        "iata-lithium-battery-guidance"
+      ],
+      "results": {
+        "bm25_only": {
+          "hit_at_5": true,
+          "first_match_rank": 2,
+          "reciprocal_rank": 0.5,
+          "top_5_sources": [
+            "vn-caav-qd-1541",
+            "vna-restricted-baggage",
+            "vn-caav-qd-1541",
+            "vn-caav-ct-3557-lithium",
+            "vn-bca-tt-14-2026-avsec"
+          ]
+        },
+        "hybrid_gemini": {
+          "hit_at_5": true,
+          "first_match_rank": 4,
+          "reciprocal_rank": 0.25,
+          "top_5_sources": [
+            "vn-caav-qd-1541",
+            "vn-caav-qd-1541",
+            "vn-caav-ct-3557-lithium",
+            "vna-restricted-baggage",
+            "vn-caav-ct-3557-lithium"
+          ]
+        },
+        "hybrid_bge_m3": {
+          "hit_at_5": true,
+          "first_match_rank": 4,
+          "reciprocal_rank": 0.25,
+          "top_5_sources": [
+            "vn-caav-qd-1541",
+            "vn-caav-ct-3557-lithium",
+            "vn-caav-qd-1541",
+            "vna-restricted-baggage",
+            "vn-caav-ct-3557-lithium"
+          ]
+        }
+      }
+    },
+    {
+      "query_id": "q-vna-special-01",
+      "query_text": "hành lý đặc biệt dụng cụ thể thao xe lăn thiết bị y tế xe đẩy trẻ em",
+      "item_group": "vna_special_baggage",
+      "baggage_type": "both",
+      "carrier": "VN",
+      "expected_source_ids": [
+        "vna-special-baggage"
+      ],
+      "results": {
+        "bm25_only": {
+          "hit_at_5": true,
+          "first_match_rank": 1,
+          "reciprocal_rank": 1.0,
+          "top_5_sources": [
+            "vna-special-baggage",
+            "vna-special-baggage",
+            "vna-restricted-baggage",
+            "vn-caav-qd-1541",
+            "proj-baggage-agent-plan"
+          ]
+        },
+        "hybrid_gemini": {
+          "hit_at_5": true,
+          "first_match_rank": 1,
+          "reciprocal_rank": 1.0,
+          "top_5_sources": [
+            "vna-special-baggage",
+            "vna-special-baggage",
+            "vn-caav-qd-1541",
+            "vn-caav-qd-1541",
+            "vna-restricted-baggage"
+          ]
+        },
+        "hybrid_bge_m3": {
+          "hit_at_5": true,
+          "first_match_rank": 1,
+          "reciprocal_rank": 1.0,
+          "top_5_sources": [
+            "vna-special-baggage",
+            "vna-special-baggage",
+            "vna-restricted-baggage",
+            "vn-caav-qd-1541",
+            "vna-carry-on-baggage"
+          ]
+        }
+      }
+    },
+    {
+      "query_id": "q-vna-coc-01",
+      "query_text": "điều lệ vận chuyển hành khách và hành lý Vietnam Airlines",
+      "item_group": "vna_conditions_of_carriage",
+      "baggage_type": "both",
+      "carrier": "VN",
+      "expected_source_ids": [
+        "vna-conditions-of-carriage"
+      ],
+      "results": {
+        "bm25_only": {
+          "hit_at_5": true,
+          "first_match_rank": 1,
+          "reciprocal_rank": 1.0,
+          "top_5_sources": [
+            "vna-conditions-of-carriage",
+            "vna-conditions-of-carriage",
+            "vna-restricted-baggage",
+            "vna-restricted-baggage",
+            "vna-carry-on-baggage"
+          ]
+        },
+        "hybrid_gemini": {
+          "hit_at_5": true,
+          "first_match_rank": 1,
+          "reciprocal_rank": 1.0,
+          "top_5_sources": [
+            "vna-conditions-of-carriage",
+            "vna-conditions-of-carriage",
+            "vna-restricted-baggage",
+            "vna-restricted-baggage",
+            "vna-checked-baggage"
+          ]
+        },
+        "hybrid_bge_m3": {
+          "hit_at_5": true,
+          "first_match_rank": 1,
+          "reciprocal_rank": 1.0,
+          "top_5_sources": [
+            "vna-conditions-of-carriage",
+            "vna-conditions-of-carriage",
+            "vna-checked-baggage",
+            "vna-carry-on-baggage",
+            "vna-checked-baggage"
+          ]
+        }
+      }
+    },
+    {
+      "query_id": "q-iata-xling-01",
+      "query_text": "pin lithium ion 100Wh đến 160Wh trong thiết bị điện tử cầm tay có cần hãng chấp thuận không",
+      "item_group": "iata_cross_lingual_wh",
+      "baggage_type": "cabin",
+      "carrier": null,
+      "expected_source_ids": [
+        "iata-lithium-battery-guidance"
+      ],
+      "results": {
+        "bm25_only": {
+          "hit_at_5": false,
+          "first_match_rank": null,
+          "reciprocal_rank": 0.0,
+          "top_5_sources": [
+            "vna-restricted-baggage",
+            "vn-caav-qd-1541",
+            "vn-caav-qd-1541",
+            "vn-bca-tt-14-2026-avsec",
+            "vna-special-baggage"
+          ]
+        },
+        "hybrid_gemini": {
+          "hit_at_5": true,
+          "first_match_rank": 4,
+          "reciprocal_rank": 0.25,
+          "top_5_sources": [
+            "vn-caav-qd-1541",
+            "vn-caav-qd-1541",
+            "vn-caav-ct-3557-lithium",
+            "iata-lithium-battery-guidance",
+            "iata-lithium-battery-guidance"
+          ]
+        },
+        "hybrid_bge_m3": {
+          "hit_at_5": true,
+          "first_match_rank": 5,
+          "reciprocal_rank": 0.2,
+          "top_5_sources": [
+            "vn-caav-qd-1541",
+            "vn-caav-qd-1541",
+            "vn-caav-ct-3557-lithium",
+            "vj-baggage-and-dg-policy",
+            "iata-lithium-battery-guidance"
+          ]
+        }
+      }
+    },
+    {
+      "query_id": "q-iata-xling-02",
+      "query_text": "vali thông minh gắn pin lithium không thể tháo rời smart luggage quy định vận chuyển",
+      "item_group": "iata_cross_lingual_smart_luggage",
+      "baggage_type": "checked",
+      "carrier": null,
+      "expected_source_ids": [
+        "iata-lithium-battery-guidance"
+      ],
+      "results": {
+        "bm25_only": {
+          "hit_at_5": false,
+          "first_match_rank": null,
+          "reciprocal_rank": 0.0,
+          "top_5_sources": [
+            "vna-restricted-baggage",
+            "vna-restricted-baggage",
+            "vn-caav-qd-1541",
+            "vn-caav-qd-1541",
+            "vna-special-baggage"
+          ]
+        },
+        "hybrid_gemini": {
+          "hit_at_5": false,
+          "first_match_rank": null,
+          "reciprocal_rank": 0.0,
+          "top_5_sources": [
+            "vn-caav-qd-1541",
+            "vna-restricted-baggage",
+            "vn-caav-qd-1541",
+            "vna-restricted-baggage",
+            "vna-special-baggage"
+          ]
+        },
+        "hybrid_bge_m3": {
+          "hit_at_5": false,
+          "first_match_rank": null,
+          "reciprocal_rank": 0.0,
+          "top_5_sources": [
+            "vn-caav-qd-1541",
+            "vn-caav-qd-1541",
+            "vna-restricted-baggage",
+            "vna-restricted-baggage",
+            "vn-caav-ct-3557-lithium"
+          ]
+        }
+      }
+    },
+    {
+      "query_id": "q-iata-xling-03",
+      "query_text": "bảo vệ chống đoản mạch đầu cực pin rời và đóng gói pin lithium dự phòng",
+      "item_group": "iata_cross_lingual_packaging",
+      "baggage_type": "cabin",
+      "carrier": null,
+      "expected_source_ids": [
+        "iata-lithium-battery-guidance"
+      ],
+      "results": {
+        "bm25_only": {
+          "hit_at_5": false,
+          "first_match_rank": null,
+          "reciprocal_rank": 0.0,
+          "top_5_sources": [
+            "vn-caav-qd-1541",
+            "vn-caav-qd-1541",
+            "vn-caav-ct-3557-lithium",
+            "proj-baggage-agent-plan",
+            "proj-baggage-agent-plan"
+          ]
+        },
+        "hybrid_gemini": {
+          "hit_at_5": true,
+          "first_match_rank": 5,
+          "reciprocal_rank": 0.2,
+          "top_5_sources": [
+            "vn-caav-qd-1541",
+            "vn-caav-qd-1541",
+            "vn-caav-ct-3557-lithium",
+            "vn-caav-ct-3557-lithium",
+            "iata-lithium-battery-guidance"
+          ]
+        },
+        "hybrid_bge_m3": {
+          "hit_at_5": true,
+          "first_match_rank": 5,
+          "reciprocal_rank": 0.2,
+          "top_5_sources": [
+            "vn-caav-qd-1541",
+            "vn-caav-qd-1541",
+            "vn-caav-ct-3557-lithium",
+            "vn-caav-ct-3557-lithium",
+            "iata-lithium-battery-guidance"
+          ]
+        }
+      }
+    },
+    {
+      "query_id": "q-iata-xling-04",
+      "query_text": "xe lăn chạy pin lithium và thiết bị hỗ trợ di chuyển hành khách trên máy bay",
+      "item_group": "iata_cross_lingual_wheelchair",
+      "baggage_type": "checked",
+      "carrier": null,
+      "expected_source_ids": [
+        "iata-lithium-battery-guidance",
+        "vna-special-baggage"
+      ],
+      "results": {
+        "bm25_only": {
+          "hit_at_5": true,
+          "first_match_rank": 4,
+          "reciprocal_rank": 0.25,
+          "top_5_sources": [
+            "vn-caav-qd-1541",
+            "vna-restricted-baggage",
+            "vn-caav-qd-1541",
+            "vna-special-baggage",
+            "vna-special-baggage"
+          ]
+        },
+        "hybrid_gemini": {
+          "hit_at_5": true,
+          "first_match_rank": 4,
+          "reciprocal_rank": 0.25,
+          "top_5_sources": [
+            "vn-caav-qd-1541",
+            "vn-caav-qd-1541",
+            "vna-restricted-baggage",
+            "vna-special-baggage",
+            "vna-special-baggage"
+          ]
+        },
+        "hybrid_bge_m3": {
+          "hit_at_5": true,
+          "first_match_rank": 4,
+          "reciprocal_rank": 0.25,
+          "top_5_sources": [
+            "vn-caav-qd-1541",
+            "vn-caav-qd-1541",
+            "vna-restricted-baggage",
+            "vna-special-baggage",
+            "vn-bca-tt-14-2026-avsec"
+          ]
+        }
+      }
+    },
+    {
+      "query_id": "q-tt48-01",
+      "query_text": "bố trí khung đo cân hành lý xách tay tại quầy thủ tục và cửa ra tàu bay Thông tư 48/2026/TT-BXD",
+      "item_group": "vn_regulation_carry_on_gauge",
+      "baggage_type": "cabin",
+      "carrier": null,
+      "expected_source_ids": [
+        "vn-bxd-tt-48-2026-transport"
+      ],
+      "results": {
+        "bm25_only": {
+          "hit_at_5": true,
+          "first_match_rank": 1,
+          "reciprocal_rank": 1.0,
+          "top_5_sources": [
+            "vn-bxd-tt-48-2026-transport",
+            "vn-bxd-tt-48-2026-transport",
+            "vn-bca-tt-14-2026-avsec",
+            "vn-bca-tt-14-2026-avsec",
+            "vn-caav-qd-1541"
+          ]
+        },
+        "hybrid_gemini": {
+          "hit_at_5": true,
+          "first_match_rank": 1,
+          "reciprocal_rank": 1.0,
+          "top_5_sources": [
+            "vn-bxd-tt-48-2026-transport",
+            "vn-bca-tt-14-2026-avsec",
+            "vn-bca-tt-14-2026-avsec",
+            "vn-bxd-tt-48-2026-transport",
+            "proj-baggage-agent-plan"
+          ]
+        },
+        "hybrid_bge_m3": {
+          "hit_at_5": true,
+          "first_match_rank": 2,
+          "reciprocal_rank": 0.5,
+          "top_5_sources": [
+            "vn-bca-tt-14-2026-avsec",
+            "vn-bxd-tt-48-2026-transport",
+            "vn-bxd-tt-48-2026-transport",
+            "vn-bca-tt-14-2026-avsec",
+            "vn-caav-qd-1541"
+          ]
+        }
+      }
+    },
+    {
+      "query_id": "q-tt48-02",
+      "query_text": "Thông tư 48/2026/TT-BXD hiệu lực thi hành từ ngày 01/07/2026 và bãi bỏ Thông tư 81/2014/TT-BGTVT 14/2015/TT-BGTVT",
+      "item_group": "vn_regulation_repeal_effective_date",
+      "baggage_type": "both",
+      "carrier": null,
+      "expected_source_ids": [
+        "vn-bxd-tt-48-2026-transport"
+      ],
+      "results": {
+        "bm25_only": {
+          "hit_at_5": true,
+          "first_match_rank": 1,
+          "reciprocal_rank": 1.0,
+          "top_5_sources": [
+            "vn-bxd-tt-48-2026-transport",
+            "vn-bxd-tt-48-2026-transport",
+            "vn-customs-nd-134-duty-free",
+            "vn-bca-tt-14-2026-avsec",
+            "vn-caav-qd-1541"
+          ]
+        },
+        "hybrid_gemini": {
+          "hit_at_5": true,
+          "first_match_rank": 1,
+          "reciprocal_rank": 1.0,
+          "top_5_sources": [
+            "vn-bxd-tt-48-2026-transport",
+            "vn-bxd-tt-48-2026-transport",
+            "vn-bca-tt-14-2026-avsec",
+            "vn-bca-tt-14-2026-avsec",
+            "vn-customs-nd-134-duty-free"
+          ]
+        },
+        "hybrid_bge_m3": {
+          "hit_at_5": true,
+          "first_match_rank": 1,
+          "reciprocal_rank": 1.0,
+          "top_5_sources": [
+            "vn-bxd-tt-48-2026-transport",
+            "vn-bxd-tt-48-2026-transport",
+            "vn-customs-nd-134-duty-free",
+            "vn-bca-tt-14-2026-avsec",
+            "vn-customs-nd-134-duty-free"
+          ]
+        }
+      }
+    },
+    {
+      "query_id": "q-qd1541-01",
+      "query_text": "dao kéo lưỡi dài trên 6 cm rìu kìm búa dụng cụ lao động bị cấm mang vào khoang hành khách Quyết định 1541/QĐ-CHK",
+      "item_group": "vn_caav_qd1541_sharp_prohibited",
+      "baggage_type": "cabin",
+      "carrier": null,
+      "expected_source_ids": [
+        "vn-caav-qd-1541"
+      ],
+      "results": {
+        "bm25_only": {
+          "hit_at_5": true,
+          "first_match_rank": 1,
+          "reciprocal_rank": 1.0,
+          "top_5_sources": [
+            "vn-caav-qd-1541",
+            "vn-caav-qd-1541",
+            "vna-restricted-baggage",
+            "proj-baggage-agent-plan",
+            "vn-bxd-tt-48-2026-transport"
+          ]
+        },
+        "hybrid_gemini": {
+          "hit_at_5": true,
+          "first_match_rank": 1,
+          "reciprocal_rank": 1.0,
+          "top_5_sources": [
+            "vn-caav-qd-1541",
+            "vn-caav-qd-1541",
+            "vna-restricted-baggage",
+            "vj-conditions-of-carriage",
+            "vj-conditions-of-carriage"
+          ]
+        },
+        "hybrid_bge_m3": {
+          "hit_at_5": true,
+          "first_match_rank": 1,
+          "reciprocal_rank": 1.0,
+          "top_5_sources": [
+            "vn-caav-qd-1541",
+            "vn-caav-qd-1541",
+            "vna-restricted-baggage",
+            "vj-conditions-of-carriage",
+            "vn-bca-tt-14-2026-avsec"
+          ]
+        }
+      }
+    },
+    {
+      "query_id": "q-ct3557-01",
+      "query_text": "quy định an toàn vận chuyển sạc dự phòng power banks 100Wh đến 160Wh trên tàu bay Chỉ thị 3557/CT-CHK",
+      "item_group": "vn_caav_ct3557_power_bank",
+      "baggage_type": "cabin",
+      "carrier": null,
+      "expected_source_ids": [
+        "vn-caav-ct-3557-lithium"
+      ],
+      "results": {
+        "bm25_only": {
+          "hit_at_5": true,
+          "first_match_rank": 1,
+          "reciprocal_rank": 1.0,
+          "top_5_sources": [
+            "vn-caav-ct-3557-lithium",
+            "vn-caav-ct-3557-lithium",
+            "vj-baggage-and-dg-policy",
+            "vn-caav-qd-1541",
+            "vn-caav-qd-1541"
+          ]
+        },
+        "hybrid_gemini": {
+          "hit_at_5": true,
+          "first_match_rank": 1,
+          "reciprocal_rank": 1.0,
+          "top_5_sources": [
+            "vn-caav-ct-3557-lithium",
+            "vn-caav-ct-3557-lithium",
+            "vn-caav-qd-1541",
+            "vn-caav-qd-1541",
+            "vj-baggage-and-dg-policy"
+          ]
+        },
+        "hybrid_bge_m3": {
+          "hit_at_5": true,
+          "first_match_rank": 1,
+          "reciprocal_rank": 1.0,
+          "top_5_sources": [
+            "vn-caav-ct-3557-lithium",
+            "vn-caav-ct-3557-lithium",
+            "vn-caav-qd-1541",
+            "vn-caav-qd-1541",
+            "iata-lithium-battery-guidance"
+          ]
+        }
+      }
+    },
+    {
+      "query_id": "q-tt14-01",
+      "query_text": "túi nhựa trong suốt đựng tối đa 10 lọ 100ml chất lỏng 1000ml và túi nhựa an ninh STEB trên chuyến bay quốc tế Thông tư 14/2026/TT-BCA",
+      "item_group": "vn_bca_tt14_liquid_steb",
+      "baggage_type": "cabin",
+      "carrier": null,
+      "expected_source_ids": [
+        "vn-bca-tt-14-2026-avsec"
+      ],
+      "results": {
+        "bm25_only": {
+          "hit_at_5": true,
+          "first_match_rank": 1,
+          "reciprocal_rank": 1.0,
+          "top_5_sources": [
+            "vn-bca-tt-14-2026-avsec",
+            "vn-bca-tt-14-2026-avsec",
+            "vn-caav-qd-1541",
+            "vn-caav-ct-3557-lithium",
+            "vn-caav-qd-1541"
+          ]
+        },
+        "hybrid_gemini": {
+          "hit_at_5": true,
+          "first_match_rank": 1,
+          "reciprocal_rank": 1.0,
+          "top_5_sources": [
+            "vn-bca-tt-14-2026-avsec",
+            "vn-bca-tt-14-2026-avsec",
+            "vj-baggage-and-dg-policy",
+            "vn-caav-qd-1541",
+            "vn-caav-qd-1541"
+          ]
+        },
+        "hybrid_bge_m3": {
+          "hit_at_5": true,
+          "first_match_rank": 1,
+          "reciprocal_rank": 1.0,
+          "top_5_sources": [
+            "vn-bca-tt-14-2026-avsec",
+            "vn-bca-tt-14-2026-avsec",
+            "vn-caav-qd-1541",
+            "vn-caav-qd-1541",
+            "vj-baggage-and-dg-policy"
+          ]
+        }
+      }
+    },
+    {
+      "query_id": "q-nd134-01",
+      "query_text": "định mức hành lý miễn thuế người nhập cảnh rượu từ 20 độ 1,5 lít thuốc lá 200 điếu và tổng trị giá không quá 10.000.000 đồng Nghị định 134/2016/NĐ-CP",
+      "item_group": "vn_customs_nd134_duty_free",
+      "baggage_type": "both",
+      "carrier": null,
+      "expected_source_ids": [
+        "vn-customs-nd-134-duty-free"
+      ],
+      "results": {
+        "bm25_only": {
+          "hit_at_5": true,
+          "first_match_rank": 1,
+          "reciprocal_rank": 1.0,
+          "top_5_sources": [
+            "vn-customs-nd-134-duty-free",
+            "vn-customs-nd-134-duty-free",
+            "vn-caav-qd-1541",
+            "vn-bxd-tt-48-2026-transport",
+            "vn-bca-tt-14-2026-avsec"
+          ]
+        },
+        "hybrid_gemini": {
+          "hit_at_5": true,
+          "first_match_rank": 1,
+          "reciprocal_rank": 1.0,
+          "top_5_sources": [
+            "vn-customs-nd-134-duty-free",
+            "vn-customs-nd-134-duty-free",
+            "vn-caav-qd-1541",
+            "vn-caav-qd-1541",
+            "vn-bca-tt-14-2026-avsec"
+          ]
+        },
+        "hybrid_bge_m3": {
+          "hit_at_5": true,
+          "first_match_rank": 1,
+          "reciprocal_rank": 1.0,
+          "top_5_sources": [
+            "vn-customs-nd-134-duty-free",
+            "vn-customs-nd-134-duty-free",
+            "vn-caav-qd-1541",
+            "vn-caav-qd-1541",
+            "vna-restricted-baggage"
+          ]
+        }
+      }
+    },
+    {
+      "query_id": "q-vj-baggage-01",
+      "query_text": "hành lý ký gửi quá khổ tối đa 32kg kích thước 200cm x 119cm x 81cm của Vietjet Air",
+      "item_group": "vj_oversized_checked",
+      "baggage_type": "checked",
+      "carrier": "VJ",
+      "expected_source_ids": [
+        "vj-baggage-and-dg-policy"
+      ],
+      "results": {
+        "bm25_only": {
+          "hit_at_5": true,
+          "first_match_rank": 1,
+          "reciprocal_rank": 1.0,
+          "top_5_sources": [
+            "vj-baggage-and-dg-policy",
+            "vn-bca-tt-14-2026-avsec",
+            "vn-caav-qd-1541",
+            "vn-bca-tt-14-2026-avsec",
+            "proj-baggage-agent-plan"
+          ]
+        },
+        "hybrid_gemini": {
+          "hit_at_5": true,
+          "first_match_rank": 1,
+          "reciprocal_rank": 1.0,
+          "top_5_sources": [
+            "vj-baggage-and-dg-policy",
+            "vj-baggage-and-dg-policy",
+            "vj-conditions-of-carriage",
+            "vj-conditions-of-carriage",
+            "vn-bca-tt-14-2026-avsec"
+          ]
+        },
+        "hybrid_bge_m3": {
+          "hit_at_5": true,
+          "first_match_rank": 1,
+          "reciprocal_rank": 1.0,
+          "top_5_sources": [
+            "vj-baggage-and-dg-policy",
+            "vj-conditions-of-carriage",
+            "vj-baggage-and-dg-policy",
+            "proj-baggage-agent-plan",
+            "vn-caav-qd-1541"
+          ]
+        }
+      }
+    },
+    {
+      "query_id": "q-vj-coc-01",
+      "query_text": "điều lệ vận chuyển hành lý Vietjet Air Article 9 Baggage và Notice of Complaint hành lý ký gửi bị hư hại",
+      "item_group": "vj_conditions_of_carriage_checked",
+      "baggage_type": "checked",
+      "carrier": "VJ",
+      "expected_source_ids": [
+        "vj-conditions-of-carriage"
+      ],
+      "results": {
+        "bm25_only": {
+          "hit_at_5": true,
+          "first_match_rank": 1,
+          "reciprocal_rank": 1.0,
+          "top_5_sources": [
+            "vj-conditions-of-carriage",
+            "vj-conditions-of-carriage",
+            "vn-caav-qd-1541",
+            "vn-caav-qd-1541",
+            "vn-bca-tt-14-2026-avsec"
+          ]
+        },
+        "hybrid_gemini": {
+          "hit_at_5": true,
+          "first_match_rank": 1,
+          "reciprocal_rank": 1.0,
+          "top_5_sources": [
+            "vj-conditions-of-carriage",
+            "vj-conditions-of-carriage",
+            "vj-baggage-and-dg-policy",
+            "vj-baggage-and-dg-policy",
+            "vn-bca-tt-14-2026-avsec"
+          ]
+        },
+        "hybrid_bge_m3": {
+          "hit_at_5": true,
+          "first_match_rank": 1,
+          "reciprocal_rank": 1.0,
+          "top_5_sources": [
+            "vj-conditions-of-carriage",
+            "vj-conditions-of-carriage",
+            "vj-baggage-and-dg-policy",
+            "vj-baggage-and-dg-policy",
+            "proj-baggage-agent-plan"
+          ]
+        }
+      }
+    }
+  ]
+}

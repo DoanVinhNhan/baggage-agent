@@ -1,0 +1,32 @@
+{
+  "version": "1.0.0",
+  "model": "deepseek/deepseek-v4-flash",
+  "source_id": "vna-sports-booking",
+  "source_sha256": "c8508203a3a735678c78c0b4ff0b5b7b788f7cc44537c83bf9848374b65fe695",
+  "chunks_sha256": "ead365ab67c341f64951987c4263909e9fb5a4dc092026525c3209391af6255b",
+  "summary": "Tài liệu hướng dẫn đặt dịch vụ vận chuyển dụng cụ thể thao của Vietnam Airlines, bao gồm quy trình đặt trước 24 giờ và yêu cầu đóng gói. Nội dung giải đáp các thắc mắc về dụng cụ được phép mang theo như golf, câu cá và trượt tuyết/nước. Tài liệu tập trung vào quy định chung và danh mục dụng cụ, không đề cập đến hạn mức cân nặng hay chi phí cụ thể.",
+  "outline": [
+    {
+      "section_id": "vna-sports-booking-s001",
+      "title": "Hướng dẫn đặt dịch vụ vận chuyển dụng cụ thể thao",
+      "anchor": "# Hướng dẫn đặt dịch vụ vận chuyển dụng cụ thể thao",
+      "page_start": 1,
+      "page_end": 1,
+      "chunk_start": 0,
+      "chunk_end": 0,
+      "first_chunk_id": "vna-sports-booking-p01-c000-b97aeacb",
+      "last_chunk_id": "vna-sports-booking-p01-c000-b97aeacb"
+    },
+    {
+      "section_id": "vna-sports-booking-s002",
+      "title": "Câu hỏi thường gặp",
+      "anchor": "## Câu hỏi thường gặp",
+      "page_start": 1,
+      "page_end": 1,
+      "chunk_start": 1,
+      "chunk_end": 1,
+      "first_chunk_id": "vna-sports-booking-p01-c001-c8456be8",
+      "last_chunk_id": "vna-sports-booking-p01-c001-c8456be8"
+    }
+  ]
+}

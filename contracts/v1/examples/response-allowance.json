@@ -1,0 +1,18 @@
+{
+  "message_id": "00000000-0000-0000-0000-000000000006",
+  "timestamp": "2026-12-30T08:00:06Z",
+  "type": "response",
+  "conversation_id": "example-2",
+  "payload": {
+    "contract_version": "1.0.0",
+    "capability": "baggage_allowance",
+    "status": "ok",
+    "answer": "Theo số liệu bạn đưa, tổng là 6,7 kg, còn dư 0,3 kg.",
+    "sources": [],
+    "contributors": [],
+    "mock": true
+  },
+  "from": "team_2_baggage",
+  "to": "team_0_example_client",
+  "reply_to": "00000000-0000-0000-0000-000000000002"
+}

@@ -1,0 +1,54 @@
+{
+  "version": "1.0.0",
+  "model": "deepseek/deepseek-v4-flash",
+  "source_id": "vna-baggage-awards",
+  "source_sha256": "18c7093e74771b0c477b9aa6e9b782ae4c0df54890b7cde1af771d723601d17e",
+  "chunks_sha256": "f8d8264b06f2de37747e190d44fa857254ef61dcbc9cf85eb430060ea8cfd494",
+  "summary": "Tài liệu hướng dẫn hội viên Bông Sen Vàng của Vietnam Airlines về việc đổi dặm tích lũy để lấy hành lý quá cước. Nội dung bao gồm hai hình thức: đổi dặm trước chuyến bay qua website/email/chi nhánh và lấy thưởng hành lý tại sân bay. Tài liệu nêu rõ điều kiện áp dụng cho từng hạng hội viên, giới hạn số kiện, trọng lượng và kích thước hành lý, cùng các sân bay hỗ trợ dịch vụ tại quầy. Cần phân biệt giữa quy định đổi dặm (áp dụng mọi chặng) và lấy thưởng tại sân bay (chỉ nội địa, có khung giờ yêu cầu).",
+  "outline": [
+    {
+      "section_id": "vna-baggage-awards-s001",
+      "title": "Đổi dặm lấy thưởng hành lý là gì?",
+      "anchor": "Đổi dặm lấy thưởng hành lý là chương trình dành riêng cho hội viên Bông Sen Vàng. Quý hội viên đã tích lũy đủ số dặm có",
+      "page_start": 1,
+      "page_end": 1,
+      "chunk_start": 0,
+      "chunk_end": 0,
+      "first_chunk_id": "vna-baggage-awards-p01-c000-912d6627",
+      "last_chunk_id": "vna-baggage-awards-p01-c000-912d6627"
+    },
+    {
+      "section_id": "vna-baggage-awards-s002",
+      "title": "Điều kiện áp dụng",
+      "anchor": "## Điều kiện áp dụng",
+      "page_start": 1,
+      "page_end": 1,
+      "chunk_start": 1,
+      "chunk_end": 1,
+      "first_chunk_id": "vna-baggage-awards-p01-c001-a45f692c",
+      "last_chunk_id": "vna-baggage-awards-p01-c001-a45f692c"
+    },
+    {
+      "section_id": "vna-baggage-awards-s003",
+      "title": "Tra cứu và quy đổi dặm lấy thưởng hành lý",
+      "anchor": "## Tra cứu và quy đổi dặm lấy thưởng hành lý",
+      "page_start": 1,
+      "page_end": 1,
+      "chunk_start": 2,
+      "chunk_end": 2,
+      "first_chunk_id": "vna-baggage-awards-p01-c002-e21af4ab",
+      "last_chunk_id": "vna-baggage-awards-p01-c002-e21af4ab"
+    },
+    {
+      "section_id": "vna-baggage-awards-s004",
+      "title": "Hướng dẫn đổi dặm lấy thưởng hành lý",
+      "anchor": "## Hướng dẫn đổi dặm lấy thưởng hành lý",
+      "page_start": 1,
+      "page_end": 1,
+      "chunk_start": 3,
+      "chunk_end": 3,
+      "first_chunk_id": "vna-baggage-awards-p01-c003-c6a48093",
+      "last_chunk_id": "vna-baggage-awards-p01-c003-c6a48093"
+    }
+  ]
+}

@@ -1,0 +1,54 @@
+{
+  "version": "1.0.0",
+  "model": "deepseek/deepseek-v4-flash",
+  "source_id": "vna-sports-equipment",
+  "source_sha256": "c4c56eb3acd7949a268945393007e296d06e40d506224cf20c2146bfa997d8fa",
+  "chunks_sha256": "447b7ffd365dce99d0a1f7a5256f1dfadaa8c81f2dc859f03d75a198b660e802",
+  "summary": "Tài liệu hướng dẫn vận chuyển dụng cụ thể thao của Vietnam Airlines, bao gồm các loại như golf, trượt tuyết, lặn, cung tên, câu cá và bowling. Nội dung nêu tiêu chuẩn đóng gói, quy trình đặt dịch vụ và thủ tục tại sân bay. Một số thiết bị như bình khí lặn được vận chuyển theo quy định hành lý có điều kiện. Hành khách cần liên hệ hãng để biết mức phí và thông tin chi tiết cho dụng cụ khác.",
+  "outline": [
+    {
+      "section_id": "vna-sports-equipment-s001",
+      "title": "Giới thiệu về dụng cụ thể thao",
+      "anchor": "Vietnam Airlines cung cấp dịch vụ vận chuyển các loại dụng cụ thể thao",
+      "page_start": 1,
+      "page_end": 1,
+      "chunk_start": 0,
+      "chunk_end": 0,
+      "first_chunk_id": "vna-sports-equipment-p01-c000-3fd5e34b",
+      "last_chunk_id": "vna-sports-equipment-p01-c000-3fd5e34b"
+    },
+    {
+      "section_id": "vna-sports-equipment-s002",
+      "title": "Tiêu chuẩn cho từng loại dụng cụ thể thao / Mức phí và đặt dịch vụ",
+      "anchor": "Dụng cụ chơi golf: bộ dụng cụ chơi golf bao gồm gậy, bóng, giày",
+      "page_start": 1,
+      "page_end": 1,
+      "chunk_start": 1,
+      "chunk_end": 1,
+      "first_chunk_id": "vna-sports-equipment-p01-c001-021809e3",
+      "last_chunk_id": "vna-sports-equipment-p01-c001-021809e3"
+    },
+    {
+      "section_id": "vna-sports-equipment-s003",
+      "title": "Đóng gói dụng cụ thể thao / Làm thủ tục tại sân bay",
+      "anchor": "Dụng cụ thể thao phải được đóng gói gọn gàng, không có góc sắc nhọn",
+      "page_start": 1,
+      "page_end": 1,
+      "chunk_start": 2,
+      "chunk_end": 2,
+      "first_chunk_id": "vna-sports-equipment-p01-c002-5c01f151",
+      "last_chunk_id": "vna-sports-equipment-p01-c002-5c01f151"
+    },
+    {
+      "section_id": "vna-sports-equipment-s004",
+      "title": "Thông tin liên quan",
+      "anchor": "Dụng cụ thể thao Hành lý cồng kềnh và xe đạp Hành lý đặc biệt",
+      "page_start": 1,
+      "page_end": 1,
+      "chunk_start": 3,
+      "chunk_end": 3,
+      "first_chunk_id": "vna-sports-equipment-p01-c003-f48c518c",
+      "last_chunk_id": "vna-sports-equipment-p01-c003-f48c518c"
+    }
+  ]
+}

@@ -1,0 +1,21 @@
+{
+  "version": "1.0.0",
+  "model": "deepseek/deepseek-v4-flash",
+  "source_id": "vna-smoking-devices",
+  "source_sha256": "816a9fd1f0c3fbbdb85fe8a7753dd3d78b056ee66335561d93a3a7a272c54bc0",
+  "chunks_sha256": "a632393f01de23b58f5ffe6cee3286d80158c173a3607e90931b3a433fc7f077",
+  "summary": "Tài liệu của Vietnam Airlines quy định về việc mang theo thuốc lá và thiết bị điện tử dùng để hút thuốc trên các chuyến bay. Nội dung bao gồm hướng dẫn cho chuyến bay quốc tế và nội địa đối với thuốc lá thông thường, cùng với lệnh cấm tuyệt đối vận chuyển thuốc lá điện tử và thiết bị tương tự. Cần tra cứu quy định nhập cảnh của quốc gia đến khi bay quốc tế.",
+  "outline": [
+    {
+      "section_id": "vna-smoking-devices-s001",
+      "title": "Thuốc lá / Thuốc lá điện tử",
+      "anchor": "**Thuốc lá**",
+      "page_start": 1,
+      "page_end": 1,
+      "chunk_start": 0,
+      "chunk_end": 0,
+      "first_chunk_id": "vna-smoking-devices-p01-c000-58aef833",
+      "last_chunk_id": "vna-smoking-devices-p01-c000-58aef833"
+    }
+  ]
+}

@@ -1,0 +1,32 @@
+{
+  "version": "1.0.0",
+  "model": "deepseek/deepseek-v4-flash",
+  "source_id": "kz-allowance",
+  "source_sha256": "628b81d97d5f4000d7e61c9a18f6670eca45a984dd58855721dd4bf7a3fbe088",
+  "chunks_sha256": "21b79d818a5e56a457be637725261915c5313d03c821a57ee933f195c63df060",
+  "summary": "Tài liệu của Chính phủ Kazakhstan quy định về khai báo hàng hóa dùng cá nhân khi qua biên giới hải quan Liên minh Kinh tế Á-Âu (EAEU). Nội dung bao gồm các trường hợp bắt buộc phải khai báo, như hàng vận chuyển không kèm hành lý, hàng có hạn chế, phương tiện cá nhân, và tiền mặt trên 10.000 USD. Tài liệu cũng hướng dẫn về đối tượng được khai báo và quyền tự nguyện khai báo hàng không bắt buộc.",
+  "outline": [
+    {
+      "section_id": "kz-allowance-s001",
+      "title": "Giới thiệu về khai báo hàng dùng cá nhân / Các trường hợp bắt buộc khai báo hải quan",
+      "anchor": "When moving goods for personal use across the customs border",
+      "page_start": 1,
+      "page_end": 1,
+      "chunk_start": 0,
+      "chunk_end": 0,
+      "first_chunk_id": "kz-allowance-p01-c000-6c368344",
+      "last_chunk_id": "kz-allowance-p01-c000-6c368344"
+    },
+    {
+      "section_id": "kz-allowance-s002",
+      "title": "Quy trình khai báo khi hàng đi kèm hành lý / Đối tượng được làm người khai báo / Quyền tự nguyện khai báo hàng không bắt buộc",
+      "anchor": "When goods are transported in accompanied baggage, an individual must submit",
+      "page_start": 1,
+      "page_end": 1,
+      "chunk_start": 1,
+      "chunk_end": 1,
+      "first_chunk_id": "kz-allowance-p01-c001-20ba2c05",
+      "last_chunk_id": "kz-allowance-p01-c001-20ba2c05"
+    }
+  ]
+}

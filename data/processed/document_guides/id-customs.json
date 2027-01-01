@@ -1,0 +1,197 @@
+{
+  "version": "1.0.0",
+  "model": "deepseek/deepseek-v4-flash",
+  "source_id": "id-customs",
+  "source_sha256": "d446eeaa82f14bbba102082be3bcd980a2a95936a4f484c0524f3a931d6b8208",
+  "chunks_sha256": "a7a36f10c9376398f480cb73d543755ced8665600a0d5a31266afe72782b3513",
+  "summary": "Tài liệu quy định về hàng hóa mang theo người khi nhập cảnh Indonesia, bao gồm định nghĩa hành khách và tổ lái, cơ sở pháp lý, phân loại hành lý (đi cùng hoặc không đi cùng), chế độ miễn thuế nhập khẩu và thuế tiêu thụ đặc biệt, quy trình kiểm tra và khai báo hải quan. Cần phân biệt hàng hóa cá nhân được miễn thuế trong hạn mức với hàng hóa thương mại hoặc vượt hạn mức phải chịu thuế và các quy định nhập khẩu thông thường. Tài liệu không đề cập đến các quy định về xuất cảnh hoặc hành lý ký gửi.",
+  "outline": [
+    {
+      "section_id": "id-customs-s001",
+      "title": "Định nghĩa",
+      "anchor": "Penumpang adalah setiap orang yang melintasi perbatasan wilayah negara",
+      "page_start": 1,
+      "page_end": 1,
+      "chunk_start": 0,
+      "chunk_end": 0,
+      "first_chunk_id": "id-customs-p01-c000-a5c0e797",
+      "last_chunk_id": "id-customs-p01-c000-a5c0e797"
+    },
+    {
+      "section_id": "id-customs-s002",
+      "title": "Cơ sở pháp lý",
+      "anchor": "Peraturan Menteri Keuangan Nomor 34/PMK.04/2025 tentang Perubahan",
+      "page_start": 1,
+      "page_end": 1,
+      "chunk_start": 1,
+      "chunk_end": 1,
+      "first_chunk_id": "id-customs-p01-c001-0933d720",
+      "last_chunk_id": "id-customs-p01-c001-0933d720"
+    },
+    {
+      "section_id": "id-customs-s003",
+      "title": "Hàng hóa mang theo đi cùng hành khách hoặc tổ lái",
+      "anchor": "Barang impor bawaan Penumpang atau barang impor bawaan Awak Sarana Pengangkut terdiri atas",
+      "page_start": 1,
+      "page_end": 1,
+      "chunk_start": 2,
+      "chunk_end": 2,
+      "first_chunk_id": "id-customs-p01-c002-56ba751e",
+      "last_chunk_id": "id-customs-p01-c002-56ba751e"
+    },
+    {
+      "section_id": "id-customs-s004",
+      "title": "Hàng hóa mang theo không đi cùng hành khách hoặc tổ lái",
+      "anchor": "Barang yang tiba sebelum atau setelah kedatangan Penumpang atau Awak Sarana Pengangkut",
+      "page_start": 1,
+      "page_end": 1,
+      "chunk_start": 3,
+      "chunk_end": 3,
+      "first_chunk_id": "id-customs-p01-c003-912c1a5c",
+      "last_chunk_id": "id-customs-p01-c003-912c1a5c"
+    },
+    {
+      "section_id": "id-customs-s005",
+      "title": "Thủ tục xuất trình hàng hóa không đi cùng",
+      "anchor": "Customs Declaration yang digunakan pada saat kedatangan penumpang",
+      "page_start": 1,
+      "page_end": 1,
+      "chunk_start": 4,
+      "chunk_end": 4,
+      "first_chunk_id": "id-customs-p01-c004-81f0435f",
+      "last_chunk_id": "id-customs-p01-c004-81f0435f"
+    },
+    {
+      "section_id": "id-customs-s006",
+      "title": "Miễn thuế nhập khẩu",
+      "anchor": "Terhadap barang pribadi Penumpang umum dengan nilai pabean paling banyak USD 500",
+      "page_start": 1,
+      "page_end": 1,
+      "chunk_start": 5,
+      "chunk_end": 5,
+      "first_chunk_id": "id-customs-p01-c005-6a2e1480",
+      "last_chunk_id": "id-customs-p01-c005-6a2e1480"
+    },
+    {
+      "section_id": "id-customs-s007",
+      "title": "Miễn thuế cho hành khách Hajj / Miễn thuế cho quà tặng từ cuộc thi",
+      "anchor": "Barang Pribadi Penumpang Jemaah Haji",
+      "page_start": 1,
+      "page_end": 1,
+      "chunk_start": 6,
+      "chunk_end": 6,
+      "first_chunk_id": "id-customs-p01-c006-7c53ca75",
+      "last_chunk_id": "id-customs-p01-c006-7c53ca75"
+    },
+    {
+      "section_id": "id-customs-s008",
+      "title": "Miễn thuế tiêu thụ đặc biệt cho hành khách / Miễn thuế tiêu thụ đặc biệt cho tổ lái",
+      "anchor": "Pembebasan Cukai atas barang kena cukai yang dibawa oleh penumpang",
+      "page_start": 1,
+      "page_end": 1,
+      "chunk_start": 7,
+      "chunk_end": 7,
+      "first_chunk_id": "id-customs-p01-c007-03bb2ab9",
+      "last_chunk_id": "id-customs-p01-c007-03bb2ab9"
+    },
+    {
+      "section_id": "id-customs-s009",
+      "title": "Hạn mức thuốc lá cho tổ lái",
+      "anchor": "sigaret, diberikan paling banyak 40 (empat puluh) batang",
+      "page_start": 1,
+      "page_end": 1,
+      "chunk_start": 8,
+      "chunk_end": 8,
+      "first_chunk_id": "id-customs-p01-c008-fecccc41",
+      "last_chunk_id": "id-customs-p01-c008-fecccc41"
+    },
+    {
+      "section_id": "id-customs-s010",
+      "title": "Kiểm tra và thông quan",
+      "anchor": "Penumpang atau Awak Sarana Pengangkut dapat dilayani tanpa melalui pemeriksaan fisik",
+      "page_start": 1,
+      "page_end": 1,
+      "chunk_start": 9,
+      "chunk_end": 9,
+      "first_chunk_id": "id-customs-p01-c009-95a970da",
+      "last_chunk_id": "id-customs-p01-c009-95a970da"
+    },
+    {
+      "section_id": "id-customs-s011",
+      "title": "Các trường hợp phải kiểm tra thực tế (Làn đỏ)",
+      "anchor": "barang Impor dengan nilai pabean melebihi batas pembebasan bea masuk",
+      "page_start": 1,
+      "page_end": 1,
+      "chunk_start": 10,
+      "chunk_end": 10,
+      "first_chunk_id": "id-customs-p01-c010-01df1502",
+      "last_chunk_id": "id-customs-p01-c010-01df1502"
+    },
+    {
+      "section_id": "id-customs-s012",
+      "title": "Thủ tục khai báo hải quan",
+      "anchor": "Berdasarkan PMK 203/PMK.04/2017 Customs Declaration adalah pemberitahuan pabean",
+      "page_start": 1,
+      "page_end": 1,
+      "chunk_start": 11,
+      "chunk_end": 11,
+      "first_chunk_id": "id-customs-p01-c011-5c5ce956",
+      "last_chunk_id": "id-customs-p01-c011-5c5ce956"
+    },
+    {
+      "section_id": "id-customs-s013",
+      "title": "Câu hỏi thường gặp: Định nghĩa hành lý",
+      "anchor": "Apa yang dimaksud dengan Barang Bawaan penumpang?",
+      "page_start": 1,
+      "page_end": 1,
+      "chunk_start": 12,
+      "chunk_end": 12,
+      "first_chunk_id": "id-customs-p01-c012-e1e31620",
+      "last_chunk_id": "id-customs-p01-c012-e1e31620"
+    },
+    {
+      "section_id": "id-customs-s014",
+      "title": "Câu hỏi thường gặp: Hàng hóa cá nhân",
+      "anchor": "Apa yang dimaksud dengan barang pribadi penumpang?",
+      "page_start": 1,
+      "page_end": 1,
+      "chunk_start": 13,
+      "chunk_end": 13,
+      "first_chunk_id": "id-customs-p01-c013-52a52b6c",
+      "last_chunk_id": "id-customs-p01-c013-52a52b6c"
+    },
+    {
+      "section_id": "id-customs-s015",
+      "title": "Câu hỏi thường gặp: Giá trị miễn thuế",
+      "anchor": "Berapa nilai pembebasan pajaknya apabila saya membeli oleh-oleh senilai USD 1,500?",
+      "page_start": 1,
+      "page_end": 1,
+      "chunk_start": 14,
+      "chunk_end": 14,
+      "first_chunk_id": "id-customs-p01-c014-13a306db",
+      "last_chunk_id": "id-customs-p01-c014-13a306db"
+    },
+    {
+      "section_id": "id-customs-s016",
+      "title": "Câu hỏi thường gặp: Thuế suất hàng hóa phi cá nhân",
+      "anchor": "Berapa tarif barang impor selain barang pribadi?",
+      "page_start": 1,
+      "page_end": 1,
+      "chunk_start": 15,
+      "chunk_end": 15,
+      "first_chunk_id": "id-customs-p01-c015-de70f666",
+      "last_chunk_id": "id-customs-p01-c015-de70f666"
+    },
+    {
+      "section_id": "id-customs-s017",
+      "title": "Câu hỏi thường gặp: Thuế GTGT",
+      "anchor": "Besaran PPN Barang Penumpang apakah 11% atau 12%?",
+      "page_start": 1,
+      "page_end": 1,
+      "chunk_start": 16,
+      "chunk_end": 17,
+      "first_chunk_id": "id-customs-p01-c016-3fab5e4c",
+      "last_chunk_id": "id-customs-p01-c017-0c06a528"
+    }
+  ]
+}

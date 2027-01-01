@@ -1,0 +1,54 @@
+{
+  "version": "1.0.0",
+  "model": "deepseek/deepseek-v4-flash",
+  "source_id": "vj-additional-services-faq",
+  "source_sha256": "e23bd12e8b5b1fc94592724097fcbfc9a6f3b2e59744f0c9301ced7e38e32830",
+  "chunks_sha256": "548b80d652d5a81cff5502dad211d9bd0703aec56c9b1f4987f58aa92b2228f8",
+  "summary": "Tài liệu hướng dẫn mua hành lý ký gửi của Vietjet Air, bao gồm các kênh mua trước chuyến bay và tại sân bay, thời gian mua, số lượng gói hành lý được phép, và chính sách phí quá cước. Phạm vi áp dụng cho cả đường bay quốc nội và quốc tế. Cần tra cứu các quy định về thời hạn mua, trọng lượng gói hành lý và điều kiện mua tại sân bay. Giới hạn quan trọng: mỗi hành khách chỉ mua được một gói hành lý, và mua trong vòng 3 giờ trước giờ khởi hành chỉ có lựa chọn hạn chế.",
+  "outline": [
+    {
+      "section_id": "vj-additional-services-faq-s001",
+      "title": "Mua hành lý ký gửi trước chuyến bay",
+      "anchor": "Tôi có thể mua hành lý ký gửi trước chuyến bay không?",
+      "page_start": 1,
+      "page_end": 1,
+      "chunk_start": 0,
+      "chunk_end": 0,
+      "first_chunk_id": "vj-additional-services-faq-p01-c000-9be836db",
+      "last_chunk_id": "vj-additional-services-faq-p01-c000-9be836db"
+    },
+    {
+      "section_id": "vj-additional-services-faq-s002",
+      "title": "Thời gian mua hành lý trước chuyến bay",
+      "anchor": "Tôi phải mua hành lý ký gửi trước chuyến bay bao lâu?",
+      "page_start": 1,
+      "page_end": 1,
+      "chunk_start": 1,
+      "chunk_end": 1,
+      "first_chunk_id": "vj-additional-services-faq-p01-c001-61413d53",
+      "last_chunk_id": "vj-additional-services-faq-p01-c001-61413d53"
+    },
+    {
+      "section_id": "vj-additional-services-faq-s003",
+      "title": "Mua hành lý tại sân bay",
+      "anchor": "Nếu tôi chưa mua hành lý ký gửi trước chuyến bay, tôi có thể mua tại sân bay không?",
+      "page_start": 1,
+      "page_end": 1,
+      "chunk_start": 2,
+      "chunk_end": 2,
+      "first_chunk_id": "vj-additional-services-faq-p01-c002-5eaead6d",
+      "last_chunk_id": "vj-additional-services-faq-p01-c002-5eaead6d"
+    },
+    {
+      "section_id": "vj-additional-services-faq-s004",
+      "title": "Số lượng gói hành lý được mua",
+      "anchor": "Mỗi hành khách được mua bao nhiêu gói hành lý trước chuyến bay?",
+      "page_start": 1,
+      "page_end": 1,
+      "chunk_start": 3,
+      "chunk_end": 3,
+      "first_chunk_id": "vj-additional-services-faq-p01-c003-e6612fbf",
+      "last_chunk_id": "vj-additional-services-faq-p01-c003-e6612fbf"
+    }
+  ]
+}

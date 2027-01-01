@@ -1,0 +1,32 @@
+{
+  "version": "1.0.0",
+  "model": "deepseek/deepseek-v4-flash",
+  "source_id": "vn-caav-ct-3557-lithium",
+  "source_sha256": "f2593c3d9abda67c498246eb28ac7eb65cb0fe7d18dabfe58a0cdd7dd9e0cafa",
+  "chunks_sha256": "003bcbfb3a6f2ce01968987795e702a895145c0e454527bc41431a190be4f1ec",
+  "summary": "Chỉ thị 3557/CT-CHK của Cục Hàng không Việt Nam quy định về vận chuyển sạc dự phòng (power banks) trong hành lý hành khách, dựa trên hướng dẫn kỹ thuật của ICAO. Tài liệu bao gồm các điều kiện về số lượng, loại pin, năng lượng định mức, cách bảo vệ và hành vi trên tàu bay. Các quy định chi tiết áp dụng cho hành khách và người khai thác tàu bay, có hiệu lực từ ngày 01/7/2026.",
+  "outline": [
+    {
+      "section_id": "vn-caav-ct-3557-lithium-s001",
+      "title": "1. Giới hạn số lượng và yêu cầu kỹ thuật đối với sạc dự phòng / 2. Cấm sạc lại sạc dự phòng trên tàu bay / 3. Yêu cầu lấy sạc dự phòng ra khỏi hành lý xách tay",
+      "anchor": "Mỗi hành khách không được mang quá hai",
+      "page_start": 1,
+      "page_end": 1,
+      "chunk_start": 0,
+      "chunk_end": 0,
+      "first_chunk_id": "vn-caav-ct-3557-lithium-p01-c000-9f3694e1",
+      "last_chunk_id": "vn-caav-ct-3557-lithium-p01-c000-9f3694e1"
+    },
+    {
+      "section_id": "vn-caav-ct-3557-lithium-s002",
+      "title": "4. Biện pháp bảo vệ chống đoản mạch / 5. Trách nhiệm truyền thông của người khai thác tàu bay",
+      "anchor": "Sạc dự phòng phải được bảo vệ riêng rẽ",
+      "page_start": 1,
+      "page_end": 1,
+      "chunk_start": 1,
+      "chunk_end": 1,
+      "first_chunk_id": "vn-caav-ct-3557-lithium-p01-c001-015cdd1a",
+      "last_chunk_id": "vn-caav-ct-3557-lithium-p01-c001-015cdd1a"
+    }
+  ]
+}

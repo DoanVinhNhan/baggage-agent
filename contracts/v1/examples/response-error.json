@@ -1,0 +1,18 @@
+{
+  "message_id": "00000000-0000-0000-0000-000000000007",
+  "timestamp": "2026-12-30T08:00:07Z",
+  "type": "response",
+  "conversation_id": "example-7",
+  "payload": {
+    "contract_version": "1.0.0",
+    "status": "error",
+    "error": {
+      "code": "unsupported_capability",
+      "message": "Dịch vụ chưa được hỗ trợ.",
+      "retryable": false
+    }
+  },
+  "from": "team_2_baggage",
+  "to": "team_0_example_client",
+  "reply_to": "00000000-0000-0000-0000-000000000008"
+}

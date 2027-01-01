@@ -1,0 +1,21 @@
+{
+  "version": "1.0.0",
+  "model": "deepseek/deepseek-v4-flash",
+  "source_id": "vj-thailand-baggage-check",
+  "source_sha256": "2fdd301596b101669ce6ffc574bf9d53807fc4edce5cbc6cf7d44e41d7cf3d9e",
+  "chunks_sha256": "1a602acdf09e3d736cf35914162360346d755f1460edaa1f2d3a8b8b96be85d5",
+  "summary": "Tài liệu thông báo quy định kiểm tra hành lý ký gửi tại sân bay Thái Lan từ ngày 16/10/2026, theo yêu cầu của Cục Hàng không Dân dụng Thái Lan. Nhân viên an ninh có quyền mở và kiểm tra hành lý khi nghi ngờ chứa vật phẩm cấm, nguy hiểm hoặc khả nghi, có thể thu giữ và không bồi thường thiệt hại khóa. Hành khách được khuyến nghị không để tài sản giá trị trong hành lý ký gửi, sử dụng khóa TSA và kiểm tra quy định về pin. Tài liệu tập trung vào thủ tục kiểm tra an ninh, không đề cập đến hạn mức hành lý hay thời hạn cụ thể.",
+  "outline": [
+    {
+      "section_id": "vj-thailand-baggage-check-s001",
+      "title": "Quy định kiểm tra hành lý ký gửi tại sân bay Thái Lan / Lưu ý về quy trình kiểm tra và thu giữ vật phẩm / Khuyến nghị bảo vệ tài sản và tuân thủ quy định",
+      "anchor": "# Thông báo quan trọng về quy định kiểm tra hành lý ký gửi tại sân bay Thái Lan",
+      "page_start": 1,
+      "page_end": 1,
+      "chunk_start": 0,
+      "chunk_end": 1,
+      "first_chunk_id": "vj-thailand-baggage-check-p01-c000-8d2cf47d",
+      "last_chunk_id": "vj-thailand-baggage-check-p01-c001-8a6ef020"
+    }
+  ]
+}

@@ -1,0 +1,65 @@
+{
+  "version": "1.0.0",
+  "model": "deepseek/deepseek-v4-flash",
+  "source_id": "cn-customs",
+  "source_sha256": "c3af5d051dd06b536b3e394aed54dd6a09b6c393b8fa78380d76da05eaa0a6d9",
+  "chunks_sha256": "9e2cf3c4262cf61860b948637d35d09833cfc7af2888974d028955182f27547d",
+  "summary": "Tài liệu hướng dẫn thủ tục hải quan cho hành khách nhập cảnh Trung Quốc qua các cửa khẩu quốc tế. Nội dung bao gồm quy định khai báo hành lý, các kênh ưu tiên (xanh/đỏ), danh mục hàng hóa phải khai báo và các vật phẩm bị cấm hoặc hạn chế. Tài liệu cũng đề cập đến kiểm soát ngoại tệ và các câu hỏi thường gặp, nhưng không thay thế văn bản pháp luật chi tiết.",
+  "outline": [
+    {
+      "section_id": "cn-customs-s001",
+      "title": "Hướng dẫn thông quan cho hành khách nhập cảnh / Khai báo hành lý tại hải quan",
+      "anchor": "Customs clearance guide for inbound passengers",
+      "page_start": 1,
+      "page_end": 1,
+      "chunk_start": 1,
+      "chunk_end": 1,
+      "first_chunk_id": "cn-customs-p01-c001-41fb6cfc",
+      "last_chunk_id": "cn-customs-p01-c001-41fb6cfc"
+    },
+    {
+      "section_id": "cn-customs-s002",
+      "title": "Danh mục hàng hóa phải khai báo (Bảng)",
+      "anchor": "Personal articles from overseas, valued at",
+      "page_start": 1,
+      "page_end": 1,
+      "chunk_start": 2,
+      "chunk_end": 3,
+      "first_chunk_id": "cn-customs-p01-c002-a8916f3a",
+      "last_chunk_id": "cn-customs-p01-c003-9b9c3e62"
+    },
+    {
+      "section_id": "cn-customs-s003",
+      "title": "Quy trình thông quan tại chỗ / Vật phẩm bị cấm và hạn chế",
+      "anchor": "The onsite clearance flow for the inbound",
+      "page_start": 1,
+      "page_end": 1,
+      "chunk_start": 4,
+      "chunk_end": 5,
+      "first_chunk_id": "cn-customs-p01-c004-ea1ca295",
+      "last_chunk_id": "cn-customs-p01-c005-292dabdd"
+    },
+    {
+      "section_id": "cn-customs-s004",
+      "title": "Kiểm soát ngoại tệ",
+      "anchor": "Foreign exchange control",
+      "page_start": 1,
+      "page_end": 1,
+      "chunk_start": 6,
+      "chunk_end": 6,
+      "first_chunk_id": "cn-customs-p01-c006-a0ff338e",
+      "last_chunk_id": "cn-customs-p01-c006-a0ff338e"
+    },
+    {
+      "section_id": "cn-customs-s005",
+      "title": "Câu hỏi thường gặp",
+      "anchor": "Frequently Asked Questions",
+      "page_start": 1,
+      "page_end": 1,
+      "chunk_start": 7,
+      "chunk_end": 7,
+      "first_chunk_id": "cn-customs-p01-c007-94d2025e",
+      "last_chunk_id": "cn-customs-p01-c007-94d2025e"
+    }
+  ]
+}

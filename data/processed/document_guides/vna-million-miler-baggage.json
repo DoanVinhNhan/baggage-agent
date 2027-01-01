@@ -1,0 +1,32 @@
+{
+  "version": "1.0.0",
+  "model": "deepseek/deepseek-v4-flash",
+  "source_id": "vna-million-miler-baggage",
+  "source_sha256": "e4889e4f9ae4e17b3314ae003966a07b3428d176cd1c33fab29a717f917cbc3a",
+  "chunks_sha256": "3434f53513361dd3dbb3f859f7cb51df4c2bc7fa3bf76d4c75197adeb26488a5",
+  "summary": "Tài liệu quy định quyền lợi về hành lý cho hội viên Triệu dặm trên các chuyến bay của Vietnam Airlines, bao gồm ưu đãi hành lý ký gửi, hỗ trợ tại sân bay nối chuyến và sân bay đến. Phạm vi áp dụng cho chuyến bay mang số hiệu VN, với các điều kiện cụ thể về sân bay và hành lý ký gửi. Cần tra cứu các mục chính về ưu đãi hành lý, hỗ trợ nối chuyến và dịch vụ đón tại sân bay đến.",
+  "outline": [
+    {
+      "section_id": "vna-million-miler-baggage-s001",
+      "title": "Quyền lợi dành cho hội viên Triệu dặm / Ưu đãi về hành lý / Hỗ trợ tại sân bay nối chuyến",
+      "anchor": "# Quyền lợi dành cho hội viên Triệu dặm",
+      "page_start": 1,
+      "page_end": 1,
+      "chunk_start": 0,
+      "chunk_end": 0,
+      "first_chunk_id": "vna-million-miler-baggage-p01-c000-d8b38748",
+      "last_chunk_id": "vna-million-miler-baggage-p01-c000-d8b38748"
+    },
+    {
+      "section_id": "vna-million-miler-baggage-s002",
+      "title": "Hỗ trợ tại sân bay đến",
+      "anchor": "**c. Tại sân bay đến:**",
+      "page_start": 1,
+      "page_end": 1,
+      "chunk_start": 1,
+      "chunk_end": 1,
+      "first_chunk_id": "vna-million-miler-baggage-p01-c001-b9fe5adf",
+      "last_chunk_id": "vna-million-miler-baggage-p01-c001-b9fe5adf"
+    }
+  ]
+}

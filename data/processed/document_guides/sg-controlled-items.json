@@ -1,0 +1,76 @@
+{
+  "version": "1.0.0",
+  "model": "deepseek/deepseek-v4-flash",
+  "source_id": "sg-controlled-items",
+  "source_sha256": "4f08a0444a271278ec817c8578ddfd1cfcd1433c39ff9a4235c950d23c54835b",
+  "chunks_sha256": "07e02b22f33df2ef2bc4a9bda78932a553ea90714a078172d3ffb5842e287779",
+  "summary": "Tài liệu của ICA Singapore liệt kê các ví dụ về hàng hóa bị cấm, kiểm soát và chịu thuế khi nhập cảnh vào Singapore, kèm theo cơ quan có thẩm quyền cấp giấy phép. Phạm vi bao gồm các mặt hàng như động vật hoang dã, vũ khí, thuốc lá điện tử, thực phẩm và dược phẩm. Cần tra cứu danh sách chi tiết từ các cơ quan chuyên ngành vì danh sách này không đầy đủ. Hành khách mang hàng kiểm soát phải đến Cửa Đỏ và xuất trình giấy phép khi nhập cảnh.",
+  "outline": [
+    {
+      "section_id": "sg-controlled-items-s001",
+      "title": "Tổng quan",
+      "anchor": "The sections below provide a general list of prohibited, controlled, and dutiable goods",
+      "page_start": 1,
+      "page_end": 1,
+      "chunk_start": 1,
+      "chunk_end": 1,
+      "first_chunk_id": "sg-controlled-items-p01-c001-9537b5a6",
+      "last_chunk_id": "sg-controlled-items-p01-c001-9537b5a6"
+    },
+    {
+      "section_id": "sg-controlled-items-s002",
+      "title": "Hàng hóa bị cấm",
+      "anchor": "The importation or possession of prohibited items is not allowed at the checkpoints",
+      "page_start": 1,
+      "page_end": 1,
+      "chunk_start": 2,
+      "chunk_end": 2,
+      "first_chunk_id": "sg-controlled-items-p01-c002-f101b54c",
+      "last_chunk_id": "sg-controlled-items-p01-c002-f101b54c"
+    },
+    {
+      "section_id": "sg-controlled-items-s003",
+      "title": "Hàng hóa kiểm soát",
+      "anchor": "You need an import licence or permit from the relevant authority to bring controlled goods into Singapore",
+      "page_start": 1,
+      "page_end": 1,
+      "chunk_start": 3,
+      "chunk_end": 3,
+      "first_chunk_id": "sg-controlled-items-p01-c003-ee40106c",
+      "last_chunk_id": "sg-controlled-items-p01-c003-ee40106c"
+    },
+    {
+      "section_id": "sg-controlled-items-s004",
+      "title": "Danh sách hàng hóa kiểm soát và cơ quan có thẩm quyền",
+      "anchor": "Animals, birds and their by-products Endangered species of wildlife Ornamental fish Plants",
+      "page_start": 1,
+      "page_end": 1,
+      "chunk_start": 4,
+      "chunk_end": 4,
+      "first_chunk_id": "sg-controlled-items-p01-c004-0adb278f",
+      "last_chunk_id": "sg-controlled-items-p01-c004-0adb278f"
+    },
+    {
+      "section_id": "sg-controlled-items-s005",
+      "title": "Thuốc kê đơn và quy định",
+      "anchor": "If you are travelling with prescription-only medication, such as sleeping pills, anti-depressants or stimulants",
+      "page_start": 1,
+      "page_end": 1,
+      "chunk_start": 5,
+      "chunk_end": 5,
+      "first_chunk_id": "sg-controlled-items-p01-c005-7e6d6f65",
+      "last_chunk_id": "sg-controlled-items-p01-c005-7e6d6f65"
+    },
+    {
+      "section_id": "sg-controlled-items-s006",
+      "title": "Hàng hóa chịu thuế",
+      "anchor": "All dutiable goods imported into or manufactured in Singapore are subject to customs duty, excise duty, or both",
+      "page_start": 1,
+      "page_end": 1,
+      "chunk_start": 6,
+      "chunk_end": 6,
+      "first_chunk_id": "sg-controlled-items-p01-c006-021adc03",
+      "last_chunk_id": "sg-controlled-items-p01-c006-021adc03"
+    }
+  ]
+}

@@ -1,0 +1,54 @@
+{
+  "version": "1.0.0",
+  "model": "deepseek/deepseek-v4-flash",
+  "source_id": "vna-portable-electronic-devices",
+  "source_sha256": "695f13874e66005e9a1b0e924ae25becf999621593c523e600dc0bac0bcec85c",
+  "chunks_sha256": "478239a1d6efa234ab7768620eea35a659759c1dd75ceff9e128c4d111c313fe",
+  "summary": "Tài liệu của Vietnam Airlines quy định về việc mang thiết bị điện tử cầm tay chứa pin và pin dự phòng lên máy bay. Nội dung phân loại các loại pin (Lithium, pin ướt, pin nhiên liệu) và điều kiện mang theo trong hành lý xách tay hoặc ký gửi. Cần lưu ý các giới hạn về số lượng, công suất pin và yêu cầu bảo vệ an toàn. Hành khách nên liên hệ hãng để biết quy định chi tiết trước chuyến bay.",
+  "outline": [
+    {
+      "section_id": "vna-portable-electronic-devices-s001",
+      "title": "Giới thiệu thiết bị điện tử cầm tay",
+      "anchor": "Các thiết bị điện tử cầm tay (PED) gắn pin và sử dụng pin dự phòng",
+      "page_start": 1,
+      "page_end": 1,
+      "chunk_start": 0,
+      "chunk_end": 0,
+      "first_chunk_id": "vna-portable-electronic-devices-p01-c000-99a9b5f0",
+      "last_chunk_id": "vna-portable-electronic-devices-p01-c000-99a9b5f0"
+    },
+    {
+      "section_id": "vna-portable-electronic-devices-s002",
+      "title": "Thiết bị điện tử gắn pin",
+      "anchor": "Thiết bị điện tử gắn pin Lithium kim loại/Lithium hợp kim có ít hơn 2g Lithium",
+      "page_start": 1,
+      "page_end": 1,
+      "chunk_start": 1,
+      "chunk_end": 1,
+      "first_chunk_id": "vna-portable-electronic-devices-p01-c001-eb909217",
+      "last_chunk_id": "vna-portable-electronic-devices-p01-c001-eb909217"
+    },
+    {
+      "section_id": "vna-portable-electronic-devices-s003",
+      "title": "Pin dự phòng của thiết bị",
+      "anchor": "Pin tháo rời/pin sạc dự phòng các loại chỉ được mang theo trong hành lý xách tay",
+      "page_start": 1,
+      "page_end": 1,
+      "chunk_start": 2,
+      "chunk_end": 2,
+      "first_chunk_id": "vna-portable-electronic-devices-p01-c002-c5836b3e",
+      "last_chunk_id": "vna-portable-electronic-devices-p01-c002-c5836b3e"
+    },
+    {
+      "section_id": "vna-portable-electronic-devices-s004",
+      "title": "Lưu ý chung về bảo vệ pin / Lưu ý đối với sạc dự phòng",
+      "anchor": "Thiết bị chứa pin phải được bảo vệ khỏi sự kích hoạt ngoài ý muốn",
+      "page_start": 1,
+      "page_end": 1,
+      "chunk_start": 3,
+      "chunk_end": 4,
+      "first_chunk_id": "vna-portable-electronic-devices-p01-c003-ca722ac8",
+      "last_chunk_id": "vna-portable-electronic-devices-p01-c004-95c6c001"
+    }
+  ]
+}

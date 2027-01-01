@@ -1,0 +1,32 @@
+{
+  "version": "1.0.0",
+  "model": "deepseek/deepseek-v4-flash",
+  "source_id": "vj-perfume-duty-free",
+  "source_sha256": "aa2ccc1ee78105f8b4f622b3968daa56fbf994c5f834cf6a402ce228d78fa283",
+  "chunks_sha256": "8191684b779519965fbe58dfeec4b2971519047accfa87ac76766716861dd92c",
+  "summary": "Tài liệu giải đáp thắc mắc về việc mang nước hoa lên máy bay của hãng Vietjet Air, bao gồm nước hoa mua tại cửa hàng miễn thuế. Nội dung nêu rõ điều kiện về dung tích, khối lượng hành lý xách tay và yêu cầu đóng gói, niêm phong kèm hóa đơn. Tài liệu chỉ áp dụng cho hành khách của Vietjet và không đề cập đến các hãng khác hay quy định hải quan.",
+  "outline": [
+    {
+      "section_id": "vj-perfume-duty-free-s001",
+      "title": "Có được mang nước hoa lên máy bay không?",
+      "anchor": "## 1\\. Có được mang nước hoa lên máy bay không?",
+      "page_start": 1,
+      "page_end": 1,
+      "chunk_start": 0,
+      "chunk_end": 0,
+      "first_chunk_id": "vj-perfume-duty-free-p01-c000-f49a764e",
+      "last_chunk_id": "vj-perfume-duty-free-p01-c000-f49a764e"
+    },
+    {
+      "section_id": "vj-perfume-duty-free-s002",
+      "title": "Có thể mang nước hoa mua tại cửa hàng miễn thuế lên máy bay không?",
+      "anchor": "## 2\\. Có thể mang nước hoa mua tại cửa hàng miễn thuế lên máy bay không?",
+      "page_start": 1,
+      "page_end": 1,
+      "chunk_start": 1,
+      "chunk_end": 1,
+      "first_chunk_id": "vj-perfume-duty-free-p01-c001-00c5d7c6",
+      "last_chunk_id": "vj-perfume-duty-free-p01-c001-00c5d7c6"
+    }
+  ]
+}

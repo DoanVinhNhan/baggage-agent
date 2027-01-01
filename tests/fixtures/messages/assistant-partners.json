@@ -1,0 +1,33 @@
+[
+  {
+    "group": 13, "agent_id": "team_13_weather_agent", "capability": "forecast",
+    "example": "Dự báo cho Hà Nội từ 2027-01-02 đến 2027-01-04 thế nào?",
+    "response": "Hà Nội từ 02 đến 04/01/2027 dự báo có mưa, nhiệt độ khoảng 14–19°C.",
+    "ask_for_dates": "Bạn muốn xem dự báo từ ngày nào đến ngày nào?"
+  },
+  {
+    "group": 5, "agent_id": "team_05_travel_hanoi", "capability": "build_itinerary",
+    "example": "Có thể làm gì ở Hà Nội trong ba ngày?",
+    "response": "Khách có thể đi bộ tham quan Hà Nội."
+  },
+  {
+    "group": 9, "agent_id": "nhom_09_travel", "capability": "travel_plan",
+    "example": "Nên dành thời gian cho hoạt động nào trong chuyến công tác ở Hà Nội?",
+    "response": "Lịch trình gợi ý gồm gặp đối tác và đi bộ tham quan."
+  },
+  {
+    "group": 4, "agent_id": "team04_planner", "capability": "plan_trip",
+    "example": "Gợi ý hoạt động trong chuyến đi Hà Nội được không?",
+    "response": "Bạn có thể đi bộ khám phá thành phố."
+  },
+  {
+    "group": 8, "agent_id": "team_08_food", "capability": "food_recommendation",
+    "example": "Ở Hà Nội nên mua món gì làm quà?",
+    "response": "Bạn có thể cân nhắc bánh cốm làm quà Hà Nội."
+  },
+  {
+    "group": 10, "agent_id": "team_10_news", "capability": "news_search",
+    "example": "Có tin nào mới về pin dự phòng không?",
+    "response": "Ngày 29/12/2026 có tin “Lưu ý khi đi máy bay với pin dự phòng”. Tôi chỉ có tiêu đề."
+  }
+]

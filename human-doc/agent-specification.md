@@ -1,19 +1,30 @@
-# Đặc tả Agent kiểm tra hành lý hàng không
+# Đặc tả tư vấn và kiểm tra hành lý
 
-## Vai trò của Agent
+## Chọn dịch vụ theo kết quả cần nhận
 
-Agent nhận yêu cầu của người dùng, xác định loại hành lý và bối cảnh chuyến bay, chuẩn hóa vật phẩm, truy xuất quy định phù hợp, áp dụng điều kiện định lượng, phát hiện dữ liệu còn thiếu và trả lời kèm nguồn.
+Baggage Agent trả lời câu hỏi về vật phẩm, kiện và quyền lợi vé bằng dữ kiện hành khách cung cấp cùng kho quy định. Baggage Assistant giúp chọn đồ cho chuyến đi. Hai lớp dùng chung một định danh `team_2_baggage`. Các nhóm gọi qua [hợp đồng v1](../contracts/v1/README.md).
 
-## Ý định nghiệp vụ
+| Câu hỏi | Capability | Cách xử lý |
+| --- | --- | --- |
+| “Thêm máy ảnh có vượt cân không? Pin rời để đâu? Đến nơi có cần khai báo?” | `baggage_agent` | Đối chiếu hạn mức, điều kiện vận chuyển và quy định tại điểm đến trong một lượt. Tách căn cứ và phần chưa rõ cho từng ý. |
+| “Pin và máy ảnh để đâu? Có thể ký gửi cả vali không?” | `baggage_check` | Xét từng món và vị trí cất giữ. Nêu điều kiện riêng theo chặng, dẫn nguồn và hỏi đúng thông số còn thiếu. |
+| “Vé ghi 7 kg, túi 6,2 kg. Thêm hộp quà 0,5 kg thì sao?” | `baggage_allowance` | Tính 6,7 kg, còn 0,3 kg theo số liệu khách nêu. Kiểm tra riêng số kiện, kích thước và hiệu lực quyền lợi nếu cần. |
+| “Đi bộ ở Hà Nội ba ngày, mang gì cho gọn, mua gì về?” | `baggage_packing_advice` | Dùng lịch đã biết. Khi cần, hỏi về thời tiết, hoạt động, đặc sản hoặc thông báo mới. Đề xuất món cụ thể, cách xếp và phương án thay thế. |
 
-Agent phải phân biệt bốn ý định:
+Chọn `baggage_agent` nếu câu hỏi kết hợp nhiều nghiệp vụ, cần kiểm tra nhập cảnh hoặc chưa xác định rõ phạm vi. Hai chế độ chuyên biệt của cùng Baggage Agent thu hẹp cả hướng dẫn lẫn kho tra cứu. Ví dụ, giới hạn dung tích của một món vẫn thuộc `baggage_check`, còn giới hạn khối lượng theo hạng vé thuộc `baggage_allowance`. Khi câu hỏi vượt phạm vi đã chọn, trả lời phần thuộc phạm vi, nêu phần còn lại và gợi ý kiểm tra tổng hợp. Bên gọi có thể đổi mã ở lượt tiếp theo và giữ `conversation_id`.
+
+Chọn `baggage_packing_advice` khi mục tiêu là chọn đồ theo lịch trình. Khi cần xác định điều kiện vận chuyển hoặc hạn mức, Baggage Assistant chuyển phần câu hỏi đó cho Baggage Agent kiểm tra. Tin tức, dự báo và gợi ý của nhóm khác chỉ dùng làm bối cảnh. Khi thiếu đối tác, tư vấn trên dữ kiện đã biết, nói rõ phần chưa xác minh và chỉ hỏi thêm nếu có thể thay đổi gợi ý.
+
+## Bốn ý định kiểm tra hành lý
+
+Baggage Agent phân biệt yêu cầu theo loại hành lý và phạm vi kiểm tra.
 
 - `check_cabin_item`: kiểm tra một vật trong hành lý xách tay.
 - `check_checked_item`: kiểm tra một vật trong hành lý ký gửi.
 - `check_cabin_baggage`: kiểm tra toàn bộ hành lý xách tay.
 - `check_checked_baggage`: kiểm tra toàn bộ hành lý ký gửi.
 
-Nếu người dùng chỉ nói “vali mang lên máy bay”, Agent phải làm rõ đó là hành lý xách tay hay hành lý ký gửi.
+Nhiều ý định có thể cùng xuất hiện trong một lượt. Nếu khách muốn so sánh hai cách mang, trả lời cả hai. Khi vị trí cất giữ làm thay đổi kết luận và chưa được xác định, hỏi thêm.
 
 ## Đầu vào nghiệp vụ
 
@@ -46,7 +57,7 @@ Chỉ thu thập khi có liên quan: trẻ em, trẻ sơ sinh, thiết bị hỗ
 
 ## Nội dung câu trả lời
 
-Câu trả lời cho người dùng cần có:
+Khi kiểm tra vận chuyển, trả lời theo những mục phù hợp với tình huống.
 
 - Kết luận trực tiếp.
 - Loại hành lý và phạm vi hành trình đang được xét.

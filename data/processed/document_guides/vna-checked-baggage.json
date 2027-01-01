@@ -1,0 +1,164 @@
+{
+  "version": "1.0.0",
+  "model": "deepseek/deepseek-v4-flash",
+  "source_id": "vna-checked-baggage",
+  "source_sha256": "f7144688ae30b9575cc7fdce6dc6d3234b8d0c2127f55c2ec12e951a2bcc28a0",
+  "chunks_sha256": "2015351bf48f6d2655d8fbd94938becbf0659153f2269f868797d77e74fa641d",
+  "summary": "Tài liệu quy định về hành lý ký gửi miễn cước của Vietnam Airlines, bao gồm kích thước, số kiện và trọng lượng cho từng hạng dịch vụ trên các hành trình nội địa và quốc tế. Có các điều kiện riêng cho trẻ em dưới 2 tuổi và ưu đãi cho hội viên Bông Sen Vàng và SkyTeam. Một số quy định có hiệu lực theo ngày xuất vé cụ thể và phụ thuộc vào loại tàu bay. Hành khách cần kiểm tra tiêu chuẩn hành lý trên vé hoặc công cụ tra cứu trước chuyến bay.",
+  "outline": [
+    {
+      "section_id": "vna-checked-baggage-s001",
+      "title": "Kích thước hành lý ký gửi miễn cước",
+      "anchor": "Tổng kích thước tối đa 3 chiều",
+      "page_start": 1,
+      "page_end": 1,
+      "chunk_start": 1,
+      "chunk_end": 1,
+      "first_chunk_id": "vna-checked-baggage-p01-c001-9d7fcacf",
+      "last_chunk_id": "vna-checked-baggage-p01-c001-9d7fcacf"
+    },
+    {
+      "section_id": "vna-checked-baggage-s002",
+      "title": "Số kiện hành lý ký gửi miễn cước / Hành trình nội địa Việt Nam",
+      "anchor": "Số kiện hành lý ký gửi miễn cước được quy định",
+      "page_start": 1,
+      "page_end": 1,
+      "chunk_start": 2,
+      "chunk_end": 2,
+      "first_chunk_id": "vna-checked-baggage-p01-c002-8974737a",
+      "last_chunk_id": "vna-checked-baggage-p01-c002-8974737a"
+    },
+    {
+      "section_id": "vna-checked-baggage-s003",
+      "title": "Giữa các quốc gia Đông Nam Á",
+      "anchor": "Quy định hành lý ký gửi miễn cước áp dụng",
+      "page_start": 1,
+      "page_end": 1,
+      "chunk_start": 3,
+      "chunk_end": 3,
+      "first_chunk_id": "vna-checked-baggage-p01-c003-77dab3bd",
+      "last_chunk_id": "vna-checked-baggage-p01-c003-77dab3bd"
+    },
+    {
+      "section_id": "vna-checked-baggage-s004",
+      "title": "Giữa Việt Nam và Hồng Kông/Trung Quốc/Đài Loan/Hàn Quốc",
+      "anchor": "Quy định hành lý ký gửi miễn cước áp dụng",
+      "page_start": 1,
+      "page_end": 1,
+      "chunk_start": 4,
+      "chunk_end": 4,
+      "first_chunk_id": "vna-checked-baggage-p01-c004-6e2c6c5c",
+      "last_chunk_id": "vna-checked-baggage-p01-c004-6e2c6c5c"
+    },
+    {
+      "section_id": "vna-checked-baggage-s005",
+      "title": "Từ/đến Úc hoặc từ/đến Châu Âu (trừ Nga)",
+      "anchor": "Quy định hành lý ký gửi miễn cước áp dụng",
+      "page_start": 1,
+      "page_end": 1,
+      "chunk_start": 5,
+      "chunk_end": 5,
+      "first_chunk_id": "vna-checked-baggage-p01-c005-7979b498",
+      "last_chunk_id": "vna-checked-baggage-p01-c005-7979b498"
+    },
+    {
+      "section_id": "vna-checked-baggage-s006",
+      "title": "Giữa Việt Nam và Nhật Bản",
+      "anchor": "Đối với vé xuất/đổi trước ngày 29/04/2026",
+      "page_start": 1,
+      "page_end": 1,
+      "chunk_start": 6,
+      "chunk_end": 7,
+      "first_chunk_id": "vna-checked-baggage-p01-c006-34ea3b37",
+      "last_chunk_id": "vna-checked-baggage-p01-c007-0c139b68"
+    },
+    {
+      "section_id": "vna-checked-baggage-s007",
+      "title": "Từ Nhật Bản đi Châu Á/Úc",
+      "anchor": "Trường hợp hành khách dừng quá 24 tiếng",
+      "page_start": 1,
+      "page_end": 1,
+      "chunk_start": 8,
+      "chunk_end": 9,
+      "first_chunk_id": "vna-checked-baggage-p01-c008-92c3f98e",
+      "last_chunk_id": "vna-checked-baggage-p01-c009-338996d0"
+    },
+    {
+      "section_id": "vna-checked-baggage-s008",
+      "title": "Giữa Việt Nam và Nga",
+      "anchor": "Quy định hành lý ký gửi miễn cước áp dụng",
+      "page_start": 1,
+      "page_end": 1,
+      "chunk_start": 10,
+      "chunk_end": 10,
+      "first_chunk_id": "vna-checked-baggage-p01-c010-f8b00340",
+      "last_chunk_id": "vna-checked-baggage-p01-c010-f8b00340"
+    },
+    {
+      "section_id": "vna-checked-baggage-s009",
+      "title": "Từ/đến Châu Mỹ",
+      "anchor": "Quy định hành lý ký gửi miễn cước áp dụng",
+      "page_start": 1,
+      "page_end": 1,
+      "chunk_start": 11,
+      "chunk_end": 11,
+      "first_chunk_id": "vna-checked-baggage-p01-c011-b9792029",
+      "last_chunk_id": "vna-checked-baggage-p01-c011-b9792029"
+    },
+    {
+      "section_id": "vna-checked-baggage-s010",
+      "title": "Hành trình khác",
+      "anchor": "Quy định hành lý ký gửi miễn cước áp dụng",
+      "page_start": 1,
+      "page_end": 1,
+      "chunk_start": 12,
+      "chunk_end": 12,
+      "first_chunk_id": "vna-checked-baggage-p01-c012-7007d527",
+      "last_chunk_id": "vna-checked-baggage-p01-c012-7007d527"
+    },
+    {
+      "section_id": "vna-checked-baggage-s011",
+      "title": "Lưu ý đối với hành trình do Vietnam Airlines khai thác",
+      "anchor": "Nếu Quý khách đã đặt vé",
+      "page_start": 1,
+      "page_end": 1,
+      "chunk_start": 13,
+      "chunk_end": 13,
+      "first_chunk_id": "vna-checked-baggage-p01-c013-fd76ed32",
+      "last_chunk_id": "vna-checked-baggage-p01-c013-fd76ed32"
+    },
+    {
+      "section_id": "vna-checked-baggage-s012",
+      "title": "Hành lý ký gửi miễn cước cho trẻ em dưới 2 tuổi",
+      "anchor": "Tổng kích thước tối đa 3 chiều",
+      "page_start": 1,
+      "page_end": 1,
+      "chunk_start": 14,
+      "chunk_end": 14,
+      "first_chunk_id": "vna-checked-baggage-p01-c014-5956f8b4",
+      "last_chunk_id": "vna-checked-baggage-p01-c014-5956f8b4"
+    },
+    {
+      "section_id": "vna-checked-baggage-s013",
+      "title": "Hành lý ký gửi miễn cước cho hội viên Bông Sen Vàng và SkyTeam",
+      "anchor": "Ngoài tiêu chuẩn hành lý miễn cước ghi",
+      "page_start": 1,
+      "page_end": 1,
+      "chunk_start": 15,
+      "chunk_end": 15,
+      "first_chunk_id": "vna-checked-baggage-p01-c015-6345dcc6",
+      "last_chunk_id": "vna-checked-baggage-p01-c015-6345dcc6"
+    },
+    {
+      "section_id": "vna-checked-baggage-s014",
+      "title": "Thông tin liên quan",
+      "anchor": "Gặp vấn đề với hành lý",
+      "page_start": 1,
+      "page_end": 1,
+      "chunk_start": 16,
+      "chunk_end": 16,
+      "first_chunk_id": "vna-checked-baggage-p01-c016-f9f1de1f",
+      "last_chunk_id": "vna-checked-baggage-p01-c016-f9f1de1f"
+    }
+  ]
+}

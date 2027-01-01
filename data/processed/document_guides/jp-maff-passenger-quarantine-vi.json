@@ -1,0 +1,65 @@
+{
+  "version": "1.0.0",
+  "model": "deepseek/deepseek-v4-flash",
+  "source_id": "jp-maff-passenger-quarantine-vi",
+  "source_sha256": "5b2dc8c3e86db37e9fdce848f14c741807b43f642388b155a482ebf14e3a3e81",
+  "chunks_sha256": "3c49e1fc9ecd7bc078e6154659ea8fb10c0208ffbbdbe8ef832b84e132aafb66",
+  "summary": "Bộ Nông Lâm Ngư nghiệp Nhật Bản (MAFF) hướng dẫn hành khách tra cứu việc kiểm dịch động vật và thực vật khi nhập cảnh. Tài liệu đề cập đến trái cây, rau củ, thịt và chế phẩm từ thịt, các trường hợp bị cấm, ngoại lệ, giấy chứng nhận và thủ tục kiểm tra tại cửa khẩu.",
+  "outline": [
+    {
+      "section_id": "jp-maff-passenger-quarantine-vi-s001",
+      "title": "1. Việc mang trái cây, rau củ, thịt và chế phẩm từ thịt vào Nhật Bản là bất hợp pháp",
+      "anchor": "Luật pháp Nhật Bản nghiêm cấm mang trái cây, rau củ, thịt và chế phẩm từ thịt",
+      "page_start": 1,
+      "page_end": 1,
+      "chunk_start": 2,
+      "chunk_end": 2,
+      "first_chunk_id": "jp-maff-passenger-quarantine-vi-p01-c002-ec721723",
+      "last_chunk_id": "jp-maff-passenger-quarantine-vi-p01-c002-ec721723"
+    },
+    {
+      "section_id": "jp-maff-passenger-quarantine-vi-s002",
+      "title": "2. Đồ vật không được phép mang vào Nhật Bản",
+      "anchor": "Hầu hết các loại trái cây và rau củ đều bị cấm mang vào Nhật Bản",
+      "page_start": 1,
+      "page_end": 1,
+      "chunk_start": 3,
+      "chunk_end": 5,
+      "first_chunk_id": "jp-maff-passenger-quarantine-vi-p01-c003-c4cd1d54",
+      "last_chunk_id": "jp-maff-passenger-quarantine-vi-p01-c005-a4eaf0bb"
+    },
+    {
+      "section_id": "jp-maff-passenger-quarantine-vi-s003",
+      "title": "3. Lý do không được mang vào Nhật Bản",
+      "anchor": "Lý do là để ngăn chặn sâu bệnh thực vật và bệnh truyền nhiễm ở vật nuôi",
+      "page_start": 1,
+      "page_end": 1,
+      "chunk_start": 6,
+      "chunk_end": 6,
+      "first_chunk_id": "jp-maff-passenger-quarantine-vi-p01-c006-0790e0c6",
+      "last_chunk_id": "jp-maff-passenger-quarantine-vi-p01-c006-0790e0c6"
+    },
+    {
+      "section_id": "jp-maff-passenger-quarantine-vi-s004",
+      "title": "4. Những điều cần lưu ý",
+      "anchor": "Xin lưu ý rằng tất cả trái cây, rau củ, thịt và chế phẩm thịt được đưa vào Nhật Bản",
+      "page_start": 1,
+      "page_end": 1,
+      "chunk_start": 7,
+      "chunk_end": 7,
+      "first_chunk_id": "jp-maff-passenger-quarantine-vi-p01-c007-952a40b1",
+      "last_chunk_id": "jp-maff-passenger-quarantine-vi-p01-c007-952a40b1"
+    },
+    {
+      "section_id": "jp-maff-passenger-quarantine-vi-s005",
+      "title": "5. Kiểm tra khi đến Nhật Bản",
+      "anchor": "Tại sân bay, bến cảng hoặc bưu điện, nhân viên kiểm dịch của Trạm kiểm dịch thực vật",
+      "page_start": 1,
+      "page_end": 1,
+      "chunk_start": 8,
+      "chunk_end": 9,
+      "first_chunk_id": "jp-maff-passenger-quarantine-vi-p01-c008-2b3d1a20",
+      "last_chunk_id": "jp-maff-passenger-quarantine-vi-p01-c009-ceeb53c8"
+    }
+  ]
+}

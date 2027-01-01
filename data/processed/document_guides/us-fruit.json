@@ -1,0 +1,87 @@
+{
+  "version": "1.0.0",
+  "model": "deepseek/deepseek-v4-flash",
+  "source_id": "us-fruit",
+  "source_sha256": "b006eb4ea02cf28614b322a2cf7c46a04cbc836e47090836ab83f30e06ca6194",
+  "chunks_sha256": "9f588f752845530172bc53efd5b951da0c3ec47e4c1588829027ba53927507dd",
+  "summary": "Tài liệu hướng dẫn hành khách quốc tế về quy định nhập cảnh trái cây và rau quả vào Hoa Kỳ, do USDA APHIS ban hành. Nội dung bao quát các loại sản phẩm tươi, đông lạnh, đóng hộp và khô, nhấn mạnh việc khai báo bắt buộc với hải quan và kiểm tra của thanh tra nông nghiệp. Hầu hết trái cây và rau tươi, đông lạnh đều bị cấm, trong khi sản phẩm đóng hộp thương mại và một số loại khô được phép có điều kiện. Tài liệu không liệt kê hạn mức hay mức phí cụ thể.",
+  "outline": [
+    {
+      "section_id": "us-fruit-s001",
+      "title": "Giới thiệu chung về hạn chế nông sản",
+      "anchor": "The United States restricts or prohibits the entry of many agricultural products",
+      "page_start": 1,
+      "page_end": 1,
+      "chunk_start": 0,
+      "chunk_end": 0,
+      "first_chunk_id": "us-fruit-p01-c000-44223045",
+      "last_chunk_id": "us-fruit-p01-c000-44223045"
+    },
+    {
+      "section_id": "us-fruit-s002",
+      "title": "Nghĩa vụ khai báo và kiểm tra",
+      "anchor": "Travelers entering the United States must declare all agricultural or wildlife products",
+      "page_start": 1,
+      "page_end": 1,
+      "chunk_start": 1,
+      "chunk_end": 1,
+      "first_chunk_id": "us-fruit-p01-c001-88919355",
+      "last_chunk_id": "us-fruit-p01-c001-88919355"
+    },
+    {
+      "section_id": "us-fruit-s003",
+      "title": "Trái cây và rau tươi",
+      "anchor": "Almost all fresh fruits and vegetables (whole or cut) are prohibited from entering",
+      "page_start": 1,
+      "page_end": 1,
+      "chunk_start": 2,
+      "chunk_end": 2,
+      "first_chunk_id": "us-fruit-p01-c002-f356ba52",
+      "last_chunk_id": "us-fruit-p01-c002-f356ba52"
+    },
+    {
+      "section_id": "us-fruit-s004",
+      "title": "Trái cây và rau đông lạnh",
+      "anchor": "As with fresh fruits and vegetables, almost all frozen fruits and vegetables are prohibited",
+      "page_start": 1,
+      "page_end": 1,
+      "chunk_start": 3,
+      "chunk_end": 3,
+      "first_chunk_id": "us-fruit-p01-c003-a85809eb",
+      "last_chunk_id": "us-fruit-p01-c003-a85809eb"
+    },
+    {
+      "section_id": "us-fruit-s005",
+      "title": "Trái cây và rau đóng hộp",
+      "anchor": "Travelers may bring commercially canned fruits and vegetables into the United States",
+      "page_start": 1,
+      "page_end": 1,
+      "chunk_start": 4,
+      "chunk_end": 4,
+      "first_chunk_id": "us-fruit-p01-c004-f48f7685",
+      "last_chunk_id": "us-fruit-p01-c004-f48f7685"
+    },
+    {
+      "section_id": "us-fruit-s006",
+      "title": "Trái cây và rau khô",
+      "anchor": "Most dried fruits and vegetables are not allowed into the United States",
+      "page_start": 1,
+      "page_end": 1,
+      "chunk_start": 5,
+      "chunk_end": 5,
+      "first_chunk_id": "us-fruit-p01-c005-5caa21ed",
+      "last_chunk_id": "us-fruit-p01-c005-5caa21ed"
+    },
+    {
+      "section_id": "us-fruit-s007",
+      "title": "Hỗ trợ và liên hệ",
+      "anchor": "If you can't find your commodity listed above, browse the Agricultural Import Requirements Database",
+      "page_start": 1,
+      "page_end": 1,
+      "chunk_start": 6,
+      "chunk_end": 6,
+      "first_chunk_id": "us-fruit-p01-c006-14809672",
+      "last_chunk_id": "us-fruit-p01-c006-14809672"
+    }
+  ]
+}

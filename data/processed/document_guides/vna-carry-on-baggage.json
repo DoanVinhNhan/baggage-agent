@@ -1,0 +1,54 @@
+{
+  "version": "1.0.0",
+  "model": "deepseek/deepseek-v4-flash",
+  "source_id": "vna-carry-on-baggage",
+  "source_sha256": "fc1de707b98aa1e570e5251029b00636b13c097507995e9cea4aee436e402428",
+  "chunks_sha256": "0e53c960f4be131f89c74659798d09b53ffbceb3f5aefb7fa9a1098ddc635f3b",
+  "summary": "Tài liệu này của Vietnam Airlines quy định về hành lý xách tay, bao gồm tiêu chuẩn miễn cước và quá cước. Nội dung bao quát các điều kiện về trọng lượng, kích thước, quy định cho trẻ em và mức phí áp dụng. Cần tra cứu các mục cụ thể để biết chi tiết về hạn mức và điều kiện vận chuyển. Tài liệu không đề cập đến hành lý ký gửi hay các vật phẩm đặc biệt ngoài phạm vi xách tay.",
+  "outline": [
+    {
+      "section_id": "vna-carry-on-baggage-s001",
+      "title": "Hành lý xách tay miễn cước",
+      "anchor": "Để đảm bảo an toàn, hành lý xách tay cần đặt vừa dưới ghế ngồi",
+      "page_start": 1,
+      "page_end": 1,
+      "chunk_start": 1,
+      "chunk_end": 1,
+      "first_chunk_id": "vna-carry-on-baggage-p01-c001-747b388a",
+      "last_chunk_id": "vna-carry-on-baggage-p01-c001-747b388a"
+    },
+    {
+      "section_id": "vna-carry-on-baggage-s002",
+      "title": "Hành lý xách tay cho trẻ em",
+      "anchor": "Hành lý xách tay cho trẻ em được quy định như sau",
+      "page_start": 1,
+      "page_end": 1,
+      "chunk_start": 2,
+      "chunk_end": 2,
+      "first_chunk_id": "vna-carry-on-baggage-p01-c002-71f7aa1c",
+      "last_chunk_id": "vna-carry-on-baggage-p01-c002-71f7aa1c"
+    },
+    {
+      "section_id": "vna-carry-on-baggage-s003",
+      "title": "Hành lý xách tay quá cước",
+      "anchor": "Vietnam Airlines thu phí hành lý xách tay quá tiêu chuẩn",
+      "page_start": 1,
+      "page_end": 1,
+      "chunk_start": 3,
+      "chunk_end": 3,
+      "first_chunk_id": "vna-carry-on-baggage-p01-c003-52f3b387",
+      "last_chunk_id": "vna-carry-on-baggage-p01-c003-52f3b387"
+    },
+    {
+      "section_id": "vna-carry-on-baggage-s004",
+      "title": "Thông tin liên quan",
+      "anchor": "Gặp vấn đề với hành lý",
+      "page_start": 1,
+      "page_end": 1,
+      "chunk_start": 4,
+      "chunk_end": 4,
+      "first_chunk_id": "vna-carry-on-baggage-p01-c004-c6cf901c",
+      "last_chunk_id": "vna-carry-on-baggage-p01-c004-c6cf901c"
+    }
+  ]
+}

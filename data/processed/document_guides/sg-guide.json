@@ -1,0 +1,54 @@
+{
+  "version": "1.0.0",
+  "model": "deepseek/deepseek-v4-flash",
+  "source_id": "sg-guide",
+  "source_sha256": "f19ca66031a0768997395b7e1351c8ec387fcf3d66d8ccb933efd7bc1cc033b1",
+  "chunks_sha256": "4ed91a8f6808f21d173a6e3d37e0b0fa171db67b9452c0031700e3f418c69042",
+  "summary": "Tài liệu hướng dẫn hành khách nhập cảnh Singapore về quy trình khai báo và kiểm tra hành lý qua hai luồng Đỏ và Xanh. Nội dung bao quát các quy định về hàng hóa bị cấm, kiểm soát và chịu thuế, cùng nghĩa vụ khai báo. Điểm cần tra cứu là phân biệt điều kiện sử dụng mỗi luồng và hậu quả khi vi phạm. Giới hạn quan trọng: tài liệu không liệt kê chi tiết danh mục hàng hóa cụ thể mà chỉ dẫn tham khảo thêm từ cơ quan Hải quan Singapore.",
+  "outline": [
+    {
+      "section_id": "sg-guide-s001",
+      "title": "Tổng quan",
+      "anchor": "All travellers arriving in Singapore must clear their baggage",
+      "page_start": 1,
+      "page_end": 1,
+      "chunk_start": 1,
+      "chunk_end": 1,
+      "first_chunk_id": "sg-guide-p01-c001-88845d8a",
+      "last_chunk_id": "sg-guide-p01-c001-88845d8a"
+    },
+    {
+      "section_id": "sg-guide-s002",
+      "title": "Luồng Đỏ và Luồng Xanh",
+      "anchor": "The Red and Green Channels facilitate travellers in clearing their baggage",
+      "page_start": 1,
+      "page_end": 1,
+      "chunk_start": 2,
+      "chunk_end": 2,
+      "first_chunk_id": "sg-guide-p01-c002-c26346be",
+      "last_chunk_id": "sg-guide-p01-c002-c26346be"
+    },
+    {
+      "section_id": "sg-guide-s003",
+      "title": "Luồng Xanh",
+      "anchor": "Proceed to the Green Channel if you do not have any dutiable",
+      "page_start": 1,
+      "page_end": 1,
+      "chunk_start": 3,
+      "chunk_end": 3,
+      "first_chunk_id": "sg-guide-p01-c003-3eb33e38",
+      "last_chunk_id": "sg-guide-p01-c003-3eb33e38"
+    },
+    {
+      "section_id": "sg-guide-s004",
+      "title": "Luồng Đỏ",
+      "anchor": "When you arrive at the checkpoint, declare any dutiable, controlled or prohibited items",
+      "page_start": 1,
+      "page_end": 1,
+      "chunk_start": 4,
+      "chunk_end": 4,
+      "first_chunk_id": "sg-guide-p01-c004-1c62a2bf",
+      "last_chunk_id": "sg-guide-p01-c004-1c62a2bf"
+    }
+  ]
+}

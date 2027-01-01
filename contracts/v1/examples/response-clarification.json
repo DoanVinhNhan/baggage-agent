@@ -1,0 +1,19 @@
+{
+  "message_id": "00000000-0000-0000-0000-000000000004",
+  "timestamp": "2026-12-30T08:00:04Z",
+  "type": "response",
+  "conversation_id": "example-1",
+  "payload": {
+    "contract_version": "1.0.0",
+    "capability": "baggage_check",
+    "status": "needs_information",
+    "answer": "Mình cần thêm thông số pin để tra điều kiện vận chuyển.",
+    "next_question": "Trên nhãn pin dự phòng ghi bao nhiêu Wh?",
+    "sources": [],
+    "contributors": [],
+    "mock": true
+  },
+  "from": "team_2_baggage",
+  "to": "team_0_example_client",
+  "reply_to": "00000000-0000-0000-0000-000000000001"
+}

@@ -1,0 +1,76 @@
+{
+  "version": "1.0.0",
+  "model": "deepseek/deepseek-v4-flash",
+  "source_id": "vna-checked-size-faq",
+  "source_sha256": "b1bd974176db158684c114fdba9ef8ea646ff72a207e77719df068dc9b4b26bd",
+  "chunks_sha256": "bc1e6a8818d32db898c3172becf9844582c192e2f05a35ded9fae46728719427",
+  "summary": "Tài liệu quy định về trọng lượng và kích thước tiêu chuẩn của một kiện hành lý ký gửi trên các chuyến bay của Vietnam Airlines, bao gồm hạng thương gia và phổ thông. Nội dung cũng đề cập đến các câu hỏi thường gặp về hành lý, tiêu chuẩn miễn cước cho hội viên và trẻ em, cũng như hướng dẫn liên hệ hỗ trợ. Tài liệu mang tính tham khảo, không phải văn bản quy phạm pháp luật hay hợp đồng vận chuyển chi tiết.",
+  "outline": [
+    {
+      "section_id": "vna-checked-size-faq-s001",
+      "title": "Quy định về trọng lượng và kích thước của một kiện hành lý ký gửi",
+      "anchor": "Kích thước tiêu chuẩn của một kiện hành lý ký gửi như sau",
+      "page_start": 1,
+      "page_end": 1,
+      "chunk_start": 0,
+      "chunk_end": 0,
+      "first_chunk_id": "vna-checked-size-faq-p01-c000-689b5739",
+      "last_chunk_id": "vna-checked-size-faq-p01-c000-689b5739"
+    },
+    {
+      "section_id": "vna-checked-size-faq-s002",
+      "title": "Câu hỏi thường gặp",
+      "anchor": "Tôi có nên để các vật dụng có giá trị",
+      "page_start": 1,
+      "page_end": 1,
+      "chunk_start": 1,
+      "chunk_end": 1,
+      "first_chunk_id": "vna-checked-size-faq-p01-c001-af194328",
+      "last_chunk_id": "vna-checked-size-faq-p01-c001-af194328"
+    },
+    {
+      "section_id": "vna-checked-size-faq-s003",
+      "title": "Tiêu chuẩn hành lý miễn cước cho hội viên",
+      "anchor": "Ngoài tiêu chuẩn hành lý miễn cước ghi trên vé",
+      "page_start": 1,
+      "page_end": 1,
+      "chunk_start": 2,
+      "chunk_end": 2,
+      "first_chunk_id": "vna-checked-size-faq-p01-c002-3c1ff344",
+      "last_chunk_id": "vna-checked-size-faq-p01-c002-3c1ff344"
+    },
+    {
+      "section_id": "vna-checked-size-faq-s004",
+      "title": "Quy định về chia hành lý và bảo hiểm",
+      "anchor": "Không. Theo quy định của Vietnam Airlines",
+      "page_start": 1,
+      "page_end": 1,
+      "chunk_start": 3,
+      "chunk_end": 3,
+      "first_chunk_id": "vna-checked-size-faq-p01-c003-aff92a82",
+      "last_chunk_id": "vna-checked-size-faq-p01-c003-aff92a82"
+    },
+    {
+      "section_id": "vna-checked-size-faq-s005",
+      "title": "Liên hệ với chúng tôi",
+      "anchor": "NEO là một chatbot thông minh",
+      "page_start": 1,
+      "page_end": 1,
+      "chunk_start": 4,
+      "chunk_end": 4,
+      "first_chunk_id": "vna-checked-size-faq-p01-c004-78ee4960",
+      "last_chunk_id": "vna-checked-size-faq-p01-c004-78ee4960"
+    },
+    {
+      "section_id": "vna-checked-size-faq-s006",
+      "title": "Liên hệ văn phòng chi nhánh và trung tâm CSKH",
+      "anchor": "Xem chi tiết",
+      "page_start": 1,
+      "page_end": 1,
+      "chunk_start": 5,
+      "chunk_end": 5,
+      "first_chunk_id": "vna-checked-size-faq-p01-c005-4c6c2d07",
+      "last_chunk_id": "vna-checked-size-faq-p01-c005-4c6c2d07"
+    }
+  ]
+}

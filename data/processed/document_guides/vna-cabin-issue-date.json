@@ -1,0 +1,21 @@
+{
+  "version": "1.0.0",
+  "model": "deepseek/deepseek-v4-flash",
+  "source_id": "vna-cabin-issue-date",
+  "source_sha256": "c1d6b56fd690688805efdffd6994b6e75cf0ba091d44c5f414115e52968c6110",
+  "chunks_sha256": "7b6fce997b0c4cacd20da856f0fe029198f2a89238a5cb4f2fe2dcd998a35143",
+  "summary": "Tài liệu giải đáp thắc mắc về việc áp dụng chính sách hành lý xách tay khi có thay đổi tiêu chuẩn. Nội dung xác nhận hành khách mua vé trước ngày 05/05/2025 được hưởng chính sách cũ (12kg). Phạm vi chỉ gồm một câu hỏi và câu trả lời cụ thể, không có điều kiện hay ngoại lệ bổ sung.",
+  "outline": [
+    {
+      "section_id": "vna-cabin-issue-date-s001",
+      "title": "Áp dụng chính sách hành lý xách tay cũ",
+      "anchor": "# Trong trường hợp khách đã mua vé trước thời điểm chính sách thay đổi, thì có được áp dụng chính sách cũ (12kg) không?",
+      "page_start": 1,
+      "page_end": 1,
+      "chunk_start": 0,
+      "chunk_end": 0,
+      "first_chunk_id": "vna-cabin-issue-date-p01-c000-b05d8b83",
+      "last_chunk_id": "vna-cabin-issue-date-p01-c000-b05d8b83"
+    }
+  ]
+}

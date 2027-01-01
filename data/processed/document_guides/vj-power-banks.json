@@ -1,0 +1,21 @@
+{
+  "version": "1.0.0",
+  "model": "deepseek/deepseek-v4-flash",
+  "source_id": "vj-power-banks",
+  "source_sha256": "d352b71561a765227cdd598b82e0c996f13b21a6d201402656e075a02bf8b4a0",
+  "chunks_sha256": "a784675ffc584d550a4f7534737a8ec27b7df0c64ddbd3257efb29989f67b7e6",
+  "summary": "Tài liệu của Vietjet Air quy định về việc mang pin sạc dự phòng trên chuyến bay, dựa trên chỉ thị của Cục Hàng không Việt Nam. Nội dung bao gồm số lượng, dung lượng tối đa, yêu cầu mang theo hành lý xách tay và biện pháp chống đoản mạch. Tài liệu nhấn mạnh các điều kiện chi tiết cần tuân thủ, không đưa ra kết luận hay lời khuyên cho hành khách.",
+  "outline": [
+    {
+      "section_id": "vj-power-banks-s001",
+      "title": "Quy định an toàn với Pin sạc dự phòng khi bay cùng Vietjet",
+      "anchor": "Theo chỉ thị số 3557/CT-CHK của Cục Hàng không Việt Nam",
+      "page_start": 1,
+      "page_end": 1,
+      "chunk_start": 0,
+      "chunk_end": 0,
+      "first_chunk_id": "vj-power-banks-p01-c000-ddff3dbe",
+      "last_chunk_id": "vj-power-banks-p01-c000-ddff3dbe"
+    }
+  ]
+}

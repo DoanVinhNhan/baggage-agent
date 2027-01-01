@@ -1,0 +1,32 @@
+{
+  "version": "1.0.0",
+  "model": "deepseek/deepseek-v4-flash",
+  "source_id": "vna-baggage-claim",
+  "source_sha256": "526ea96fa002c430e39f6838c31dcd0657cfa636a8961e3f30b0d1cc33773731",
+  "chunks_sha256": "68c5fb0921a93768243e6bf1ea024fae54041f2308282afbe93f479cd15db772",
+  "summary": "Tài liệu hướng dẫn hành khách về quy trình khiếu nại khi hành lý bị thất lạc hoặc hư hỏng khi đi máy bay cùng Vietnam Airlines. Nội dung bao gồm cách tra cứu hành lý qua WorldTracer và các câu hỏi thường gặp về liên hệ giải quyết khi nối chuyến hoặc bỏ quên hành lý xách tay. Tài liệu tập trung vào hỗ trợ tìm kiếm và khiếu nại, không đề cập đến hạn mức bồi thường hay thời hạn cụ thể.",
+  "outline": [
+    {
+      "section_id": "vna-baggage-claim-s001",
+      "title": "Khiếu nại hành lý bị thất lạc hoặc hư hỏng",
+      "anchor": "# Khiếu nại hành lý bị thất lạc hoặc hư hỏng",
+      "page_start": 1,
+      "page_end": 1,
+      "chunk_start": 0,
+      "chunk_end": 0,
+      "first_chunk_id": "vna-baggage-claim-p01-c000-f28d10ff",
+      "last_chunk_id": "vna-baggage-claim-p01-c000-f28d10ff"
+    },
+    {
+      "section_id": "vna-baggage-claim-s002",
+      "title": "Câu hỏi thường gặp",
+      "anchor": "## Câu hỏi thường gặp",
+      "page_start": 1,
+      "page_end": 1,
+      "chunk_start": 1,
+      "chunk_end": 1,
+      "first_chunk_id": "vna-baggage-claim-p01-c001-4e2dd2d0",
+      "last_chunk_id": "vna-baggage-claim-p01-c001-4e2dd2d0"
+    }
+  ]
+}

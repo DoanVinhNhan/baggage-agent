@@ -1,0 +1,230 @@
+{
+  "version": "1.0.0",
+  "model": "deepseek/deepseek-v4-flash",
+  "source_id": "tm-customs",
+  "source_sha256": "0ae5fe708dcaec77e2840dd8eb285d51a187c5f7d5f4e3839933a99db4680d9e",
+  "chunks_sha256": "2cab53fab4a1f6558da35826f8fdc638668c73ce1a20f4b662f7e5d365b22965",
+  "summary": "Tài liệu hướng dẫn thủ tục hải quan cho hành khách nhập cảnh Turkmenistan, bao gồm phân loại hàng hóa cá nhân và thương mại, quy định khai báo, miễn thuế, các mặt hàng bị cấm hoặc hạn chế, và thủ tục tạm nhập tái xuất. Cần tra cứu các điều kiện miễn thuế, danh sách hàng cấm, và quy định về ngoại tệ. Giới hạn quan trọng: hàng hóa thương mại phải khai báo bắt buộc bằng văn bản, trong khi hàng cá nhân chỉ khai báo bằng lời nói.",
+  "outline": [
+    {
+      "section_id": "tm-customs-s001",
+      "title": "Phân loại nhập khẩu cá nhân và thương mại",
+      "anchor": "Goods and items brought into Turkmenistan as personal baggage",
+      "page_start": 1,
+      "page_end": 1,
+      "chunk_start": 1,
+      "chunk_end": 1,
+      "first_chunk_id": "tm-customs-p01-c001-47ddb8c3",
+      "last_chunk_id": "tm-customs-p01-c001-47ddb8c3"
+    },
+    {
+      "section_id": "tm-customs-s002",
+      "title": "Khai báo bắt buộc hàng hóa",
+      "anchor": "Commercial imports must be declared by the completion",
+      "page_start": 1,
+      "page_end": 1,
+      "chunk_start": 2,
+      "chunk_end": 2,
+      "first_chunk_id": "tm-customs-p01-c002-fad759fc",
+      "last_chunk_id": "tm-customs-p01-c002-fad759fc"
+    },
+    {
+      "section_id": "tm-customs-s003",
+      "title": "Độ tuổi khai báo hàng hóa",
+      "anchor": "The mandatory declaration must be completed by an adult",
+      "page_start": 1,
+      "page_end": 1,
+      "chunk_start": 3,
+      "chunk_end": 3,
+      "first_chunk_id": "tm-customs-p01-c003-95bd00c8",
+      "last_chunk_id": "tm-customs-p01-c003-95bd00c8"
+    },
+    {
+      "section_id": "tm-customs-s004",
+      "title": "Nhập xuất ngoại tệ",
+      "anchor": "The importation of foreign currency in cash to Turkmenistan",
+      "page_start": 1,
+      "page_end": 1,
+      "chunk_start": 4,
+      "chunk_end": 4,
+      "first_chunk_id": "tm-customs-p01-c004-8754e50d",
+      "last_chunk_id": "tm-customs-p01-c004-8754e50d"
+    },
+    {
+      "section_id": "tm-customs-s005",
+      "title": "Miễn thuế nhập khẩu hàng hóa",
+      "anchor": "Goods imported by an individual in their hand baggage",
+      "page_start": 1,
+      "page_end": 1,
+      "chunk_start": 5,
+      "chunk_end": 5,
+      "first_chunk_id": "tm-customs-p01-c005-f90e165a",
+      "last_chunk_id": "tm-customs-p01-c005-f90e165a"
+    },
+    {
+      "section_id": "tm-customs-s006",
+      "title": "Chọn kênh hải quan phù hợp",
+      "anchor": "In order to enable individuals to quickly pass through customs",
+      "page_start": 1,
+      "page_end": 1,
+      "chunk_start": 6,
+      "chunk_end": 6,
+      "first_chunk_id": "tm-customs-p01-c006-a9132d56",
+      "last_chunk_id": "tm-customs-p01-c006-a9132d56"
+    },
+    {
+      "section_id": "tm-customs-s007",
+      "title": "Nhập xuất động thực vật",
+      "anchor": "The customs clearance of all animals and plants",
+      "page_start": 1,
+      "page_end": 1,
+      "chunk_start": 7,
+      "chunk_end": 7,
+      "first_chunk_id": "tm-customs-p01-c007-d0537a5d",
+      "last_chunk_id": "tm-customs-p01-c007-d0537a5d"
+    },
+    {
+      "section_id": "tm-customs-s008",
+      "title": "Nhập xuất nhiên liệu",
+      "anchor": "The importation or exportation of fuel within a standard",
+      "page_start": 1,
+      "page_end": 1,
+      "chunk_start": 8,
+      "chunk_end": 8,
+      "first_chunk_id": "tm-customs-p01-c008-40cad695",
+      "last_chunk_id": "tm-customs-p01-c008-40cad695"
+    },
+    {
+      "section_id": "tm-customs-s009",
+      "title": "Nhập khẩu thuốc",
+      "anchor": "Individuals may import prescription medicines providing they have",
+      "page_start": 1,
+      "page_end": 1,
+      "chunk_start": 9,
+      "chunk_end": 9,
+      "first_chunk_id": "tm-customs-p01-c009-c6bba9b0",
+      "last_chunk_id": "tm-customs-p01-c009-c6bba9b0"
+    },
+    {
+      "section_id": "tm-customs-s010",
+      "title": "Hàng hóa nhập xuất có kiểm soát",
+      "anchor": "Item |  Issuing authority",
+      "page_start": 1,
+      "page_end": 1,
+      "chunk_start": 10,
+      "chunk_end": 10,
+      "first_chunk_id": "tm-customs-p01-c010-966f4bfe",
+      "last_chunk_id": "tm-customs-p01-c010-966f4bfe"
+    },
+    {
+      "section_id": "tm-customs-s011",
+      "title": "Hàng hóa bị cấm",
+      "anchor": "For reasons of international law and agreements",
+      "page_start": 1,
+      "page_end": 1,
+      "chunk_start": 11,
+      "chunk_end": 11,
+      "first_chunk_id": "tm-customs-p01-c011-0605f695",
+      "last_chunk_id": "tm-customs-p01-c011-0605f695"
+    },
+    {
+      "section_id": "tm-customs-s012",
+      "title": "Danh sách hàng hóa bị cấm chi tiết",
+      "anchor": "all types, kinds and models of weapons for personal security",
+      "page_start": 1,
+      "page_end": 1,
+      "chunk_start": 12,
+      "chunk_end": 12,
+      "first_chunk_id": "tm-customs-p01-c012-679255bd",
+      "last_chunk_id": "tm-customs-p01-c012-679255bd"
+    },
+    {
+      "section_id": "tm-customs-s013",
+      "title": "Hàng hóa bị cấm xuất khẩu",
+      "anchor": "mumiyo (Shilajit)",
+      "page_start": 1,
+      "page_end": 1,
+      "chunk_start": 13,
+      "chunk_end": 13,
+      "first_chunk_id": "tm-customs-p01-c013-26483588",
+      "last_chunk_id": "tm-customs-p01-c013-26483588"
+    },
+    {
+      "section_id": "tm-customs-s014",
+      "title": "Lưu giữ tạm thời hàng hóa bị tịch thu",
+      "anchor": "Any illegal or smuggled over the established norms goods",
+      "page_start": 1,
+      "page_end": 1,
+      "chunk_start": 14,
+      "chunk_end": 14,
+      "first_chunk_id": "tm-customs-p01-c014-9c27c585",
+      "last_chunk_id": "tm-customs-p01-c014-9c27c585"
+    },
+    {
+      "section_id": "tm-customs-s015",
+      "title": "Hàng hóa được miễn thuế xuất khẩu",
+      "anchor": "The following exports from Turkmenistan are exempt from taxes",
+      "page_start": 1,
+      "page_end": 1,
+      "chunk_start": 15,
+      "chunk_end": 15,
+      "first_chunk_id": "tm-customs-p01-c015-edbf1b04",
+      "last_chunk_id": "tm-customs-p01-c015-edbf1b04"
+    },
+    {
+      "section_id": "tm-customs-s016",
+      "title": "Danh sách hàng hóa miễn thuế xuất khẩu",
+      "anchor": "No. |  Name of product",
+      "page_start": 1,
+      "page_end": 1,
+      "chunk_start": 16,
+      "chunk_end": 16,
+      "first_chunk_id": "tm-customs-p01-c016-55d80f71",
+      "last_chunk_id": "tm-customs-p01-c016-55d80f71"
+    },
+    {
+      "section_id": "tm-customs-s017",
+      "title": "Quy định tạm nhập tái xuất hàng hóa",
+      "anchor": "It is a recommendation that any items of high value",
+      "page_start": 1,
+      "page_end": 1,
+      "chunk_start": 17,
+      "chunk_end": 17,
+      "first_chunk_id": "tm-customs-p01-c017-1455407d",
+      "last_chunk_id": "tm-customs-p01-c017-1455407d"
+    },
+    {
+      "section_id": "tm-customs-s018",
+      "title": "Thủ tục tạm nhập xe cộ",
+      "anchor": "Such vehicles are documented at the border by customs authorities",
+      "page_start": 1,
+      "page_end": 1,
+      "chunk_start": 18,
+      "chunk_end": 18,
+      "first_chunk_id": "tm-customs-p01-c018-1a8f00ee",
+      "last_chunk_id": "tm-customs-p01-c018-1a8f00ee"
+    },
+    {
+      "section_id": "tm-customs-s019",
+      "title": "Kiểm tra hành lý",
+      "anchor": "All passengers travelling by road vehicles must present their baggage",
+      "page_start": 1,
+      "page_end": 1,
+      "chunk_start": 19,
+      "chunk_end": 19,
+      "first_chunk_id": "tm-customs-p01-c019-4581eef2",
+      "last_chunk_id": "tm-customs-p01-c019-4581eef2"
+    },
+    {
+      "section_id": "tm-customs-s020",
+      "title": "Hành lý đến sau hành khách",
+      "anchor": "Goods that are being carried in accompanied baggage which arrive",
+      "page_start": 1,
+      "page_end": 1,
+      "chunk_start": 20,
+      "chunk_end": 21,
+      "first_chunk_id": "tm-customs-p01-c020-519db9bc",
+      "last_chunk_id": "tm-customs-p01-c021-a102afe0"
+    }
+  ]
+}

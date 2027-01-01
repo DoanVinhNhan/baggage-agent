@@ -1,0 +1,208 @@
+{
+  "version": "1.0.0",
+  "model": "deepseek/deepseek-v4-flash",
+  "source_id": "it-charter",
+  "source_sha256": "09d6eaee51675fa15a365e69a082f22c014d056b265b28248f5ff9445dc480f5",
+  "chunks_sha256": "eccdbf44cb43815ec2ce2c0abfe6a05990ee466bb01bf322c3c6a2b984695575",
+  "summary": "Tài liệu là cẩm nang hải quan dành cho hành khách do Cơ quan Hải quan và Độc quyền Ý ban hành, bao quát các quy định về kiểm soát hàng hóa, tiền mặt, động vật, loài được bảo vệ, vũ khí và các vật phẩm khác khi đi lại trong Liên minh châu Âu và giữa EU với các nước ngoài EU. Cần tra cứu các điều kiện miễn thuế, hạn mức hàng hóa, thủ tục khai báo và các ngoại lệ cụ thể. Tài liệu phân biệt rõ quy định áp dụng cho hành khách đi trong nội khối EU và hành khách đi từ/đến nước ngoài EU, đồng thời có danh sách liên hệ các văn phòng hải quan.",
+  "outline": [
+    {
+      "section_id": "it-charter-s001",
+      "title": "1. Giới thiệu",
+      "anchor": "Useful for arrivals and precious for departures",
+      "page_start": 3,
+      "page_end": 5,
+      "chunk_start": 3,
+      "chunk_end": 6,
+      "first_chunk_id": "it-charter-p03-c003-11ebd2b3",
+      "last_chunk_id": "it-charter-p05-c006-13eda405"
+    },
+    {
+      "section_id": "it-charter-s002",
+      "title": "2. Đi lại trong Liên minh châu Âu / 2.1 Sản phẩm và hàng tiêu dùng",
+      "anchor": "2. Travelling within the European Union",
+      "page_start": 6,
+      "page_end": 7,
+      "chunk_start": 7,
+      "chunk_end": 8,
+      "first_chunk_id": "it-charter-p06-c007-1a9d0276",
+      "last_chunk_id": "it-charter-p07-c008-fc4440dd"
+    },
+    {
+      "section_id": "it-charter-s003",
+      "title": "2.2 Tiền mặt",
+      "anchor": "2.2 Cash money",
+      "page_start": 8,
+      "page_end": 11,
+      "chunk_start": 9,
+      "chunk_end": 13,
+      "first_chunk_id": "it-charter-p08-c009-a6f907df",
+      "last_chunk_id": "it-charter-p11-c013-0c742cec"
+    },
+    {
+      "section_id": "it-charter-s004",
+      "title": "2.3 Động vật",
+      "anchor": "2.3 Animals",
+      "page_start": 12,
+      "page_end": 13,
+      "chunk_start": 14,
+      "chunk_end": 15,
+      "first_chunk_id": "it-charter-p12-c014-5d022263",
+      "last_chunk_id": "it-charter-p13-c015-9df65dd5"
+    },
+    {
+      "section_id": "it-charter-s005",
+      "title": "2.4 Loài được bảo vệ",
+      "anchor": "2.4 Protected species",
+      "page_start": 13,
+      "page_end": 16,
+      "chunk_start": 16,
+      "chunk_end": 20,
+      "first_chunk_id": "it-charter-p13-c016-06141f6b",
+      "last_chunk_id": "it-charter-p16-c020-46f273c8"
+    },
+    {
+      "section_id": "it-charter-s006",
+      "title": "2.5 Hàng hóa văn hóa",
+      "anchor": "2.5 Cultural goods",
+      "page_start": 16,
+      "page_end": 17,
+      "chunk_start": 21,
+      "chunk_end": 22,
+      "first_chunk_id": "it-charter-p16-c021-94fd15f7",
+      "last_chunk_id": "it-charter-p17-c022-8cecaac4"
+    },
+    {
+      "section_id": "it-charter-s007",
+      "title": "2.6 Vũ khí",
+      "anchor": "2.6 Weapons",
+      "page_start": 17,
+      "page_end": 17,
+      "chunk_start": 23,
+      "chunk_end": 23,
+      "first_chunk_id": "it-charter-p17-c023-37bd4d29",
+      "last_chunk_id": "it-charter-p17-c023-37bd4d29"
+    },
+    {
+      "section_id": "it-charter-s008",
+      "title": "2.7 Phương tiện vận tải",
+      "anchor": "2.7 Means of transport",
+      "page_start": 17,
+      "page_end": 19,
+      "chunk_start": 24,
+      "chunk_end": 27,
+      "first_chunk_id": "it-charter-p17-c024-2fc2d59b",
+      "last_chunk_id": "it-charter-p19-c027-fbb06db7"
+    },
+    {
+      "section_id": "it-charter-s009",
+      "title": "3. Đi đến và đi từ các nước ngoài EU / 3.1 Sản phẩm và hàng tiêu dùng",
+      "anchor": "3. Travelling to and from non-EU countries",
+      "page_start": 20,
+      "page_end": 25,
+      "chunk_start": 28,
+      "chunk_end": 37,
+      "first_chunk_id": "it-charter-p20-c028-79211423",
+      "last_chunk_id": "it-charter-p25-c037-3f9c85f1"
+    },
+    {
+      "section_id": "it-charter-s010",
+      "title": "3.2 Tiền mặt",
+      "anchor": "3.2 Cash money",
+      "page_start": 26,
+      "page_end": 29,
+      "chunk_start": 38,
+      "chunk_end": 44,
+      "first_chunk_id": "it-charter-p26-c038-3159602f",
+      "last_chunk_id": "it-charter-p29-c044-87526b86"
+    },
+    {
+      "section_id": "it-charter-s011",
+      "title": "3.3 Động vật",
+      "anchor": "3.3 Animals",
+      "page_start": 29,
+      "page_end": 34,
+      "chunk_start": 45,
+      "chunk_end": 53,
+      "first_chunk_id": "it-charter-p29-c045-0e787ad5",
+      "last_chunk_id": "it-charter-p34-c053-d64d1701"
+    },
+    {
+      "section_id": "it-charter-s012",
+      "title": "3.4 Loài được bảo vệ",
+      "anchor": "3.4 Protected species",
+      "page_start": 34,
+      "page_end": 38,
+      "chunk_start": 54,
+      "chunk_end": 59,
+      "first_chunk_id": "it-charter-p34-c054-604300fc",
+      "last_chunk_id": "it-charter-p38-c059-4e1af1e1"
+    },
+    {
+      "section_id": "it-charter-s013",
+      "title": "3.5 Di sản văn hóa",
+      "anchor": "3.5 Cultural heritage",
+      "page_start": 38,
+      "page_end": 40,
+      "chunk_start": 60,
+      "chunk_end": 64,
+      "first_chunk_id": "it-charter-p38-c060-b3d15318",
+      "last_chunk_id": "it-charter-p40-c064-43ba7563"
+    },
+    {
+      "section_id": "it-charter-s014",
+      "title": "3.6 Vũ khí",
+      "anchor": "3.6 Weapons",
+      "page_start": 41,
+      "page_end": 41,
+      "chunk_start": 65,
+      "chunk_end": 65,
+      "first_chunk_id": "it-charter-p41-c065-74612c03",
+      "last_chunk_id": "it-charter-p41-c065-74612c03"
+    },
+    {
+      "section_id": "it-charter-s015",
+      "title": "3.7 Thuốc men",
+      "anchor": "3.7 Medicines",
+      "page_start": 42,
+      "page_end": 42,
+      "chunk_start": 66,
+      "chunk_end": 66,
+      "first_chunk_id": "it-charter-p42-c066-14739616",
+      "last_chunk_id": "it-charter-p42-c066-14739616"
+    },
+    {
+      "section_id": "it-charter-s016",
+      "title": "3.8 Hàng giả",
+      "anchor": "3.8 Counterfeit goods",
+      "page_start": 42,
+      "page_end": 42,
+      "chunk_start": 67,
+      "chunk_end": 67,
+      "first_chunk_id": "it-charter-p42-c067-d7f30dc2",
+      "last_chunk_id": "it-charter-p42-c067-d7f30dc2"
+    },
+    {
+      "section_id": "it-charter-s017",
+      "title": "3.9 Kiểm soát hành lý chuyến bay",
+      "anchor": "3.9 Flight luggage control",
+      "page_start": 43,
+      "page_end": 44,
+      "chunk_start": 68,
+      "chunk_end": 69,
+      "first_chunk_id": "it-charter-p43-c068-134631bd",
+      "last_chunk_id": "it-charter-p44-c069-bd358ee8"
+    },
+    {
+      "section_id": "it-charter-s018",
+      "title": "4. Liên hệ",
+      "anchor": "4. Contacts",
+      "page_start": 45,
+      "page_end": 49,
+      "chunk_start": 70,
+      "chunk_end": 77,
+      "first_chunk_id": "it-charter-p45-c070-68087a15",
+      "last_chunk_id": "it-charter-p49-c077-a3ef4014"
+    }
+  ]
+}

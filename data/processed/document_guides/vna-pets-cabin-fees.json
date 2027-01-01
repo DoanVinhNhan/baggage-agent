@@ -1,0 +1,21 @@
+{
+  "version": "1.0.0",
+  "model": "deepseek/deepseek-v4-flash",
+  "source_id": "vna-pets-cabin-fees",
+  "source_sha256": "40467be8c32b3396320ab51f6dda20e82a6dba1522853c47c411980601c059c1",
+  "chunks_sha256": "6a498752795c292c12e0606cb29752adbed1b26dd351ebc951fd04204fe3d14b",
+  "summary": "Tài liệu quy định mức phí vận chuyển động vật cảnh trên khoang hành khách của Vietnam Airlines, phân chia theo khu vực địa lý và chặng bay. Phí áp dụng cho tổng trọng lượng gồm động vật và lồng, chưa bao gồm thuế VAT, chỉ dành cho chuyến bay do Vietnam Airlines khai thác. Cần tra cứu mức phí cụ thể theo khu vực A, B, C, D hoặc nội địa Việt Nam.",
+  "outline": [
+    {
+      "section_id": "vna-pets-cabin-fees-s001",
+      "title": "Mức phí vận chuyển động vật cảnh trên khoang hành khách",
+      "anchor": "# Mức phí vận chuyển động vật cảnh trên khoang hành khách",
+      "page_start": 1,
+      "page_end": 1,
+      "chunk_start": 0,
+      "chunk_end": 0,
+      "first_chunk_id": "vna-pets-cabin-fees-p01-c000-5aa650fd",
+      "last_chunk_id": "vna-pets-cabin-fees-p01-c000-5aa650fd"
+    }
+  ]
+}

@@ -1,0 +1,13 @@
+{
+  "message_id": "00000000-0000-0000-0000-000000000003",
+  "timestamp": "2026-12-30T08:00:03Z",
+  "type": "request",
+  "conversation_id": "example-3",
+  "payload": {
+    "contract_version": "1.0.0",
+    "capability": "baggage_packing_advice",
+    "question": "Tôi đi bộ ở Hà Nội từ 2 đến 4 tháng 1 năm 2027. Xem dự báo và gợi ý đồ nếu có mưa nhé."
+  },
+  "from": "team_0_example_client",
+  "to": "team_2_baggage"
+}

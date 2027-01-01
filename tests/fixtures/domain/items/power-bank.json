@@ -1,0 +1,18 @@
+{
+  "item_id": "power-1",
+  "raw_name": "cục sạc dự phòng",
+  "normalized_name": "sạc dự phòng",
+  "classifications": [
+    {
+      "category_id": "power_bank_spare_battery",
+      "subtype_id": "power_bank",
+      "confidence": 0.95,
+      "method": "exact_alias",
+      "source": "ontology_v0"
+    }
+  ],
+  "battery": {
+    "capacity_mah": {"state": "provided", "value": "20000", "raw_value": "20.000 mAh"},
+    "capacity_wh": {"state": "unknown"}
+  }
+}

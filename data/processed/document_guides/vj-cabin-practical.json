@@ -1,0 +1,65 @@
+{
+  "version": "1.0.0",
+  "model": "deepseek/deepseek-v4-flash",
+  "source_id": "vj-cabin-practical",
+  "source_sha256": "9c058131b678367e0ddc6899ebb1bc994bb3ac6609d26cdcdbcfa712d9f0cc83",
+  "chunks_sha256": "2b70ca643476b1ba6f6c27a0bc08a22a412fa357804182dd7062534b6de3a7ee",
+  "summary": "Tài liệu hướng dẫn quy định hành lý xách tay của Vietjet Air, bao gồm trọng lượng tối đa 7kg (tính cả túi xách), kích thước tiêu chuẩn và các loại túi phụ được phép mang theo. Nội dung cũng đề cập đến việc dán nhãn hành lý tại quầy check-in và các phương án xử lý khi hành lý vi phạm quy định như quá cân. Tài liệu tập trung vào các điều kiện chi tiết và thủ tục cần tuân thủ, không đưa ra kết luận hay hạn mức cụ thể cho hành khách.",
+  "outline": [
+    {
+      "section_id": "vj-cabin-practical-s001",
+      "title": "Quy định hành lý xách tay bao gồm túi xách và trọng lượng 7kg",
+      "anchor": "# Những quy định hành lý xách tay cần lưu ý khi đi máy bay",
+      "page_start": 1,
+      "page_end": 1,
+      "chunk_start": 0,
+      "chunk_end": 0,
+      "first_chunk_id": "vj-cabin-practical-p01-c000-b957d3be",
+      "last_chunk_id": "vj-cabin-practical-p01-c000-b957d3be"
+    },
+    {
+      "section_id": "vj-cabin-practical-s002",
+      "title": "Kích thước hành lý xách tay hợp lệ",
+      "anchor": "## 3\\. Hành lý xách tay có kích thước thế nào là hợp lệ?",
+      "page_start": 1,
+      "page_end": 1,
+      "chunk_start": 1,
+      "chunk_end": 1,
+      "first_chunk_id": "vj-cabin-practical-p01-c001-6c860ec4",
+      "last_chunk_id": "vj-cabin-practical-p01-c001-6c860ec4"
+    },
+    {
+      "section_id": "vj-cabin-practical-s003",
+      "title": "Nhãn hành lý xách tay",
+      "anchor": "## 6\\. Đừng quên nhãn hành lý xách tay",
+      "page_start": 1,
+      "page_end": 1,
+      "chunk_start": 2,
+      "chunk_end": 2,
+      "first_chunk_id": "vj-cabin-practical-p01-c002-b7b648ca",
+      "last_chunk_id": "vj-cabin-practical-p01-c002-b7b648ca"
+    },
+    {
+      "section_id": "vj-cabin-practical-s004",
+      "title": "Xử lý vi phạm quy định hành lý xách tay",
+      "anchor": "## 7\\. Xử lý vi phạm quy định hành lý xách tay như thế nào?",
+      "page_start": 1,
+      "page_end": 1,
+      "chunk_start": 3,
+      "chunk_end": 3,
+      "first_chunk_id": "vj-cabin-practical-p01-c003-511dd280",
+      "last_chunk_id": "vj-cabin-practical-p01-c003-511dd280"
+    },
+    {
+      "section_id": "vj-cabin-practical-s005",
+      "title": "Xử lý hành lý quá cân",
+      "anchor": "### 7.1. Đối với hành lý bị quá cân",
+      "page_start": 1,
+      "page_end": 1,
+      "chunk_start": 4,
+      "chunk_end": 4,
+      "first_chunk_id": "vj-cabin-practical-p01-c004-06201686",
+      "last_chunk_id": "vj-cabin-practical-p01-c004-06201686"
+    }
+  ]
+}

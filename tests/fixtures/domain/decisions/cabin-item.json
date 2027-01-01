@@ -1,0 +1,49 @@
+{
+  "synthetic": true,
+  "normalized_input": {
+    "original_input": {
+      "conversation_id": "demo-check_cabin_item",
+      "raw_text": "Sạc dự phòng 20.000 mAh có được xách tay không?"
+    },
+    "intent": "check_cabin_item",
+    "items": [
+      {
+        "item_id": "pin-1",
+        "raw_name": "sạc dự phòng",
+        "battery": {
+          "capacity_mah": {
+            "state": "provided",
+            "value": "20000",
+            "raw_value": "20.000 mAh"
+          }
+        }
+      }
+    ]
+  },
+  "processing_status": "needs_information",
+  "overall_decision": {
+    "status": "insufficient_information",
+    "reason": "Thiếu thông số năng lượng của viên pin."
+  },
+  "item_results": [
+    {
+      "item_id": "pin-1",
+      "status": "insufficient_information",
+      "reason": "Thiếu thông số năng lượng của viên pin."
+    }
+  ],
+  "missing_information": [
+    {
+      "item_id": "pin-1",
+      "attribute_name": "battery.capacity_wh",
+      "reason": "Thiếu thông số năng lượng của viên pin."
+    }
+  ],
+  "next_question": {
+    "item_id": "pin-1",
+    "attribute_name": "battery.capacity_wh",
+    "reason": "Thiếu thông số năng lượng của viên pin.",
+    "question_id": "q1",
+    "question": "Trên nhãn sạc dự phòng ghi bao nhiêu Wh?"
+  }
+}

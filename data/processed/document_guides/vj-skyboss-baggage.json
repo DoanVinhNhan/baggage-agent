@@ -1,0 +1,21 @@
+{
+  "version": "1.0.0",
+  "model": "deepseek/deepseek-v4-flash",
+  "source_id": "vj-skyboss-baggage",
+  "source_sha256": "64e434cc31b9e7d85a8681021ea567dcebc7d0cd85a43f86c15d00dce2ad5f8d",
+  "chunks_sha256": "43c8701facf08699bc8ca9c78c28d810a8bbc9bd800acae5cc0d53203da4c22e",
+  "summary": "Tài liệu quy định về hành lý xách tay và ký gửi cho hạng vé SkyBoss của Vietjet Air, bao gồm cả bộ dụng cụ chơi golf. Nội dung nêu rõ khối lượng hành lý thay đổi tùy theo nhóm đường bay và có ưu tiên phục vụ hành lý. Tài liệu chỉ đề cập đến hạng vé SkyBoss, không áp dụng cho các hạng vé khác.",
+  "outline": [
+    {
+      "section_id": "vj-skyboss-baggage-s001",
+      "title": "Hạng vé SkyBoss",
+      "anchor": "# Hạng vé Skyboss",
+      "page_start": 1,
+      "page_end": 1,
+      "chunk_start": 0,
+      "chunk_end": 0,
+      "first_chunk_id": "vj-skyboss-baggage-p01-c000-386c9ac6",
+      "last_chunk_id": "vj-skyboss-baggage-p01-c000-386c9ac6"
+    }
+  ]
+}

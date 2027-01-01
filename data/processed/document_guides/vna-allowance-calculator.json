@@ -1,0 +1,21 @@
+{
+  "version": "1.0.0",
+  "model": "deepseek/deepseek-v4-flash",
+  "source_id": "vna-allowance-calculator",
+  "source_sha256": "5636436dcb28ebca9f2879e4d7c5fb542ef791e42c80afe03c2231610a84a245",
+  "chunks_sha256": "c618543e03bb81c09edc6d4180a2d48986f7b88f6267f59974f691531c949941",
+  "summary": "Tài liệu hướng dẫn tra cứu tiêu chuẩn hành lý của Vietnam Airlines, áp dụng cho các chuyến bay do hãng khai thác. Nội dung bao quát việc tìm hiểu hành lý miễn cước và các loại hành lý khác, với lưu ý tra cứu chi tiết khi mua vé. Phạm vi giới hạn ở chức năng tra cứu trực tuyến, không bao gồm quy định hành lý hạn chế vận chuyển cần tham khảo riêng.",
+  "outline": [
+    {
+      "section_id": "vna-allowance-calculator-s001",
+      "title": "Tra cứu thông tin hành lý",
+      "anchor": "# Tra cứu thông tin hành lý",
+      "page_start": 1,
+      "page_end": 1,
+      "chunk_start": 0,
+      "chunk_end": 0,
+      "first_chunk_id": "vna-allowance-calculator-p01-c000-c3f83f68",
+      "last_chunk_id": "vna-allowance-calculator-p01-c000-c3f83f68"
+    }
+  ]
+}

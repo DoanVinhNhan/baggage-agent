@@ -1,0 +1,142 @@
+{
+  "version": "1.0.0",
+  "model": "deepseek/deepseek-v4-flash",
+  "source_id": "gb-duty",
+  "source_sha256": "8cc2b541d5eab8ae9c56a3a0b4d02ac384d3165893d115933b3da5b3ce39eaf7",
+  "chunks_sha256": "e56333d0c90fb24f8e9229a1e788ec49019439c5a6a518d0a0cf2a2fa4f0018f",
+  "summary": "Tài liệu hướng dẫn về việc mang hàng hóa cá nhân vào Vương quốc Anh (Great Britain) từ bên ngoài Vương quốc Anh, bao gồm các quy định về hạn mức miễn thuế (personal allowance) đối với rượu, thuốc lá, sản phẩm vaping và các hàng hóa khác. Nội dung nêu rõ nghĩa vụ khai báo khi vượt hạn mức, cách tính thuế và các điều kiện miễn thuế đối với hàng hóa có xuất xứ từ EU. Tài liệu không áp dụng cho trẻ em dưới 17 tuổi đối với một số sản phẩm và không đưa ra lời khuyên cụ thể cho hành khách.",
+  "outline": [
+    {
+      "section_id": "gb-duty-s001",
+      "title": "Giới thiệu về hạn mức cá nhân",
+      "anchor": "Bringing goods into the UK for personal use",
+      "page_start": 1,
+      "page_end": 1,
+      "chunk_start": 0,
+      "chunk_end": 0,
+      "first_chunk_id": "gb-duty-p01-c000-8d2ce0b0",
+      "last_chunk_id": "gb-duty-p01-c000-8d2ce0b0"
+    },
+    {
+      "section_id": "gb-duty-s002",
+      "title": "Nếu vượt quá hạn mức cá nhân",
+      "anchor": "If you go over your personal allowance",
+      "page_start": 1,
+      "page_end": 1,
+      "chunk_start": 1,
+      "chunk_end": 1,
+      "first_chunk_id": "gb-duty-p01-c001-59471252",
+      "last_chunk_id": "gb-duty-p01-c001-59471252"
+    },
+    {
+      "section_id": "gb-duty-s003",
+      "title": "Hạn mức rượu",
+      "anchor": "Alcohol allowance",
+      "page_start": 1,
+      "page_end": 1,
+      "chunk_start": 2,
+      "chunk_end": 2,
+      "first_chunk_id": "gb-duty-p01-c002-ccdb2cc1",
+      "last_chunk_id": "gb-duty-p01-c002-ccdb2cc1"
+    },
+    {
+      "section_id": "gb-duty-s004",
+      "title": "Hạn mức thuốc lá",
+      "anchor": "Tobacco allowance",
+      "page_start": 1,
+      "page_end": 1,
+      "chunk_start": 3,
+      "chunk_end": 3,
+      "first_chunk_id": "gb-duty-p01-c003-712c2589",
+      "last_chunk_id": "gb-duty-p01-c003-712c2589"
+    },
+    {
+      "section_id": "gb-duty-s005",
+      "title": "Hạn mức sản phẩm vaping",
+      "anchor": "Vaping products allowance",
+      "page_start": 1,
+      "page_end": 1,
+      "chunk_start": 4,
+      "chunk_end": 4,
+      "first_chunk_id": "gb-duty-p01-c004-5723baf0",
+      "last_chunk_id": "gb-duty-p01-c004-5723baf0"
+    },
+    {
+      "section_id": "gb-duty-s006",
+      "title": "Hạn mức cho người dưới 17 tuổi",
+      "anchor": "Alcohol, tobacco and vaping product allowances if you’re under 17",
+      "page_start": 1,
+      "page_end": 1,
+      "chunk_start": 5,
+      "chunk_end": 5,
+      "first_chunk_id": "gb-duty-p01-c005-16e1e3c8",
+      "last_chunk_id": "gb-duty-p01-c005-16e1e3c8"
+    },
+    {
+      "section_id": "gb-duty-s007",
+      "title": "Hạn mức cho hàng hóa khác",
+      "anchor": "Allowance for other goods",
+      "page_start": 1,
+      "page_end": 1,
+      "chunk_start": 6,
+      "chunk_end": 6,
+      "first_chunk_id": "gb-duty-p01-c006-4e35e579",
+      "last_chunk_id": "gb-duty-p01-c006-4e35e579"
+    },
+    {
+      "section_id": "gb-duty-s008",
+      "title": "Thuế VAT nhập khẩu",
+      "anchor": "Import VAT",
+      "page_start": 1,
+      "page_end": 1,
+      "chunk_start": 7,
+      "chunk_end": 7,
+      "first_chunk_id": "gb-duty-p01-c007-70c6ff51",
+      "last_chunk_id": "gb-duty-p01-c007-70c6ff51"
+    },
+    {
+      "section_id": "gb-duty-s009",
+      "title": "Khai báo hàng hóa sản xuất tại EU",
+      "anchor": "Declaring goods made or produced in the EU",
+      "page_start": 1,
+      "page_end": 1,
+      "chunk_start": 8,
+      "chunk_end": 8,
+      "first_chunk_id": "gb-duty-p01-c008-cf491db6",
+      "last_chunk_id": "gb-duty-p01-c008-cf491db6"
+    },
+    {
+      "section_id": "gb-duty-s010",
+      "title": "Trị giá dưới 1.000 bảng",
+      "anchor": "If the total value is less than £1,000",
+      "page_start": 1,
+      "page_end": 1,
+      "chunk_start": 9,
+      "chunk_end": 9,
+      "first_chunk_id": "gb-duty-p01-c009-6907a255",
+      "last_chunk_id": "gb-duty-p01-c009-6907a255"
+    },
+    {
+      "section_id": "gb-duty-s011",
+      "title": "Trị giá trên 1.000 bảng",
+      "anchor": "If the total value is more than £1,000",
+      "page_start": 1,
+      "page_end": 1,
+      "chunk_start": 10,
+      "chunk_end": 10,
+      "first_chunk_id": "gb-duty-p01-c010-e311e601",
+      "last_chunk_id": "gb-duty-p01-c010-e311e601"
+    },
+    {
+      "section_id": "gb-duty-s012",
+      "title": "Yêu cầu bằng chứng và hậu quả",
+      "anchor": "A Border Force officer might ask to see this evidence",
+      "page_start": 1,
+      "page_end": 1,
+      "chunk_start": 11,
+      "chunk_end": 12,
+      "first_chunk_id": "gb-duty-p01-c011-9751930f",
+      "last_chunk_id": "gb-duty-p01-c012-38285e87"
+    }
+  ]
+}

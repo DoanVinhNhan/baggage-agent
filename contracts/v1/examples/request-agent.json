@@ -1,0 +1,14 @@
+{
+  "message_id": "00000000-0000-0000-0000-000000000009",
+  "timestamp": "2026-12-30T08:00:01Z",
+  "type": "request",
+  "conversation_id": "example-9",
+  "payload": {
+    "contract_version": "1.0.0",
+    "capability": "baggage_agent",
+    "context": "Vé ghi 7 kg xách tay. Ba lô của tôi nặng 6,2 kg.",
+    "question": "Thêm máy ảnh 0,5 kg vào ba lô thì còn dư bao nhiêu cân? Pin rời của máy nên để đâu?"
+  },
+  "from": "team_0_example_client",
+  "to": "team_2_baggage"
+}

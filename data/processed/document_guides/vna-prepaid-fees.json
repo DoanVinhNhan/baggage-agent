@@ -1,0 +1,54 @@
+{
+  "version": "1.0.0",
+  "model": "deepseek/deepseek-v4-flash",
+  "source_id": "vna-prepaid-fees",
+  "source_sha256": "8123c18900242744d0ff8527d6ab91ff84bd350092388a743d36d1adfb583b40",
+  "chunks_sha256": "9207fd1d1c6de5ed00365a2655619555ec59da618ad070eb8e6448d2bd203bd6",
+  "summary": "Tài liệu quy định mức giá mua hành lý trả trước (kiện 23kg, kích thước tối đa 158cm) trên các chuyến bay của Vietnam Airlines và Pacific Airlines, áp dụng cho cả hành trình nội địa và quốc tế. Giá được phân chia theo thời điểm xuất/đổi vé, giai đoạn khởi hành cao điểm hoặc thường, và khu vực địa lý. Các mức giá được nêu chi tiết theo từng điều kiện, chưa bao gồm thuế và phí. Tài liệu không đề cập đến quy định nhập cảnh, miễn trừ hay ngoại lệ khác.",
+  "outline": [
+    {
+      "section_id": "vna-prepaid-fees-s001",
+      "title": "Mức giá mua hành lý trả trước",
+      "anchor": "# Mức giá mua hành lý trả trước",
+      "page_start": 1,
+      "page_end": 1,
+      "chunk_start": 0,
+      "chunk_end": 0,
+      "first_chunk_id": "vna-prepaid-fees-p01-c000-cff96ee8",
+      "last_chunk_id": "vna-prepaid-fees-p01-c000-cff96ee8"
+    },
+    {
+      "section_id": "vna-prepaid-fees-s002",
+      "title": "Hành trình nội địa",
+      "anchor": "## Hành trình nội địa",
+      "page_start": 1,
+      "page_end": 1,
+      "chunk_start": 1,
+      "chunk_end": 1,
+      "first_chunk_id": "vna-prepaid-fees-p01-c001-9483b758",
+      "last_chunk_id": "vna-prepaid-fees-p01-c001-9483b758"
+    },
+    {
+      "section_id": "vna-prepaid-fees-s003",
+      "title": "Hành trình quốc tế / Đối với vé xuất/đổi trước ngày 10/12/2026",
+      "anchor": "## Hành trình quốc tế",
+      "page_start": 1,
+      "page_end": 1,
+      "chunk_start": 2,
+      "chunk_end": 2,
+      "first_chunk_id": "vna-prepaid-fees-p01-c002-fd535834",
+      "last_chunk_id": "vna-prepaid-fees-p01-c002-fd535834"
+    },
+    {
+      "section_id": "vna-prepaid-fees-s004",
+      "title": "Đối với vé xuất/đổi từ ngày 10/12/2026",
+      "anchor": "### Đối với vé xuất/đổi từ ngày 10/12/2026",
+      "page_start": 1,
+      "page_end": 1,
+      "chunk_start": 3,
+      "chunk_end": 3,
+      "first_chunk_id": "vna-prepaid-fees-p01-c003-1e6fb7e8",
+      "last_chunk_id": "vna-prepaid-fees-p01-c003-1e6fb7e8"
+    }
+  ]
+}

@@ -1,0 +1,123 @@
+{
+  "synthetic": true,
+  "normalized_input": {
+    "original_input": {
+      "conversation_id": "demo-check_checked_baggage",
+      "raw_text": "Tôi có một vali ký gửi 12 kg, 50 × 40 × 20 cm, chỉ có quần áo."
+    },
+    "intent": "check_checked_baggage",
+    "items": [
+      {
+        "item_id": "clothes",
+        "raw_name": "quần áo"
+      }
+    ],
+    "baggage": {
+      "pieces_complete": true,
+      "declared_count": {
+        "state": "provided",
+        "value": 1
+      },
+      "pieces": [
+        {
+          "baggage_id": "b2",
+          "baggage_type": "checked",
+          "item_ids": [
+            "clothes"
+          ],
+          "contents_complete": true,
+          "weight_kg": {
+            "state": "provided",
+            "value": "12"
+          },
+          "dimensions": {
+            "length_cm": {
+              "state": "provided",
+              "value": "50"
+            },
+            "width_cm": {
+              "state": "provided",
+              "value": "40"
+            },
+            "height_cm": {
+              "state": "provided",
+              "value": "20"
+            }
+          }
+        }
+      ]
+    }
+  },
+  "processing_status": "completed",
+  "overall_decision": {
+    "status": "allowed",
+    "reason": "Đạt các tiêu chí giả lập.",
+    "evidence_ids": [
+      "e1"
+    ]
+  },
+  "item_results": [
+    {
+      "item_id": "clothes",
+      "status": "allowed",
+      "reason": "Đạt các tiêu chí giả lập.",
+      "evidence_ids": [
+        "e1"
+      ]
+    }
+  ],
+  "baggage_results": [
+    {
+      "baggage_id": "b2",
+      "status": "allowed",
+      "reason": "Đạt các tiêu chí giả lập.",
+      "evidence_ids": [
+        "e1"
+      ],
+      "item_safety": {
+        "status": "allowed",
+        "reason": "Đã kiểm tra danh sách đồ.",
+        "evidence_ids": [
+          "e1"
+        ]
+      },
+      "weight": {
+        "status": "allowed",
+        "reason": "Khối lượng đạt.",
+        "evidence_ids": [
+          "e1"
+        ]
+      },
+      "dimensions": {
+        "status": "allowed",
+        "reason": "Kích thước đạt.",
+        "evidence_ids": [
+          "e1"
+        ]
+      },
+      "allowance": {
+        "status": "allowed",
+        "reason": "Hạn mức vé mẫu phù hợp.",
+        "evidence_ids": [
+          "e1"
+        ]
+      }
+    }
+  ],
+  "evidence": [
+    {
+      "evidence_id": "e1",
+      "source_id": "demo-policy",
+      "chunk_id": "demo-e1",
+      "title": "Tài liệu giả lập để kiểm thử",
+      "publisher": "Dữ liệu mẫu",
+      "version": "0.1.0",
+      "locator": "Mục thử nghiệm e1",
+      "excerpt": "Chỉ dùng để thử giao diện và kiểm tra liên kết dữ liệu.",
+      "baggage_scope": "checked",
+      "verification_status": "synthetic_test_fixture",
+      "effective_status": "active",
+      "authority_tier": 2
+    }
+  ]
+}

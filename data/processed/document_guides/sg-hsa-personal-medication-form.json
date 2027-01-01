@@ -1,0 +1,43 @@
+{
+  "version": "1.0.0",
+  "model": "deepseek/deepseek-v4-flash",
+  "source_id": "sg-hsa-personal-medication-form",
+  "source_sha256": "cbb1694071d1abc84765438c04b0f7f7d4ecf58175c01999dc0889d4285a01f2",
+  "chunks_sha256": "b80baac9c5c150d1974643dae5522e0adb2c53c36cba78854e5ce197f28de226",
+  "summary": "Tài liệu hướng dẫn mang thuốc cá nhân vào Singapore do HSA ban hành. Nội dung bao gồm danh sách các chất bị kiểm soát và cấm theo Phụ lục A, cùng thông tin liên hệ để tra cứu thêm. Tài liệu không đề cập đến quy trình xin phép hay hạn mức cụ thể.",
+  "outline": [
+    {
+      "section_id": "sg-hsa-personal-medication-form-s001",
+      "title": "Chất bị cấm và kiểm soát",
+      "anchor": "Examples of Prohibited Substances: Cannabinol Tetrahydrocannabinol",
+      "page_start": 1,
+      "page_end": 1,
+      "chunk_start": 0,
+      "chunk_end": 0,
+      "first_chunk_id": "sg-hsa-personal-medication-form-p01-c000-33dd9de9",
+      "last_chunk_id": "sg-hsa-personal-medication-form-p01-c000-33dd9de9"
+    },
+    {
+      "section_id": "sg-hsa-personal-medication-form-s002",
+      "title": "Phụ lục A: Danh sách chất kiểm soát",
+      "anchor": "Appendix A: List of controlled substances",
+      "page_start": 2,
+      "page_end": 5,
+      "chunk_start": 1,
+      "chunk_end": 5,
+      "first_chunk_id": "sg-hsa-personal-medication-form-p02-c001-daac58e2",
+      "last_chunk_id": "sg-hsa-personal-medication-form-p05-c005-eead7f47"
+    },
+    {
+      "section_id": "sg-hsa-personal-medication-form-s003",
+      "title": "Thông tin liên hệ và tra cứu thêm",
+      "anchor": "Further enquiries For further enquiries about",
+      "page_start": 6,
+      "page_end": 6,
+      "chunk_start": 6,
+      "chunk_end": 6,
+      "first_chunk_id": "sg-hsa-personal-medication-form-p06-c006-3fe81463",
+      "last_chunk_id": "sg-hsa-personal-medication-form-p06-c006-3fe81463"
+    }
+  ]
+}

@@ -1,0 +1,1262 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <link rel="icon" type="image/x-icon" href="/images/logo/bailogo/bailogo.png">
+    <title>Bureau of Animal Industry</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet" integrity="sha384-QWTKZyjpPEjISv5WaRU9OFeRpok6YctnYmDr5pNlyT2bRjXh0JMhjY6hW+ALEwIH" crossorigin="anonymous">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:ital,wght@0,100;0,200;0,300;0,400;0,500;0,600;0,700;0,800;0,900;1,100;1,200;1,300;1,400;1,500;1,600;1,700;1,800;1,900&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdn3.devexpress.com/jslib/21.1.5/css/dx.light.css">
+
+    
+    
+    <link href="/css/devextreme/dx.material.teal.light.css" rel="stylesheet" />
+    <script src="/js/devextreme/jquery.js"></script>
+    <script src="/js/devextreme/dx.all.js"></script>
+    <script src="/js/devextreme/aspnet/dx.aspnet.mvc.js"></script>
+    <script src="/js/devextreme/aspnet/dx.aspnet.data.js"></script>
+    <style>
+        body {
+            font-family: "Poppins", sans-serif;
+            font-weight: 300;
+        }
+        /* font */
+        .poppins-extralight {
+            font-family: "Poppins", sans-serif;
+            font-weight: 200;
+            font-style: normal;
+        }
+
+        .poppins-bold {
+            font-family: "Poppins", sans-serif;
+            font-weight: 700;
+            font-style: normal;
+        }
+
+        /*navbar effect*/
+        div.container1 {
+            margin: 0 auto;
+            padding: 0.1rem 1rem;
+            text-align: center;
+        }
+
+            div.container1 a {
+                color: black;
+                text-decoration: none;
+                font-size: 16px;
+                padding: 6px 3px;
+                position: relative;
+                z-index: 0;
+                cursor: pointer;
+                font-weight: 450;
+            }
+
+        /* Pull down  */
+        div.pullDown a:before {
+            position: absolute;
+            width: 100%;
+            height: 2px;
+            left: 0px;
+            top: 0px;
+            content: '';
+            background: seagreen;
+            opacity: 0.2;
+            transition: all 0.3s;
+        }
+
+        div.pullDown a:hover:before {
+            height: 100%;
+        }
+
+        div.pullDown a:active {
+            background: seagreen;
+        }
+
+        .dropdown-menu {
+            position: relative;
+            padding-top: 0px;
+            padding-bottom: 0px;
+            margin-top: 10px;
+        }
+
+            .dropdown-menu .dropdown-menu {
+                left: 80%;
+                top: 0;
+            }
+
+        .dropdown-menu-end {
+            left: 0;
+            right: auto;
+        }
+
+        /* Change the border of the dropdown button */
+        .dropdown-toggle {
+        }
+
+        /* Change the border of the dropdown menu */
+        .dropdown-menu {
+            box-shadow: 5px 5px 4px 3px gray;
+        }
+
+
+        /* Styles for the scroll to top button */
+        .scroll-to-top-btn {
+            visibility: hidden;
+            position: fixed;
+            bottom: 20px;
+            right: 20px;
+            z-index: 99;
+            font-size: 18px;
+            border: none;
+            outline: none;
+            cursor: pointer;
+            color: mediumseagreen;
+            background-color: transparent;
+        }
+
+            .scroll-to-top-btn.show-scroll-btn {
+                visibility: visible;
+                animation: fadeIn 5s;
+            }
+
+            .scroll-to-top-btn:hover {
+                color: greenyellow;
+            }
+
+        .avatar {
+            vertical-align: middle;
+            width: 50px;
+            height: 50px;
+            border-radius: 50%;
+        }
+
+        .dx-datagrid-headers {
+            color: #ffffff !important;
+            background-color: #6C945A !important;
+            text-transform: uppercase !important;
+            border-top-left-radius: 10px !important; /* Rounds the top-left corner */
+            border-top-right-radius: 10px !important;
+        }
+
+            .dx-datagrid-headers .dx-datagrid-table .dx-row > td .dx-sort, .dx-datagrid-headers .dx-datagrid-table .dx-row > td .dx-sort-indicator, .dx-datagrid-headers .dx-datagrid-table .dx-row > td:hover .dx-datagrid-text-content {
+                color: white;
+            }
+
+            /* Hover effect on individual header cells */
+            .dx-datagrid-headers .dx-header-row > td:hover {
+                background-color: #5b7d4c !important; /* Slightly darker green on hover */
+                color: #ffffff !important; /* Keep text white */
+                cursor: pointer; /* Optional: shows interactivity */
+                transition: background-color 0.3s ease; /* Smooth transition */
+            }
+
+        /* Style for group rows in the DataGrid */
+        .dx-datagrid-rowsview .dx-group-row {
+            background-color: #f9f7e2 !important; /* Group row background */
+            color: #000000 !important; /* Text color */
+            font-weight: bold; /* Optional: emphasize group */
+        }
+
+        .bai-main {
+            width: 100%;
+            max-width: 1500px;
+            margin: 0 auto;
+            padding: 20px 0;
+        }
+
+    </style>
+
+</head>
+
+<body>
+    <div class="d-none d-lg-block">
+        <header>
+            <div class="mx-auto" style="max-width:1500px;">
+                <img src="/images/headerbanner/bannerrevised.webp" class="img-fluid w-100" alt="Banner" style="display:block; height:auto;" />
+            </div>
+        </header>
+    </div>
+
+    <div class=" d-block d-sm-block d-md-none d-lg-none">
+    </div>
+    <!----------------------------------------------------------------------------------------------->
+    <!---------- TOAST PARTIAL ----------->
+    <div class="toast-container position-fixed bottom-0 end-0 p-3">
+
+    <div id="liveToast" class="toast" role="alert" aria-live="assertive" aria-atomic="true">
+        <div class="toast-header bg-success">
+            <img src="/images/logo/bailogo/BAILogo.png" class="rounded me-2" width="25" alt="...">
+            <strong class="me-auto poppins-bold text-white">BAI</strong>
+            <button type="button" class="btn-close bg-white" data-bs-dismiss="toast" aria-label="Close"></button>
+        </div>
+        <div class="toast-body">
+        </div>
+    </div>
+</div>
+
+<script>
+    // Check if TempData contains a success message and display it as a toast
+    $(document).ready(function () {
+        var successMessage = '';
+        if (successMessage !== '') {
+            // Construct the toast HTML
+            var toastHtml = '<div class="toast" role="alert" aria-live="assertive" aria-atomic="true">' +
+                '<div class="toast-header">' +
+                '<strong class="mr-auto">Success</strong>' +
+                '<button type="button" class="ml-2 mb-1 close" data-dismiss="toast" aria-label="Close">' +
+                '<span aria-hidden="true">&times;</span>' +
+                '</button>' +
+                '</div>' +
+                '<div class="toast-body">' +
+                successMessage +
+                '</div>' +
+                '</div>';
+
+            // Append the toast to the container
+            $('#toastContainer').append(toastHtml);
+
+            // Show the toast
+            $('.toast').toast({ delay: 3000 }); // Optional: Add delay
+            $('.toast').toast('show');
+
+
+        }
+    });
+</script>
+
+
+    <!--------- Log in Partial ----------->
+    
+
+
+    <div class="offcanvas  offcanvas-end" tabindex="-1" id="offcanvasRight" aria-labelledby="offcanvasRightLabel">
+        <div class="offcanvas-header" style="background-color: #6C945A;">
+            <h5 class="offcanvas-title ms-3 poppins-bold" id="offcanvasRightLabel" style="color:white;">Log in</h5>
+            <button type="button" class="btn-close bg-white" data-bs-dismiss="offcanvas" aria-label="Close"></button>
+        </div>
+
+
+        <div class="offcanvas-body  my-md-5 my-sm-0 my-lg-0  ">
+
+            <div class="mx-3 my-md-5 my-sm-0 my-lg-0 ">
+
+                <ul class="navbar-nav my-4">
+                    <li class="nav-item">
+                        <a id="manage" style="color:seagreen;" class="nav-link" href="/Identity/Account/Login">Click here to Login</a>
+                    </li>
+                </ul>
+
+                <div class="text-uppercase my-4" style="margin-right:0;">
+                    <p>No Account?   <a class="nav-link" style="color:seagreen;" id="register" href="/Identity/Account/Register">Register Now!</a></p>
+                </div>
+
+                <div class="container shadow-sm rounded-2 border  border-success my-4 ">
+                    <div class="py-2">
+                        <p class="poppins-bold mt-2" style="color:green;">Video Tutorials</p>
+                        <a href="https://www.youtube.com/watch?v=kK5N2xUnPDE" target="_blank">
+                            User Registration
+                        </a><br />
+                        <a href="https://www.youtube.com/watch?v=w1ihEnmb7ME" target="_blank">
+                            Adding/Creating Business Profile
+                        </a>
+                    </div>
+                </div>
+            </div>
+
+            <p class="mx-2 my-4">By continuing to use our website, you agree to our <a style="color:green;" href="/Home/Terms_Condition">Terms and Conditions</a></p>
+
+
+        </div>
+    </div>
+
+
+
+    <!-------------------------------------------------------------------------------------------->
+
+    <nav id="smallnav" class="navbar navbar-expand-lg sticky-top z-3  d-sm-block d-block d-lg-none d-md-block " style="background-color: #6C945A;">
+        <div class="container-fluid">
+            <a class="navbar-brand text-center poppins-bold text-uppercase text-white" href="#">
+                <img src="/images/logo/bailogo/bailogo.webp" alt="Logo" width="30" height="24" class="d-inline-block align-text-top " /> BAI
+            </a>
+            <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNavAltMarkup" aria-controls="navbarNavAltMarkup" aria-expanded="false" aria-label="Toggle navigation">
+                <span class="navbar-toggler-icon"></span>
+            </button>
+            <div class="collapse navbar-collapse" id="navbarNavAltMarkup">
+                <div class="navbar-nav">
+                    <ul class="navbar-nav me-auto mb-2 mb-lg-0 mt-2 navbar-nav-scroll" style="--bs-scroll-height: 1000px;">
+
+
+                        <li class="nav-item">
+                            <a class="nav-link  mx-sm-0 mx-md-0 mx-lg-2 text-white" href="/">Home</a>
+                        </li>
+
+                        <li class="nav-item dropdown ">
+                            <a class="nav-link dropdown-toggle mx-sm-0 mx-md-0 mx-lg-2 text-white" href="#" role="button" data-bs-toggle="dropdown" aria-expanded="false">
+                                About us
+                            </a>
+
+                            <ul class="dropdown-menu">
+
+                                <li><a class="dropdown-item" href="/Home/History">History</a></li>
+                                <li><a class="dropdown-item" href="/Home/Mandates">Mandates and Legal Basis</a></li>
+                                <li><a class="dropdown-item" href="/Home/Mission_Vission">Vision and Mission</a></li>
+                                <li><a class="dropdown-item" href="/Home/DirectorMessage">Director's Messages</a></li>
+                                <li><a class="dropdown-item" href="/KeyOfficials/KeyOfficials">Key Officials/Telephone Directory</a></li>
+                                <li><a class="dropdown-item" href="/Home/Organizational">Organizational Structure</a></li>
+                                <li><a class="dropdown-item" href="/CitizenCharters/View">Citizen's Charter</a></li>
+                                <li><a class="dropdown-item" href="/Home/Qms">Quality Management System (QMS)</a></li>
+                                <li><a class="dropdown-item" href="/Home/Contact">Contact</a></li>
+                                <li><a class="dropdown-item" href="/Home/feedback">Feedback</a></li>
+                            </ul>
+                        </li>
+
+                        <li class="nav-item dropdown">
+                            <a class="nav-link dropdown-toggle  mx-sm-0 mx-md-0 mx-lg-2 text-white " href="#" role="button" data-bs-toggle="dropdown" aria-expanded="false">
+                                Services
+                            </a>
+                            <ul class="dropdown-menu">
+                                <li><a class="dropdown-item" href="/Home/E_Service">E-Services</a></li>
+                                <li><a class="dropdown-item" href="/OnlineAppointment/Appointment">Online Appointment</a></li>
+                                <li><a class="dropdown-item" href="/MobileApps/Apps">Mobile Apps</a></li>
+                                <li><a href="https://docs.google.com/forms/d/e/1FAIpQLSdmxYFTtG2DfJTLufKNdozVVgiE23WQNUAfJoUdwsFyD-JT0Q/viewform" target="_blank" class="dropdown-item">AHTIC Conference reservation</a></li>
+                                <li><a href="https://docs.google.com/forms/d/e/1FAIpQLSdyEjHJxoC9ZAgoHs7-MvtPy5anHZXuadv6sjYUGU_wFQ5zhw/viewform" target="_blank" class="dropdown-item">AHTIC Dormitory reservation</a></li>
+                            </ul>
+                        </li>
+
+                        <li class="nav-item">
+                            <a class="nav-link mx-sm-0 mx-md-0 mx-lg-2 text-white " href="/Programs/programs">Programs</a>
+                        </li>
+
+                        <li class="nav-item dropdown">
+                            <a class="nav-link dropdown-toggle  mx-sm-0 mx-md-0 mx-lg-2 text-white " href="#" role="button" data-bs-toggle="dropdown" aria-expanded="false">
+                                Law & Issuance
+                            </a>
+
+                            <ul class="dropdown-menu">
+                                <li class="dropend submenu">
+                                    <a class="dropdown-item dropend dropdown-toggle ">Bureau of Animal Industry</a>
+                                    <ul class="dropdown-menu dropdown-menu-end">
+
+                                        <li><a class="dropdown-item" href="/LawIssuances/Bai_Administrative_Circular">BAI Administrative Circular</a></li>
+                                        <li><a class="dropdown-item" href="/LawIssuances/Bai_Administrative_Order">BAI Administrative Order</a></li>
+                                        <li><a class="dropdown-item" href="/LawIssuances/Bai_memorandum_Circular">BAI Memorandum Circular</a></li>
+                                        <li><a class="dropdown-item" href="/LawIssuances/Bai_memorandum_Order">BAI Memorandum Order</a></li>
+                                        <li><a class="dropdown-item" href="/LawIssuances/Joint_memorandum_Circular">Joint Memorandum  Circular</a></li>
+                                        <li><a class="dropdown-item" href="/LawIssuances/Joint_memorandum_Order">Joint Memorandum Order</a></li>
+
+                                    </ul>
+                                </li>
+
+                                <li class=" dropend submenu">
+                                    <a class="dropdown-item  dropdown-toggle"> Department of Agriculture</a>
+                                    <ul class="dropdown-menu dropdown-menu-end">
+
+                                        <li><a class="dropdown-item" href="/LawIssuances/Da_Administrative_Circular">DA Administrative Circular</a></li>
+                                        <li><a class="dropdown-item" href="/LawIssuances/Da_memorandum_Order">DA Memorandum Order</a></li>
+                                        <li><a class="dropdown-item" href="/LawIssuances/Da_memorandum_Circular">DA Memorandum Circular</a></li>
+                                        <li><a class="dropdown-item" href="/LawIssuances/Da_Administrative_Order">DA Administrative Order</a></li>
+                                        <li><a class="dropdown-item" href="/LawIssuances/Da_Department_Circular">DA Department Circular</a></li>
+                                        <!-- Add more submenu items as needed -->
+                                    </ul>
+                                </li>
+                            </ul>
+                        </li>
+
+                        <li class="nav-item dropdown">
+                            <a class="nav-link dropdown-toggle mx-sm-0 mx-md-0 mx-lg-2 text-white" role="button" data-bs-toggle="dropdown" aria-expanded="false">
+                                Reports
+                            </a>
+
+                            <ul class="dropdown-menu">
+
+                                <li class=" dropend submenu">
+                                    <a class="dropdown-item  dropdown-toggle"> Registration Accreditation Licensing</a>
+                                    <ul class="dropdown-menu dropdown-menu-end">
+
+                                        <li><a class="dropdown-item" href="/Report/AccreditedBreeder">Accredited Breeder Farms</a></li>
+                                        <li><a class="dropdown-item" href="/Report/RegisterAnimal">Registered Animal <br />Facilities</a></li>
+                                        <li class=" dropend submenu">
+                                            <a class="dropdown-item  dropdown-toggle ">Registered Clubs</a>
+                                            <ul class="dropdown-menu dropdown-menu-end">
+                                                <li><a class="dropdown-item" href="/Report/PigeonRacingClub">Registered Pigeon Racing Clubs</a></li>
+                                            </ul>
+                                        </li>
+                                        <li><a class="dropdown-item" href="/Report/RegisterAnimal">Registered Pigeon<br /> Racing Clubs</a></li>
+                                        <li><a class="dropdown-item" href="/Report/GoodAnimal">Good Animal Husbandry Practices<br /> Accredited Farms</a></li>
+                                        <li><a class="dropdown-item" href="/Report/ListLicensed">Registered Livestock and<br /> Poultry Handlers</a></li>
+                                        <li><a class="dropdown-item" href="/Report/ListOfRegistered">List of Registered Livestock<br /> and Poultry  Transport Carriers</a></li>
+                                        <li><a class="dropdown-item" href="/Report/ListOfValidAnimal">List of Valid Animal Disease<br /> Monitoring Compliance Certificate</a></li>
+                                        <li><a class="dropdown-item" href="/Report/BaiAccredited">Bai Accredited Testing<br /> Laboratories</a></li>
+                                        <li><a class="dropdown-item" href="/Report/RegisterFeed">Registered Feed Establishment</a></li>
+                                        <li><a class="dropdown-item" href="/Report/RegisterVetEst">Registered Veterinary Drugs<br /> and Products Establishments</a></li>
+                                        <li><a class="dropdown-item" href="/Report/RegisterFeedProduct">Registered Feed Products</a></li>
+                                        <li><a class="dropdown-item" href="/Report/RegisteredVet">Registered Veterinary<br /> Drugs and Products</a></li>
+                                        <li><a class="dropdown-item" href="/Report/NativeBreeder">Certified Native Animal Breeder<br /> Farms</a></li>
+
+                                        <!-- Add more submenu items as needed -->
+                                    </ul>
+                                </li>
+
+                                <li class=" dropend submenu">
+                                    <a class="dropdown-item  dropdown-toggle "> Importation Status</a>
+                                    <ul class="dropdown-menu dropdown-menu-end">
+                
+                                       
+                                        <li><a class="dropdown-item" href="/Report/Accredited_Countries">Accredited Countries to Export<br />(Live Animals and Genetic Materials)</a></li>
+                                        <li><a class="dropdown-item" href="/Report/Accredited_Exporters">Accredited Exporters<br /> (Live Animal, Animal Products <br />and By Products)</a></li>
+                                        <li><a class="dropdown-item" href="/Report/Accredited_Importers">Accredited Importers<br /> (Live Animal, Animal Products <br />and By Products)</a></li>
+                                        <li><a class="dropdown-item" href="/Report/Importation_Data">Importation Data</a></li>
+
+                                    </ul>
+                                </li>
+
+                                <li class=" dropend submenu">
+                                    <a class="dropdown-item  dropdown-toggle ">Disease Situation</a>
+                                    <ul class="dropdown-menu dropdown-menu-end">
+
+                                        <li><a class="dropdown-item" href="/Report/Avian">Avian Influenza</a></li>
+                                        <li><a class="dropdown-item" href="/Report/African">African Swine Fever</a></li>
+                                        <li><a class="dropdown-item" href="/Report/AsfZoning">ASF Zoning</a></li>
+                                        <li><a class="dropdown-item" href="/Report/Rabies">Rabies</a></li>
+
+                                    </ul>
+                                </li>
+
+
+                                <li class=" dropend submenu">
+                                    <a class="dropdown-item  dropdown-toggle ">Data Analytics</a>
+                                    <ul class="dropdown-menu dropdown-menu-end">
+
+                                        <li><a class="dropdown-item" href="/Report/Livestock_Poultry">Livestock Poultry and <br /> Feed Ingredients Prices</a></li>
+                                        <li><a class="dropdown-item" href="/Report/Chicken_Price">Chicken Price And <br /> Volume Profile</a></li>
+                                        <li><a class="dropdown-item" href="/Report/Pork_Price">Pork Price And <br /> Volume Profile</a></li>
+
+
+                                    </ul>
+                                </li>
+
+
+                                 <li><a class="dropdown-item" href="/ReportDashboard/Dashboard">Report Dashboard</a></li>
+
+                            </ul>
+                        </li>
+
+                        <li class="nav-item dropdown">
+                            <a class="nav-link dropdown-toggle mx-sm-0 mx-md-0 mx-lg-2 text-white " href="#" role="button" data-bs-toggle="dropdown" aria-expanded="false">
+                                Transparency
+                            </a>
+
+                            <ul class="dropdown-menu">
+
+                                <li class=" dropend submenu">
+                                    <a class="dropdown-item  dropdown-toggle "> Bids and Awards</a>
+                                    <ul class="dropdown-menu dropdown-menu-end">
+
+                                        <li><a class="dropdown-item" href="/Transparency/Procurement_Report">Procurement Monitoring Report</a></li>
+                                        <li><a class="dropdown-item" href="/Transparency/Annual_Procurement">Annual Procurement Plan</a></li>
+                                        <li><a class="dropdown-item" href="/Transparency/Bid_Bulletin">Bid Bulletin</a></li>
+                                        <li><a class="dropdown-item" href="/Transparency/Invitation">Invitation to Bid</a></li>
+                                        <li><a class="dropdown-item" href="/Transparency/Approved_Document">Approved Documents <br />(Public Bidding & Alternative)</a></li>
+                                        <li><a class="dropdown-item" href="/Transparency/Notice">Noticed of Award (NOA)</a></li>
+                                        <li><a class="dropdown-item" href="/Transparency/Request_Qoutation">Request for Quotation</a></li>
+                                        <li><a class="dropdown-item" href="/Transparency/Culled">Invitation to bid Culled Animal <br />and PPEs</a></li>
+                                        <li><a class="dropdown-item" href="/Transparency/NTP">Noticed to Proceed (NTP)</a></li>
+
+                                    </ul>
+                                </li>
+
+
+                                <li><a class="dropdown-item " href="/JobOpportunities/JobOpportunities">Job Opportunities</a></li>
+
+                            </ul>
+                        </li>
+
+                        <li class="nav-item dropdown ">
+                            <a class="nav-link dropdown-toggle  mx-sm-0 mx-md-0 mx-lg-2 text-white " href="#" role="button" data-bs-toggle="dropdown" aria-expanded="false">
+                                Stakeholders
+                            </a>
+                            <ul class="dropdown-menu">
+
+                                <li class=" dropend submenu">
+                                    <a class="dropdown-item  dropdown-toggle ">  International Movements <br />(Import)</a>
+                                    <ul class="dropdown-menu dropdown-menu-end">
+                                        <li><a class="dropdown-item" href="/Stakeholders/PetImport">Pet (Dog/Cat)</a></li>
+                                        <li><a class="dropdown-item" href="/Stakeholders/MeatProductsImport">Meat Products</a></li>
+                                        <li><a class="dropdown-item" href="/StakeHolders/LeatherImport">Leather</a></li>
+                                        <li><a class="dropdown-item" href="/StakeHolders/LiveAnimalImport">Live Animal</a></li>
+                                    </ul>
+                                </li>
+                                <li class=" dropend submenu">
+                                    <a class="dropdown-item  dropdown-toggle "> International Movements<br /> (Export)</a>
+                                    <ul class="dropdown-menu dropdown-menu-end">
+
+                                        <li><a class="dropdown-item" href="/Stakeholders/PetExport">Pet (Dog/Cat)</a></li>
+                                        <li><a class="dropdown-item" href="/Stakeholders/AnimalProductsExport">Animal Products and <br /> By-Products</a></li>
+                                    </ul>
+                                </li>
+                            </ul>
+                        </li>
+
+                        <li class="nav-item dropdown">
+                            <a class="nav-link dropdown-toggle  mx-sm-0 mx-md-0 mx-lg-2 text-white " href="#" role="button" data-bs-toggle="dropdown" aria-expanded="false">
+                                Resources
+                            </a>
+                            <ul class="dropdown-menu">
+
+                                <li class=" dropend submenu">
+                                    <a class="dropdown-item  dropdown-toggle "> Downloadable</a>
+                                    <ul class="dropdown-menu dropdown-menu-end">
+
+                                        <li><a class="dropdown-item" href="/Transparency/Animal_Form">Animal Health and Welfare Forms</a></li>
+                                        <li><a class="dropdown-item" href="/Transparency/Animal_Publication">Animal Health and Welfare Publication</a></li>
+                                        <li><a class="dropdown-item" href="/Transparency/VLD">VLD CFAS</a></li>
+                                        <li><a class="dropdown-item" href="/Transparency/Animal_Disease">Animal Disease Diagnos and <br />Reference Laboratory (ADDRL)</a></li>
+                                        <li><a class="dropdown-item" href="/Transparency/J_Manual">JAPOHR Manual (Rabies/RaDDS)</a></li>
+                                        <li><a class="dropdown-item" href="/Transparency/IEC">JAPOHR IEC Materials (Rabies)</a></li>
+                                        <li><a class="dropdown-item" href="/Transparency/BAI_ISO">BAI ISO Forms</a></li>
+                                        <li><a class="dropdown-item" href="/Transparency/AFV">AFVDBCD Service Form</a></li>
+                                        <li><a class="dropdown-item" href="/Transparency/NativeBreederForms">Philippine Native Animal Breeder<br /> Farm Certification Forms</a></li>
+                                        <li><a class="dropdown-item" href="/Downloadables/InternationalMovement">International Movements</a></li>
+                                    </ul>
+                                </li>
+
+                                <li><a class="dropdown-item" href="/EResourcesHub">E-Resources Hub</a></li>
+                               
+                            </ul>
+                        </li>
+
+                        <li class="nav-item">
+                                <a data-bs-toggle="offcanvas" href="#offcanvasRight" role="button" aria-controls="offcanvasExample" class="nav-link mx-sm-0 mx-md-0 mx-lg-2 text-white">Login</a>
+                        </li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+    </nav>
+
+    <!-------------------------------------------------------------------------------------------->
+
+    <nav id="primary-navbar" class="navbar navbar-expand-lg navbar-expand-md navbar-light bg-white sticky-top z-2 d-sm-none d-none d-lg-flex d-md-none">
+        <div class="container1 pullDown">
+            <div class="container-fluid ms-auto justify-content-center justify-content-md-between ">
+
+                <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarScroll" aria-controls="navbarScroll" aria-expanded="false" aria-label="Toggle navigation">
+                    <span> <i class="fa-solid fa-bars text-success"></i> </span>
+                </button>
+
+                <div class="collapse navbar-collapse" id="navbarScroll">
+
+
+                    <ul class="navbar-nav me-auto mb-2 mb-lg-0 mt-2 navbar-nav-scroll" style="--bs-scroll-height: 700px;">
+
+
+                        <li class="nav-item">
+                            <a class="nav-link  mx-sm-0 mx-md-0 mx-lg-2 " href="/">Home</a>
+                        </li>
+
+                        <li class="nav-item dropdown ">
+                            <a class="nav-link dropdown-toggle mx-sm-0 mx-md-0 mx-lg-2 " href="#" role="button" data-bs-toggle="dropdown" aria-expanded="false">
+                                About us
+                            </a>
+
+                            <ul class="dropdown-menu">
+
+                                <li><a class="dropdown-item" href="/Home/History">History</a></li>
+                                <li><a class="dropdown-item" href="/Home/Mandates">Mandates and Legal Basis</a></li>
+                                <li><a class="dropdown-item" href="/Home/Mission_Vission">Vision and Mission</a></li>
+                                <li><a class="dropdown-item" href="/Home/DirectorMessage">Director's Messages</a></li>
+                                <li><a class="dropdown-item" href="/KeyOfficials/KeyOfficials">Key Officials/Telephone Directory</a></li>
+                                <li><a class="dropdown-item" href="/Home/Organizational">Organizational Structure</a></li>
+                                <li><a class="dropdown-item" href="/CitizenCharters/View">Citizen's Charter</a></li>
+                                <li><a class="dropdown-item" href="/Home/Qms">Quality Management System (QMS)</a></li>
+                                <li><a class="dropdown-item" href="/Home/Contact">Contact</a></li>
+                                <li><a class="dropdown-item" href="/Home/feedback">Feedback</a></li>
+                            </ul>
+                        </li>
+
+
+                        <li class="nav-item dropdown">
+                            <a class="nav-link dropdown-toggle  mx-sm-0 mx-md-0 mx-lg-2 " href="#" role="button" data-bs-toggle="dropdown" aria-expanded="false">
+                                Services
+                            </a>
+                            <ul class="dropdown-menu">
+                                <li><a class="dropdown-item" href="/Home/E_Service">E-Services</a></li>
+                                <li><a class="dropdown-item" href="/OnlineAppointment/Appointment">Online Appointment</a></li>
+                                <li><a class="dropdown-item" href="/MobileApps/Apps">Mobile Apps</a></li>
+                                <li><a href="https://docs.google.com/forms/d/e/1FAIpQLSdmxYFTtG2DfJTLufKNdozVVgiE23WQNUAfJoUdwsFyD-JT0Q/viewform" target="_blank" class="dropdown-item">AHTIC Conference reservation</a></li>
+                                <li><a href="https://docs.google.com/forms/d/e/1FAIpQLSdyEjHJxoC9ZAgoHs7-MvtPy5anHZXuadv6sjYUGU_wFQ5zhw/viewform" target="_blank" class="dropdown-item">AHTIC Dormitory reservation</a></li>
+                            </ul>
+                        </li>
+
+
+                        <li class="nav-item">
+                            <a class="nav-link mx-sm-0 mx-md-0 mx-lg-2 " href="/Programs/programs">Programs</a>
+                        </li>
+
+                        <li class="nav-item dropdown">
+                            <a class="nav-link dropdown-toggle  mx-sm-0 mx-md-0 mx-lg-2 " href="#" role="button" data-bs-toggle="dropdown" aria-expanded="false">
+                                Law & Issuance
+                            </a>
+
+                            <ul class="dropdown-menu">
+                                <li class="dropend submenu">
+                                    <a class="dropdown-item dropend dropdown-toggle ">Bureau of Animal Industry</a>
+                                    <ul class="dropdown-menu dropdown-menu-end">
+
+                                        <li><a class="dropdown-item" href="/LawIssuances/Bai_Administrative_Circular">BAI Administrative Circular</a></li>
+                                        <li><a class="dropdown-item" href="/LawIssuances/Bai_Administrative_Order">BAI Administrative Order</a></li>
+                                        <li><a class="dropdown-item" href="/LawIssuances/Bai_memorandum_Circular">BAI Memorandum Circular</a></li>
+                                        <li><a class="dropdown-item" href="/LawIssuances/Bai_memorandum_Order">BAI Memorandum Order</a></li>
+                                        <li><a class="dropdown-item" href="/LawIssuances/Joint_memorandum_Circular">Joint Memorandum  Circular</a></li>
+                                        <li><a class="dropdown-item" href="/LawIssuances/Joint_memorandum_Order">Joint Memorandum Order</a></li>
+
+                                    </ul>
+                                </li>
+
+                                <li class=" dropend submenu">
+                                    <a class="dropdown-item  dropdown-toggle "> Department of Agriculture</a>
+                                    <ul class="dropdown-menu dropdown-menu-end">
+
+                                        <li><a class="dropdown-item" href="/LawIssuances/Da_Administrative_Circular">DA Administrative Circular</a></li>
+                                        <li><a class="dropdown-item" href="/LawIssuances/Da_memorandum_Order">DA Memorandum Order</a></li>
+                                        <li><a class="dropdown-item" href="/LawIssuances/Da_memorandum_Circular">DA Memorandum Circular</a></li>
+                                        <li><a class="dropdown-item" href="/LawIssuances/Da_Administrative_Order">DA Administrative Order</a></li>
+                                        <li><a class="dropdown-item" href="/LawIssuances/Da_Department_Circular">DA Department Circular</a></li>
+                                        <!-- Add more submenu items as needed -->
+                                    </ul>
+                                </li>
+                            </ul>
+                        </li>
+
+                        <li class="nav-item dropdown">
+                            <a class="nav-link dropdown-toggle mx-sm-0 mx-md-0 mx-lg-2" role="button" data-bs-toggle="dropdown" aria-expanded="false">
+                                Reports
+                            </a>
+
+                            <ul class="dropdown-menu">
+
+                                <li class="dropdown-submenu dropend">
+                                    <a class="dropdown-item dropdown-toggle" href="#">Registration Accreditation Licensing</a>
+                                    <ul class="dropdown-menu">
+
+                                        <li><a class="dropdown-item" href="/Report/AccreditedBreeder">Accredited Breeder Farms</a></li>
+                                        <li><a class="dropdown-item" href="/Report/RegisterAnimal">Registered Animal <br />Facilities</a></li>
+
+                                        <!-- 3rd-level nested dropdown -->
+                                        <li class="dropdown-submenu dropend">
+                                            <a class="dropdown-item dropdown-toggle" href="#">Registered Clubs</a>
+                                            <ul class="dropdown-menu">
+                                                <li><a class="dropdown-item" href="/Report/PigeonRacingClub">Registered Pigeon Racing Clubs</a></li>
+                                            </ul>
+                                        </li>
+
+                                        <li><a class="dropdown-item" href="/Report/GoodAnimal">Good Animal Husbandry Practices<br />Accredited Farms</a></li>
+                                        <li><a class="dropdown-item" href="/Report/ListLicensed">Registered Livestock and<br /> Poultry Handlers</a></li>
+                                        <li><a class="dropdown-item" href="/Report/ListOfRegistered">Registered Livestock and Poultry<br /> Transport Carriers</a></li>
+                                        <li><a class="dropdown-item" href="/Report/ListOfValidAnimal">List of Valid Animal Disease<br /> Monitoring Compliance Certificate</a></li>
+                                        <li><a class="dropdown-item" href="/Report/BaiAccredited">Bai Accredited Testing<br /> Laboratories</a></li>
+                                        <li><a class="dropdown-item" href="/Report/RegisterFeed">Registered Feed Establishment</a></li>
+                                        <li><a class="dropdown-item" href="/Report/RegisterVetEst">Registered Veterinary Drugs<br /> and Products Establishments</a></li>
+                                        <li><a class="dropdown-item" href="/Report/RegisterFeedProduct">Registered Feed Products</a></li>
+                                        <li><a class="dropdown-item" href="/Report/RegisteredVet">Registered Veterinary<br /> Drugs and Products</a></li>
+                                        <li><a class="dropdown-item" href="/Report/NativeBreeder">Certified Native Animal Breeder<br /> Farms</a></li>
+
+                                    </ul>
+                                </li>
+
+                                <li class=" dropend submenu">
+                                    <a class="dropdown-item  dropdown-toggle "> Importation Status</a>
+                                    <ul class="dropdown-menu dropdown-menu-end">
+
+                                        <li><a class="dropdown-item" href="/Report/Accredited_Countries">Accredited Countries to Export<br />(Live Animals and Genetic Materials)</a></li>
+                                        <li><a class="dropdown-item" href="/Report/Accredited_Exporters">Accredited Exporters<br /> (Live Animal, Animal Products<br /> and By Products)</a></li>
+                                        <li><a class="dropdown-item" href="/Report/Accredited_Importers">Accredited Importers <br /> (Live Animal, Animal Products <br />and By Products)</a></li>
+                                        <li><a class="dropdown-item" href="/Report/Importation_Data">Importation Data</a></li>
+
+                                    </ul>
+                                </li>
+
+                                <li class=" dropend submenu">
+                                    <a class="dropdown-item  dropdown-toggle ">Disease Situation</a>
+                                    <ul class="dropdown-menu dropdown-menu-end">
+
+                                        <li><a class="dropdown-item" href="/Report/Avian">Avian Influenza</a></li>
+                                        <li><a class="dropdown-item" href="/Report/African">African Swine Fever</a></li>
+                                        <li><a class="dropdown-item" href="/Report/AsfZoning">ASF Zoning</a></li>
+                                        <li><a class="dropdown-item" href="/Report/Rabies">Rabies</a></li>
+
+                                    </ul>
+                                </li>
+
+
+                                <li class=" dropend submenu">
+                                    <a class="dropdown-item  dropdown-toggle ">Data Analytics</a>
+                                    <ul class="dropdown-menu dropdown-menu-end">
+
+                                        <li><a class="dropdown-item" href="/Report/Livestock_Poultry">Livestock Poultry and <br /> Feed Ingredients Prices</a></li>
+                                        <li><a class="dropdown-item" href="/Report/Chicken_Price">Chicken Price And <br /> Volume Profile</a></li>
+                                        <li><a class="dropdown-item" href="/Report/Pork_Price">Pork Price And <br /> Volume Profile</a></li>
+
+                                    </ul>
+                                </li>
+
+                                <li><a class="dropdown-item" href="/ReportDashboard/Dashboard">Report Dashboard</a></li> 
+                             </ul>
+                        </li>
+
+                        <li class="nav-item dropdown">
+                            <a class="nav-link dropdown-toggle mx-sm-0 mx-md-0 mx-lg-2 " href="#" role="button" data-bs-toggle="dropdown" aria-expanded="false">
+                                Transparency
+                            </a>
+
+                            <ul class="dropdown-menu">
+
+                                <li class=" dropend submenu">
+                                    <a class="dropdown-item  dropdown-toggle "> Bids and Awards</a>
+                                    <ul class="dropdown-menu dropdown-menu-end">
+
+                                        <li><a class="dropdown-item" href="/Transparency/Procurement_Report">Procurement Monitoring Report</a></li>
+                                        <li><a class="dropdown-item" href="/Transparency/Annual_Procurement">Annual Procurement Plan</a></li>
+                                        <li><a class="dropdown-item" href="/Transparency/Bid_Bulletin">Bid Bulletin</a></li>
+                                        <li><a class="dropdown-item" href="/Transparency/Invitation">Invitation to Bid</a></li>
+                                        <li><a class="dropdown-item" href="/Transparency/Approved_Document">Approved Documents <br />(Public Bidding & Alternative)</a></li>
+                                        <li><a class="dropdown-item" href="/Transparency/Notice">Noticed of Award (NOA)</a></li>
+                                        <li><a class="dropdown-item" href="/Transparency/Request_Qoutation">Request for Quotation</a></li>
+                                        <li><a class="dropdown-item" href="/Transparency/Culled">Invitation to bid Culled Animal <br />and PPEs</a></li>
+                                        <li><a class="dropdown-item" href="/Transparency/NTP">Noticed to Proceed (NTP)</a></li>
+
+                                    </ul>
+                                </li>
+
+                                <li><a class="dropdown-item" href="/JobOpportunities/JobOpportunities">Job Opportunities</a></li>
+                               
+                            </ul>
+                        </li>
+
+                        <li class="nav-item dropdown Qlinks">
+
+                            <a class="nav-link dropdown-toggle  mx-sm-0 mx-md-0 mx-lg-2 " href="#" role="button" data-bs-toggle="dropdown" aria-expanded="false">
+                                Stakeholders
+                            </a>
+                            <ul class="dropdown-menu">
+                                <li class=" dropend submenu">
+                                    <a class="dropdown-item  dropdown-toggle "> International Movements <br />(Import)</a>
+                                    <ul class="dropdown-menu dropdown-menu-end">
+
+                                        <li><a class="dropdown-item" href="/Stakeholders/PetImport">Pet (Dog/Cat)</a></li>
+                                        <li><a class="dropdown-item" href="/Stakeholders/MeatProductsImport">Meat Products</a></li>
+                                        <li><a class="dropdown-item" href="/Stakeholders/LeatherImport">Leather</a></li>
+                                        <li><a class="dropdown-item" href="/Stakeholders/LiveAnimalImport">Live Animal</a></li>
+
+                                    </ul>
+                                </li>
+
+                                <li class=" dropend submenu">
+                                    <a class="dropdown-item  dropdown-toggle "> International Movements<br /> (Export)</a>
+                                    <ul class="dropdown-menu dropdown-menu-end">
+
+                                        <li><a class="dropdown-item" href="/Stakeholders/PetExport">Pet (Dog/Cat)</a></li>
+                                        <li><a class="dropdown-item" href="/Stakeholders/AnimalProductsExport">Animal Products and<br /> By-Products</a></li>
+                                    </ul>
+                                </li>
+                            </ul>
+                        </li>
+
+                        <li class="nav-item dropdown ">
+                            <a class="nav-link dropdown-toggle mx-sm-0 mx-md-0 mx-lg-2 " href="#" role="button" data-bs-toggle="dropdown" aria-expanded="false">
+                                Resources
+                            </a>
+
+                            <ul class="dropdown-menu">
+
+                                <li class=" dropend submenu">
+                                    <a class="dropdown-item  dropdown-toggle "> Downloadable</a>
+                                    <ul class="dropdown-menu dropdown-menu-end">
+
+                                        <li><a class="dropdown-item" href="/Transparency/Animal_Form">Animal Health and Welfare Forms</a></li>
+                                        <li><a class="dropdown-item" href="/Transparency/Animal_Publication">Animal Health and Welfare Publication</a></li>
+                                        <li><a class="dropdown-item" href="/Transparency/VLD">VLD CFAS</a></li>
+                                        <li><a class="dropdown-item" href="/Transparency/Animal_Disease">Animal Disease Diagnos and <br />Reference Laboratory (ADDRL)</a></li>
+                                        <li><a class="dropdown-item" href="/Transparency/J_Manual">JAPOHR Manual (Rabies/RaDDS)</a></li>
+                                        <li><a class="dropdown-item" href="/Transparency/IEC">JAPOHR IEC Materials (Rabies)</a></li>
+                                        <li><a class="dropdown-item" href="/Transparency/BAI_ISO">BAI ISO Forms</a></li>
+                                        <li><a class="dropdown-item" href="/Transparency/AFV">AFVDBCD Service Form</a></li>
+                                        <li><a class="dropdown-item" href="/Transparency/NativeBreederForms">Philippine Native Animal Breeder<br /> Farm Certification Forms</a></li>
+                                        <li><a class="dropdown-item" href="/Downloadables/InternationalMovement">International Movements</a></li>
+                                    </ul>
+                                </li>
+
+                                <li><a class="dropdown-item" href="/EResourcesHub">E-Resources Hub</a></li>
+
+                            </ul>
+                        </li>
+
+                        <li class="nav-item">
+                                <a data-bs-toggle="offcanvas" href="#offcanvasRight" role="button" aria-controls="offcanvasExample" class="nav-link mx-sm-0 mx-md-0 mx-lg-2">Login</a>
+                        </li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+    </nav>
+
+    <!--------------------------------------->
+    <script>
+        document.addEventListener("DOMContentLoaded", function () {
+            // Select all dropdown elements inside #smallnav
+            document.querySelectorAll("#smallnav .dropdown-menu .dropdown-toggle").forEach(function (dropdown) {
+                dropdown.addEventListener("click", function (event) {
+                    event.stopPropagation(); // Prevent closing parent dropdown
+                    let submenu = this.nextElementSibling;
+                    if (submenu) {
+                        submenu.classList.toggle("show");
+                    }
+                });
+            });
+
+            // Close submenus when clicking outside
+            document.addEventListener("click", function (event) {
+                document.querySelectorAll("#smallnav .dropdown-menu .show").forEach(function (submenu) {
+                    if (!submenu.parentElement.contains(event.target)) {
+                        submenu.classList.remove("show");
+                    }
+                });
+            });
+        });
+
+
+    </script>
+
+    <script>
+        document.addEventListener("DOMContentLoaded", function () {
+            function initializeDropdowns() {
+                const navbar = document.getElementById('primary-navbar');
+                const dropdownToggles = navbar.querySelectorAll('.dropdown-toggle:not(.nested)');
+
+                dropdownToggles.forEach(function (toggle) {
+                    toggle.addEventListener('click', function (event) {
+                        event.preventDefault();
+                        const parentDropdown = this.closest('.dropdown');
+                        const siblingDropdowns = parentDropdown.parentElement.querySelectorAll('.dropdown');
+
+                        // Close all sibling dropdowns
+                        siblingDropdowns.forEach(function (sibling) {
+                            if (sibling !== parentDropdown) {
+                                sibling.classList.remove('show');
+                                sibling.querySelectorAll('.dropdown-menu').forEach(menu => menu.classList.remove('show'));
+                            }
+                        });
+
+                        // Toggle current dropdown
+                        parentDropdown.classList.toggle('show');
+                    });
+                });
+            }
+
+            function initializeNestedDropdowns() {
+                const navbar = document.getElementById('primary-navbar');
+                const nestedToggles = navbar.querySelectorAll('.dropdown-item.dropdown-toggle');
+
+                nestedToggles.forEach(function (toggle) {
+                    toggle.classList.add('nested'); // Flag it as nested
+
+                    toggle.addEventListener('click', function (event) {
+                        event.preventDefault();
+                        event.stopPropagation();
+
+                        const submenu = this.nextElementSibling;
+
+                        if (submenu && submenu.classList.contains('dropdown-menu')) {
+                            const alreadyOpen = submenu.classList.contains('show');
+
+                            // Close all sibling submenus
+                            const siblingMenus = this.closest('.dropdown-menu').querySelectorAll('.dropdown-menu');
+                            siblingMenus.forEach(function (sibling) {
+                                if (sibling !== submenu) {
+                                    sibling.classList.remove('show');
+                                }
+                            });
+
+                            // Toggle submenu
+                            submenu.classList.toggle('show', !alreadyOpen);
+                            submenu.style.marginLeft = '15px';
+                        }
+                    });
+                });
+            }
+
+            // Call both initializers
+            initializeDropdowns();
+            initializeNestedDropdowns();
+        });
+    </script>
+
+    <script>
+        // Function to initialize Bootstrap dropdowns as hoverable
+        function initializeDropdowns() {
+            var navbar = document.getElementById('primary-navbar');
+            var dropdownToggles = navbar.querySelectorAll('.dropdown-toggle');
+
+            dropdownToggles.forEach(function (toggle) {
+                toggle.addEventListener('mouseenter', function () {
+                    var parentDropdown = this.closest('.dropdown');
+                    var siblingDropdowns = parentDropdown.parentElement.querySelectorAll('.dropdown');
+                    siblingDropdowns.forEach(function (sibling) {
+                        if (sibling !== parentDropdown) {
+                            sibling.classList.remove('show');
+                        }
+                    });
+                    parentDropdown.classList.add('show');
+                });
+                toggle.addEventListener('mouseleave', function () {
+                    var parentDropdown = this.closest('.dropdown');
+                    parentDropdown.classList.remove('show');
+                });
+            });
+        }
+
+        // Initialize the dropdowns for the specific navbar
+        initializeDropdowns();
+
+        // Function to initialize nested dropdowns as hoverable
+        function initializeNestedDropdowns() {
+            var navbar = document.getElementById('primary-navbar');
+            var dropdownItems = navbar.querySelectorAll('.dropdown-item.dropdown-toggle');
+
+            dropdownItems.forEach(function (item) {
+                item.addEventListener('mouseenter', function (event) {
+                    var submenu = this.nextElementSibling;
+                    if (submenu && submenu.classList.contains('dropdown-menu')) {
+                        submenu.classList.add('show');
+                    }
+                });
+                item.addEventListener('mouseleave', function (event) {
+                    var submenu = this.nextElementSibling;
+                    if (submenu && submenu.classList.contains('dropdown-menu')) {
+                        submenu.classList.remove('show');
+                    }
+                });
+
+                // Keep submenu visible when hovering over it
+                if (item.nextElementSibling) {
+                    item.nextElementSibling.addEventListener('mouseenter', function () {
+                        this.classList.add('show');
+                    });
+                    item.nextElementSibling.addEventListener('mouseleave', function () {
+                        this.classList.remove('show');
+                    });
+                }
+            });
+        }
+
+        // Initialize the nested dropdowns for the specific navbar
+        initializeNestedDropdowns();
+
+                document.querySelectorAll('.dropdown-submenu .dropdown-toggle').forEach(function (element) {
+            element.addEventListener('click', function (e) {
+                e.preventDefault();
+                e.stopPropagation();
+                let submenu = this.nextElementSibling;
+                if (submenu && submenu.classList.contains('dropdown-menu')) {
+                    submenu.classList.toggle('show');
+                }
+            });
+        });
+
+        // Close other submenus when one opens
+        document.querySelectorAll('.dropdown-menu').forEach(function (menu) {
+            menu.addEventListener('hide.bs.dropdown', function () {
+                this.querySelectorAll('.dropdown-menu.show').forEach(function (submenu) {
+                    submenu.classList.remove('show');
+                });
+            });
+        });
+    </script>
+
+    <div class="">
+        <main role="main" class="bai-main p-sm-5 ">
+            <style>
+
+    .Qlinks a {
+        color: seagreen;
+        text-decoration: none;
+        padding: 10px;
+    }
+
+        .Qlinks a:hover {
+            color: black;
+            background-color: whitesmoke;
+        }
+
+</style>
+
+
+<div class="container">
+    <div class="row align-items-start ">
+
+        <p class="poppins-bold mb-5">
+            International Movements (Export) > Stakeholders > Meat Products
+        </p>
+
+        <style>
+    /* Table Container */
+    .table-container {
+    width: 100%;
+    max-width: 800px;
+    margin: 20px auto;
+    border-radius: 8px;
+    overflow: hidden;
+    box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
+    border: 2px solid #007bff; /* Outer Border */
+    }
+
+    /* Table Styling */
+    table {
+    width: 100%;
+    border-collapse: collapse;
+    background: #ffffff;
+    border: 1px solid #ddd; /* Table Border */
+    }
+
+    /* Header Styles */
+    thead {
+    background: #007bff;
+    color: #ffffff;
+    text-align: left;
+    }
+
+    th, td {
+    padding: 5px;
+    font-size: 14px;
+    border: 1px solid #ddd; /* Visible Border for Cells */
+    }
+
+    /* Alternate Row Color */
+    tbody tr:nth-child(even) {
+    background: #f8f9fa;
+    }
+
+    /* Hover Effect */
+    tbody tr:hover {
+    background: #e9ecef;
+    transition: background 0.3s;
+    }
+
+    .advisory-box {
+        background: #f1faf6;
+        border: 2px solid #cfe8dc;
+        border-radius: 18px;
+        padding: 24px;
+        font-family: 'Poppins', sans-serif;
+        color: #263d1e;
+    }
+
+    .advisory-icon {
+        width: 62px;
+        height: 62px;
+        min-width: 62px;
+        border-radius: 50%;
+        background: #16785f;
+        color: #fff;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        font-size: 27px;
+    }
+
+    .advisory-label {
+        color: #176c59;
+        font-size: 15px;
+        font-weight: 700;
+        margin-bottom: 8px;
+    }
+
+    .advisory-title {
+        color: #145d4c;
+        font-size: 25px;
+        font-weight: 600;
+        margin-bottom: 18px;
+    }
+
+    .advisory-date {
+        color: #176c59;
+        font-size: 16px;
+        font-weight: 600;
+    }
+
+    .advisory-content {
+        margin-top: 24px;
+        font-size: 17px;
+        line-height: 1.8;
+        color: #333;
+        max-width: 1100px;
+    }
+
+    .advisory-button {
+        display: inline-flex;
+        align-items: center;
+        margin-top: 18px;
+        padding: 13px 20px;
+        background: #16785f;
+        color: #fff;
+        text-decoration: none;
+        border-radius: 10px;
+        font-weight: 600;
+        transition: 0.2s ease;
+    }
+
+        .advisory-button:hover {
+            background: #105e4a;
+            color: #fff;
+            transform: translateY(-1px);
+        }
+
+    header {
+        margin-bottom: 24px;
+    }
+
+        header .title {
+            margin: 0 0 4px;
+            text-transform: uppercase;
+            letter-spacing: .06em;
+            color: var(--accent);
+        }
+
+        header .sub {
+            margin: 0;
+            color: var(--muted);
+        }
+
+</style>
+
+
+<div class="col-sm-12 col-lg-12 col-md-12">
+
+    
+<p><span style="font-size: 14pt;">All travelers who intend to bring meat into the Philippines for personal or non-commercial use are required to follow rules and regulations pursuant to BAI Memorandum Circular 48, Series of 2021.</span></p><p><span style="font-size: 14pt;">Travelers are advised to secure the necessary regulatory permits or other required documents before arriving to different ports of entry in the Philippines to avoid confiscation of products.</span></p>
+    <hr />
+
+    <header>
+        <p class="poppins-bold fs-5 title">FAQs</p>
+        <p class="poppins-light fs-6 sub">Quick answers to the questions we hear most often.</p>
+    </header>
+    <div class="accordion shadow" id="accordionExample">
+
+                <div class="accordion-item">
+                    <h2 class="accordion-header">
+                        <button class="accordion-button collapsed focus-ring focus-ring-success"
+                                type="button" data-bs-toggle="collapse"
+                                data-bs-target="#collapseOne1" aria-expanded="false"
+                                aria-controls="collapseOne1">
+
+                            <div class="w-100 text-start">
+                                <div><strong>Bringing imported meat for personal or non-commercial use into the Philippines</strong></div>
+                            </div>
+
+                        </button>
+                    </h2>
+                    <div id="collapseOne1" class="accordion-collapse collapse" data-bs-parent="#accordionExample">
+                        <div class="accordion-body">
+                            <div class="htmleditorp">
+
+                                <p><strong style="font-size: 14pt;">Processed fully heat-treated meat products, including canned meat, regardless of weight from countries free from transboundary animal diseases (TAD) (e.g. African Swine Fever, High Pathogenicity Avian Influenza, and Foot and Mouth Disease)</strong></p><ul><li><span style="font-size: 14pt;">SPS Import Clearance is NOT REQUIRED </span></li><li><span style="font-size: 14pt;">Meat and meat products from countries affected with TADs shall be immediately confiscated and disposed at the port of entry </span></li></ul><p><strong style="font-size: 14pt;">Processed but uncooked meat products (e.g. salted, cured, in brine, smoked, marinated, etc) from countries free from TADs</strong></p><ul><li><span style="font-size: 14pt;">SPS Import Clearance is NOT REQUIRED </span></li><li><span style="font-size: 14pt;">Documents to be presented: Veterinary Health Certificate, proof of purchase, or any valid document indicating the source of origin</span></li><li><span style="font-size: 14pt;">A maximum weight of 10 kilograms per passenger is only allowed</span></li><li><span style="font-size: 14pt;">Meat and meat products from countries affected with TADs shall be immediately confiscated and disposed at the port of entry </span></li></ul><p><strong style="font-size: 14pt;">Unprocessed meat products (e.g. frozen meat)</strong></p><ul><li><span style="font-size: 14pt;">SPS Import Clearance is REQUIRED. Any quantity of unprocessed meat products must be accompanied by an approved SPS Import Clearance  </span></li><li><span style="font-size: 14pt;">Documents to be presented: Veterinary Health Certificate, proof of purchase, or any valid document indicating the source of origin</span></li><li><span style="font-size: 14pt;">Meat and meat products from countries without approved SPS Import Clearance from the port of entry shall be immediately confiscated and disposed at the port of entry </span></li></ul><p><br></p><p><strong style="font-size: 14pt;">Application for SPS Import Clearance</strong></p><ul><li><span style="font-size: 14pt;">Log in to this </span><a href="https://www.intercommerce.com.ph/%20registrationbai.asp" rel="noopener noreferrer" target="_blank" style="font-size: 14pt;">link</a><span style="font-size: 14pt;"> to apply for SPS Import Clearance</span></li><li><span style="font-size: 14pt;">Select the Department of Agriculture then Select &quot;Create/Open SPS Import Clearance for BAI One Time Importer&quot;</span></li><li><span style="font-size: 14pt;">To attach documentary requirements, kindly click the &quot;Document Requirements&quot; in your application and you will be redirected to the attachment fields. Please limit all your attachments to at least 5 megabytes only. Only PDF or JPG files will be accepted. </span></li><li><span style="font-size: 14pt;">Please see this </span><a href="https://drive.google.com/file/d/11gcsYBxo0gJCRA2iBMRVNmRCA4ycOAtx/view" rel="noopener noreferrer" target="_blank" style="font-size: 14pt;">link</a><span style="font-size: 14pt;"> for the step-by-step guidelines and procedures on importing meat and meat products for personal consumption.</span></li></ul><p><span style="font-size: 14pt;">​</span></p><p><br></p>
+
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+    </div>
+</div>
+
+
+
+
+
+
+
+
+
+
+    </div>
+</div>
+
+
+
+        </main>
+    </div>
+
+    <script src="/lib/bootstrap/dist/js/bootstrap.bundle.min.js"></script>
+    
+
+
+    <button id="scrollToTopBtn" class="scroll-to-top-btn" onclick="scrollToTop()" title="Go to top"><i class="fa-sharp fa-solid fa-circle-arrow-up fa-bounce" style=" font-size:40px;"></i></button>
+
+    <div class="footer-bg mb-0">
+        <footer class="mt-5 m-0 p-0 text-white" style="background-color: #062D08;">
+            <div class="container w-100 pt-5">
+                <div class="row">
+
+                    <div class="col-sm-3 ">
+                        <img src="/images/logo/bailogo/bailogo.webp" width="250" class="img-fluid" />
+
+                    </div>
+
+                    <div class="col-sm-3">
+                        <strong style="color: #ECF2A8;">REPUBLIC OF THE PHILIPPINES</strong> <br /> <br />
+                        <p>All content is in the public domain unless otherwise stated.</p>
+                    </div>
+
+                    <div class="col-sm-3">
+                        <strong style="color: #ECF2A8;">ABOUT GOVPH</strong><br /><br />
+                        <p>Learn more about the Philippine government, its structure, how government works and the people behind it</p>
+                        <a class="d-block p-2 ps-0 text-decoration-none text-black text-white" href="https://www.gov.ph/">&#8680; GOV.PH</a>
+                        <a class="d-block p-2 ps-0 text-decoration-none text-black text-white" href="https://www.gov.ph/data">&#8680; Open data Portal</a>
+                        <a class="d-block p-2 ps-0 text-decoration-none text-black text-white" href="https://www.officialgazette.gov.ph/">&#8680; Official Gazette</a>
+                    </div>
+
+                    <div class="col-sm-3 mb-3">
+                        <strong style="color: #ECF2A8;">GOVERNMENT LINKS</strong><br /><br />
+                        <div>
+                            <a class="d-block p-2 ps-0 text-decoration-none text-black text-white" href="https://president.gov.ph/">&#8680; Office of the President </a>
+                            <a class="d-block p-2 ps-0 text-decoration-none text-black text-white" href="https://ovp.gov.ph/">&#8680; Office of the Vice President</a>
+                            <a class="d-block p-2 ps-0 text-decoration-none text-black text-white" href="https://legacy.senate.gov.ph/">&#8680; Senate of the philippines</a>
+                            <a class="d-block p-2 ps-0 text-decoration-none text-black text-white" href="https://www.congress.gov.ph/">&#8680; House of the Representatives</a>
+                            <a class="d-block p-2 ps-0 text-decoration-none text-black text-white" href="https://sc.judiciary.gov.ph/">&#8680; Supreme court</a>
+                            <a class="d-block p-2 ps-0 text-decoration-none text-black text-white" href="https://ca.judiciary.gov.ph/">&#8680; Court of Appeals</a>
+                            <a class="d-block p-2 ps-0 text-decoration-none text-black text-white" href="https://sb.judiciary.gov.ph/">&#8680; Sandiganbayan</a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </footer>
+    </div>
+
+    <footer class="text-center p-2 text-white mb-0 " style="background-color: #6C945A;">
+        <span class="align-middle">&copy; 2024 - BAI WEBSITE</span>
+    </footer>
+
+</body>
+</html>
+
+<script>
+    const myModal = document.getElementById('myModal')
+    const myInput = document.getElementById('myInput')
+</script>
+
+<script>
+    document.addEventListener("DOMContentLoaded", function () {
+        var backButton = document.getElementById("backButton");
+        if (backButton) {
+            backButton.addEventListener("click", function () {
+                window.history.back();
+            });
+        }
+    });
+
+
+</script>
+

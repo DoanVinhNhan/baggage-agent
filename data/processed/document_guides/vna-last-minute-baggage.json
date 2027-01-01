@@ -1,0 +1,21 @@
+{
+  "version": "1.0.0",
+  "model": "deepseek/deepseek-v4-flash",
+  "source_id": "vna-last-minute-baggage",
+  "source_sha256": "293d2fbdd1a64da30f8224a2a38cfa850f7d829f36cf331b6c897009f100be15",
+  "chunks_sha256": "e2670205fb770a546808fce37690b8238fee79585ccaa0108d7610b19a9b8949",
+  "summary": "Tài liệu hướng dẫn về dịch vụ nâng hạng giờ chót của Vietnam Airlines, bao gồm quyền lợi hành lý ưu tiên, lối đi riêng và tiện nghi ghế ngồi. Phạm vi áp dụng cho hạng Phổ thông đặc biệt và Phổ thông. Cần tra cứu các điều kiện về hành lý và dịch vụ sau nâng hạng. Giới hạn quan trọng: suất ăn, hành lý miễn cước và dặm thưởng giữ nguyên theo hạng ban đầu.",
+  "outline": [
+    {
+      "section_id": "vna-last-minute-baggage-s001",
+      "title": "Dịch vụ nâng hạng giờ chót / Ưu tiên cho hành lý và lối đi ra tàu bay / Hạng dịch vụ áp dụng / Tiêu chuẩn dịch vụ sau nâng hạng",
+      "anchor": "# Dịch vụ nâng hạng giờ chót",
+      "page_start": 1,
+      "page_end": 1,
+      "chunk_start": 0,
+      "chunk_end": 0,
+      "first_chunk_id": "vna-last-minute-baggage-p01-c000-00b2d6d1",
+      "last_chunk_id": "vna-last-minute-baggage-p01-c000-00b2d6d1"
+    }
+  ]
+}

@@ -1,0 +1,65 @@
+{
+  "version": "1.0.0",
+  "model": "deepseek/deepseek-v4-flash",
+  "source_id": "kr-plant",
+  "source_sha256": "191b5a4903b70a15920d04ccdf99f2a2a1af82377618aa6a5f0a99a9b49b7b1a",
+  "chunks_sha256": "a692c43b7a3493b94563efa7bbdc7cac536105b0539d460ed58c37711bacb62d",
+  "summary": "Tài liệu hướng dẫn kiểm dịch động thực vật tại sân bay Incheon, bao gồm quy định khai báo, giấy tờ cần thiết và danh mục sản phẩm phải kiểm tra. Phân biệt rõ quy trình kiểm dịch động vật (với thú cưng và sản phẩm chăn nuôi) và kiểm dịch thực vật (với cây, trái cây, nông sản). Nêu rõ các mặt hàng bị cấm nhập khẩu và chế tài phạt đối với hành vi không khai báo. Không áp dụng cho sản phẩm thực vật đã qua chế biến như kim chi hay bánh gạo.",
+  "outline": [
+    {
+      "section_id": "kr-plant-s001",
+      "title": "Thông tin kiểm dịch động vật",
+      "anchor": "Travelers carrying animals, livestock products, or who have visited livestock farms",
+      "page_start": 1,
+      "page_end": 1,
+      "chunk_start": 1,
+      "chunk_end": 1,
+      "first_chunk_id": "kr-plant-p01-c001-749929f0",
+      "last_chunk_id": "kr-plant-p01-c001-749929f0"
+    },
+    {
+      "section_id": "kr-plant-s002",
+      "title": "Giấy tờ và thông tin cần thiết",
+      "anchor": "Required Documents and Information  Category | Dogs, Cats | Other Pets",
+      "page_start": 1,
+      "page_end": 1,
+      "chunk_start": 2,
+      "chunk_end": 2,
+      "first_chunk_id": "kr-plant-p01-c002-20a5f0ea",
+      "last_chunk_id": "kr-plant-p01-c002-20a5f0ea"
+    },
+    {
+      "section_id": "kr-plant-s003",
+      "title": "Sản phẩm chăn nuôi phải khai báo",
+      "anchor": "Livestock Products Subject to Declaration  Items Subject to Declaration | Remarks",
+      "page_start": 1,
+      "page_end": 1,
+      "chunk_start": 3,
+      "chunk_end": 3,
+      "first_chunk_id": "kr-plant-p01-c003-716a875a",
+      "last_chunk_id": "kr-plant-p01-c003-716a875a"
+    },
+    {
+      "section_id": "kr-plant-s004",
+      "title": "Thông tin kiểm dịch thực vật",
+      "anchor": "Travelers carrying live plants, fruits, vegetables, agricultural products, forestry products",
+      "page_start": 1,
+      "page_end": 1,
+      "chunk_start": 4,
+      "chunk_end": 4,
+      "first_chunk_id": "kr-plant-p01-c004-7de67444",
+      "last_chunk_id": "kr-plant-p01-c004-7de67444"
+    },
+    {
+      "section_id": "kr-plant-s005",
+      "title": "Liên hệ cơ quan kiểm dịch",
+      "anchor": "Animal and Plant Quarantine Agency, Incheon Airport Regional Office",
+      "page_start": 1,
+      "page_end": 1,
+      "chunk_start": 5,
+      "chunk_end": 5,
+      "first_chunk_id": "kr-plant-p01-c005-fba04261",
+      "last_chunk_id": "kr-plant-p01-c005-fba04261"
+    }
+  ]
+}

@@ -1,0 +1,43 @@
+{
+  "version": "1.0.0",
+  "model": "deepseek/deepseek-v4-flash",
+  "source_id": "mn-goods",
+  "source_sha256": "a8d90385bbf08026541d0990eafb2c8cac43420c0fe56738cdd99e637709129b",
+  "chunks_sha256": "170dd0842afead874048afa2f7df9544dcf66f2ce808aa0752bfe0e6a89c2791",
+  "summary": "Tài liệu cảnh báo hành khách về kiểm soát hàng hóa qua biên giới Mông Cổ, bao gồm quy định khai báo bắt buộc đối với vũ khí, đạn dược và các vật phẩm hạn chế. Nội dung nêu rõ hậu quả pháp lý như phạt tiền, tịch thu hàng, hạn chế đi lại hoặc phạt tù nếu vi phạm. Tài liệu nhấn mạnh việc tự kiểm tra hành lý, từ chối nhận hàng hộ và khai báo trung thực để tránh rủi ro.",
+  "outline": [
+    {
+      "section_id": "mn-goods-s001",
+      "title": "Cảnh báo hành khách: Bắt buộc khai báo khi qua biên giới",
+      "anchor": "Иргэд гадаад, дотоодын хилээр зорчихдоо ачаа тээшиндээ авч яваа бараа, эд зүйлсийг сайтар шалгах",
+      "page_start": 1,
+      "page_end": 1,
+      "chunk_start": 1,
+      "chunk_end": 1,
+      "first_chunk_id": "mn-goods-p01-c001-485ae573",
+      "last_chunk_id": "mn-goods-p01-c001-485ae573"
+    },
+    {
+      "section_id": "mn-goods-s002",
+      "title": "Hậu quả pháp lý và khuyến nghị",
+      "anchor": "Ийм зөрчил гаргасан тохиолдолд Эрүүгийн хууль болон Зөрчлийн тухай хуульд зааснаар торгууль ногдуулах",
+      "page_start": 1,
+      "page_end": 1,
+      "chunk_start": 2,
+      "chunk_end": 2,
+      "first_chunk_id": "mn-goods-p01-c002-e0b9a328",
+      "last_chunk_id": "mn-goods-p01-c002-e0b9a328"
+    },
+    {
+      "section_id": "mn-goods-s003",
+      "title": "Cơ quan ban hành và tin tức nổi bật",
+      "anchor": "Ховд аймгийн Булган дахь гаалийн газар",
+      "page_start": 1,
+      "page_end": 1,
+      "chunk_start": 3,
+      "chunk_end": 5,
+      "first_chunk_id": "mn-goods-p01-c003-df2efe7d",
+      "last_chunk_id": "mn-goods-p01-c005-6bcc5df2"
+    }
+  ]
+}

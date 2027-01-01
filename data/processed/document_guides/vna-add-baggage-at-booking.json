@@ -1,0 +1,21 @@
+{
+  "version": "1.0.0",
+  "model": "deepseek/deepseek-v4-flash",
+  "source_id": "vna-add-baggage-at-booking",
+  "source_sha256": "20203d50e9f52547de4fd15a1f22416ac15b3e70991f17e112a5fcaa2cdc0921",
+  "chunks_sha256": "5b0e5a3ff40f5e9b2adac6e2f8a128e48968f8185bcc2697e58ab6df70717903",
+  "summary": "Tài liệu hướng dẫn hành khách cách chọn số kiện và xem giá hành lý khi đặt vé trên website Vietnam Airlines, tập trung vào bước 4 của quy trình đặt vé. Phạm vi bao gồm thao tác mua thêm hành lý tại cửa sổ tương ứng, với giá và số kiện hiển thị trực tiếp. Cần tra cứu phần hướng dẫn chi tiết về hành lý, không bao gồm các dịch vụ bổ sung khác. Giới hạn quan trọng: tài liệu chỉ mô tả giao diện và thao tác cơ bản, không đề cập điều kiện, hạn mức hay ngoại lệ cụ thể.",
+  "outline": [
+    {
+      "section_id": "vna-add-baggage-at-booking-s001",
+      "title": "Hướng dẫn đặt vé trên website Vietnam Airlines / Bước 4: Lựa chọn các dịch vụ bổ sung / Hành lý",
+      "anchor": "# Hướng dẫn đặt vé trên website Vietnam Airlines",
+      "page_start": 1,
+      "page_end": 1,
+      "chunk_start": 0,
+      "chunk_end": 0,
+      "first_chunk_id": "vna-add-baggage-at-booking-p01-c000-a8c7240b",
+      "last_chunk_id": "vna-add-baggage-at-booking-p01-c000-a8c7240b"
+    }
+  ]
+}

@@ -1,0 +1,21 @@
+{
+  "version": "1.0.0",
+  "model": "deepseek/deepseek-v4-flash",
+  "source_id": "vna-web-checkin-baggage",
+  "source_sha256": "5ef410ddfea8a6b529d040ff92cc282b09d0ecc0222d36d41e470067d7fec9ac",
+  "chunks_sha256": "db279c9dbc811611611fd92dc69c2f9c0e8b28a0434283e518469101a989b8e9",
+  "summary": "Tài liệu hướng dẫn các bước làm thủ tục trực tuyến của Vietnam Airlines, bao gồm xác nhận quy định hành lý hạn chế, chọn chỗ ngồi và mua dịch vụ bổ trợ. Phạm vi chỉ giới hạn trong quy trình trực tuyến, không đề cập chi tiết điều kiện hay hạn mức cụ thể. Cần tra cứu các bước thực hiện và lưu ý về thanh toán dịch vụ.",
+  "outline": [
+    {
+      "section_id": "vna-web-checkin-baggage-s001",
+      "title": "Hướng dẫn làm thủ tục trực tuyến",
+      "anchor": "# Hướng dẫn làm thủ tục trực tuyến",
+      "page_start": 1,
+      "page_end": 1,
+      "chunk_start": 0,
+      "chunk_end": 0,
+      "first_chunk_id": "vna-web-checkin-baggage-p01-c000-d347ab2b",
+      "last_chunk_id": "vna-web-checkin-baggage-p01-c000-d347ab2b"
+    }
+  ]
+}

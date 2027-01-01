@@ -1,0 +1,17 @@
+{
+  "index_version": "1.0.0",
+  "model_name": "baai/bge-m3",
+  "dimension": 1024,
+  "dtype": "float16",
+  "counts": {
+    "document": 190,
+    "section": 1221,
+    "chunk": 2610
+  },
+  "content_sha256": {
+    "document": "80e3e019551d28f2ec0a8018cc0c8511c76a98f8179ffe69aea7c0ea84517da8",
+    "section": "d78b00fec69fa15f305e78e2a64946d3ed67b65519161a87a8479c86c58c05bb",
+    "chunk": "1b6b55a957af9386fd07cdc3e56265bfb1221e9d064d1f3556349eacbfd8a999"
+  },
+  "npz_sha256": "5782235eaaa421acb227b62a2b91958a5f596cfe7154fda5f9abc399cd0b1a9f"
+}

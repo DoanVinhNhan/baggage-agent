@@ -1,0 +1,13 @@
+{
+  "index_version": "0.2.0",
+  "model_name": "gemini-embedding-001",
+  "dimension": 768,
+  "dtype": "float16",
+  "num_chunks": 601,
+  "reused_chunks": 601,
+  "newly_embedded_chunks": 0,
+  "skipped_non_public_sources": [],
+  "chunks_sha256": "a0fc3584014f912f5b9aa2d5f0ad064ea193474f7b4d62b9a5b4e046c462a1f4",
+  "compute_device": "google_ai_studio_free_tier",
+  "requests_used": 0
+}

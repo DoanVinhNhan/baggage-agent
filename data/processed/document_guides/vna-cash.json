@@ -1,0 +1,21 @@
+{
+  "version": "1.0.0",
+  "model": "deepseek/deepseek-v4-flash",
+  "source_id": "vna-cash",
+  "source_sha256": "22ab508d5ed96d4a0de849aa513a3f7c23a279a3c8738881460b5187df57fbd1",
+  "chunks_sha256": "1fb61221b6117ac3c302e9a3226e01c4688189a5b9ed673f875c0ebd85fe9be8",
+  "summary": "Tài liệu hướng dẫn của Vietnam Airlines về việc mang tiền mặt trên các chuyến bay nội địa và quốc tế. Nội dung bao gồm khuyến cáo để tiền mặt trong hành lý xách tay, lưu ý về quy định nhập cảnh đối với chuyến bay quốc tế, và quy định không giới hạn giá trị tiền mặt trên chuyến bay nội địa. Tài liệu không đề cập đến các hạn mức cụ thể hay thủ tục khai báo chi tiết.",
+  "outline": [
+    {
+      "section_id": "vna-cash-s001",
+      "title": "Tiền mặt",
+      "anchor": "# Tiền mặt",
+      "page_start": 1,
+      "page_end": 1,
+      "chunk_start": 0,
+      "chunk_end": 0,
+      "first_chunk_id": "vna-cash-p01-c000-9c6536bf",
+      "last_chunk_id": "vna-cash-p01-c000-9c6536bf"
+    }
+  ]
+}

@@ -1,0 +1,131 @@
+{
+  "version": "1.0.0",
+  "model": "deepseek/deepseek-v4-flash",
+  "source_id": "lk-customs",
+  "source_sha256": "958139c470c4a480e4090d140ff3c5512f69e08834433e47089a4abe5a649fc5",
+  "chunks_sha256": "3c6d81e1e09151b384ceec1ee41cdfc7724d4a57b36ec3a264fbc9a66ebae26f",
+  "summary": "Tài liệu hướng dẫn hành lý hành khách do Sri Lanka Customs ban hành, bao quát các loại hành khách, định nghĩa hành lý, các loại hành lý, miễn trừ thuế, hạn mức miễn thuế, khai báo hải quan, thanh lý hành lý chưa kèm (UPB), nộp thuế, hàng hóa hạn chế/cấm, và hậu quả vi phạm. Phạm vi áp dụng cho cư dân, phi hành đoàn, khách du lịch và quá cảnh. Cần tra cứu các điều kiện miễn trừ và hạn mức theo thời gian lưu trú, cũng như quy trình khai báo và thanh lý. Giới hạn quan trọng: miễn trừ chỉ áp dụng một lần trong 365 ngày, trừ khi có quyết định khác của Tổng cục trưởng Hải quan.",
+  "outline": [
+    {
+      "section_id": "lk-customs-s001",
+      "title": "Loại hành khách",
+      "anchor": "PASSENGER TYPES",
+      "page_start": 1,
+      "page_end": 1,
+      "chunk_start": 0,
+      "chunk_end": 0,
+      "first_chunk_id": "lk-customs-p01-c000-80a5d803",
+      "last_chunk_id": "lk-customs-p01-c000-80a5d803"
+    },
+    {
+      "section_id": "lk-customs-s002",
+      "title": "Định nghĩa hành lý",
+      "anchor": "## What is passenger baggage?",
+      "page_start": 1,
+      "page_end": 1,
+      "chunk_start": 1,
+      "chunk_end": 3,
+      "first_chunk_id": "lk-customs-p01-c001-a9c5b202",
+      "last_chunk_id": "lk-customs-p01-c003-d78d4859"
+    },
+    {
+      "section_id": "lk-customs-s003",
+      "title": "Loại hành lý",
+      "anchor": "## What are the types of passenger baggage?",
+      "page_start": 1,
+      "page_end": 1,
+      "chunk_start": 4,
+      "chunk_end": 4,
+      "first_chunk_id": "lk-customs-p01-c004-98d75e84",
+      "last_chunk_id": "lk-customs-p01-c004-98d75e84"
+    },
+    {
+      "section_id": "lk-customs-s004",
+      "title": "Miễn trừ",
+      "anchor": "## What are the types of passenger baggage? (Exemptions)",
+      "page_start": 1,
+      "page_end": 1,
+      "chunk_start": 5,
+      "chunk_end": 5,
+      "first_chunk_id": "lk-customs-p01-c005-67fbc311",
+      "last_chunk_id": "lk-customs-p01-c005-67fbc311"
+    },
+    {
+      "section_id": "lk-customs-s005",
+      "title": "Hạn mức miễn thuế",
+      "anchor": "## How much is my duty free allowance?",
+      "page_start": 1,
+      "page_end": 1,
+      "chunk_start": 6,
+      "chunk_end": 6,
+      "first_chunk_id": "lk-customs-p01-c006-b9102bfb",
+      "last_chunk_id": "lk-customs-p01-c006-b9102bfb"
+    },
+    {
+      "section_id": "lk-customs-s006",
+      "title": "Miễn trừ bổ sung",
+      "anchor": "Category| Min. Remittance (USD)| Period Abroad| Existing Allowance (USD)| Additional (USD)| Total (USD)",
+      "page_start": 1,
+      "page_end": 1,
+      "chunk_start": 7,
+      "chunk_end": 7,
+      "first_chunk_id": "lk-customs-p01-c007-9b5d14bf",
+      "last_chunk_id": "lk-customs-p01-c007-9b5d14bf"
+    },
+    {
+      "section_id": "lk-customs-s007",
+      "title": "Khai báo",
+      "anchor": "## What should I declare to Customs?",
+      "page_start": 1,
+      "page_end": 1,
+      "chunk_start": 8,
+      "chunk_end": 8,
+      "first_chunk_id": "lk-customs-p01-c008-1e198d3e",
+      "last_chunk_id": "lk-customs-p01-c008-1e198d3e"
+    },
+    {
+      "section_id": "lk-customs-s008",
+      "title": "Thanh lý hành lý chưa kèm",
+      "anchor": "## How do I clear my UPB?",
+      "page_start": 1,
+      "page_end": 1,
+      "chunk_start": 9,
+      "chunk_end": 9,
+      "first_chunk_id": "lk-customs-p01-c009-39522518",
+      "last_chunk_id": "lk-customs-p01-c009-39522518"
+    },
+    {
+      "section_id": "lk-customs-s009",
+      "title": "Nộp thuế",
+      "anchor": "## Do I have to pay duty?",
+      "page_start": 1,
+      "page_end": 1,
+      "chunk_start": 10,
+      "chunk_end": 10,
+      "first_chunk_id": "lk-customs-p01-c010-3ed3a072",
+      "last_chunk_id": "lk-customs-p01-c010-3ed3a072"
+    },
+    {
+      "section_id": "lk-customs-s010",
+      "title": "Hàng hóa hạn chế/cấm / Vi phạm pháp luật",
+      "anchor": "## What are the restricted / prohibited articles?",
+      "page_start": 1,
+      "page_end": 1,
+      "chunk_start": 11,
+      "chunk_end": 11,
+      "first_chunk_id": "lk-customs-p01-c011-c0164ace",
+      "last_chunk_id": "lk-customs-p01-c011-c0164ace"
+    },
+    {
+      "section_id": "lk-customs-s011",
+      "title": "Liên hệ",
+      "anchor": "## Whom should I contact in case of any doubt?",
+      "page_start": 1,
+      "page_end": 1,
+      "chunk_start": 12,
+      "chunk_end": 12,
+      "first_chunk_id": "lk-customs-p01-c012-ccb1df1a",
+      "last_chunk_id": "lk-customs-p01-c012-ccb1df1a"
+    }
+  ]
+}

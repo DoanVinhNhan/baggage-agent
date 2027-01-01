@@ -1,0 +1,64 @@
+{
+  "$defs": {
+    "Capability": {
+      "enum": [
+        "baggage_agent",
+        "baggage_check",
+        "baggage_allowance",
+        "baggage_packing_advice"
+      ],
+      "title": "Capability",
+      "type": "string"
+    }
+  },
+  "$id": "urn:team_2_baggage:contract:1.0.0:request",
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "additionalProperties": false,
+  "properties": {
+    "capability": {
+      "$ref": "#/$defs/Capability"
+    },
+    "context": {
+      "anyOf": [
+        {
+          "maxLength": 4000,
+          "minLength": 1,
+          "type": "string"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null,
+      "title": "Context"
+    },
+    "contract_version": {
+      "const": "1.0.0",
+      "title": "Contract Version",
+      "type": "string"
+    },
+    "question": {
+      "maxLength": 12000,
+      "minLength": 1,
+      "title": "Question",
+      "type": "string"
+    },
+    "via": {
+      "default": [],
+      "items": {
+        "pattern": "^[A-Za-z0-9][A-Za-z0-9_-]{0,63}$",
+        "type": "string"
+      },
+      "maxItems": 4,
+      "title": "Via",
+      "type": "array"
+    }
+  },
+  "required": [
+    "contract_version",
+    "capability",
+    "question"
+  ],
+  "title": "RequestPayload",
+  "type": "object"
+}

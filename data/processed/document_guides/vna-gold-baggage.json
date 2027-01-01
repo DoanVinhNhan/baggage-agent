@@ -1,0 +1,21 @@
+{
+  "version": "1.0.0",
+  "model": "deepseek/deepseek-v4-flash",
+  "source_id": "vna-gold-baggage",
+  "source_sha256": "58a7c73846d462b5583fd544d4f47b60fbc6da65afd92bc0cc956471ed38a5d3",
+  "chunks_sha256": "240fc09412e9113387d43d36da736772db1ec6c94326ee9725ec70fbb77aebce",
+  "summary": "Tài liệu quy định quyền lợi về hành lý dành cho hội viên hạng Vàng trên các chuyến bay do Vietnam Airlines khai thác. Nội dung bao gồm ưu đãi thẻ hành lý ưu tiên, tặng thêm một kiện hành lý ký gửi và miễn phí mang bộ golf. Các điều kiện chi tiết về trọng lượng và kích thước được nêu rõ trong từng mục ưu đãi.",
+  "outline": [
+    {
+      "section_id": "vna-gold-baggage-s001",
+      "title": "Quyền lợi dành cho hội viên hạng Vàng / Ưu đãi về hành lý",
+      "anchor": "# Quyền lợi dành cho hội viên hạng Vàng",
+      "page_start": 1,
+      "page_end": 1,
+      "chunk_start": 0,
+      "chunk_end": 0,
+      "first_chunk_id": "vna-gold-baggage-p01-c000-4ea99219",
+      "last_chunk_id": "vna-gold-baggage-p01-c000-4ea99219"
+    }
+  ]
+}

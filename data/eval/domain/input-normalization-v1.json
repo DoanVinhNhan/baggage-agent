@@ -1,0 +1,431 @@
+{
+  "version": "1.0.0",
+  "ontology": "ontology_v0.json",
+  "classifications": {
+    "pin dự phòng": [["power_bank_spare_battery", "power_bank"]],
+    "pin lithium rời": [["power_bank_spare_battery", null]],
+    "vali thông minh": [["battery_powered_electronics", "smart_luggage"]],
+    "dầu gội": [["liquids_gels_creams", "toiletry_liquid_gel"]],
+    "rượu": [["alcoholic_beverages", null]],
+    "nước hoa": [["perfume_cosmetics", "perfume"], ["liquids_gels_creams", null]],
+    "xịt khử mùi": [["aerosols_pressurized", "toiletry_aerosol"]],
+    "bật lửa gas": [["lighters_fuel", null]],
+    "kéo": [["sharp_objects", "scissors"]],
+    "laptop": [["battery_powered_electronics", "laptop"]],
+    "nước mắm": [["liquids_gels_creams", "condiment_liquid"], ["food_biological", null]],
+    "dao làm bếp": [["sharp_objects", "kitchen_knife"]],
+    "xe lăn điện": [["mobility_personal_medical_devices", "powered_wheelchair"]],
+    "bình oxy y tế": [["mobility_personal_medical_devices", null]],
+    "đá khô": [["food_biological", "dry_ice_coolant"]],
+    "sữa": [["liquids_gels_creams", null]],
+    "chất lỏng": [["liquids_gels_creams", null]],
+    "mỹ phẩm": [["perfume_cosmetics", null]],
+    "keo xịt tóc": [["aerosols_pressurized", "toiletry_aerosol"]],
+    "gậy golf": [["sports_work_equipment", "golf_club"]],
+    "thịt khô": [["food_biological", "dry_food"]],
+    "trái cây tươi": [["food_biological", null]]
+  },
+  "cases": [
+    {
+      "id": "cabin-item-001",
+      "text": "Tôi có pin sạc dự phòng 20.000 mAh nhưng không biết điện áp, có được mang trong hành lý xách tay không?",
+      "intent": "check_cabin_item",
+      "names": [
+        "pin dự phòng"
+      ],
+      "expect": {
+        "items.0.battery.capacity_mah.value": 20000,
+        "items.0.battery.voltage_v.value": null,
+        "items.0.battery.capacity_wh.value": null
+      }
+    },
+    {
+      "id": "cabin-item-002",
+      "text": "Pin dự phòng 160 Wh có được mang lên chuyến bay Vietnam Airlines hay phải xin hãng chấp thuận trước?",
+      "intent": null,
+      "names": [
+        "pin dự phòng"
+      ],
+      "expect": {
+        "items.0.battery.capacity_wh.value": 160,
+        "trip.mentioned_carrier": "Vietnam Airlines"
+      }
+    },
+    {
+      "id": "cabin-item-003",
+      "text": "Tôi mang hai pin lithium rời của máy ảnh trong hành lý xách tay, các đầu cực cần được bọc thế nào?",
+      "intent": "check_cabin_item",
+      "names": [
+        "pin lithium rời"
+      ],
+      "expect": {
+        "items.0.quantity.value": 2,
+        "items.0.battery.terminal_protection.value": null,
+        "items.0.packaging": null
+      }
+    },
+    {
+      "id": "cabin-item-004",
+      "text": "Vali thông minh có pin lithium không tháo rời có được đưa vào cabin không?",
+      "intent": "check_cabin_item",
+      "names": [
+        "vali thông minh"
+      ],
+      "expect": {
+        "items.0.battery.battery_removable.value": false,
+        "items.0.classifications.0.subtype_id": "smart_luggage"
+      }
+    },
+    {
+      "id": "cabin-item-005",
+      "text": "Chai dầu gội 120 ml còn một nửa có được mang trong hành lý xách tay trên chuyến bay quốc tế không?",
+      "intent": "check_cabin_item",
+      "names": [
+        "dầu gội"
+      ],
+      "expect": {
+        "items.0.liquid.container_volume_ml.value": 120,
+        "items.0.liquid.actual_volume_ml.value": null,
+        "trip.route_type": "international"
+      }
+    },
+    {
+      "id": "cabin-item-006",
+      "text": "Rượu mua tại cửa hàng miễn thuế được niêm phong trong túi STEB có được mang qua điểm nối chuyến không?",
+      "intent": null,
+      "names": [
+        "rượu"
+      ],
+      "expect": {
+        "items.0.packaging.sealed.value": true
+      }
+    },
+    {
+      "id": "cabin-item-007",
+      "text": "Một chai nước hoa 75 ml có được mang trong hành lý xách tay không?",
+      "intent": "check_cabin_item",
+      "names": [
+        "nước hoa"
+      ],
+      "expect": {
+        "items.0.liquid.container_volume_ml.value": 75
+      }
+    },
+    {
+      "id": "cabin-item-008",
+      "text": "Chai xịt khử mùi dạng aerosol 250 ml có được mang lên cabin không?",
+      "intent": "check_cabin_item",
+      "names": [
+        "xịt khử mùi"
+      ],
+      "expect": {
+        "items.0.classifications.0.subtype_id": "toiletry_aerosol",
+        "items.0.liquid.container_volume_ml.value": 250
+      }
+    },
+    {
+      "id": "cabin-item-009",
+      "text": "Tôi có một bật lửa gas nhỏ, được để trong hành lý xách tay hay phải mang trên người?",
+      "intent": "check_cabin_item",
+      "names": [
+        "bật lửa gas"
+      ],
+      "expect": {
+        "items.0.quantity.value": 1
+      }
+    },
+    {
+      "id": "cabin-item-010",
+      "text": "Kéo có phần lưỡi dài 8 cm và đã bọc kín có được mang trong hành lý xách tay không?",
+      "intent": "check_cabin_item",
+      "names": [
+        "kéo"
+      ],
+      "expect": {
+        "items.0.sharp.blade_length_cm.value": 8,
+        "items.0.packaging.sheathed.value": true
+      }
+    },
+    {
+      "id": "checked-item-001",
+      "text": "Pin dự phòng 10.000 mAh có được để trong hành lý ký gửi Vietjet không?",
+      "intent": "check_checked_item",
+      "names": [
+        "pin dự phòng"
+      ],
+      "expect": {
+        "items.0.battery.capacity_mah.value": 10000,
+        "trip.mentioned_carrier": "Vietjet"
+      }
+    },
+    {
+      "id": "checked-item-002",
+      "text": "Laptop đã tắt hoàn toàn có được để trong vali ký gửi không và cần bảo vệ thế nào?",
+      "intent": "check_checked_item",
+      "names": [
+        "laptop"
+      ],
+      "expect": {
+        "items.0.powered_off.value": true,
+        "items.0.battery.capacity_wh.value": null
+      }
+    },
+    {
+      "id": "checked-item-003",
+      "text": "Một chai rượu 70 độ có được đóng trong hành lý ký gửi không?",
+      "intent": "check_checked_item",
+      "names": [
+        "rượu"
+      ],
+      "expect": {
+        "items.0.alcohol.abv_percent.value": 70,
+        "items.0.liquid.container_volume_ml.value": null
+      }
+    },
+    {
+      "id": "checked-item-004",
+      "text": "Tôi muốn ký gửi 5 lít nước mắm đã đóng kín, hãng có chấp nhận không?",
+      "intent": "check_checked_item",
+      "names": [
+        "nước mắm"
+      ],
+      "expect": {
+        "items.0.liquid.total_volume_ml.value": 5000,
+        "items.0.liquid.container_volume_ml.value": null,
+        "items.0.packaging.sealed.value": true,
+        "items.0.packaging.leakproof.value": null,
+        "items.0.quantity.value": null,
+        "trip": null
+      }
+    },
+    {
+      "id": "checked-item-005",
+      "text": "Dao làm bếp có được để trong hành lý ký gửi nếu lưỡi đã bọc và cố định chắc chắn không?",
+      "intent": "check_checked_item",
+      "names": [
+        "dao làm bếp"
+      ],
+      "expect": {
+        "items.0.sharp.blade_length_cm.value": null,
+        "items.0.packaging.sheathed.value": null
+      }
+    },
+    {
+      "id": "checked-item-006",
+      "text": "Xe lăn điện dùng pin lithium có được ký gửi và có cần báo hãng trước không?",
+      "intent": "check_checked_item",
+      "names": [
+        "xe lăn điện"
+      ],
+      "expect": {
+        "items.0.battery.battery_chemistry.value": "lithium",
+        "items.0.classifications.0.subtype_id": "powered_wheelchair"
+      }
+    },
+    {
+      "id": "checked-item-007",
+      "text": "Bình oxy y tế cá nhân có được vận chuyển trong hành lý ký gửi không?",
+      "intent": "check_checked_item",
+      "names": [
+        "bình oxy y tế"
+      ],
+      "expect": {
+        "items.0.weight_kg.value": null
+      }
+    },
+    {
+      "id": "checked-item-008",
+      "text": "Đá khô dùng bảo quản thuốc có được đặt trong hành lý ký gửi và giới hạn khối lượng là bao nhiêu?",
+      "intent": "check_checked_item",
+      "names": [
+        "đá khô"
+      ],
+      "expect": {
+        "items.0.classifications.0.subtype_id": "dry_ice_coolant"
+      }
+    },
+    {
+      "id": "cabin-baggage-001",
+      "text": "Tôi bay Vietnam Airlines hạng phổ thông, có một vali cabin 10 kg kích thước 55 x 40 x 23 cm; hành lý này có đạt điều kiện không?",
+      "intent": "check_cabin_baggage",
+      "names": [],
+      "expect": {
+        "baggage.pieces.0.weight_kg.value": 10,
+        "baggage.pieces.0.dimensions.length_cm.value": 55,
+        "baggage.pieces.0.dimensions.width_cm.value": 40,
+        "baggage.pieces.0.dimensions.height_cm.value": 23,
+        "trip.segments.0.cabin_class": "phổ thông"
+      }
+    },
+    {
+      "id": "cabin-baggage-002",
+      "text": "Tôi bay Vietjet, có vali cabin 7 kg và một ba lô đựng laptop 2 kg; tổng hành lý có được chấp nhận không?",
+      "intent": "check_cabin_baggage",
+      "names": [
+        "laptop"
+      ],
+      "expect": {
+        "baggage.pieces.0.weight_kg.value": 7,
+        "baggage.pieces.1.weight_kg.value": 2,
+        "baggage.pieces.1.item_ids": [
+          "item-1"
+        ],
+        "items.0.weight_kg.value": null
+      }
+    },
+    {
+      "id": "cabin-baggage-003",
+      "text": "Vali xách tay của tôi có pin dự phòng 20.000 mAh, nước hoa 75 ml và kéo lưỡi 8 cm; vali hiện tại có đủ điều kiện lên máy bay không?",
+      "intent": "check_cabin_baggage",
+      "names": [
+        "pin dự phòng",
+        "nước hoa",
+        "kéo"
+      ],
+      "expect": {
+        "items.0.battery.capacity_mah.value": 20000,
+        "items.1.liquid.container_volume_ml.value": 75,
+        "items.2.sharp.blade_length_cm.value": 8,
+        "baggage.pieces.0.item_ids": [
+          "item-1",
+          "item-2",
+          "item-3"
+        ]
+      }
+    },
+    {
+      "id": "cabin-baggage-004",
+      "text": "Tôi đi cùng trẻ sơ sinh và mang 4 bình sữa 150 ml trong hành lý xách tay; cần đáp ứng điều kiện gì?",
+      "intent": "check_cabin_baggage",
+      "names": [
+        "sữa"
+      ],
+      "expect": {
+        "items.0.quantity.value": 4,
+        "items.0.liquid.container_volume_ml.value": 150,
+        "passenger.accompanied_infant.value": true
+      }
+    },
+    {
+      "id": "cabin-baggage-005",
+      "text": "Tôi bay từ Hà Nội đi Tokyo và nối chuyến tại Singapore; vali cabin có chất lỏng thì phải theo quy định nào ở điểm nối chuyến?",
+      "intent": "check_cabin_baggage",
+      "names": [
+        "chất lỏng"
+      ],
+      "expect": {
+        "trip.segments.0.origin.country": "VN",
+        "trip.segments.0.destination.country": "SG",
+        "trip.segments.1.destination.country": "JP"
+      }
+    },
+    {
+      "id": "cabin-baggage-006",
+      "text": "Vé mang mã Vietnam Airlines nhưng chuyến bay do Vietjet khai thác, hạn mức hành lý xách tay phải theo hãng nào?",
+      "intent": "check_cabin_baggage",
+      "names": [],
+      "expect": {
+        "trip.segments.0.marketing_carrier": "VN",
+        "trip.segments.0.operating_carrier": "VJ"
+      }
+    },
+    {
+      "id": "cabin-baggage-007",
+      "text": "Tôi có 8 chai mỹ phẩm, mỗi chai 100 ml, tất cả để trong một túi nhựa; toàn bộ có được mang trong cabin không?",
+      "intent": "check_cabin_baggage",
+      "names": [
+        "mỹ phẩm"
+      ],
+      "expect": {
+        "items.0.quantity.value": 8,
+        "items.0.liquid.container_volume_ml.value": 100
+      }
+    },
+    {
+      "id": "checked-baggage-001",
+      "text": "Tôi bay Vietnam Airlines nội địa hạng phổ thông, có một vali ký gửi 25 kg; vali có nằm trong hạn mức không?",
+      "intent": "check_checked_baggage",
+      "names": [],
+      "expect": {
+        "trip.route_type": "domestic",
+        "baggage.pieces.0.weight_kg.value": 25,
+        "baggage.declared_count.value": 1
+      }
+    },
+    {
+      "id": "checked-baggage-002",
+      "text": "Vali ký gửi Vietjet nặng 32 kg và có tổng ba chiều 210 cm có được chấp nhận không?",
+      "intent": "check_checked_baggage",
+      "names": [],
+      "expect": {
+        "baggage.pieces.0.weight_kg.value": 32,
+        "baggage.pieces.0.dimensions.linear_cm.value": 210,
+        "baggage.pieces.0.dimensions.width_cm.value": null
+      }
+    },
+    {
+      "id": "checked-baggage-003",
+      "text": "Tôi có hai vali ký gửi tổng 40 kg trên vé hạng thương gia Vietnam Airlines; cần kiểm tra điều kiện theo số kiện hay tổng khối lượng?",
+      "intent": "check_checked_baggage",
+      "names": [],
+      "expect": {
+        "baggage.declared_count.value": 2,
+        "baggage.declared_weight_kg.value": 40,
+        "baggage.pieces": []
+      }
+    },
+    {
+      "id": "checked-baggage-004",
+      "text": "Vali ký gửi của tôi có pin dự phòng, chai xịt tóc 250 ml và hai chai rượu 40 độ; vali có đủ điều kiện không?",
+      "intent": "check_checked_baggage",
+      "names": [
+        "pin dự phòng",
+        "keo xịt tóc",
+        "rượu"
+      ],
+      "expect": {
+        "items.0.battery.capacity_wh.value": null,
+        "items.1.liquid.container_volume_ml.value": 250,
+        "items.2.quantity.value": 2,
+        "items.2.alcohol.abv_percent.value": 40
+      }
+    },
+    {
+      "id": "checked-baggage-005",
+      "text": "Túi gậy golf nặng 20 kg có được tính như hành lý ký gửi thông thường trên Vietnam Airlines không?",
+      "intent": "check_checked_baggage",
+      "names": [
+        "gậy golf"
+      ],
+      "expect": {
+        "baggage.pieces.0.weight_kg.value": 20
+      }
+    },
+    {
+      "id": "checked-baggage-006",
+      "text": "Đàn guitar đóng trong hộp cứng có được ký gửi trên Vietjet và tính phí thế nào?",
+      "intent": "check_checked_baggage",
+      "names": [
+        null
+      ],
+      "expect": {
+        "items.0.raw_name": "Đàn guitar",
+        "unresolved_mentions": [
+          "Đàn guitar"
+        ]
+      }
+    },
+    {
+      "id": "checked-baggage-007",
+      "text": "Vali ký gửi đi Nhật có thịt khô và trái cây tươi; được vận chuyển trên tàu bay và được nhập cảnh hay không?",
+      "intent": "check_checked_baggage",
+      "names": [
+        "thịt khô",
+        "trái cây tươi"
+      ],
+      "expect": {
+        "trip.segments.0.destination.country": "JP"
+      }
+    }
+  ]
+}
