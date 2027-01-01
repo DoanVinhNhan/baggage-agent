@@ -22,7 +22,7 @@ Invoke-RestMethod "http://127.0.0.1:8010/health"
 Kết quả khi sẵn sàng (HTTP 200):
 
 ```json
-{"status": "ok", "agent_id": "team_2_baggage", "version": "1.0", "checks": {}}
+{"status": "ok", "agent_id": "team_2_baggage", "version": "1.1", "checks": {}}
 ```
 
 ## Health endpoint
@@ -73,6 +73,24 @@ Kiểm tra máy hiện tại xin được JWT (chỉ in claim, không in token):
 
 ```powershell
 .\.venv\Scripts\python.exe scripts/dev/check_identity.py
+```
+
+## Broker worker
+
+`create_app(worker=...)` chạy worker trong một thread nền theo vòng đời API và thêm readiness check `broker_worker` ([ADR-001](../../human-doc/manh-system/adr/adr-001-broker-worker-in-api-process.md)). `apps/api/main.py` chưa truyền worker vì chưa có adapter HTTP cho Broker, nên API hiện chưa nhận message.
+
+| Hành vi | Chi tiết |
+| --- | --- |
+| Xử lý yêu cầu | `AssistantHandler` kiểm tra payload theo hợp đồng v1 rồi gọi `answer_request` |
+| Phiên | Tách theo cặp (bên gửi, `conversation_id`), giữ trong RAM, hết hạn sau 2 giờ không dùng. Khởi động lại API thì mất phiên |
+| Model lỗi | Không lưu lượt đó vào phiên. Worker thử tối đa 3 lần rồi trả `service_unavailable` |
+| Tin `response`, `final` | ACK và bỏ qua. Việc chuyển phản hồi về `Partners` chưa triển khai |
+| Tắt API | Chờ worker tối đa 25 giây. Message đang xử lý dở chưa được ACK nên Broker sẽ gửi lại |
+
+Hỏi thử Agent thật qua Broker giả. Cần `OPENROUTER_API_KEY` hoặc `GEMINI_API_KEY` trong `.env`. Mỗi lần chạy có gọi model và có thể mất phí:
+
+```powershell
+.\.venv\Scripts\python.exe scripts/dev/try_broker_agent.py "Pin dự phòng 20000 mAh để hành lý nào?"
 ```
 
 ## Kết nối Registry Companion

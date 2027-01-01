@@ -27,7 +27,7 @@ class Settings(BaseSettings):
     )
 
     agent_id: str = Field(pattern=AGENT_ID_PATTERN)
-    agent_version: str = "1.0"
+    agent_version: str = "1.1"
 
     api_host: str = "127.0.0.1"
     api_port: int = Field(default=8010, ge=1, le=65535)
