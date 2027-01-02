@@ -12,10 +12,15 @@ from fastapi.testclient import TestClient
 
 from flight_baggage_agent.application.orchestrators.baggage_agent import Answer
 from flight_baggage_agent.application.orchestrators.baggage_assistant import BaggageAssistant
+from flight_baggage_agent.application.ports.agent import Call
 from flight_baggage_agent.application.ports.baggage import AGENT_ID
 from flight_baggage_agent.application.ports.broker import Envelope
 from flight_baggage_agent.application.queries.health import HealthService
-from flight_baggage_agent.infrastructure.broker import InMemoryBroker, InMemoryBrokerClient
+from flight_baggage_agent.infrastructure.broker import (
+    InMemoryBroker,
+    InMemoryBrokerClient,
+    PartnerFormat,
+)
 from flight_baggage_agent.infrastructure.settings import Settings
 from flight_baggage_agent.interfaces.api.app import create_app
 
@@ -101,3 +106,61 @@ def test_worker_refuses_an_agent_id_the_contract_does_not_answer_for(main):
     client = InMemoryBrokerClient(InMemoryBroker(), "team_2_other")
     with pytest.raises(ValueError, match="AGENT_ID"):
         main.build_worker(client, Mock())
+
+
+WEATHER = "team_13_weather_agent"
+WEATHER_FORMAT = PartnerFormat(
+    capabilities=frozenset({"forecast"}),
+    encode=lambda capability, question: {"capability": capability, "q": question},
+    decode=lambda payload: payload["text"],
+)
+
+
+def registry_http(*online):
+    cards = [{"agent_id": a, "status": "ONLINE", "capabilities": ["forecast"]} for a in online]
+    return httpx.Client(transport=httpx.MockTransport(lambda _: httpx.Response(200, json=cards)))
+
+
+def test_partners_are_off_until_a_format_is_confirmed(main):
+    assert main.build_partners(settings(), registry_http(), Mock(), formats={}) is None
+
+
+def test_assistant_asks_a_partner_through_the_broker_while_handling_a_request(main):
+    broker = InMemoryBroker()
+    broker.register(AGENT_ID, PEER, WEATHER)
+    client = main.build_broker_client(
+        settings(broker_url="http://broker.test:8080"), http_for(broker), None)
+    partners = main.build_partners(
+        settings(), registry_http(WEATHER), client, formats={WEATHER: WEATHER_FORMAT})
+    planner = Mock()
+    planner.start.return_value.step.side_effect = [
+        [Call("weather", {"question": "Hà Nội ngày 2027-01-02 có mưa không?"})],
+        "Trời có mưa, bạn nên đem áo khoác chống nước.",
+    ]
+    worker = main.build_worker(
+        client, BaggageAssistant(Mock(strict=True), planner, partners), partners)
+    app = create_app(agent_id=AGENT_ID, version="1.1", health=HealthService(), worker=worker)
+    request = Envelope.new(
+        sender=PEER, recipient=AGENT_ID, type="request", conversation_id="c1", trace_id="t1",
+        payload={"contract_version": "1.0.0", "capability": "baggage_packing_advice",
+                 "question": "Tôi nên soạn đồ gì đi Hà Nội?"})
+    weather = InMemoryBrokerClient(broker, WEATHER)
+
+    with TestClient(app):
+        InMemoryBrokerClient(broker, PEER).send(request)
+        deadline = time.monotonic() + 5
+        while not broker.is_delivered(request.message_id) and time.monotonic() < deadline:
+            for question in weather.receive():
+                weather.send(question.reply(payload={"text": "Có mưa, 15 độ."}))
+                weather.ack(question.message_id)
+            time.sleep(0.01)
+
+    question, answer = broker.sent_by(AGENT_ID)
+    assert question.recipient == WEATHER and question.trace_id == "t1"
+    assert question.conversation_id != "c1"  # each partner has its own conversation
+    assert question.payload == {
+        "capability": "forecast", "q": "Hà Nội ngày 2027-01-02 có mưa không?"}
+    assert answer.recipient == PEER and answer.payload["status"] == "ok"
+    assert answer.payload["contributors"] == [{"agent_id": WEATHER, "capability": "forecast"}]
+    assert not answer.payload["mock"]
+    assert broker.pending_for(AGENT_ID) == []

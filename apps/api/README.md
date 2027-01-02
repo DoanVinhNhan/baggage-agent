@@ -97,9 +97,20 @@ Khi bật worker:
 | --- | --- |
 | Xử lý yêu cầu | `AssistantHandler` kiểm tra payload theo hợp đồng v1 rồi gọi `answer_request` |
 | Phiên | Tách theo cặp (bên gửi, `conversation_id`), giữ trong RAM, hết hạn sau 2 giờ không dùng. Khởi động lại API thì mất phiên |
-| Model lỗi | Không lưu lượt đó vào phiên. Worker thử tối đa 3 lần rồi trả `service_unavailable` |
-| Tin `response`, `final` | ACK và bỏ qua. Việc chuyển phản hồi về `Partners` chưa triển khai |
+| Xử lý song song | Tối đa 2 yêu cầu cùng lúc (`REQUEST_THREADS`), các lượt của cùng một hội thoại chạy lần lượt. Yêu cầu chưa tới lượt không được ACK, Broker gửi lại sau khoảng 5 giây |
+| Model lỗi | Không lưu lượt đó vào phiên. Worker thử tối đa 3 lần rồi trả `service_unavailable`. Log có dòng `model call failed: ...` ghi lý do, ví dụ lỗi 402 (hết tiền) hoặc 429 (hết hạn mức) |
+| Tin `response`, `final` | Chuyển cho câu hỏi đang chờ nếu đúng `reply_to`, bên gửi và hội thoại. Còn lại ACK và bỏ qua |
 | Tắt API | Chờ worker tối đa 25 giây. Message đang xử lý dở chưa được ACK nên Broker sẽ gửi lại |
+
+### Hỏi Agent của nhóm khác
+
+`BrokerPartners` tìm Agent đang ONLINE trên Registry, gửi câu hỏi qua Broker và chờ phản hồi tối đa 60 giây. Chỉ `baggage_packing_advice` dùng tới.
+
+Mỗi nhóm có payload riêng và Registry không công bố định dạng đó. Vì vậy chỉ hỏi Agent có khai báo trong `PARTNER_FORMATS` ([partner_formats.py](../../src/flight_baggage_agent/infrastructure/broker/partner_formats.py)). **Bảng này hiện trống**, nên Assistant trả lời mà không hỏi đối tác. Để thêm một nhóm:
+
+1. Xin nhóm đó một ví dụ payload gửi đi, phản hồi thành công và phản hồi lỗi.
+2. Thêm `PartnerFormat` theo `agent_id`, gồm các capability dùng được, hàm `encode` và hàm `decode`. `decode` phải báo `ValueError` khi nhận phản hồi lỗi.
+3. Viết test bằng chính ví dụ của nhóm đó.
 
 Hỏi thử Agent thật qua Broker giả. Cần `OPENROUTER_API_KEY` hoặc `GEMINI_API_KEY` trong `.env`. Mỗi lần chạy có gọi model và có thể mất phí:
 

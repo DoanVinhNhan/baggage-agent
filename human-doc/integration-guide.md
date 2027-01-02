@@ -91,7 +91,7 @@ Tra cứu Agent ONLINE theo capability hoặc domain tại Registry. Không dùn
 
 Ví dụ, Travel hỏi nhóm 2 về hành lý cho một lịch đi bộ. Assistant có thể hỏi Weather về mưa. Loại Travel, nhóm 2 và các bên đã có trong `via` khỏi danh sách đích. Mỗi đối tác có phiên riêng. Chỉ chuyển phần câu hỏi cần thiết. Hợp đồng v1 mô tả dịch vụ **nhóm 2 cung cấp**. Đối tác có thể công bố schema khác.
 
-Khi tích hợp, worker chuyển `request` đến dịch vụ theo cặp bên gửi và `conversation_id`. Chuyển `response` về lời gọi đang chờ. Không gửi câu hỏi ngược vào chính phiên chờ. Việc định tuyến phản hồi phải tiếp tục trong lúc Assistant chờ đối tác. Kết nối hạ tầng thật và kiểm tra liên nhóm là bước nghiệm thu riêng.
+Khi tích hợp, worker chuyển `request` đến dịch vụ theo cặp bên gửi và `conversation_id`. Chuyển `response` về lời gọi đang chờ. Không gửi câu hỏi ngược vào chính phiên chờ. Việc định tuyến phản hồi phải tiếp tục trong lúc Assistant chờ đối tác. `BrokerPartners` đã triển khai phần này, nhưng chỉ hỏi những Agent có payload được khai báo trong `PARTNER_FORMATS` ([cách thêm](../apps/api/README.md#hỏi-agent-của-nhóm-khác)). Kiểm tra liên nhóm là bước nghiệm thu riêng.
 
 ## Gửi, nhận và ACK
 

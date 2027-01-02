@@ -10,6 +10,7 @@ from __future__ import annotations
 
 import logging
 import sys
+from collections.abc import Mapping
 from types import SimpleNamespace
 
 import httpx
@@ -23,11 +24,17 @@ from flight_baggage_agent.application.ports.language_model import ModelError
 from flight_baggage_agent.application.ports.token_provider import TokenProvider
 from flight_baggage_agent.application.queries.health import HealthService
 from flight_baggage_agent.infrastructure.auth import IdentityTokenProvider
-from flight_baggage_agent.infrastructure.broker import HttpBrokerClient
+from flight_baggage_agent.infrastructure.broker import (
+    PARTNER_FORMATS,
+    BrokerPartners,
+    HttpBrokerClient,
+    PartnerFormat,
+)
 from flight_baggage_agent.infrastructure.persistence import (
     InMemoryMessageStore,
     InMemorySessionStore,
 )
+from flight_baggage_agent.infrastructure.registry import RegistryDirectory
 from flight_baggage_agent.infrastructure.settings import Settings, load_settings
 from flight_baggage_agent.interfaces.api.app import create_app
 from flight_baggage_agent.interfaces.broker import BrokerWorker, WorkerThread
@@ -39,6 +46,10 @@ from flight_baggage_agent.interfaces.cli.assistant import build_assistant
 from flight_baggage_agent.interfaces.cli.retrieval import agent_backend
 
 logger = logging.getLogger("apps.api")
+
+# One request waiting for a partner must not hold up the next one. Each running
+# request calls the model, so keep this low.
+REQUEST_THREADS = 2
 
 
 def build_token_provider(settings: Settings, http: httpx.Client) -> IdentityTokenProvider | None:
@@ -75,15 +86,41 @@ def build_broker_client(
     )
 
 
-def build_worker(client: BrokerClient, assistant: BaggageAssistant) -> WorkerThread:
+def build_partners(
+    settings: Settings,
+    http: httpx.Client,
+    client: BrokerClient,
+    formats: Mapping[str, PartnerFormat] = PARTNER_FORMATS,
+) -> BrokerPartners | None:
+    """Other teams' agents that our assistant may ask. None while no format is confirmed."""
+    if not formats:
+        logger.info("no partner payload format confirmed: the assistant answers without partners")
+        return None
+    directory = RegistryDirectory(
+        http=http,
+        base_url=str(settings.registry_url),
+        user_agent=settings.http_user_agent,
+        timeout_seconds=settings.http_timeout_seconds,
+    )
+    return BrokerPartners(client=client, directory=directory, formats=formats)
+
+
+def build_worker(
+    client: BrokerClient, assistant: BaggageAssistant, partners: BrokerPartners | None = None
+) -> WorkerThread:
     if client.agent_id != AGENT_ID:
         # The handler ignores messages for any other ID, so none would be answered.
         raise ValueError(f"AGENT_ID must be {AGENT_ID} to answer Broker requests")
     return WorkerThread(BrokerWorker(
         client=client,
-        handler=AssistantHandler(assistant, InMemorySessionStore()),
+        handler=AssistantHandler(
+            assistant,
+            InMemorySessionStore(),
+            on_reply=partners.deliver if partners else None,
+        ),
         store=InMemoryMessageStore(),
         error_reply=service_unavailable_reply,
+        request_threads=REQUEST_THREADS,
     ))
 
 
@@ -109,10 +146,12 @@ def main() -> None:
         else:
             try:
                 client = build_broker_client(settings, http, token_provider)
+                partners = build_partners(settings, http, client)
                 assistant = build_assistant(
-                    agent_backend(SimpleNamespace(backend="bm25", pipeline="parallel"))
+                    agent_backend(SimpleNamespace(backend="bm25", pipeline="parallel")),
+                    partners=partners,
                 )
-                worker = build_worker(client, assistant)
+                worker = build_worker(client, assistant, partners)
             except (ModelError, OSError, ValueError) as err:
                 # Never report ready while requests could not be answered.
                 sys.exit(f"Cannot start the Broker worker: {err}")

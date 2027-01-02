@@ -15,8 +15,12 @@ Guarantees (integration-guide.md, Broker guide 2026-11-23):
   with exponential backoff; the worker reports not-ready after
   ``unhealthy_after`` consecutive failures. 403/400 on receive is a
   configuration error and stops the worker.
-- Logs carry message_id, trace_id, sender, type, outcome and duration;
-  never payloads, tokens or secrets.
+- With ``request_threads`` > 0 each request runs in its own thread, so replies
+  from other agents are still received while a request waits for them. Turns of
+  one conversation never overlap. A request that cannot start yet is not ACKed;
+  the Broker delivers it again.
+- Logs carry message_id, trace_id, sender, type, outcome and duration, plus the
+  reason of a ModelError; never payloads, tokens or secrets.
 """
 
 from __future__ import annotations
@@ -39,11 +43,13 @@ from flight_baggage_agent.application.ports.broker import (
     MessageConflictError,
     UnknownMessageError,
 )
+from flight_baggage_agent.application.ports.language_model import ModelError
 from flight_baggage_agent.application.ports.message_handler import MessageHandler
 from flight_baggage_agent.application.ports.message_store import (
     MessageState,
     ProcessedMessageStore,
 )
+from flight_baggage_agent.application.queries.agent_sources import redact
 
 logger = logging.getLogger(__name__)
 
@@ -78,6 +84,7 @@ class BrokerWorker:
         initial_backoff: float = 1.0,
         max_backoff: float = 30.0,
         unhealthy_after: int = 3,
+        request_threads: int = 0,
         clock: Callable[[], float] = time.monotonic,
     ) -> None:
         if max_handler_attempts < 1:
@@ -93,7 +100,11 @@ class BrokerWorker:
         self._max_backoff = max_backoff
         self._unhealthy_after = unhealthy_after
         self._clock = clock
+        self._request_threads = request_threads
 
+        self._running_lock = threading.Lock()
+        # one entry per running request: conversation key -> thread
+        self._running: dict[tuple[str, str], threading.Thread] = {}
         self._consecutive_failures = 0
         self._next_backoff = initial_backoff
 
@@ -115,6 +126,7 @@ class BrokerWorker:
                     delay,
                 )
                 stop.wait(delay)
+        self._join_requests()
         logger.info("broker worker stopped")
 
     def is_ready(self) -> bool:
@@ -132,8 +144,41 @@ class BrokerWorker:
         self._consecutive_failures = 0
         self._next_backoff = self._initial_backoff
         for envelope in batch:
-            self.process(envelope)
+            if self._request_threads > 0 and envelope.type == "request":
+                self._start_request(envelope)
+            else:
+                self.process(envelope)
         return len(batch)
+
+    # -- concurrent requests ----------------------------------------------------
+
+    def _start_request(self, envelope: Envelope) -> None:
+        key = (envelope.sender, envelope.conversation_id or envelope.message_id)
+        # Daemon: a request stuck in a model call must not block process exit.
+        thread = threading.Thread(
+            target=self._run_request, args=(key, envelope), name="broker-request", daemon=True
+        )
+        with self._running_lock:
+            if key in self._running or len(self._running) >= self._request_threads:
+                logger.debug("busy; leaving message_id=%s to redelivery", envelope.message_id)
+                return
+            self._running[key] = thread
+        thread.start()
+
+    def _run_request(self, key: tuple[str, str], envelope: Envelope) -> None:
+        try:
+            self.process(envelope)
+        except Exception as err:  # not ACKed: the Broker delivers it again
+            logger.error("request %s failed: %s", envelope.message_id, type(err).__name__)
+        finally:
+            with self._running_lock:
+                del self._running[key]
+
+    def _join_requests(self) -> None:
+        with self._running_lock:
+            running = list(self._running.values())
+        for thread in running:
+            thread.join()
 
     # -- per message ------------------------------------------------------------
 
@@ -176,7 +221,7 @@ class BrokerWorker:
                 envelope.trace_id,
                 failures,
                 self._max_handler_attempts,
-                type(err).__name__,
+                _describe_failure(err),
             )
             if failures < self._max_handler_attempts:
                 self._ack(envelope, "failed")
@@ -258,6 +303,13 @@ class BrokerWorker:
         delay = self._next_backoff
         self._next_backoff = min(self._next_backoff * 2, self._max_backoff)
         return delay
+
+
+def _describe_failure(err: Exception) -> str:
+    # Any other error text may quote the message being handled.
+    if isinstance(err, ModelError):
+        return redact(_describe(err))[:300]
+    return type(err).__name__
 
 
 def _describe(err: Exception) -> str:
