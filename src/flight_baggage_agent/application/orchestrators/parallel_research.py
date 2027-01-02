@@ -239,14 +239,13 @@ class ParallelResearch:
 
         return self.research()
 
-    def inventory(self, action):
+    def inventory(self, action, instructions=(
+        "Chỉ thực hiện thao tác khách yêu cầu rõ ràng với hành lý. Nếu không có yêu cầu đó, bỏ qua."
+    )):
         tools = self.enabled((action,))
         calls = []
         if tools:
-            chat = self.stage(
-                "inventory", "Chỉ thực hiện thao tác khách yêu cầu rõ ràng với hành lý. "
-                "Nếu không có yêu cầu đó, bỏ qua.", tools,
-            )
+            chat = self.stage("inventory", instructions, tools)
             try:
                 result = self.call("inventory", chat, self.context())
                 if isinstance(result, list):
@@ -257,6 +256,18 @@ class ParallelResearch:
             {"error": "Chưa thực hiện thao tác hành lý."}
         ]
         self.emit(stage="inventory", calls=decision_to_trace(calls), results=self.inventory_results)
+
+    def calculate(self):
+        """Run the calculator for an answer that did the arithmetic by itself."""
+        # Keep one request for the rewrite.
+        if "calculate_baggage" in self.functions and self.budget - self.count >= 2:
+            earlier = self.inventory_results
+            self.inventory("calculate_baggage", (
+                "Gọi calculate_baggage để tính từ số liệu khách nêu. "
+                "Truyền từng kiện trong bags kèm weight_kg, và mọi hạn mức khách nêu "
+                "(total_kg, per_piece_kg, pieces). Không tự thêm số liệu."
+            ))
+            self.inventory_results = earlier + self.inventory_results
 
     def research(self):
         topics = self.sources.library.topics()
@@ -384,13 +395,16 @@ class ParallelResearch:
         # A research answer is written by the reviewer itself. Like the other
         # reasoning stages, it has an isolated transcript and no declared tools.
         stage = "review_response" if reviewing else "response"
-        data = {**self.evidence(), **decision}
         profile = self.turn.profile
         instructions = self.common
         if self.strict:
             instructions += f"\nTrả JSON với answer, kind ({', '.join(profile.kinds)})."
             if profile.capability is not Capability.ALLOWANCE:
                 instructions += " Thêm checked_items (tên các vật đã kiểm tra)."
+            instructions += (
+                " Khi kind là clarify, answer chỉ có một câu hỏi và đúng một dấu hỏi chấm. "
+                "Gộp các dữ kiện cần hỏi vào câu đó."
+            )
         else:
             instructions += "\nChỉ trả lời hành khách bằng văn bản tự nhiên."
         instructions += (
@@ -402,8 +416,10 @@ class ParallelResearch:
                 "\nĐối chiếu từng ý và căn cứ của các nhánh với đoạn gốc. "
                 "Tự kết luận cho từng ý và trả lời trực tiếp, giữ đúng điều kiện, ngoại lệ và mâu thuẫn."
             )
+        rejected = {}
         for attempt in range(2):
             chat = self.stage(stage, instructions)
+            data = {**self.evidence(), **decision, **rejected}
             try:
                 reply = self.call(stage, chat, data, final=not reviewing)
                 if not isinstance(reply, str) or not reply.strip():
@@ -412,7 +428,21 @@ class ParallelResearch:
                     # Never leak a legacy request to reopen a branch into the draft.
                     reply = parse(Finish, reply).answer
                 if self.strict:
-                    answer = self.turn.finish(parse(Finish, reply), self.count)
+                    finish = parse(Finish, reply)
+                    try:
+                        answer = self.turn.finish(finish, self.count)
+                    except ValueError as exc:
+                        if attempt or self.count >= self.budget:
+                            raise
+                        self.emit(stage=stage, recovery=f"Soạn lại phản hồi bị từ chối một lần. {exc}")
+                        rejected = {"rejected": {"answer": reply, "reason": str(exc)}}
+                        instructions += (
+                            "\nPhản hồi trước (rejected.answer) bị từ chối vì rejected.reason. Soạn lại và sửa "
+                            "đúng lỗi đó. Phản hồi bị từ chối không phải là căn cứ."
+                        )
+                        if finish.kind == "calculation" and not self.turn.calculated:
+                            self.calculate()
+                        continue
                 else:
                     answer = self.turn.draft(reply, self.count)
                 if reviewing:
