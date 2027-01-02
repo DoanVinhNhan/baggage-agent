@@ -266,11 +266,68 @@ def test_unexpected_revisit_at_limit_is_never_a_draft_or_an_extra_request():
 
 def test_combined_strict_response_still_checks_citation_ids():
     model = Script(*prefix(1), choose("Điều kiện [D1, tr. 1]."),
-                   {"kind": "policy", "answer": "Kết luận [D1, tr. 42]."})
+                   *[{"kind": "policy", "answer": "Kết luận [D1, tr. 42]."}] * 2)
     session = Session()
     with pytest.raises(ValueError, match="Chỉ dẫn"):
         agent(model, strict=True).ask(TEXT, session)
-    assert len(model.logs) == 7 and not session.history
+    assert len(model.logs) == 8 and not session.history
+
+
+def test_rejected_answer_is_rewritten_once_from_the_same_evidence_with_the_reason():
+    wrong = {"kind": "policy", "answer": "Kết luận [D1, tr. 42]."}
+    model = Script(*prefix(1), choose("Điều kiện [D1, tr. 1]."), wrong,
+                   {"kind": "policy", "answer": "Kết luận [D1, tr. 1]."})
+    store, session = Store(), Session()
+    result = agent(model, store, strict=True).ask(TEXT, session)
+    assert result.text == "Kết luận [D1, tr. 1]." and len(store.batch) == 1
+    first, second = model.logs[-2][1], model.logs[-1][1]
+    rejected = second.pop("rejected")
+    assert json.loads(rejected["answer"]) == wrong and "citation" in rejected["reason"]
+    assert first == second
+    assert len(session.history) == 1 and "42" not in session.history[0][1]
+
+
+@pytest.mark.parametrize("answer", ["Cho mình biết loại pin nhé.", "Pin gì? Bao nhiêu Wh?"])
+def test_clarification_with_the_wrong_number_of_questions_is_rewritten(answer):
+    model = Script({"route": "clarify", "focus": "Thiếu loại pin"},
+                   {"kind": "clarify", "answer": answer},
+                   {"kind": "clarify", "answer": "Pin loại gì và bao nhiêu Wh?"})
+    result = agent(model, strict=True).ask("Cục pin này mang được không?")
+    assert result.kind == "clarify" and result.text == "Pin loại gì và bao nhiêu Wh?"
+    assert "một dấu hỏi" in model.logs[1][0].instructions
+
+
+def test_calculation_without_the_tool_runs_it_before_the_rewrite():
+    answer = {"kind": "calculation", "answer": "Còn 0,8 kg."}
+    model = Script(
+        {"route": "direct", "focus": "7 kg trừ 6,2 kg"}, answer,
+        [Call("calculate_baggage", {"baggage_type": "cabin", "total_kg": 7,
+                                    "bags": [{"name": "Túi", "baggage_type": "cabin", "weight_kg": 6.2}]})],
+        answer,
+    )
+    session = Session()
+    result = agent(model, strict=True).ask("Vé 7 kg, túi 6,2 kg, còn bao nhiêu?", session)
+    assert result.kind == "calculation" and result.actions == ["calculate_baggage"]
+    assert model.logs[-1][1]["calculations"] and not session.pieces
+    prompt = model.logs[-2][0].instructions
+    assert all(name in prompt for name in ("bags", "weight_kg", "total_kg"))
+
+
+def test_calculation_is_still_rejected_when_the_tool_gives_no_result():
+    answer = {"kind": "calculation", "answer": "Còn 0,8 kg."}
+    model = Script({"route": "direct", "focus": "Tính"}, answer, "Không tính.", answer)
+    session = Session()
+    with pytest.raises(ValueError, match="phép tính"):
+        agent(model, strict=True).ask("Còn bao nhiêu?", session)
+    assert not session.history
+
+
+def test_rejected_answer_is_not_rewritten_past_the_request_limit():
+    model = Script(*prefix(1), choose("Căn cứ [D1, tr. 1]."),
+                   {"kind": "policy", "answer": "Kết luận [D1, tr. 42]."})
+    with pytest.raises(ValueError, match="Chỉ dẫn"):
+        agent(model, strict=True, max_requests=6).ask(TEXT)
+    assert len(model.logs) == 6
 
 
 @pytest.mark.parametrize("compact", [True, False])
@@ -422,7 +479,7 @@ def test_failure_does_not_change_history_or_commit_partial_inventory():
     model = Script(
         {"route": "direct", "focus": "Túi", "inventory": "update_baggage"},
         [Call("update_baggage", {"name": "Túi", "baggage_type": "cabin"})],
-        {"answer": "Sai [D1, tr. 42].", "kind": "policy"},
+        *[{"answer": "Sai [D1, tr. 42].", "kind": "policy"}] * 2,
     )
     session = Session()
     with pytest.raises(ValueError, match="Chỉ dẫn"):

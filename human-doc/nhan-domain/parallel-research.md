@@ -93,7 +93,7 @@ Khi đọc và tổng hợp, mỗi đoạn gốc có dấu mở `<\beginchunk{S1
 | Chọn Ontology | Nếu không đọc được danh sách vấn đề, dùng một nhánh theo câu của khách và giữ lịch sử. |
 | Lập kế hoạch | Giữ các cặp hợp lệ theo số vấn đề. Tạo cặp còn thiếu từ nhãn Ontology và câu hỏi của chính nhánh đó. Với bản ghi cũ chỉ có thứ tự, chỉ ghép khi số phần tử khớp. |
 | Lọc đoạn | Nếu không tìm thấy mã trong danh sách của nhánh, ghi mã đó vào chẩn đoán. Nếu phản hồi sai định dạng, báo trong chẩn đoán và tiếp tục với nguồn sẵn có. |
-| Đánh giá và trả lời | Khi sai định dạng và còn ngân sách, yêu cầu soạn lại một lần với cùng căn cứ. Chế độ `--strict` kiểm tra mã trích dẫn. |
+| Đánh giá và trả lời | Khi sai định dạng và còn ngân sách, yêu cầu soạn lại một lần với cùng căn cứ. Chế độ `--strict` kiểm tra mã trích dẫn, số câu hỏi làm rõ và phép tính. Phản hồi không đạt được gửi lại cho model kèm lý do để soạn lại, dùng chung một lần soạn lại đó. Nếu model tự tính mà chưa gọi công cụ, hệ thống chạy bước tính trước khi soạn lại. |
 
 Xem các dòng **Khôi phục** trong chẩn đoán để biết bước nào đã dùng dữ liệu dự phòng. Phiên chỉ cập nhật sau khi nhận được phản hồi cuối hợp lệ theo chế độ đang chạy. Khi phát lại bản ghi thiếu phản hồi cuối, chỉ đánh giá được khả năng đi tiếp qua bước lỗi. Đánh giá hoàn thành hội thoại thực tế cần câu trả lời do model sinh ở lượt cuối.
 
