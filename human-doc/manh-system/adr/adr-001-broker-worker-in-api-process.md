@@ -41,7 +41,7 @@ Tiêu cực và cách giảm thiểu:
 
 - Lỗi nặng trong worker có thể ảnh hưởng API: worker bắt mọi exception trong vòng lặp, chỉ dừng khi gặp lỗi cấu hình (`WorkerFatalError`), và khi đó `/health` trả 503.
 - Không mở rộng ngang bằng nhiều process cho một Agent ID: chấp nhận ở phiên bản đầu vì tải thấp. Khi cần mở rộng, chuyển store lọc trùng sang lưu trữ dùng chung (Redis hoặc database) rồi xem xét lại ADR này.
-- Handler chậm làm chậm vòng `receive`: xử lý tuần tự trong một batch; nếu cần, thêm thread pool có giới hạn trong worker, không tách process.
+- Handler chậm làm chậm vòng `receive`: mỗi yêu cầu chạy trong thread riêng, có giới hạn số lượng (`request_threads`), không tách process. Nhờ vậy worker vẫn nhận được phản hồi của đối tác trong lúc một yêu cầu đang chờ.
 
 ## Phương án đã cân nhắc
 

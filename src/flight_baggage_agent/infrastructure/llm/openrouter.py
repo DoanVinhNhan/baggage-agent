@@ -12,6 +12,7 @@ import httpx
 from flight_baggage_agent.application.ports.agent import Call, ImageTurns, ToolChoice
 from flight_baggage_agent.application.ports.language_model import InvalidExtraction, ModelError
 
+from .failure_log import log_model_failure
 from .images import PassengerImages
 
 ENDPOINT = "https://openrouter.ai/api/v1/chat/completions"
@@ -81,6 +82,7 @@ class OpenRouterModel:
         elif self.turn_cost_usd is not None:
             self.turn_cost_usd += cost
 
+    @log_model_failure
     def request(
         self, messages: list[dict], tools: list[dict], *, tool_choice: ToolChoice,
         json_output: bool = False,

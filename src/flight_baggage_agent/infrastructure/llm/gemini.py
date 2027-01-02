@@ -10,6 +10,8 @@ import httpx
 
 from flight_baggage_agent.application.ports.language_model import ModelError
 
+from .failure_log import log_model_failure
+
 DEFAULT_MODEL = "gemini-4-hydrogen"
 DEFAULT_QUERY_MODEL = "gemini-3.5-flash-lite"
 DEFAULT_ANSWER_MODEL = "gemini-3.8-flash"
@@ -193,6 +195,7 @@ class GeminiLanguageModel:
         if not isinstance(methods, list) or "generateContent" not in methods:
             raise ModelError("Model đã chọn không hỗ trợ generateContent.")
 
+    @log_model_failure
     def request(self, payload: dict) -> dict:
         with self._usage_lock:
             self.requests_sent += 1

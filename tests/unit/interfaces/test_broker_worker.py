@@ -1,7 +1,9 @@
 import logging
 import threading
+import time
 
 import pytest
+from pydantic import TypeAdapter, ValidationError
 
 from flight_baggage_agent.application.ports.broker import (
     BrokerForbiddenError,
@@ -9,6 +11,7 @@ from flight_baggage_agent.application.ports.broker import (
     Envelope,
     RecipientNotFoundError,
 )
+from flight_baggage_agent.application.ports.language_model import ModelError
 from flight_baggage_agent.infrastructure.broker import InMemoryBroker, InMemoryBrokerClient
 from flight_baggage_agent.infrastructure.persistence import InMemoryMessageStore
 from flight_baggage_agent.interfaces.broker import BrokerWorker, Outcome, WorkerFatalError
@@ -306,3 +309,144 @@ def test_logs_have_ids_but_no_payload(broker, peer, clock, caplog):
     assert request.message_id in caplog.text
     assert request.trace_id in caplog.text
     assert SECRET_PAYLOAD not in caplog.text
+
+
+class FailingHandler:
+    def __init__(self, error):
+        self.error = error
+
+    def handle(self, envelope):
+        raise self.error
+
+
+@pytest.mark.parametrize("error_type", [ModelError, ValueError])
+def test_agent_failure_log_names_the_reason_but_masks_identifiers(
+    broker, peer, clock, caplog, error_type
+):
+    error = error_type("Cần thực hiện phép tính. hộ chiếu B1234567")
+    worker = make_worker(broker, FailingHandler(error), clock)
+    send_request(peer)
+    worker.poll_once()
+    assert f"{error_type.__name__}: Cần thực hiện phép tính." in caplog.text
+    assert "B1234567" not in caplog.text
+
+
+def test_validation_error_log_does_not_quote_the_rejected_input(broker, peer, clock, caplog):
+    with pytest.raises(ValidationError) as caught:
+        TypeAdapter(int).validate_python(SECRET_PAYLOAD)
+    worker = make_worker(broker, FailingHandler(caught.value), clock)
+    send_request(peer)
+    worker.poll_once()
+    assert "ValidationError" in caplog.text and "123456789" not in caplog.text
+
+
+# -- concurrent requests ------------------------------------------------------------
+
+
+class BlockingHandler:
+    """Requests wait for ``release``; anything else is handled at once."""
+
+    def __init__(self):
+        self.release = threading.Event()
+        self.started: list[str] = []
+        self.others: list[str] = []
+
+    def handle(self, envelope):
+        if envelope.type != "request":
+            self.others.append(envelope.message_id)
+            return []
+        self.started.append(envelope.message_id)
+        assert self.release.wait(5)
+        return [envelope.reply(payload={"status": "ok"})]
+
+
+def send(peer, type="request", conversation=None):
+    env = Envelope.new(sender=PEER, recipient=ME, type=type, payload={},
+                       conversation_id=conversation)
+    peer.send(env)
+    return env
+
+
+def eventually(check, timeout=5):
+    deadline = time.monotonic() + timeout
+    while not check() and time.monotonic() < deadline:
+        time.sleep(0.005)
+    return check()
+
+
+@pytest.fixture
+def blocking():
+    handler = BlockingHandler()
+    yield handler
+    handler.release.set()
+
+
+def test_responses_are_processed_while_a_request_is_still_running(broker, peer, clock, blocking):
+    worker = make_worker(broker, blocking, clock, request_threads=1)
+    request = send(peer)
+    worker.poll_once()
+    assert eventually(lambda: blocking.started == [request.message_id])
+
+    response = send(peer, type="response")
+    worker.poll_once()
+    assert blocking.others == [response.message_id] and broker.is_delivered(response.message_id)
+    assert not broker.is_delivered(request.message_id)
+
+    blocking.release.set()
+    assert eventually(lambda: broker.is_delivered(request.message_id))
+    assert len(broker.sent_by(ME)) == 1
+
+
+def test_request_over_the_limit_is_left_for_redelivery(broker, peer, clock, blocking):
+    worker = make_worker(broker, blocking, clock, request_threads=1)
+    first, second = send(peer), send(peer)
+    worker.poll_once()
+    assert eventually(lambda: blocking.started)
+    assert not broker.is_delivered(second.message_id)
+
+    blocking.release.set()
+    assert eventually(lambda: broker.is_delivered(first.message_id))
+
+    def redelivered():
+        clock.now += 5
+        worker.poll_once()
+        return broker.is_delivered(second.message_id)
+
+    assert eventually(redelivered)
+    assert blocking.started == [first.message_id, second.message_id]
+
+
+def test_turns_of_one_conversation_never_run_together(broker, peer, clock, blocking):
+    worker = make_worker(broker, blocking, clock, request_threads=3)
+    first = send(peer, conversation="trip-1")
+    send(peer, conversation="trip-1")
+    other = send(peer, conversation="trip-2")
+    worker.poll_once()
+    assert eventually(lambda: len(blocking.started) == 2)
+    assert set(blocking.started) == {first.message_id, other.message_id}
+
+
+def test_running_request_redelivered_by_the_broker_is_handled_once(broker, peer, clock, blocking):
+    worker = make_worker(broker, blocking, clock, request_threads=3)
+    request = send(peer)
+    for _ in range(3):
+        worker.poll_once()
+        clock.now += 5
+    blocking.release.set()
+    assert eventually(lambda: broker.is_delivered(request.message_id))
+    assert blocking.started == [request.message_id]
+
+
+def test_run_forever_waits_for_running_requests_before_it_returns(broker, peer, clock, blocking):
+    worker = make_worker(broker, blocking, clock, request_threads=1)
+    request = send(peer)
+    stop = threading.Event()
+    runner = threading.Thread(target=worker.run_forever, args=(stop,), daemon=True)
+    runner.start()
+    assert eventually(lambda: blocking.started)
+    stop.set()
+    runner.join(0.1)
+    assert runner.is_alive()
+    blocking.release.set()
+    runner.join(5)
+    assert not runner.is_alive() and broker.is_delivered(request.message_id)

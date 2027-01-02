@@ -79,7 +79,13 @@ def test_invalid_agent_id_rejected(agent_id):
         make(agent_id=agent_id)
 
 
-@pytest.mark.parametrize("field", ["registry_url", "identity_url", "broker_url"])
+@pytest.mark.parametrize("field", ["registry_url", "identity_url"])
 def test_plain_http_rejected_for_remote_services(field):
     with pytest.raises(ValidationError):
         make(agent_id="team_2_baggage", **{field: "http://103.81.84.102:8080"})
+
+
+def test_broker_may_use_plain_http():
+    # The running Broker has no HTTPS yet. HttpBrokerClient refuses a token there.
+    settings = make(agent_id="team_2_baggage", broker_url="http://103.81.84.102:8080")
+    assert settings.broker_url.scheme == "http"

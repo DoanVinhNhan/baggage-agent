@@ -20,8 +20,8 @@ Lý do:
 ```text
 flight-baggage-agent/
 ├── apps/
-│   ├── api/                       # Process phục vụ HTTP API
-│   ├── worker/                    # Process pull và xử lý Broker message
+│   ├── api/                       # Process chính: HTTP API và Broker worker (ADR-001)
+│   ├── worker/                    # Công cụ chạy worker riêng khi debug
 │   └── web/                       # Frontend, độc lập framework ở giai đoạn đầu
 │       ├── src/
 │       └── tests/
