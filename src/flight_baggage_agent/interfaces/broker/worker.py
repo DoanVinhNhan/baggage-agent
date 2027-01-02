@@ -20,7 +20,7 @@ Guarantees (integration-guide.md, Broker guide 2026-11-23):
   one conversation never overlap. A request that cannot start yet is not ACKed;
   the Broker delivers it again.
 - Logs carry message_id, trace_id, sender, type, outcome and duration, plus the
-  reason of a ModelError; never payloads, tokens or secrets.
+  reason the Agent gave for a failure; never payloads, tokens or secrets.
 """
 
 from __future__ import annotations
@@ -306,8 +306,9 @@ class BrokerWorker:
 
 
 def _describe_failure(err: Exception) -> str:
-    # Any other error text may quote the message being handled.
-    if isinstance(err, ModelError):
+    # The Agent rejects a bad model answer with a plain ValueError. Any other error
+    # text, including ValueError subclasses, may quote the message being handled.
+    if isinstance(err, ModelError) or type(err) is ValueError:
         return redact(_describe(err))[:300]
     return type(err).__name__
 

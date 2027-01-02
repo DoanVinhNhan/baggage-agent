@@ -3,6 +3,7 @@ import threading
 import time
 
 import pytest
+from pydantic import TypeAdapter, ValidationError
 
 from flight_baggage_agent.application.ports.broker import (
     BrokerForbiddenError,
@@ -318,13 +319,25 @@ class FailingHandler:
         raise self.error
 
 
-def test_model_failure_log_names_the_reason_but_masks_identifiers(broker, peer, clock, caplog):
-    error = ModelError("OpenRouter trả về lỗi 402. hộ chiếu B1234567")
+@pytest.mark.parametrize("error_type", [ModelError, ValueError])
+def test_agent_failure_log_names_the_reason_but_masks_identifiers(
+    broker, peer, clock, caplog, error_type
+):
+    error = error_type("Cần thực hiện phép tính. hộ chiếu B1234567")
     worker = make_worker(broker, FailingHandler(error), clock)
     send_request(peer)
     worker.poll_once()
-    assert "ModelError: OpenRouter trả về lỗi 402." in caplog.text
+    assert f"{error_type.__name__}: Cần thực hiện phép tính." in caplog.text
     assert "B1234567" not in caplog.text
+
+
+def test_validation_error_log_does_not_quote_the_rejected_input(broker, peer, clock, caplog):
+    with pytest.raises(ValidationError) as caught:
+        TypeAdapter(int).validate_python(SECRET_PAYLOAD)
+    worker = make_worker(broker, FailingHandler(caught.value), clock)
+    send_request(peer)
+    worker.poll_once()
+    assert "ValidationError" in caplog.text and "123456789" not in caplog.text
 
 
 # -- concurrent requests ------------------------------------------------------------
