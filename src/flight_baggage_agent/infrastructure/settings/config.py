@@ -60,11 +60,12 @@ class Settings(BaseSettings):
     def _upper_log_level(cls, value: object) -> object:
         return value.upper() if isinstance(value, str) else value
 
-    @field_validator("registry_url", "identity_url", "broker_url")
+    @field_validator("registry_url", "identity_url")
     @classmethod
-    def _require_https(cls, value: HttpUrl | None) -> HttpUrl | None:
-        # Credentials and Bearer tokens are sent to these hosts: HTTPS only.
-        if value is not None and value.scheme != "https":
+    def _require_https(cls, value: HttpUrl) -> HttpUrl:
+        # Credentials are sent to these hosts: HTTPS only. The Broker may be plain
+        # HTTP for now, but then HttpBrokerClient refuses to send a token to it.
+        if value.scheme != "https":
             raise ValueError("must use https")
         return value
 

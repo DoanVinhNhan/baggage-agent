@@ -1,6 +1,6 @@
 # API process
 
-Process HTTP của Agent. Hiện cung cấp health endpoint cho Registry Companion; các route nghiệp vụ sẽ bổ sung sau.
+Process chính của Agent: health endpoint cho Registry Companion và Broker worker trả lời các nhóm khác. Các route nghiệp vụ cho ứng dụng web sẽ bổ sung sau.
 
 ## Chạy local
 
@@ -44,7 +44,7 @@ Kết quả khi sẵn sàng (HTTP 200):
 Biến môi trường đọc từ `.env` hoặc môi trường hệ thống, danh sách đầy đủ trong `.env.example`.
 
 - `AGENT_ID` bắt buộc, đúng định dạng Registry v1.7.
-- `REGISTRY_URL`, `IDENTITY_URL`, `BROKER_URL` bắt buộc dùng `https`; URL HTTP bị từ chối khi khởi động.
+- `REGISTRY_URL`, `IDENTITY_URL` bắt buộc dùng `https`; URL HTTP bị từ chối khi khởi động. `BROKER_URL` xem mục Broker worker.
 - `AGENT_SECRET_FILE`, `AGENT_CREDENTIAL_FILE` chỉ là đường dẫn tới file khóa đặt ngoài repo; settings không đọc nội dung file.
 - `.env` đã nằm trong `.gitignore`; không commit file này.
 
@@ -77,7 +77,21 @@ Kiểm tra máy hiện tại xin được JWT (chỉ in claim, không in token):
 
 ## Broker worker
 
-`create_app(worker=...)` chạy worker trong một thread nền theo vòng đời API và thêm readiness check `broker_worker` ([ADR-001](../../human-doc/manh-system/adr/adr-001-broker-worker-in-api-process.md)). `apps/api/main.py` chưa truyền worker vì chưa có adapter HTTP cho Broker, nên API hiện chưa nhận message.
+`create_app(worker=...)` chạy worker trong một thread nền theo vòng đời API và thêm readiness check `broker_worker` ([ADR-001](../../human-doc/manh-system/adr/adr-001-broker-worker-in-api-process.md)).
+
+`BROKER_URL` quyết định cách kết nối:
+
+| `BROKER_URL` | Hành vi |
+| --- | --- |
+| Để trống | Không chạy worker, chỉ có `/health` |
+| `http://...` (Broker hiện tại, `http://103.81.84.102:8080`) | Chạy worker, **không gửi JWT**. Message không được mã hóa và Broker không xác thực bên gửi, nên chỉ dùng dữ liệu thử |
+| `https://...` | Chạy worker, mọi request kèm JWT. Bắt buộc có `AGENT_SECRET_FILE` |
+
+Khi bật worker:
+
+- Cần `OPENROUTER_API_KEY` hoặc `GEMINI_API_KEY` trong `.env`. Thiếu key thì API dừng ngay lúc khởi động. Mỗi message nhận được có gọi model và có thể mất phí.
+- Chỉ chạy **một** API cho mỗi `AGENT_ID`. Hai máy cùng chạy sẽ cùng nhận và trả lời một message.
+- Các message đang chờ trong Broker từ trước cũng được nhận và trả lời.
 
 | Hành vi | Chi tiết |
 | --- | --- |
