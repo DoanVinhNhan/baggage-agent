@@ -107,6 +107,12 @@ Hỏi thử Agent thật qua Broker giả. Cần `OPENROUTER_API_KEY` hoặc `GE
 .\.venv\Scripts\python.exe scripts/dev/try_broker_agent.py "Pin dự phòng 20000 mAh để hành lý nào?"
 ```
 
+Hỏi Agent đang chạy qua Broker thật. Script dùng hộp thư riêng `team_2_baggage_devtest` và in phản hồi:
+
+```powershell
+.\.venv\Scripts\python.exe scripts/dev/ask_broker.py "Vé cho 7 kg, túi nặng 6,2 kg. Còn mang thêm được bao nhiêu?" --capability baggage_allowance
+```
+
 ## Kết nối Registry Companion
 
 1. Chạy API như trên và kiểm tra `/health` trả 200.
